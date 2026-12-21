@@ -3,8 +3,9 @@
 const REPO='ixdesignhh-Design/ixdesignhh',BRANCH='main',JSON_PATH='data/content.json',KEY='ix-gh-token';
 const MAXFILE=50*1024*1024; /* limit panelu; większe pliki: link do GitHub Releases */
 const $=i=>document.getElementById(i);
-const CATPL={prototype:'Prototypy',print3d:'Druk 3D',software:'Oprogramowanie',laser:'Laser i drewno',print:'Nadruki i reklama',other:'Inne'};
-let token='',data=null,tab='gallery',files=[],edit=null,busy=false;
+const CATPL={prototype:'Prototypy',software:'Oprogramowanie',electronics:'Elektronika',print3d:'Druk 3D',laser:'Laser i drewno',web:'Strony WWW',print:'Nadruki i reklama',other:'Inne'};
+const STPL={'':'Bez oznaczenia',done:'Działa, dalej rozwijany',wip:'W toku',plan:'Plan'};
+let token='',data=null,tab='projects',keep=[],files=[],edit=null,busy=false;
 const get=s=>{try{return s.getItem(KEY)}catch(e){return null}};
 token=get(sessionStorage)||get(localStorage)||'';
 
@@ -19,8 +20,8 @@ const post=(p,b,m='POST')=>api(p,{method:m,body:JSON.stringify(b)});
 const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.slice(r.result.indexOf(',')+1));r.onerror=()=>no(new Error('Nie udało się odczytać pliku.'));r.readAsDataURL(blob)});
 const utf=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 async function head(){const ref=await api(`/git/ref/heads/${BRANCH}`),commit=await api(`/git/commits/${ref.object.sha}`),f=await api(`/contents/${JSON_PATH}?ref=${ref.object.sha}`);
- const d=JSON.parse(utf(f.content));for(const k of ['gallery','apps','downloads'])if(!Array.isArray(d[k]))d[k]=[];d.contact=d.contact||{};return{sha:ref.object.sha,tree:commit.tree.sha,d}}
-const paths=d=>new Set([...d.gallery.flatMap(g=>[g.src,g.thumb]),...d.apps.map(a=>a.img),...d.downloads.map(x=>x.url)].filter(p=>/^(media|files)\//.test(p||'')));
+ const d=JSON.parse(utf(f.content));for(const k of ['projects','gallery','apps','downloads'])if(!Array.isArray(d[k]))d[k]=[];d.contact=d.contact||{};return{sha:ref.object.sha,tree:commit.tree.sha,d}}
+const paths=d=>new Set([...d.gallery.flatMap(g=>[g.src,g.thumb]),...d.projects.flatMap(p=>(p.media||[]).flatMap(m=>[m.src,m.thumb])),...d.apps.map(a=>a.img),...d.downloads.map(x=>x.url)].filter(p=>/^(media|files)\//.test(p||'')));
 /* uploads: [{path,blob}]; change(d) zmienia świeżo pobrane dane. Przy równoległej zmianie próbuje jeszcze raz. */
 async function commit(msg,uploads,change){
  const tree=[];progress(3);
@@ -60,15 +61,22 @@ const multi=p=>{const o={};for(const l of ['pl','de','en']){const v=val(p+'_'+l)
 function drop(label,accept,many){
  const i=el('input',{type:'file',id:'file',accept,multiple:many}),d=el('label',{class:'drop'},svg('<path d="M12 16V5M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>'),label,i),p=el('div',{class:'prev'});
  const add=l=>{files=many?[...files,...l]:[...l].slice(0,1);show()};
- function show(){p.replaceChildren(...files.map((f,n)=>el('figure',{},f.type.startsWith('image/')?el('img',{src:URL.createObjectURL(f),alt:f.name}):el('span',{class:'n'},`${f.name} (${mb(f.size)})`),el('button',{type:'button','aria-label':'Usuń '+f.name,onclick(){files.splice(n,1);show()}}))))}
+ function show(){p.replaceChildren(...files.map((f,n)=>el('figure',{},f.type.startsWith('image/')?el('img',{src:URL.createObjectURL(f),alt:f.name}):el('span',{class:'n'},`${f.name} (${mb(f.size)})`),el('button',{type:'button','aria-label':'Usuń '+f.name,class:'x',onclick(){files.splice(n,1);show()}}))))}
  i.addEventListener('change',()=>{add(i.files);i.value='';FX.feel('click')});
  for(const e of['dragenter','dragover'])d.addEventListener(e,x=>{x.preventDefault();d.classList.add('on')});
  for(const e of['dragleave','drop'])d.addEventListener(e,x=>{x.preventDefault();d.classList.remove('on')});
  d.addEventListener('drop',x=>add(x.dataTransfer.files));
  return el('div',{},d,p)}
+/* zdjęcia projektu: pierwsze to okładka */
+function shelf(){const p=el('div',{class:'prev'});const show=()=>p.replaceChildren(...keep.map((m,n)=>el('figure',{},m.thumb||m.type==='image'?el('img',{src:safeUrl(m.thumb||m.src),alt:'',onerror(e){e.target.replaceWith(el('span',{class:'n'},'Podgląd za chwilę'))}}):el('span',{class:'n'},NAMES[m.type]||'Film'),n?el('button',{type:'button',class:'cov',onclick(){keep.unshift(...keep.splice(n,1));show()}},'Okładka'):el('span',{class:'cov on'},'Okładka'),el('button',{type:'button',class:'x','aria-label':'Usuń zdjęcie '+(n+1),onclick(){keep.splice(n,1);show()}}))));show();return p}
+const lines=(id,o,l)=>area(id,tx(o,l).split('|').join('\n'));
+function plangs(o){const one=(l,n)=>[field('t_'+l,'Nazwa'+n,inp('t_'+l,tx(o.title,l))),field('k_'+l,'Podtytuł, co to jest'+n,inp('k_'+l,tx(o.kind,l))),field('x_'+l,'Opis'+n,area('x_'+l,tx(o.text,l))),field('p_'+l,'Najważniejsze cechy, każda w nowej linii'+n,lines('p_'+l,o.points,l))];
+ return[...one('pl',''),el('details',{},el('summary',{},'Niemiecki i angielski (opcjonalnie)'),...one('de',' po niemiecku'),...one('en',' po angielsku'),el('p',{class:'note'},'Puste pola: na stronie pokaże się polski tekst.'))]}
 const sel=(id,o,v)=>{const s=el('select',{class:'in',id},Object.entries(o).map(([k,n])=>el('option',{value:k},n)));if(v)s.value=v;return s};
 function form(){
  files=[];const o=edit||{},box=$('formbox');let f=[];
+ if(tab==='projects'){keep=[...(o.media||[])];f=[edit&&keep.length?shelf():null,drop(edit?'Dodaj zdjęcia lub filmy':'Wybierz zdjęcia lub filmy','image/*,video/*',true),field('g_url','Link z YouTube, Instagrama lub TikToka (opcjonalnie)',inp('g_url','',{type:'url',inputmode:'url',placeholder:'https://'})),
+  ...plangs(o),field('g_cat','Kategoria',sel('g_cat',CATPL,o.cat)),field('p_st','Status',sel('p_st',STPL,o.status)),field('p_app','Aplikacja z zakładki Aplikacje',sel('p_app',{'':'Brak',...Object.fromEntries(data.apps.map(x=>[x.id,x.name]))},o.app)),field('p_site','Adres strony projektu (opcjonalnie)',inp('p_site',o.site,{type:'url',inputmode:'url',placeholder:'https://'}))]}
  if(tab==='gallery')f=[edit?null:drop('Wybierz zdjęcia lub filmy','image/*,video/*',true),
    !edit||o.url?field('g_url',edit?'Link':'Albo wklej link z YouTube, Instagrama lub TikToka',inp('g_url',o.url,{type:'url',inputmode:'url',placeholder:'https://'})):null,
    ...langs(true,o),field('g_cat','Kategoria',sel('g_cat',CATPL,o.cat))];
@@ -77,29 +85,39 @@ function form(){
    drop(edit?'Podmień plik':'Wybierz plik (APK, ZIP, DMG, EXE, STL…)','',false),field('d_url','Albo link do pobrania',inp('d_url',o.url,{inputmode:'url',placeholder:'https://'})),field('d_ver','Wersja',inp('d_ver',o.version,{placeholder:'1.0'})),
    el('label',{class:'ck f'},'To aplikacja do zainstalowania z przeglądarki',el('input',{type:'checkbox',id:'d_inst',checked:o.kind==='install'})),...langs(false,o)];
  if(tab==='contact')f=[field('c_mail','E-mail na stronie',inp('c_mail',data.contact.email,{type:'email',autocomplete:'email'})),el('p',{class:'note'},'Pusty adres: na stronie zostają WhatsApp i telefon.')];
- box.replaceChildren(el('h2',{},edit?'Zmień wpis':{gallery:'Dodaj do galerii',apps:'Dodaj aplikację',downloads:'Dodaj plik do pobrania',contact:'Kontakt'}[tab]),...f.filter(Boolean),
+ box.replaceChildren(el('h2',{},edit?(tab==='projects'?'Zmień projekt':'Zmień wpis'):{projects:'Dodaj projekt',gallery:'Dodaj do galerii',apps:'Dodaj aplikację',downloads:'Dodaj plik do pobrania',contact:'Kontakt'}[tab]),...f.filter(Boolean),
   el('p',{class:'err',id:'err',role:'alert'}),el('div',{id:'bar',hidden:true},el('i')),el('button',{class:'btn',id:'save',onclick:save},edit||tab==='contact'?'Zapisz':'Opublikuj',el('span',{},'→')),edit?el('button',{class:'btn gh',onclick(){edit=null;form()}},'Anuluj'):'');
  FX.arm(box)}
 function progress(n){const b=$('bar');if(!b)return;b.hidden=false;b.firstChild.style.width=n+'%'}
 const need=(c,m)=>{if(!c)throw new Error(m)};
 const web=(u,m)=>{let x;try{x=new URL(u)}catch(e){}need(x&&x.protocol==='https:',m)};
 
+/* wybrane pliki → wpisy i pliki do wysłania */
+async function media(name,up){const out=[];for(const f of files){const base=name+'-'+uid();
+  if(isVid(f)){big(f);const e=(f.name.match(/\.(mp4|mov|webm|m4v)$/i)||[,'mp4'])[1].toLowerCase(),th=await frame(f);up.push({path:`media/${base}.${e}`,blob:f},{path:`media/${base}-t.jpg`,blob:th});out.push({type:'video',src:`media/${base}.${e}`,thumb:`media/${base}-t.jpg`})}
+  else{const p=await photo(f,base);up.push(...p);out.push({type:'image',src:p[0].path,thumb:p[1].path})}}
+ return out}
+const social=url=>{const l=parseSocial(url);need(l,/vm\.tiktok|vt\.tiktok|tiktok\.com\/t\//.test(url)?'To skrócony link TikToka. Otwórz go w przeglądarce i skopiuj pełny adres z numerem filmu.':'Nie rozpoznaję linku. Wklej adres konkretnego filmu lub posta z YouTube, Instagrama albo TikToka.');return l};
 /* zwraca {msg,uploads,change} */
 async function build(){
  const old=edit&&edit.id,put=(k,items)=>d=>{if(old){const i=d[k].findIndex(x=>x.id===old);need(i>=0,'Tego wpisu już nie ma. Odśwież panel.');d[k][i]={...d[k][i],...items[0]}}else d[k].unshift(...items)};
  if(tab==='contact'){const m=val('c_mail');need(!m||/^\S+@\S+\.\S+$/.test(m),'Sprawdź adres e-mail.');return{msg:'Panel: kontakt',uploads:[],change:d=>{d.contact={...d.contact,email:m}}}}
  const text=multi('x'),title=multi('t');
+ if(tab==='projects'){
+  const n=title.pl||title.de||title.en,url=val('g_url'),site=val('p_site');need(n,'Wpisz nazwę projektu.');if(site)web(site,'Adres strony musi zaczynać się od https://');const link=url?social(url):null;
+  const points=multi('p');for(const l in points)points[l]=points[l].split('\n').map(x=>x.replace(/\|/g,'/').trim()).filter(Boolean).join('|');
+  const up=[],add=await media(slug(n),up);if(link)add.push({type:link.type,url});
+  const p={title,kind:multi('k'),text,points,cat:val('g_cat'),status:val('p_st'),app:val('p_app'),site,media:[...keep,...add]};if(!old)p.id=slug(n)+'-'+uid();
+  return{msg:'Panel: projekt '+n,uploads:up,change:put('projects',[p])}}
  if(tab==='gallery'){
   const url=val('g_url'),cat=val('g_cat');let link=null;
-  if(url){link=parseSocial(url);need(link,/vm\.tiktok|vt\.tiktok|tiktok\.com\/t\//.test(url)?'To skrócony link TikToka. Otwórz go w przeglądarce i skopiuj pełny adres z numerem filmu.':'Nie rozpoznaję linku. Wklej adres konkretnego filmu lub posta z YouTube, Instagrama albo TikToka.')}
+  if(url)link=social(url);
   need(Object.keys(title).length,'Wpisz tytuł.');
   if(edit)return{msg:'Panel: zmiana w galerii',uploads:[],change:put('gallery',[{title,text,cat,...(link?{url,type:link.type}:{})}])};
   need(files.length||link,'Wybierz zdjęcie albo film, lub wklej link.');
   const up=[],items=[];
   if(link){/* pierwsze zdjęcie = okładka linku */const g={id:uid(),type:link.type,cat,url,title,text};if(files.length){need(files.length===1&&!isVid(files[0]),'Do linku można dodać jedno zdjęcie jako okładkę.');const p=(await photo(files[0],slug(title.pl||title.de||title.en)+'-'+g.id))[1];up.push(p);g.thumb=p.path}items.push(g)}
-  else for(const f of files){const id=uid(),base=slug(title.pl||title.de||title.en)+'-'+id;
-   if(isVid(f)){big(f);const e=(f.name.match(/\.(mp4|mov|webm|m4v)$/i)||[,'mp4'])[1].toLowerCase(),th=await frame(f);up.push({path:`media/${base}.${e}`,blob:f},{path:`media/${base}-t.jpg`,blob:th});items.push({id,type:'video',cat,src:`media/${base}.${e}`,thumb:`media/${base}-t.jpg`,title,text})}
-   else{const p=await photo(f,base);up.push(...p);items.push({id,type:'image',cat,src:p[0].path,thumb:p[1].path,title,text})}}
+  else for(const m of await media(slug(title.pl||title.de||title.en),up))items.push({id:uid(),cat,...m,title,text})
   return{msg:'Panel: galeria, '+(title.pl||title.de||title.en),uploads:up,change:put('gallery',items)}}
  if(tab==='apps'){
   const name=val('a_name'),url=val('a_url');need(name,'Wpisz nazwę aplikacji.');web(url,'Wpisz pełny adres aplikacji, zaczynający się od https://');
@@ -122,10 +140,10 @@ const ico=(p,label,fn,c='')=>el('button',{class:'ib '+c,title:label,'aria-label'
 function list(){
  $('listbox').hidden=tab==='contact';if(tab==='contact')return;
  const k=tab,l=data[k];$('lh').textContent=`Na stronie: ${l.length}`;
- $('list').replaceChildren(...l.map((x,i)=>{const im=safeUrl(x.thumb||x.img||(x.type==='image'?x.src:'')||''),name=x.name||pickText(x.title,'pl')||'Bez tytułu';
+ $('list').replaceChildren(...l.map((x,i)=>{const im=safeUrl(x.thumb||x.img||(x.type==='image'?x.src:'')||((x.media||[])[0]||{}).thumb||''),name=x.name||pickText(x.title,'pl')||'Bez tytułu';
   const move=n=>quick('Panel: kolejność',d=>{const a=d[k].findIndex(y=>y.id===x.id),b=a+n;if(a<0||b<0||b>=d[k].length)return;[d[k][a],d[k][b]]=[d[k][b],d[k][a]]});
   return el('div',{class:'item'},im?el('img',{src:im,alt:'',loading:'lazy',onerror(e){e.target.replaceWith(el('div',{class:'n'},svg(BRAND.video)))}}):el('div',{class:'n'},svg(BRAND[x.type]||'<path d="M12 3v11l4-4 1.4 1.4L11 18l-6.4-6.6L6 10l4 4V3zM4 19h16v2H4z"/>')),
-   el('div',{},el('b',{},name),el('small',{},k==='gallery'?`${CATPL[x.cat]||''}${NAMES[x.type]?' · '+NAMES[x.type]:x.type==='video'?' · film':''}`:k==='downloads'?(x.os||[]).map(o=>OS[o]).join(', '):x.url)),
+   el('div',{},el('b',{},name),el('small',{},k==='projects'?[CATPL[x.cat],x.status&&STPL[x.status],(x.media||[]).length?`zdjęcia: ${x.media.length}`:'bez zdjęć'].filter(Boolean).join(' · '):k==='gallery'?`${CATPL[x.cat]||''}${NAMES[x.type]?' · '+NAMES[x.type]:x.type==='video'?' · film':''}`:k==='downloads'?(x.os||[]).map(o=>OS[o]).join(', '):x.url)),
    el('div',{class:'a'},i?ico('<path d="m6 14 6-6 6 6"/>','Wyżej',()=>move(-1)):null,i<l.length-1?ico('<path d="m6 10 6 6 6-6"/>','Niżej',()=>move(1)):null,
     ico('<path d="M4 20h4L19 9l-4-4L4 16z"/>','Zmień',()=>{edit=x;form();$('formbox').scrollIntoView({block:'start'})}),
     ico('<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>','Usuń',e=>{const b=e.currentTarget;if(b.dataset.ok){quick('Panel: usunięcie, '+name,d=>{d[k]=d[k].filter(y=>y.id!==x.id)});return}b.dataset.ok=1;b.classList.add('sure');b.textContent='Usunąć?';setTimeout(()=>{if(b.isConnected&&!busy)list()},4000)},'del')))}));

@@ -13,8 +13,8 @@
 .prev figure{margin:0;position:relative}
 .prev img,.prev span.n{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r-s);display:grid;place-items:center;background:var(--stage);font-size:12px;overflow:hidden;padding:0}
 .prev span.n{padding:8px;overflow-wrap:anywhere;text-align:center}
-.prev button{position:absolute;right:-6px;top:-6px;width:44px;height:44px;display:grid;place-items:start end;padding:4px}
-.prev button::after{content:"×";width:28px;height:28px;border-radius:50%;background:var(--accg);color:#fff;font:700 18px/27px var(--font);text-align:center}
+.prev button.x{position:absolute;right:-6px;top:-6px;width:44px;height:44px;display:grid;place-items:start end;padding:4px}
+.prev button.x::after{content:"×";width:28px;height:28px;border-radius:50%;background:var(--accg);color:#fff;font:700 18px/27px var(--font);text-align:center}
 textarea.in{width:100%;font:600 16px/1.4 var(--font);padding:12px 14px;min-height:80px}
 details{margin:8px 4px}
 summary{cursor:pointer;font-weight:700;padding:12px 0;color:var(--mut)}
@@ -34,3 +34,6 @@ summary{cursor:pointer;font-weight:700;padding:12px 0;color:var(--mut)}
 .err:empty{display:none}
 @media (max-width:980px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.item{grid-template-columns:64px minmax(0,1fr)}.item .a{grid-column:1/-1;justify-content:flex-end}.top .acts{width:auto}#tabs button{padding:8px 10px;font-size:13px}}
+
+.prev .cov{all:unset;display:block;box-sizing:border-box;width:100%;min-height:36px;padding:8px 2px;text-align:center;font-size:13px;font-weight:700;color:var(--mut);cursor:pointer}.prev .cov.on{color:var(--acc);cursor:default}
+.prev button.cov:focus-visible{outline:2px solid var(--acc)}
