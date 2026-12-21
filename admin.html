@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';img-src 'self' blob: data:;media-src 'self' blob:;style-src 'self' 'unsafe-inline';script-src 'self';connect-src 'self' https://api.github.com;frame-src 'none';form-action 'none';base-uri 'none'">
+<title>IX Panel</title>
+<link rel="icon" href="ix-logo.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="ix-ui.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="index.html"><img src="ix-logo.png" alt="" width="40" height="40"><div><b>IX Panel</b><span>IX Design</span></div></a>
+ <div class="acts"><a class="pill" href="index.html" style="text-decoration:none">Zobacz stronę</a>
+  <button class="ib" data-ix-sound title="Dźwięk" aria-label="Dźwięk"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+  <button class="ib" data-ix-theme title="Motyw" aria-label="Motyw"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
+  <button class="ib" id="logout" title="Wyloguj" aria-label="Wyloguj" hidden><svg viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h9"/></svg></button></div>
+</header>
+<main class="adm">
+<section id="login" class="panel" hidden>
+ <h2>Połącz z GitHubem</h2>
+ <p>Robisz to raz na każdym urządzeniu. Klucz pozwala panelowi zapisywać zdjęcia i pliki w repozytorium strony.</p>
+ <ol>
+  <li>Otwórz <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">tworzenie klucza na GitHubie</a>.</li>
+  <li>Token name: <b>IX Panel</b>. Expiration: na przykład rok.</li>
+  <li>Repository access: <b>Only select repositories</b> i wybierz tylko <b>ixdesignhh</b>.</li>
+  <li>Permissions, Repository permissions: <b>Contents</b> ustaw na <b>Read and write</b>.</li>
+  <li>Kliknij Generate token, skopiuj klucz i wklej go tutaj.</li>
+ </ol>
+ <div class="f"><label class="fl" for="tok">Klucz GitHub</label><input class="in" type="password" id="tok" autocomplete="off" placeholder="github_pat_…"></div>
+ <label class="ck" style="padding:4px">Zapamiętaj na tym urządzeniu<input type="checkbox" id="keep" checked></label>
+ <button class="btn" id="dologin">Połącz<span>→</span></button>
+ <p class="note">Nie wklejaj klucza nigdzie indziej i nie włączaj zapamiętywania na cudzym urządzeniu.</p>
+</section>
+
+<div id="work" hidden>
+ <div class="seg" id="tabs"><button data-tab="gallery" aria-pressed="true">Galeria</button><button data-tab="apps" aria-pressed="false">Aplikacje</button><button data-tab="downloads" aria-pressed="false">Do pobrania</button><button data-tab="contact" aria-pressed="false">Kontakt</button></div>
+ <div class="cols">
+  <section class="panel" id="formbox"></section>
+  <section id="listbox"><h2 id="lh"></h2><div id="list"></div></section>
+ </div>
+</div>
+</main>
+<div id="toast" role="status"></div>
+<script src="ix-ui.js"></script>
+<script src="fx.js"></script>
+<script src="shared.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+{
+ "contact": {
+  "email": ""
+ },
+ "gallery": [
+  {
+   "id": "robot-5",
+   "type": "image",
+   "cat": "prototype",
+   "src": "media/robot-5.jpg",
+   "thumb": "media/robot-5-t.jpg",
+   "title": {
+    "de": "Robot X: lackierte Kuppel",
+    "pl": "Robot X: pomalowana kopuła",
+    "en": "Robot X: painted dome"
+   },
+   "text": {
+    "de": "Tischroboter mit beweglichem Kopf auf einem parallelen 3-RRS-Mechanismus.",
+    "pl": "Robot biurkowy z ruchomą głową na równoległym mechanizmie 3-RRS.",
+    "en": "Desk robot with a moving head on a parallel 3-RRS mechanism."
+   }
+  },
+  {
+   "id": "touchdesk-demo-1",
+   "type": "video",
+   "cat": "software",
+   "src": "media/touchdesk-demo-1.mp4",
+   "thumb": "media/touchdesk-demo-1-t.jpg",
+   "title": {
+    "de": "IX TouchDesk: 3D-Modell mit der Hand drehen",
+    "pl": "IX TouchDesk: obracanie modelu 3D dłonią",
+    "en": "IX TouchDesk: turning a 3D model by hand"
+   },
+   "text": {
+    "de": "Der Projektor zeigt den Bildschirm auf dem Tisch, die Kinect erkennt die Hand.",
+    "pl": "Projektor wyświetla ekran na blacie, a Kinect rozpoznaje dłoń.",
+    "en": "A projector shows the screen on the desk and a Kinect tracks the hand."
+   }
+  },
+  {
+   "id": "robot-4",
+   "type": "image",
+   "cat": "prototype",
+   "src": "media/robot-4.jpg",
+   "thumb": "media/robot-4-t.jpg",
+   "title": {
+    "de": "Robot X: Technik in der klaren Kuppel",
+    "pl": "Robot X: technika w przezroczystej kopule",
+    "en": "Robot X: mechanics in the clear dome"
+   },
+   "text": {
+    "de": "Drei Schrittmotoren, gedruckte Kurbeln und die Steuerung im Inneren.",
+    "pl": "Trzy silniki krokowe, drukowane korby i sterownik w środku.",
+    "en": "Three stepper motors, printed cranks and the controller inside."
+   }
+  },
+  {
+   "id": "uhr-leuchtrahmen",
+   "type": "image",
+   "cat": "laser",
+   "src": "media/uhr-leuchtrahmen.jpg",
+   "thumb": "media/uhr-leuchtrahmen-t.jpg",
+   "title": {
+    "de": "Leuchtrahmen mit Uhrenmotiv",
+    "pl": "Podświetlana ramka z motywem zegarka",
+    "en": "Backlit frame with a watch motif"
+   },
+   "text": {
+    "de": "Lasergeschnittenes Holz in mehreren Ebenen, mit LED beleuchtet.",
+    "pl": "Sklejka cięta laserem, kilka warstw, podświetlenie LED.",
+    "en": "Laser-cut wood in several layers, lit with LEDs."
+   }
+  },
+  {
+   "id": "eiffelturm",
+   "type": "image",
+   "cat": "laser",
+   "src": "media/eiffelturm.jpg",
+   "thumb": "media/eiffelturm-t.jpg",
+   "title": {
+    "de": "Eiffelturm aus Holz",
+    "pl": "Wieża Eiffla z drewna",
+    "en": "Wooden Eiffel Tower"
+   },
+   "text": {
+    "de": "Modell aus lasergeschnittenen Einzelteilen.",
+    "pl": "Model złożony z elementów ciętych laserem.",
+    "en": "A model built from laser-cut parts."
+   }
+  },
+  {
+   "id": "robot-3",
+   "type": "image",
+   "cat": "prototype",
+   "src": "media/robot-3.jpg",
+   "thumb": "media/robot-3-t.jpg",
+   "title": {
+    "de": "Robot X: Teststand",
+    "pl": "Robot X: stanowisko testowe",
+    "en": "Robot X: test bench"
+   },
+   "text": {
+    "de": "Halsmechanik, Steuerplatine und Display im Probebetrieb.",
+    "pl": "Mechanizm szyi, płyta sterująca i wyświetlacz podczas testów.",
+    "en": "Neck mechanism, control board and display under test."
+   }
+  },
+  {
+   "id": "konsole-atari",
+   "type": "image",
+   "cat": "laser",
+   "src": "media/konsole-atari.jpg",
+   "thumb": "media/konsole-atari-t.jpg",
+   "title": {
+    "de": "Spielkonsole im Retro-Look",
+    "pl": "Konsola w stylu retro",
+    "en": "Game console with a retro look"
+   },
+   "text": {
+    "de": "Individuelle Verkleidung mit Holzoptik und Emblem.",
+    "pl": "Indywidualna obudowa z motywem drewna i emblematem.",
+    "en": "Custom cover with a wood look and emblem."
+   }
+  },
+  {
+   "id": "retro-stifthalter",
+   "type": "image",
+   "cat": "laser",
+   "src": "media/retro-stifthalter.jpg",
+   "thumb": "media/retro-stifthalter-t.jpg",
+   "title": {
+    "de": "Stifthalter im Retro-Design",
+    "pl": "Organizer na biurko w stylu retro",
+    "en": "Retro desk organiser"
+   },
+   "text": {
+    "de": "Schreibtisch-Organizer, graviert und lasergeschnitten.",
+    "pl": "Organizer grawerowany i cięty laserem.",
+    "en": "Engraved and laser-cut desk organiser."
+   }
+  },
+  {
+   "id": "touchdesk-demo-2",
+   "type": "video",
+   "cat": "software",
+   "src": "media/touchdesk-demo-2.mp4",
+   "thumb": "media/touchdesk-demo-2-t.jpg",
+   "title": {
+    "de": "IX TouchDesk: Gestensteuerung",
+    "pl": "IX TouchDesk: sterowanie gestami",
+    "en": "IX TouchDesk: gesture control"
+   },
+   "text": {
+    "de": "Drehen und Zoomen ohne Berührung.",
+    "pl": "Obracanie i przybliżanie bez dotykania.",
+    "en": "Rotate and zoom without touching anything."
+   }
+  },
+  {
+   "id": "touchdesk-setup",
+   "type": "image",
+   "cat": "software",
+   "src": "media/touchdesk-setup.jpg",
+   "thumb": "media/touchdesk-setup-t.jpg",
+   "title": {
+    "de": "IX TouchDesk: Arbeitsplatz",
+    "pl": "IX TouchDesk: stanowisko pracy",
+    "en": "IX TouchDesk: the workstation"
+   },
+   "text": {
+    "de": "Projektor und Kinect über dem Schreibtisch.",
+    "pl": "Projektor i Kinect nad biurkiem.",
+    "en": "Projector and Kinect above the desk."
+   }
+  },
+  {
+   "id": "retro-anhaenger",
+   "type": "image",
+   "cat": "laser",
+   "src": "media/retro-anhaenger.jpg",
+   "thumb": "media/retro-anhaenger-t.jpg",
+   "title": {
+    "de": "Schlüsselanhänger aus Holz",
+    "pl": "Drewniane breloki",
+    "en": "Wooden key rings"
+   },
+   "text": {
+    "de": "Kleine Serie mit Gravur.",
+    "pl": "Mała seria z grawerem.",
+    "en": "A small engraved series."
+   }
+  },
+  {
+   "id": "kaminski-branding",
+   "type": "image",
+   "cat": "print",
+   "src": "media/kaminski-branding.jpg",
+   "thumb": "media/kaminski-branding-t.jpg",
+   "title": {
+    "de": "Firmenpaket Kaminski",
+    "pl": "Pakiet firmowy Kaminski",
+    "en": "Kaminski company set"
+   },
+   "text": {
+    "de": "Logo-Aufsteller, Verpackung und beschriftete Werkzeuge für einen Sanitär- und Heizungsbetrieb.",
+    "pl": "Stojak z logo, opakowania i oznakowane narzędzia dla firmy sanitarno-grzewczej.",
+    "en": "Logo stand, packaging and branded tools for a plumbing and heating business."
+   }
+  },
+  {
+   "id": "touchdesk-projektion",
+   "type": "image",
+   "cat": "software",
+   "src": "media/touchdesk-projektion.jpg",
+   "thumb": "media/touchdesk-projektion-t.jpg",
+   "title": {
+    "de": "IX TouchDesk: Projektion",
+    "pl": "IX TouchDesk: projekcja",
+    "en": "IX TouchDesk: projection"
+   },
+   "text": {
+    "de": "Ein 3D-Modell direkt auf der Tischplatte.",
+    "pl": "Model 3D wyświetlony na blacie.",
+    "en": "A 3D model right on the desktop."
+   }
+  },
+  {
+   "id": "robot-1",
+   "type": "image",
+   "cat": "prototype",
+   "src": "media/robot-1.jpg",
+   "thumb": "media/robot-1-t.jpg",
+   "title": {
+    "de": "Robot X: erster Aufbau",
+    "pl": "Robot X: pierwszy prototyp",
+    "en": "Robot X: first build"
+   },
+   "text": {
+    "de": "Kopf mit Display, darunter ein Smartphone als Gehirn.",
+    "pl": "Głowa z wyświetlaczem, pod nią telefon jako mózg.",
+    "en": "A display head with a phone below it as the brain."
+   }
+  }
+ ],
+ "apps": [
+  {
+   "id": "wall",
+   "name": "IX Wall Studio Pro",
+   "url": "https://ixdesignhh-design.github.io/ix-wall-studio/",
+   "img": "media/app-wall.jpg",
+   "text": {
+    "de": "3D-Wandpaneele entwerfen und für CNC-Fräse oder Laser vorbereiten.",
+    "pl": "Projektowanie paneli ściennych 3D i przygotowanie do CNC lub lasera.",
+    "en": "Design 3D wall panels and prepare them for CNC or laser."
+   }
+  },
+  {
+   "id": "heizung",
+   "name": "IX Heizkörperverkleidung",
+   "url": "https://ixdesignhh-design.github.io/ix-heizung-app/",
+   "img": "media/app-heizung.jpg",
+   "text": {
+    "de": "Heizkörperverkleidungen mit Muster, Wärmeberechnung und SVG für den Laser.",
+    "pl": "Obudowy grzejników: wzory, obliczenia ciepła i SVG do lasera.",
+    "en": "Radiator covers with patterns, heat calculation and SVG for the laser."
+   }
+  },
+  {
+   "id": "robot",
+   "name": "Robot X Simulator",
+   "url": "https://ixdesignhh-design.github.io/iX-3RRS/",
+   "img": "media/app-robot.jpg",
+   "text": {
+    "de": "Den Hals von Robot X in 3D bewegen und die Mechanik ansehen.",
+    "pl": "Poruszaj szyją Robota X w 3D i zobacz mechanizm.",
+    "en": "Move the neck of Robot X in 3D and see the mechanism."
+   }
+  },
+  {
+   "id": "projektor",
+   "name": "iX Projektor",
+   "url": "https://ixdesignhh-design.github.io/ixprojektor/",
+   "img": "media/app-projektor.jpg",
+   "text": {
+    "de": "Gesimse, Rosetten und Spiegel in echter Größe an die Wand projizieren.",
+    "pl": "Gzymsy, rozety i lustra wyświetlane na ścianie w prawdziwym wymiarze.",
+    "en": "Project cornices, rosettes and mirrors onto a wall at real size."
+   }
+  },
+  {
+   "id": "doorview",
+   "name": "IX DoorView",
+   "url": "https://ixdesignhh-design.github.io/ixdoorview/",
+   "img": "media/app-doorview.jpg",
+   "text": {
+    "de": "Interaktive Türansicht mit Live-Kamera und Demo-Modus.",
+    "pl": "Interaktywny widok drzwi z kamerą na żywo i trybem demo.",
+    "en": "Interactive door view with live camera and demo mode."
+   }
+  },
+  {
+   "id": "analyzer",
+   "name": "OmniLab Pro Station",
+   "url": "https://ixdesignhh-design.github.io/IX-Ai-analyzer-/",
+   "img": "media/app-analyzer.jpg",
+   "text": {
+    "de": "Messstation im Browser: Kamera, Kompass, Lautstärke, Vibration.",
+    "pl": "Stacja pomiarowa w przeglądarce: kamera, kompas, hałas, drgania.",
+    "en": "A measuring station in the browser: camera, compass, sound level, vibration."
+   }
+  }
+ ],
+ "downloads": [
+  {
+   "id": "wall-pwa",
+   "name": "IX Wall Studio Pro",
+   "os": [
+    "android",
+    "ios",
+    "windows",
+    "macos"
+   ],
+   "kind": "install",
+   "version": "",
+   "size": "",
+   "url": "https://ixdesignhh-design.github.io/ix-wall-studio/",
+   "text": {
+    "de": "Öffnen, dann „Zum Home-Bildschirm“ oder „App installieren“ wählen. Läuft danach auch offline.",
+    "pl": "Otwórz, potem wybierz „Do ekranu początkowego” lub „Zainstaluj aplikację”. Później działa też bez internetu.",
+    "en": "Open it, then choose “Add to Home Screen” or “Install app”. It then also works offline."
+   }
+  },
+  {
+   "id": "heizung-pwa",
+   "name": "IX Heizkörperverkleidung",
+   "os": [
+    "android",
+    "ios",
+    "windows",
+    "macos"
+   ],
+   "kind": "install",
+   "version": "",
+   "size": "",
+   "url": "https://ixdesignhh-design.github.io/ix-heizung-app/",
+   "text": {
+    "de": "Öffnen, dann „Zum Home-Bildschirm“ oder „App installieren“ wählen. Läuft danach auch offline.",
+    "pl": "Otwórz, potem wybierz „Do ekranu początkowego” lub „Zainstaluj aplikację”. Później działa też bez internetu.",
+    "en": "Open it, then choose “Add to Home Screen” or “Install app”. It then also works offline."
+   }
+  },
+  {
+   "id": "wall-zip",
+   "name": "IX Wall Studio Pro",
+   "os": [
+    "html"
+   ],
+   "kind": "file",
+   "version": "",
+   "size": "",
+   "url": "https://github.com/ixdesignhh-Design/ix-wall-studio/archive/refs/heads/main.zip",
+   "text": {
+    "de": "Komplettes HTML-Paket als ZIP. Entpacken und index.html öffnen.",
+    "pl": "Kompletny pakiet HTML jako ZIP. Rozpakuj i otwórz index.html.",
+    "en": "Complete HTML package as a ZIP. Unpack it and open index.html."
+   }
+  },
+  {
+   "id": "heizung-zip",
+   "name": "IX Heizkörperverkleidung",
+   "os": [
+    "html"
+   ],
+   "kind": "file",
+   "version": "",
+   "size": "",
+   "url": "https://github.com/ixdesignhh-Design/ix-heizung-app/archive/refs/heads/main.zip",
+   "text": {
+    "de": "Komplettes HTML-Paket als ZIP. Entpacken und index.html öffnen.",
+    "pl": "Kompletny pakiet HTML jako ZIP. Rozpakuj i otwórz index.html.",
+    "en": "Complete HTML package as a ZIP. Unpack it and open index.html."
+   }
+  },
+  {
+   "id": "touchdesk-zip",
+   "name": "IX TouchDesk",
+   "os": [
+    "windows"
+   ],
+   "kind": "file",
+   "version": "4.0",
+   "size": "ZIP",
+   "url": "https://github.com/ixdesignhh-Design/IX_touch-desk/archive/refs/heads/main.zip",
+   "text": {
+    "de": "Testversion als Quellcode, noch nicht stabil. Benötigt Kinect v1, Kinect SDK 1.8, .NET und einen Projektor.",
+    "pl": "Wersja testowa jako kod źródłowy, jeszcze niestabilna. Wymaga Kinect v1, Kinect SDK 1.8, .NET i projektora.",
+    "en": "Test version as source code, not yet stable. Needs a Kinect v1, Kinect SDK 1.8, .NET and a projector."
+   }
+  }
+ ]
+}
