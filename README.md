@@ -9,7 +9,7 @@ Otwórz `admin.html` na stronie (link „Panel” na dole). Przy pierwszym użyc
 - **Galeria**: pojedyncze zdjęcia i filmy bez projektu, z telefonu albo link z YouTube, Instagrama lub TikToka. Zdjęcia są zmniejszane, a dane o miejscu zrobienia usuwane.
 - **Aplikacje**: nazwa i adres aplikacji działającej w przeglądarce.
 - **Do pobrania**: plik do 50 MB albo link, z wyborem systemu.
-- **Kontakt**: adres e-mail pokazywany na stronie.
+- **Kontakt**: e-mail, telefon, adres, pinezka na mapie i ID kanału YouTube.
 
 Każdy zapis to commit na `main`. Zmiana jest widoczna po około minucie.
 

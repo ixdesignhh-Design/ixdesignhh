@@ -40,6 +40,7 @@
  <button data-go="galerie" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.5"/><path d="m4 17 5-4 3 2 4-4 5 5"/></svg><span data-t="n_gal">Galerie</span></button>
  <button data-go="leistungen" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span data-t="n_serv">Leistungen</span></button>
  <button data-go="druck" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg><span data-t="n_print">3D-Druck</span></button>
+ <button data-go="social" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="17" cy="18" r="2.5"/><path d="m8.200 10.800 6.600-3.600M8.200 13.200l6.600 3.600"/></svg><span data-t="n_soc">Social</span></button>
  <button data-go="kontakt" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-5 4v-4H6a2 2 0 0 1-2-2z"/></svg><span data-t="n_cont">Kontakt</span></button>
 </nav>
 
@@ -125,15 +126,27 @@
  </div>
 </section>
 
-<section class="view" id="v-kontakt" hidden>
- <div class="vh"><h2 data-t="ct_h">Schreiben Sie uns</h2></div>
- <div class="contact" id="contact">
-  <a href="https://wa.me/4915563951803" target="_blank" rel="noopener" data-ix-click><span>WhatsApp</span><b>+49 15563 951803</b></a>
-  <a href="tel:+4915563951803" data-ix-click><span data-t="ct_call">Anrufen</span><b>+49 15563 951803</b></a>
- </div>
- <h3 class="sub" data-t="soc_h">Neues aus der Werkstatt</h3>
+<section class="view" id="v-social" hidden>
+ <div class="vh"><h2 data-t="soc_h">Neues aus der Werkstatt</h2><p id="socnote"></p><button class="btn c" id="socall"></button></div>
  <div class="socs" id="socs"></div>
- <footer><p>© <span id="yr"></span> IX Design Hamburg</p><a href="admin.html" data-t="admin">Verwaltung</a></footer>
+</section>
+
+<section class="view" id="v-kontakt" hidden>
+ <div class="duo wide">
+  <div class="panel" id="cpanel">
+   <h2 data-t="ct_h">Schreiben Sie uns</h2>
+   <div class="contact" id="contact"></div>
+   <h3 class="sub" data-t="rt_h">Anfahrt</h3>
+   <form id="route">
+    <input class="in" id="rt_from" autocomplete="street-address" data-tl="rt_from">
+    <div class="seg" id="rt_mode"></div>
+    <button class="btn"><b data-t="rt_go">Route starten</b><span>Google Maps →</span></button>
+    <a class="btn gh" id="rt_apple" target="_blank" rel="noopener" data-ix-click hidden><b data-t="rt_go">Route starten</b><span>Apple Karten →</span></a>
+   </form>
+   <footer><p>© <span id="yr"></span> IX Design Hamburg</p><a href="admin.html" data-t="admin">Verwaltung</a></footer>
+  </div>
+  <div class="stage" id="map"></div>
+ </div>
 </section>
 </main>
 </div>

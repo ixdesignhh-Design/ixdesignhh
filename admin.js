@@ -84,7 +84,7 @@ function form(){
  if(tab==='downloads')f=[field('d_name','Nazwa',inp('d_name',o.name)),el('h3',{},'System'),el('div',{class:'oss'},Object.entries(OS).map(([k,n])=>el('label',{class:'ck'},n,el('input',{type:'checkbox',name:'os',value:k,checked:(o.os||[]).includes(k)})))),
    drop(edit?'Podmień plik':'Wybierz plik (APK, ZIP, DMG, EXE, STL…)','',false),field('d_url','Albo link do pobrania',inp('d_url',o.url,{inputmode:'url',placeholder:'https://'})),field('d_ver','Wersja',inp('d_ver',o.version,{placeholder:'1.0'})),
    el('label',{class:'ck f'},'To aplikacja do zainstalowania z przeglądarki',el('input',{type:'checkbox',id:'d_inst',checked:o.kind==='install'})),...langs(false,o)];
- if(tab==='contact')f=[field('c_mail','E-mail na stronie',inp('c_mail',data.contact.email,{type:'email',autocomplete:'email'})),el('p',{class:'note'},'Pusty adres: na stronie zostają WhatsApp i telefon.')];
+ if(tab==='contact')f=[field('c_mail','E-mail na stronie',inp('c_mail',data.contact.email,{type:'email',autocomplete:'email'})),field('c_tel','Telefon i WhatsApp',inp('c_tel',data.contact.phone,{type:'tel',placeholder:'+49 163 …'})),field('c_adr','Adres',inp('c_adr',data.contact.address)),field('c_geo','Pinezka na mapie (szerokość, długość)',inp('c_geo',[data.contact.lat,data.contact.lng].filter(Boolean).join(', '),{placeholder:'53.520910, 10.258532'})),field('c_yt','ID kanału YouTube, zaczyna się od UC',inp('c_yt',data.contact.youtube,{placeholder:'UC…'})),el('p',{class:'note'},'ID kanału: YouTube, Ustawienia, Ustawienia zaawansowane. Dzięki niemu najnowsze filmy pokażą się na stronie same. Pusty e-mail: na stronie zostają WhatsApp i telefon.')];
  box.replaceChildren(el('h2',{},edit?(tab==='projects'?'Zmień projekt':'Zmień wpis'):{projects:'Dodaj projekt',gallery:'Dodaj do galerii',apps:'Dodaj aplikację',downloads:'Dodaj plik do pobrania',contact:'Kontakt'}[tab]),...f.filter(Boolean),
   el('p',{class:'err',id:'err',role:'alert'}),el('div',{id:'bar',hidden:true},el('i')),el('button',{class:'btn',id:'save',onclick:save},edit||tab==='contact'?'Zapisz':'Opublikuj',el('span',{},'→')),edit?el('button',{class:'btn gh',onclick(){edit=null;form()}},'Anuluj'):'');
  FX.arm(box)}
@@ -101,7 +101,10 @@ const social=url=>{const l=parseSocial(url);need(l,/vm\.tiktok|vt\.tiktok|tiktok
 /* zwraca {msg,uploads,change} */
 async function build(){
  const old=edit&&edit.id,put=(k,items)=>d=>{if(old){const i=d[k].findIndex(x=>x.id===old);need(i>=0,'Tego wpisu już nie ma. Odśwież panel.');d[k][i]={...d[k][i],...items[0]}}else d[k].unshift(...items)};
- if(tab==='contact'){const m=val('c_mail');need(!m||/^\S+@\S+\.\S+$/.test(m),'Sprawdź adres e-mail.');return{msg:'Panel: kontakt',uploads:[],change:d=>{d.contact={...d.contact,email:m}}}}
+ if(tab==='contact'){const m=val('c_mail');need(!m||/^\S+@\S+\.\S+$/.test(m),'Sprawdź adres e-mail.');const tel=val('c_tel'),geo=val('c_geo').match(/^(-?\d+(?:[.,]\d+)?)\s*[,; ]\s*(-?\d+(?:[.,]\d+)?)$/),yt=(val('c_yt').match(/UC[\w-]{22}/)||[''])[0];
+  need(/^\+\d[\d ]{7,}$/.test(tel),'Wpisz telefon z kierunkowym, na przykład +49 163 …');need(geo,'Pinezka: wpisz dwie liczby, na przykład 53.520910, 10.258532');need(!val('c_yt')||yt,'ID kanału YouTube zaczyna się od UC i ma 24 znaki.');
+  const adr=val('c_adr'),[lat,lng]=geo.slice(1).map(x=>+x.replace(',','.'));
+  return{msg:'Panel: kontakt',uploads:[],change:d=>{const moved=lat!==d.contact.lat||lng!==d.contact.lng;d.contact={...d.contact,email:m,phone:tel,address:adr,lat,lng,youtube:yt,...(moved?{plus:''}:{})}}}}
  const text=multi('x'),title=multi('t');
  if(tab==='projects'){
   const n=title.pl||title.de||title.en,url=val('g_url'),site=val('p_site');need(n,'Wpisz nazwę projektu.');if(site)web(site,'Adres strony musi zaczynać się od https://');const link=url?social(url):null;

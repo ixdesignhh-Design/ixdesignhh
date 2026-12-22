@@ -1,8 +1,8 @@
 /* IX Design Hamburg – strona. Treści galerii, aplikacji i pobierania: data/content.json (edycja w admin.html). */
 {
 const $=i=>document.getElementById(i);
-const WA='https://wa.me/4915563951803',MAIL=()=>(data.contact&&data.contact.email||'').trim();
-const SOCIAL=[ /* feed: ramka z profilem. YouTube: wpisz 'https://www.youtube-nocookie.com/embed/videoseries?list=UU…' */
+const TEL=()=>data.contact.phone||'+49 163 3909541',MAIL=()=>(data.contact&&data.contact.email||'').trim();
+const SOCIAL=[ /* feed: ramka z profilem. YouTube bierze ID kanału z panelu (Kontakt) */
  {k:'instagram',name:'@ixdesign.studio',url:'https://www.instagram.com/ixdesign.studio',feed:'https://www.instagram.com/ixdesign.studio/embed/'},
  {k:'tiktok',name:'@ixdesignhh',url:'https://www.tiktok.com/@ixdesignhh',feed:'https://www.tiktok.com/embed/@ixdesignhh'},
  {k:'youtube',name:'IX Design',url:'https://www.youtube.com/@patrykvega-g7d',feed:''}];
@@ -12,7 +12,7 @@ let lang=store.get('ix-lang')||(T[nav]?nav:'de');if(!T[lang])lang='de';
 let data={contact:{},projects:[],gallery:[],apps:[],downloads:[]},failed=false;
 let svc=0,app=0,running=false,os='all',cat='all',pcat='all',proj=null;
 const t=()=>T[lang],still=matchMedia('(prefers-reduced-motion:reduce)');
-const wa=m=>WA+'?text='+encodeURIComponent(m);
+const wa=m=>'https://wa.me/'+TEL().replace(/\D/g,'')+'?text='+encodeURIComponent(m);
 const small=matchMedia('(max-width:980px)');
 
 /* ---------- język ---------- */
@@ -21,7 +21,7 @@ function texts(){
  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t()[e.dataset.t]});
  document.querySelectorAll('[data-tl]').forEach(e=>{e.setAttribute('aria-label',t()[e.dataset.tl]);if(e.matches('.ib'))e.title=t()[e.dataset.tl]});
  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang))}
-function all(){texts();hero();services();apps();projTabs();projects();if(proj)project();osTabs();downloads();catTabs();gallery();dims();steps();colors();printer();socials();FX.arm()}
+function all(){texts();hero();services();apps();projTabs();projects();if(proj)project();osTabs();downloads();catTabs();gallery();dims();steps();colors();printer();socials();contact();FX.arm()}
 $('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.lang;store.set('ix-lang',lang);all()});
 
 /* ---------- widoki: jeden na ekran, adres po # ---------- */
@@ -115,7 +115,7 @@ function project(){const p=proj;let l=plist();if(!l.includes(p))l=data.projects;
  $('pinfo').scrollTop=0;
  const ms=(p.media||[]),v=ms.map(m=>({...m,title:p.title,text:p.kind,cat:p.cat}));
  if(!ms.length){$('pmedia').replaceChildren(tile(p,true));FX.arm($('pinfo'));return}
- const tr=el('div',{class:'mtrack',tabindex:0},v.map((m,k)=>el('div',{},m.type==='image'?el('button',{class:'zoom','aria-label':t().full,onclick(){view=v;openLb(k)}},el('img',{src:safeUrl(m.src),alt:name,loading:k?'lazy':'eager'})):slide(m))));
+ const tr=el('div',{class:'mtrack',tabindex:0},v.map((m,k)=>el('div',{},m.type==='image'?el('button',{class:'zoom','aria-label':t().full,onclick(){view=v;openLb(k)}},el('img',{src:safeUrl(m.src),alt:name,loading:k?'lazy':'eager'})):slide(m,true))));
  const th=el('div',{class:'mthumb',hidden:ms.length<2},v.map((m,k)=>el('button',{class:'th','aria-pressed':String(!k),'aria-label':`${k+1} / ${v.length}`,onclick(){tr.scrollTo({left:k*tr.clientWidth,behavior:still.matches?'instant':'smooth'})}},m.thumb?el('img',{src:safeUrl(m.thumb),alt:''}):svg(BRAND[m.type]||BRAND.video),m.type!=='image'?el('i',{},svg(BRAND[m.type]||BRAND.video)):null)));
  let q=0;tr.addEventListener('scroll',()=>{const k=Math.round(tr.scrollLeft/tr.clientWidth);if(k===q||!th.children[k])return;q=k;FX.feel('tick');tr.querySelectorAll('video').forEach(x=>x.pause());[...th.children].forEach((c,x)=>c.setAttribute('aria-pressed',String(x===k)));const c=th.children[k];th.scrollTo({left:c.offsetLeft-th.clientWidth/2+36,behavior:'smooth'})},{passive:true});
  tr.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d&&e.target===tr){e.preventDefault();tr.scrollTo({left:(q+d)*tr.clientWidth,behavior:'smooth'})}});
@@ -145,14 +145,18 @@ const gp=pager('gpager',{minW:small.matches?108:180,minH:small.matches?118:150,c
  empty:()=>el('div',{class:'empty'},failed?t().err:t().g_none)});
 const glist=()=>shots().filter(g=>cat==='all'||g.cat===cat);
 function gallery(){gp.set(glist())}
+/* zgoda na treści z serwisów, zapamiętana na urządzeniu */
+const ok={};for(const k of(store.get('ix-embed')||'').split(','))if(k)ok[k]=1;
+const saveOk=()=>store.set('ix-embed',Object.keys(ok).join());
+function allow(l){for(const k of l)ok[k]=1;saveOk();socials()}
 const lb=$('lb'),tr=$('lbtrack');let at=0;
-function slide(g){
+function slide(g,inline){
  if(g.type==='image')return el('img',{src:safeUrl(g.src),alt:pickText(g.title,lang),loading:'lazy'});
  if(g.type==='video')return el('video',{src:safeUrl(g.src),poster:g.thumb||null,controls:true,playsinline:true,preload:'none'});
  const s=parseSocial(g.url||'');if(!s)return el('p',{},'–');
- const n=NAMES[s.type],box=el('div',{class:'consent'},svg(BRAND[s.type]),el('p',{},t().consent(n)),el('button',{class:'btn c',onclick(){if(ok[s.type])return;ok[s.type]=1;fillFrames()}},t().load),el('br'),el('a',{href:safeUrl(g.url),target:'_blank',rel:'noopener'},t().openat(n)));
- box.frame=()=>el('iframe',{class:s.type,src:s.embed,title:pickText(g.title,lang)||n,allow:'autoplay; encrypted-media; picture-in-picture; fullscreen',allowfullscreen:true,referrerpolicy:'strict-origin-when-cross-origin'});box.kind=s.type;return box}
-const ok={}; /* zgoda na serwis, do zamknięcia strony */
+ const n=NAMES[s.type],box=el('div',{class:'consent'},svg(BRAND[s.type]),el('p',{},t().consent(n)),el('button',{class:'btn c',onclick(){allow([s.type]);if(tr.contains(box))fillFrames();else box.replaceWith(box.frame())}},t().load),el('br'),el('a',{href:safeUrl(g.url),target:'_blank',rel:'noopener'},t().openat(n)));
+ box.frame=()=>el('iframe',{class:s.type,src:s.embed,title:pickText(g.title,lang)||n,allow:'autoplay; encrypted-media; picture-in-picture; fullscreen',allowfullscreen:true,referrerpolicy:'strict-origin-when-cross-origin'});box.kind=s.type;return inline&&ok[s.type]?box.frame():box}
+
 function fillFrames(){[...tr.children].forEach((d,i)=>{const c=d.firstChild;if(c&&c.frame&&ok[c.kind]&&i===at){const f=c.frame();f.box=c;d.replaceChildren(f)}else if(c&&c.box&&i!==at)d.replaceChildren(c.box)})}
 function openLb(i){tr.replaceChildren(...view.map(g=>el('div',{},slide(g))));lb.showModal();document.body.classList.add('lock');at=i;tr.scrollTo({left:i*tr.clientWidth,behavior:'instant'});cap();fillFrames()}
 function cap(){const g=view[at];$('lbn').textContent=`${at+1} / ${view.length}`;$('lbcap').replaceChildren(el('b',{},pickText(g.title,lang)),el('p',{},pickText(g.text,lang)),g.go?el('button',{class:'btn gh c',onclick(){lb.close();location.hash=g.go}},t().more):'');$('lbprev').disabled=!at;$('lbnext').disabled=at===view.length-1}
@@ -223,17 +227,51 @@ const ro=new ResizeObserver(()=>draw());ro.observe(cv);
 const mo=new MutationObserver(()=>draw());mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>draw());
 
-/* ---------- profile ---------- */
-const openFeed={};
-function socials(){$('socs').replaceChildren(...SOCIAL.map(s=>{const n=NAMES[s.k],box=el('div',{class:'soc'},el('header',{},svg(BRAND[s.k]),el('div',{},el('b',{},n),el('span',{},s.name))),
-  el('a',{class:'btn',href:s.url,target:'_blank',rel:'noopener','data-ix-click':true},t().profile,el('span',{},'→')));
- const fr=()=>el('iframe',{src:s.feed,title:n,loading:'lazy',referrerpolicy:'strict-origin-when-cross-origin'});
- if(s.feed)box.append(openFeed[s.k]?fr():el('button',{class:'btn gh',title:t().consent(n),onclick(e){openFeed[s.k]=1;e.currentTarget.nextSibling.remove();e.currentTarget.replaceWith(fr())}},t().feed),...(openFeed[s.k]?[]:[el('small',{class:'note',style:'margin:0 4px'},t().consent(n))]));
- return box}))}
+/* ---------- social: trzy kanały obok siebie ---------- */
+const ytFeed=()=>{const c=(data.contact.youtube||'').trim();return/^UC[\w-]{22}$/.test(c)?'https://www.youtube-nocookie.com/embed/videoseries?list=UU'+c.slice(2):''};
+function socials(){const all3=SOCIAL.every(s=>ok[s.k]),x=t(),b=$('socall');$('socnote').textContent=all3?'':x.so_note;
+ b.className='btn c'+(all3?' gh':'');b.textContent=all3?x.so_off:x.so_all;b.onclick=()=>{if(all3){for(const k in ok)delete ok[k];saveOk();socials()}else allow(SOCIAL.map(s=>s.k))};
+ FX.arm($('v-social'));
+ for(const s of SOCIAL){const n=NAMES[s.k],feed=s.k==='youtube'?ytFeed():s.feed,
+   posts=shots().filter(g=>g.type===s.k).map(g=>({...parseSocial(g.url||''),title:pickText(g.title,lang)})).filter(p=>p.embed).slice(0,6),
+   sig=[lang,!!ok[s.k],feed,posts.map(p=>p.key)].join('|');
+  let box=$('soc-'+s.k);if(box&&box.dataset.sig===sig)continue; /* bez przeładowania już otwartych ramek */
+  const nb=el('article',{class:'soc',id:'soc-'+s.k,'data-sig':sig},
+   el('header',{},svg(BRAND[s.k]),el('div',{},el('b',{},n),el('span',{},s.name)),el('a',{class:'ib',href:s.url,target:'_blank',rel:'noopener','data-ix-click':true,title:x.profile,'aria-label':`${n}: ${x.profile}`},svg('<path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/>'))));
+  const fr=(src,title,c)=>el('iframe',{src,title,class:c,loading:'lazy',allow:'autoplay; encrypted-media; picture-in-picture; fullscreen',allowfullscreen:true,referrerpolicy:'strict-origin-when-cross-origin'});
+  if(!feed&&!posts.length)nb.append(el('div',{class:'sbody off'},svg(BRAND[s.k]),el('p',{},x.so_yt),el('a',{class:'btn c',href:s.url,target:'_blank',rel:'noopener','data-ix-click':true},x.profile)));
+  else if(ok[s.k])nb.append(el('div',{class:'sbody'},feed?fr(feed,n+' '+s.name,'feed '+s.k):null,posts.map(p=>fr(p.embed,p.title||n,'post '+s.k))));
+  else nb.append(el('div',{class:'sbody off'},svg(BRAND[s.k]),el('p',{},x.consent(n)),el('button',{class:'btn c',onclick(){allow([s.k])}},x.feed)));
+  box?box.replaceWith(nb):$('socs').append(nb)}
+ FX.arm($('socs'))}
 
-function mail(){if(MAIL())$('contact').append(el('a',{href:'mailto:'+MAIL(),'data-ix-click':true},el('span',{},'E-Mail'),el('b',{},MAIL())))}
+/* ---------- kontakt, dojazd ---------- */
+const LL=()=>[+data.contact.lat||53.52091,+data.contact.lng||10.258532];
+let mode='driving',mapOn=false;
+function contact(){const x=t(),c=data.contact,L=(h,a,b,o)=>el('a',{href:h,'data-ix-click':true,...(o?{target:'_blank',rel:'noopener'}:{})},el('span',{},a),el('b',{},b)),[la,ln]=LL();
+ $('contact').replaceChildren(L('https://wa.me/'+TEL().replace(/\D/g,''),'WhatsApp',TEL(),1),L('tel:'+TEL().replace(/[^\d+]/g,''),x.ct_call,TEL()),MAIL()?L('mailto:'+MAIL(),'E-Mail',MAIL()):'',L(gmap(),x.ct_adr,c.address||'Reinbek bei Hamburg',1));
+ $('contact').lastChild.append(el('span',{},c.plus||''));
+ $('rt_from').placeholder=x.rt_from;
+ $('rt_mode').replaceChildren(...Object.entries(x.rt_m).map(([k,n])=>el('button',{type:'button','aria-pressed':String(k===mode),onclick(){mode=k;[...$('rt_mode').children].forEach(b=>b.setAttribute('aria-pressed',String(b===this)));apple()}},n)));
+ $('rt_apple').hidden=!/iPhone|iPad|Macintosh/.test(navigator.userAgent);apple();
+ if(mapOn&&$('map').querySelector('iframe'))return;
+ $('map').replaceChildren(el('div',{class:'sketch',role:'img','aria-label':`${x.map_l}: ${c.address||''}, Goetheallee, Schönningstedter Straße`,html:SKETCH}),
+  el('div',{class:'over b'},el('div',{class:'mapbar'},el('span',{},x.consent('OpenStreetMap')),el('button',{class:'btn gh c',onclick(){mapOn=true;const f=el('iframe',{title:x.map_l,src:`https://www.openstreetmap.org/export/embed.html?bbox=${ln-.008}%2C${la-.0035}%2C${ln+.008}%2C${la+.0035}&layer=mapnik&marker=${la}%2C${ln}`,referrerpolicy:'strict-origin-when-cross-origin'});$('map').replaceChildren(f)}},x.map_go))))}
+const gmap=()=>'https://www.google.com/maps/search/?api=1&query='+LL().join('%2C');
+const from=()=>$('rt_from').value.trim();
+function apple(){$('rt_apple').href=`https://maps.apple.com/?daddr=${LL().join(',')}${from()?'&saddr='+encodeURIComponent(from()):''}&dirflg=${{driving:'d',transit:'r',bicycling:'b',walking:'w'}[mode]}`}
+$('rt_from').addEventListener('input',apple);
+$('route').addEventListener('submit',e=>{e.preventDefault();open(`https://www.google.com/maps/dir/?api=1&destination=${LL().join('%2C')}${from()?'&origin='+encodeURIComponent(from()):''}&travelmode=${mode}`,'_blank','noopener')});
+/* własny szkic okolicy, działa bez wysyłania danych */
+const SKETCH=`<svg viewBox="60 215 940 880"><path class="g" d="M600 285 985 315 900 510 850 700 805 975 360 895 395 780 545 800 520 640 560 460z"/>
+<g class="r"><path d="M570-700 395 0 330 260 185 600 110 850 60 1040-60 1500"/><path d="M-900 0 320 250 620 280 1090 320 1900 390"/><path d="M-900 620 130 850 450 920 830 995 1900 1200"/><path d="M1400-500 985 320 900 510 850 700 740 1500"/><path d="M845 872 1900 960"/><path d="M-900 240 190 600"/></g>
+<g class="d"><path d="M345 890 380 780 410 740 432 640 425 610"/><path d="M400 768 540 800"/></g>
+<path class="h" d="M450 565 500 575 490 700 540 725 530 765 425 745z"/>
+<path class="w" d="M345 893 380 780 410 740 432 640 442 612"/>
+<g class="t"><text transform="translate(162 775) rotate(-68)">Schönningstedter Str.</text><text transform="translate(690 292) rotate(4)">Reuterweg</text><text transform="translate(560 950) rotate(11)">Goetheallee</text><text transform="translate(868 690) rotate(-76)">Schillerstraße</text></g>
+<g class="p" transform="translate(470 590)"><path d="M0 0C-9-30-40-46-40-82a40 40 0 1 1 80 0C40-46 9-30 0 0z"/><circle cy="-82" r="15"/></g><text class="n" x="526" y="520">IX Design</text></svg>`;
 $('yr').textContent=new Date().getFullYear();
 detents($('svc'));detents($('applist'));
 let loaded=false;all();route();
-fetch('data/content.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{for(const k of ['projects','gallery','apps','downloads'])data[k]=Array.isArray(d[k])?d[k]:[];data.contact=d.contact||{}}).catch(()=>{failed=true}).finally(()=>{loaded=true;mail();links();apps();projTabs();projects();osTabs();downloads();catTabs();gallery();FX.arm();route()});
+fetch('data/content.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{for(const k of ['projects','gallery','apps','downloads'])data[k]=Array.isArray(d[k])?d[k]:[];data.contact=d.contact||{}}).catch(()=>{failed=true}).finally(()=>{loaded=true;all();route()});
 }
