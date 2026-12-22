@@ -2666,7 +2666,8 @@
     "de": "Das neue Gehäuse von Robot X in 3D: bewegen, zerlegen und von allen Seiten ansehen.",
     "pl": "Nowa obudowa Robota X w 3D: poruszaj, rozkładaj na części i oglądaj z każdej strony.",
     "en": "The new housing of Robot X in 3D: move it, take it apart and look at it from every side."
-   }
+   },
+   "i18n": true
   },
   {
    "id": "hmi",
