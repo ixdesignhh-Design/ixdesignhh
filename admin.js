@@ -44,7 +44,7 @@ const loadImg=f=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.
 /* klatka z filmu jako okładka */
 const frame=f=>new Promise((ok,no)=>{const v=document.createElement('video'),bad=()=>no(new Error(`Przeglądarka nie otwiera tego filmu: ${f.name}. Zapisz go jako MP4 (H.264).`)),tm=setTimeout(bad,15000);v.muted=true;v.playsInline=true;v.preload='auto';v.onerror=()=>{clearTimeout(tm);bad()};v.onloadeddata=()=>{v.currentTime=Math.min(1,(v.duration||2)/2)};v.onseeked=()=>{clearTimeout(tm);if(!v.videoWidth)return bad();jpg(v,v.videoWidth,v.videoHeight,720,.78).then(ok,no)};v.src=URL.createObjectURL(f);v.load()});
 const isVid=f=>/^video\//.test(f.type)||/\.(mp4|mov|webm|m4v)$/i.test(f.name);
-async function photo(f,base){const i=await loadImg(f),w=i.naturalWidth,h=i.naturalHeight,r=[{path:`media/${base}.jpg`,blob:await jpg(i,w,h,1800,.82)},{path:`media/${base}-t.jpg`,blob:await jpg(i,w,h,640,.76)}];URL.revokeObjectURL(i.src);return r}
+async function photo(f,base,phone){const s=await loadImg(f),i=phone&&s.naturalHeight>s.naturalWidth*1.4?IXFrame.one(s):s,w=i.naturalWidth||i.width,h=i.naturalHeight||i.height,r=[{path:`media/${base}.jpg`,blob:await jpg(i,w,h,1800,.82)},{path:`media/${base}-t.jpg`,blob:await jpg(i,w,h,640,.76)}];URL.revokeObjectURL(s.src);return r}
 const mb=n=>n>1048576?(n/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(n/1024))+' KB';
 function big(f){if(f.size>MAXFILE)throw new Error(`${f.name} ma ${mb(f.size)}. Panel przyjmuje do 50 MB. Film wrzuć na YouTube i wklej link, a program dodaj jako link.`)}
 
@@ -69,18 +69,21 @@ function drop(label,accept,many){
  return el('div',{},d,p)}
 /* zdjęcia projektu: pierwsze to okładka */
 function shelf(){const p=el('div',{class:'prev'});const show=()=>p.replaceChildren(...keep.map((m,n)=>el('figure',{},m.thumb||m.type==='image'?el('img',{src:safeUrl(m.thumb||m.src),alt:'',onerror(e){e.target.replaceWith(el('span',{class:'n'},'Podgląd za chwilę'))}}):el('span',{class:'n'},NAMES[m.type]||'Film'),n?el('button',{type:'button',class:'cov',onclick(){keep.unshift(...keep.splice(n,1));show()}},'Okładka'):el('span',{class:'cov on'},'Okładka'),el('button',{type:'button',class:'x','aria-label':'Usuń zdjęcie '+(n+1),onclick(){keep.splice(n,1);show()}}))));show();return p}
+/* zrzut ekranu telefonu → ramka i tło IX (frame.js) */
+const phoneCk=()=>el('label',{class:'ck f'},'Zrzuty ekranu telefonu: dodaj ramkę telefonu',el('input',{type:'checkbox',id:'phone'}));
+const phoneOn=()=>$('phone')&&$('phone').checked;
 const lines=(id,o,l)=>area(id,tx(o,l).split('|').join('\n'));
 function plangs(o){const one=(l,n)=>[field('t_'+l,'Nazwa'+n,inp('t_'+l,tx(o.title,l))),field('k_'+l,'Podtytuł, co to jest'+n,inp('k_'+l,tx(o.kind,l))),field('x_'+l,'Opis'+n,area('x_'+l,tx(o.text,l))),field('p_'+l,'Najważniejsze cechy, każda w nowej linii'+n,lines('p_'+l,o.points,l))];
  return[...one('pl',''),el('details',{},el('summary',{},'Niemiecki i angielski (opcjonalnie)'),...one('de',' po niemiecku'),...one('en',' po angielsku'),el('p',{class:'note'},'Puste pola: na stronie pokaże się polski tekst.'))]}
 const sel=(id,o,v)=>{const s=el('select',{class:'in',id},Object.entries(o).map(([k,n])=>el('option',{value:k},n)));if(v)s.value=v;return s};
 function form(){
  files=[];const o=edit||{},box=$('formbox');let f=[];
- if(tab==='projects'){keep=[...(o.media||[])];f=[edit&&keep.length?shelf():null,drop(edit?'Dodaj zdjęcia lub filmy':'Wybierz zdjęcia lub filmy','image/*,video/*',true),field('g_url','Link z YouTube, Instagrama lub TikToka (opcjonalnie)',inp('g_url','',{type:'url',inputmode:'url',placeholder:'https://'})),
+ if(tab==='projects'){keep=[...(o.media||[])];f=[edit&&keep.length?shelf():null,drop(edit?'Dodaj zdjęcia lub filmy':'Wybierz zdjęcia lub filmy','image/*,video/*',true),phoneCk(),field('g_url','Link z YouTube, Instagrama lub TikToka (opcjonalnie)',inp('g_url','',{type:'url',inputmode:'url',placeholder:'https://'})),
   ...plangs(o),field('g_cat','Kategoria',sel('g_cat',CATPL,o.cat)),field('p_st','Status',sel('p_st',STPL,o.status)),field('p_app','Aplikacja z zakładki Aplikacje',sel('p_app',{'':'Brak',...Object.fromEntries(data.apps.map(x=>[x.id,x.name]))},o.app)),field('p_site','Adres strony projektu (opcjonalnie)',inp('p_site',o.site,{type:'url',inputmode:'url',placeholder:'https://'}))]}
  if(tab==='gallery')f=[edit?null:drop('Wybierz zdjęcia lub filmy','image/*,video/*',true),
    !edit||o.url?field('g_url',edit?'Link':'Albo wklej link z YouTube, Instagrama lub TikToka',inp('g_url',o.url,{type:'url',inputmode:'url',placeholder:'https://'})):null,
    ...langs(true,o),field('g_cat','Kategoria',sel('g_cat',CATPL,o.cat))];
- if(tab==='apps')f=[field('a_name','Nazwa',inp('a_name',o.name)),field('a_url','Adres aplikacji',inp('a_url',o.url,{type:'url',inputmode:'url',placeholder:'https://ixdesignhh-design.github.io/…'})),drop(edit?'Zmień zrzut ekranu':'Zrzut ekranu (opcjonalnie)','image/*',false),...langs(false,o)];
+ if(tab==='apps')f=[field('a_name','Nazwa',inp('a_name',o.name)),field('a_url','Adres aplikacji',inp('a_url',o.url,{type:'url',inputmode:'url',placeholder:'https://ixdesignhh-design.github.io/…'})),field('a_dl','Albo plik z zakładki Do pobrania (aplikacja na telefon lub komputer)',sel('a_dl',{'':'Brak',...Object.fromEntries(data.downloads.map(x=>[x.id,x.name+' · '+(x.os||[]).map(k=>OS[k]).join(', ')]))},o.dl)),drop(edit?'Zmień zrzut ekranu':'Zrzut ekranu (opcjonalnie)','image/*',false),phoneCk(),...langs(false,o)];
  if(tab==='downloads')f=[field('d_name','Nazwa',inp('d_name',o.name)),el('h3',{},'System'),el('div',{class:'oss'},Object.entries(OS).map(([k,n])=>el('label',{class:'ck'},n,el('input',{type:'checkbox',name:'os',value:k,checked:(o.os||[]).includes(k)})))),
    drop(edit?'Podmień plik':'Wybierz plik (APK, ZIP, DMG, EXE, STL…)','',false),field('d_url','Albo link do pobrania',inp('d_url',o.url,{inputmode:'url',placeholder:'https://'})),field('d_ver','Wersja',inp('d_ver',o.version,{placeholder:'1.0'})),
    el('label',{class:'ck f'},'To aplikacja do zainstalowania z przeglądarki',el('input',{type:'checkbox',id:'d_inst',checked:o.kind==='install'})),...langs(false,o)];
@@ -95,7 +98,7 @@ const web=(u,m)=>{let x;try{x=new URL(u)}catch(e){}need(x&&x.protocol==='https:'
 /* wybrane pliki → wpisy i pliki do wysłania */
 async function media(name,up){const out=[];for(const f of files){const base=name+'-'+uid();
   if(isVid(f)){big(f);const e=(f.name.match(/\.(mp4|mov|webm|m4v)$/i)||[,'mp4'])[1].toLowerCase(),th=await frame(f);up.push({path:`media/${base}.${e}`,blob:f},{path:`media/${base}-t.jpg`,blob:th});out.push({type:'video',src:`media/${base}.${e}`,thumb:`media/${base}-t.jpg`})}
-  else{const p=await photo(f,base);up.push(...p);out.push({type:'image',src:p[0].path,thumb:p[1].path})}}
+  else{const p=await photo(f,base,phoneOn());up.push(...p);out.push({type:'image',src:p[0].path,thumb:p[1].path})}}
  return out}
 const social=url=>{const l=parseSocial(url);need(l,/vm\.tiktok|vt\.tiktok|tiktok\.com\/t\//.test(url)?'To skrócony link TikToka. Otwórz go w przeglądarce i skopiuj pełny adres z numerem filmu.':'Nie rozpoznaję linku. Wklej adres konkretnego filmu lub posta z YouTube, Instagrama albo TikToka.');return l};
 /* zwraca {msg,uploads,change} */
@@ -123,8 +126,8 @@ async function build(){
   else for(const m of await media(slug(title.pl||title.de||title.en),up))items.push({id:uid(),cat,...m,title,text})
   return{msg:'Panel: galeria, '+(title.pl||title.de||title.en),uploads:up,change:put('gallery',items)}}
  if(tab==='apps'){
-  const name=val('a_name'),url=val('a_url');need(name,'Wpisz nazwę aplikacji.');web(url,'Wpisz pełny adres aplikacji, zaczynający się od https://');
-  const a={id:old||uid(),name,url,text},up=[];if(files[0]){const i=await loadImg(files[0]),p={path:`media/app-${slug(name)}-${uid()}.jpg`,blob:await jpg(i,i.naturalWidth,i.naturalHeight,1280,.82)};up.push(p);a.img=p.path}
+  const name=val('a_name'),url=val('a_url');need(name,'Wpisz nazwę aplikacji.');const dl=val('a_dl');if(!dl&&!(edit&&url===edit.url&&/^apps\//.test(url)))web(url,'Wpisz pełny adres aplikacji, zaczynający się od https://, albo wybierz plik do pobrania.');
+  const a={id:old||uid(),name,url,dl,text},up=[];if(files[0]){const s=await loadImg(files[0]),i=phoneOn()?IXFrame.set([s]):s,p={path:`media/app-${slug(name)}-${uid()}.jpg`,blob:await jpg(i,i.naturalWidth||i.width,i.naturalHeight||i.height,1280,.82)};up.push(p);a.img=p.path}
   return{msg:'Panel: aplikacja '+name,uploads:up,change:put('apps',[a])}}
  const name=val('d_name'),os=[...document.querySelectorAll('[name=os]:checked')].map(i=>i.value),kind=$('d_inst').checked?'install':'file';let url=val('d_url');
  need(name,'Wpisz nazwę.');need(os.length,'Zaznacz co najmniej jeden system.');const x={id:old||uid(),name,os,kind,version:val('d_ver'),text},up=[];

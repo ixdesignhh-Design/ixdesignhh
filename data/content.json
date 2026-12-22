@@ -1483,25 +1483,71 @@
   {
    "id": "viewer3d",
    "cat": "software",
-   "status": "wip",
+   "status": "done",
    "title": "iX 3D Viewer",
    "kind": {
-    "de": "STL-Betrachter für Android",
-    "pl": "Przeglądarka STL na Androida",
-    "en": "STL viewer for Android"
+    "de": "3D-Dateien ansehen auf Android",
+    "pl": "Przeglądarka plików 3D na Androida",
+    "en": "3D file viewer for Android"
    },
    "text": {
-    "de": "3D-Dateien direkt auf dem Smartphone ansehen, bevor sie auf den Drucker gehen. Version 2.0 ist in Arbeit.",
-    "pl": "Pliki 3D obejrzysz wprost na telefonie, zanim trafią na drukarkę. Trwają prace nad wersją 2.0.",
-    "en": "Look at 3D files right on your phone before they go to the printer. Version 2.0 is in progress."
+    "de": "Die Datei ist da, der Drucker wartet, der Computer ist aus? iX 3D Viewer zeigt das Modell direkt auf dem Smartphone. Sie drehen es mit dem Finger, messen Abstände, färben einzelne Teile ein und schicken die Datei per WLAN an den Computer.",
+    "pl": "Masz plik, drukarka czeka, a komputer jest wyłączony? iX 3D Viewer pokaże model od razu na telefonie. Obracasz go palcem, mierzysz odległości, zmieniasz kolor pojedynczych części i wysyłasz plik na komputer przez Wi-Fi.",
+    "en": "The file is here, the printer is waiting and the computer is off? iX 3D Viewer shows the model right on your phone. Turn it with a finger, measure distances, colour single parts and send the file to your computer over Wi-Fi."
    },
    "points": {
-    "de": "Öffnet STL-Dateien|Android, Version 2.0",
-    "pl": "Otwiera pliki STL|Android, wersja 2.0",
-    "en": "Opens STL files|Android, version 2.0"
+    "de": "Öffnet STL, OBJ, PLY, 3MF, OFF und GLB|Lineal, das an Eckpunkten einrastet|Farbe, Glanz und Metall für jedes Teil|Senden an macOS, Windows und Linux im eigenen WLAN|Version 2.0, wird weiterentwickelt",
+    "pl": "Otwiera STL, OBJ, PLY, 3MF, OFF i GLB|Linijka, która przyciąga do wierzchołków|Kolor, połysk i metal dla każdej części|Wysyłanie na macOS, Windows i Linux we własnym Wi-Fi|Wersja 2.0, dalej rozwijana",
+    "en": "Opens STL, OBJ, PLY, 3MF, OFF and GLB|Ruler that snaps to vertices|Colour, gloss and metal for each part|Sends to macOS, Windows and Linux on your own Wi-Fi|Version 2.0, in active development"
    },
-   "media": [],
-   "app": "",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/p/viewer3d-0.jpg",
+     "thumb": "media/p/viewer3d-0-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/viewer3d-1.jpg",
+     "thumb": "media/p/viewer3d-1-t.jpg",
+     "cap": {
+      "de": "Modell aus sechs Teilen, jedes mit eigener Farbe",
+      "pl": "Model z sześciu części, każda z własnym kolorem",
+      "en": "A model of six parts, each with its own colour"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/viewer3d-2.jpg",
+     "thumb": "media/p/viewer3d-2-t.jpg",
+     "cap": {
+      "de": "Dateien per WLAN an den Computer senden",
+      "pl": "Wysyłanie plików na komputer przez Wi-Fi",
+      "en": "Sending files to the computer over Wi-Fi"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/viewer3d-3.jpg",
+     "thumb": "media/p/viewer3d-3-t.jpg",
+     "cap": {
+      "de": "Startbildschirm",
+      "pl": "Ekran startowy",
+      "en": "Start screen"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/viewer3d-4.jpg",
+     "thumb": "media/p/viewer3d-4-t.jpg",
+     "cap": {
+      "de": "Beim Start setzt sich das Logo zusammen",
+      "pl": "Przy starcie logo składa się z części",
+      "en": "The logo assembles itself on start"
+     }
+    }
+   ],
+   "app": "viewer3d",
    "site": ""
   },
   {
@@ -1794,6 +1840,18 @@
    }
   },
   {
+   "id": "viewer3d",
+   "name": "iX 3D Viewer",
+   "url": "",
+   "dl": "viewer3d-apk",
+   "img": "media/p/viewer3d-0.jpg",
+   "text": {
+    "de": "3D-Modelle auf dem Smartphone ansehen, messen und an den Computer senden.",
+    "pl": "Oglądanie i mierzenie modeli 3D na telefonie, wysyłanie na komputer.",
+    "en": "View and measure 3D models on your phone and send them to the computer."
+   }
+  },
+  {
    "id": "robot",
    "name": "Robot X 3D",
    "url": "apps/robot-x/index.html",
@@ -1894,6 +1952,22 @@
   }
  ],
  "downloads": [
+  {
+   "id": "viewer3d-apk",
+   "name": "iX 3D Viewer",
+   "os": [
+    "android"
+   ],
+   "kind": "file",
+   "version": "2.0",
+   "size": "1,4 MB",
+   "url": "files/ix-3d-viewer-2.0.apk",
+   "text": {
+    "de": "Testversion ab Android 8. Beim Installieren diese Quelle erlauben.",
+    "pl": "Wersja testowa, Android 8+. Przy instalacji zezwól na to źródło.",
+    "en": "Test version, Android 8+. Allow this source when installing."
+   }
+  },
   {
    "id": "wall-pwa",
    "name": "IX Wall Studio Pro",

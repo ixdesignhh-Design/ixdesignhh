@@ -7,7 +7,8 @@ Otwórz `admin.html` na stronie (link „Panel” na dole). Przy pierwszym użyc
 
 - **Projekty**: nazwa, opis, cechy, status, zdjęcia, filmy i linki. Każdy projekt ma własną stronę, a jego zdjęcia trafiają też do galerii.
 - **Galeria**: pojedyncze zdjęcia i filmy bez projektu, z telefonu albo link z YouTube, Instagrama lub TikToka. Zdjęcia są zmniejszane, a dane o miejscu zrobienia usuwane.
-- **Aplikacje**: nazwa i adres aplikacji działającej w przeglądarce.
+- **Aplikacje**: nazwa i adres aplikacji działającej w przeglądarce, albo plik z „Do pobrania” (np. APK na Androida).
+- **Zrzuty ekranu**: przy projekcie i aplikacji zaznacz „dodaj ramkę telefonu”, a zrzut dostanie obudowę telefonu i tło IX.
 - **Do pobrania**: plik do 50 MB albo link, z wyborem systemu.
 - **Kontakt**: e-mail, telefon, adres, pinezka na mapie i ID kanału YouTube.
 
@@ -22,6 +23,7 @@ Każdy zapis to commit na `main`. Zmiana jest widoczna po około minucie.
 | `fx.js` | wibracje |
 | `robot.js` | ekran „Robot X na żywo”; nowy model wstawia `python3 tools/robot-model.py PLIK.html` |
 | `hero.js` | Robot X na stronie głównej: oczy, dymek, lista pokazywanych projektów (`FEAT`) |
+| `frame.js` | ramka telefonu dla zrzutów ekranu; kilka naraz z okładką: `node tools/app-shots.js NAZWA zrzut1.png zrzut2.png` |
 | `shared.js` | wspólne funkcje strony i panelu |
 | `admin.html`, `admin.js`, `admin.css` | panel |
 | `apps/` | zbudowane aplikacje: Klipper HMI, IX Analyzer, Mercury |
