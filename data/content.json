@@ -1748,76 +1748,6 @@
    "site": ""
   },
   {
-   "id": "rolex",
-   "cat": "print3d",
-   "status": "",
-   "title": "IX Rolex",
-   "kind": {
-    "de": "Selbst entworfen und 3D-gedruckt",
-    "pl": "Własny projekt, wydruk 3D",
-    "en": "Own design, 3D printed"
-   },
-   "text": {
-    "de": "Am Computer entworfen und im eigenen 3D-Drucker gefertigt. Die Videos zeigen das Ergebnis.",
-    "pl": "Zaprojektowany na komputerze i wydrukowany na własnej drukarce 3D. Efekt zobaczysz na filmach.",
-    "en": "Designed on the computer and made on our own 3D printer. The videos show the result."
-   },
-   "points": {
-    "de": "Eigener Entwurf|3D-Druck",
-    "pl": "Własny projekt|Druk 3D",
-    "en": "Own design|3D printing"
-   },
-   "media": [
-    {
-     "type": "instagram",
-     "url": "https://www.instagram.com/reel/Dau4KS4s_4K/",
-     "date": "2026-07-13"
-    },
-    {
-     "type": "instagram",
-     "url": "https://www.instagram.com/reel/Dau5lZUM9gu/",
-     "date": "2026-07-13"
-    }
-   ],
-   "app": "",
-   "site": ""
-  },
-  {
-   "id": "touchbar",
-   "cat": "software",
-   "status": "done",
-   "title": "IX Touchbar Studio",
-   "kind": {
-    "de": "App für die MacBook Touch Bar",
-    "pl": "Aplikacja do Touch Bara w MacBooku",
-    "en": "App for the MacBook Touch Bar"
-   },
-   "text": {
-    "de": "Die Touch Bar des MacBook wird wieder nützlich: Das Programm macht aus dem schmalen Display eine eigene Bedienleiste. Es läuft und wird weiter ausgebaut.",
-    "pl": "Touch Bar w MacBooku znów się przydaje: program zamienia wąski ekran we własny panel sterowania. Działa i jest dalej rozwijany.",
-    "en": "The MacBook Touch Bar becomes useful again: the program turns the narrow display into your own control strip. It works and keeps growing."
-   },
-   "points": {
-    "de": "Für macOS|Wird weiterentwickelt",
-    "pl": "Na macOS|Dalej rozwijany",
-    "en": "For macOS|In active development"
-   },
-   "media": [
-    {
-     "type": "instagram",
-     "url": "https://www.instagram.com/reel/DgAK8hBo9Av/",
-     "date": "2026-11-21"
-    },
-    {
-     "type": "instagram",
-     "url": "https://www.instagram.com/reel/Df6nNAbMoRs/",
-     "date": "2026-11-19"
-    }
-   ],
-   "app": "",
-   "site": ""
-  },
-  {
    "id": "kutscherstube",
    "cat": "web",
    "status": "",
@@ -2220,6 +2150,76 @@
      "type": "image",
      "src": "media/kaminski-branding.jpg",
      "thumb": "media/kaminski-branding-t.jpg"
+    }
+   ],
+   "app": "",
+   "site": ""
+  },
+  {
+   "id": "touchbar",
+   "cat": "software",
+   "status": "done",
+   "title": "IX Touchbar Studio",
+   "kind": {
+    "de": "App für die MacBook Touch Bar",
+    "pl": "Aplikacja do Touch Bara w MacBooku",
+    "en": "App for the MacBook Touch Bar"
+   },
+   "text": {
+    "de": "Die Touch Bar des MacBook wird wieder nützlich: Das Programm macht aus dem schmalen Display eine eigene Bedienleiste. Es läuft und wird weiter ausgebaut.",
+    "pl": "Touch Bar w MacBooku znów się przydaje: program zamienia wąski ekran we własny panel sterowania. Działa i jest dalej rozwijany.",
+    "en": "The MacBook Touch Bar becomes useful again: the program turns the narrow display into your own control strip. It works and keeps growing."
+   },
+   "points": {
+    "de": "Für macOS|Wird weiterentwickelt",
+    "pl": "Na macOS|Dalej rozwijany",
+    "en": "For macOS|In active development"
+   },
+   "media": [
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/DgAK8hBo9Av/",
+     "date": "2026-11-21"
+    },
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Df6nNAbMoRs/",
+     "date": "2026-11-19"
+    }
+   ],
+   "app": "",
+   "site": ""
+  },
+  {
+   "id": "rolex",
+   "cat": "print3d",
+   "status": "",
+   "title": "IX Rolex",
+   "kind": {
+    "de": "Selbst entworfen und 3D-gedruckt",
+    "pl": "Własny projekt, wydruk 3D",
+    "en": "Own design, 3D printed"
+   },
+   "text": {
+    "de": "Am Computer entworfen und im eigenen 3D-Drucker gefertigt. Die Videos zeigen das Ergebnis.",
+    "pl": "Zaprojektowany na komputerze i wydrukowany na własnej drukarce 3D. Efekt zobaczysz na filmach.",
+    "en": "Designed on the computer and made on our own 3D printer. The videos show the result."
+   },
+   "points": {
+    "de": "Eigener Entwurf|3D-Druck",
+    "pl": "Własny projekt|Druk 3D",
+    "en": "Own design|3D printing"
+   },
+   "media": [
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Dau4KS4s_4K/",
+     "date": "2026-07-13"
+    },
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Dau5lZUM9gu/",
+     "date": "2026-07-13"
     }
    ],
    "app": "",
