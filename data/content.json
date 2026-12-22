@@ -573,11 +573,96 @@
     "en": "Old ceiling stucco cannot be bought again. So the pattern is scanned right on the ceiling, adjusted on the computer and printed as a mould. New plaster pieces are cast from it."
    },
    "points": {
-    "de": "3D-Scan direkt an der Decke|Digitalisierung und Anpassung am PC|Gussform aus dem 3D-Drucker|Zusammenfügen, Verkleben, Finish|Gipsguss",
-    "pl": "Skan 3D prosto na suficie|Obróbka i dopasowanie na komputerze|Forma z drukarki 3D|Składanie, klejenie, wykończenie|Odlew z gipsu",
-    "en": "3D scan right on the ceiling|Digitising and adjusting on the PC|Mould from the 3D printer|Joining, gluing, finishing|Plaster casting"
+    "de": "3D-Scan direkt an der Decke|Digitalisierung und Anpassung am PC|Gussform aus dem 3D-Drucker|Zusammenfügen, Verkleben, Finish|Gipsguss|Leichter Kern aus XPS, verstärkt mit Glasgewebe",
+    "pl": "Skan 3D prosto na suficie|Obróbka i dopasowanie na komputerze|Forma z drukarki 3D|Składanie, klejenie, wykończenie|Odlew z gipsu|Lekki rdzeń z XPS wzmocniony siatką szklaną",
+    "en": "3D scan right on the ceiling|Digitising and adjusting on the PC|Mould from the 3D printer|Joining, gluing, finishing|Plaster casting|Light XPS core reinforced with glass mesh"
    },
    "media": [
+    {
+     "type": "image",
+     "src": "media/p/stuck-g7.jpg",
+     "thumb": "media/p/stuck-g7-t.jpg",
+     "cap": {
+      "de": "Ecke und gerades Stück passen zusammen",
+      "pl": "Narożnik i prosty odcinek pasują do siebie",
+      "en": "The corner and the straight piece fit together"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/stuck-g1.jpg",
+     "thumb": "media/p/stuck-g1-t.jpg",
+     "cap": {
+      "de": "Gips in der Form",
+      "pl": "Gips w formie",
+      "en": "Plaster in the mould"
+     },
+     "step": {
+      "de": "Gips in der Form",
+      "pl": "Gips w formie",
+      "en": "Plaster in the mould"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/stuck-g2.jpg",
+     "thumb": "media/p/stuck-g2-t.jpg",
+     "cap": {
+      "de": "Ein Probestück an der Wand",
+      "pl": "Próbny kawałek przy ścianie",
+      "en": "A test piece held to the wall"
+     },
+     "step": {
+      "de": "Ein Probestück an der Wand",
+      "pl": "Próbny kawałek przy ścianie",
+      "en": "A test piece held to the wall"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/stuck-g3.jpg",
+     "thumb": "media/p/stuck-g3-t.jpg",
+     "cap": {
+      "de": "Das gerade Stück",
+      "pl": "Prosty odcinek",
+      "en": "The straight piece"
+     },
+     "step": {
+      "de": "Das gerade Stück",
+      "pl": "Prosty odcinek",
+      "en": "The straight piece"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/stuck-g4.jpg",
+     "thumb": "media/p/stuck-g4-t.jpg",
+     "cap": {
+      "de": "Das Relief von der Seite",
+      "pl": "Relief widziany z boku",
+      "en": "The relief seen from the side"
+     },
+     "step": {
+      "de": "Das Relief von der Seite",
+      "pl": "Relief widziany z boku",
+      "en": "The relief seen from the side"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/stuck-g5.jpg",
+     "thumb": "media/p/stuck-g5-t.jpg",
+     "cap": {
+      "de": "Das Eckstück",
+      "pl": "Element narożny",
+      "en": "The corner piece"
+     },
+     "step": {
+      "de": "Das Eckstück",
+      "pl": "Element narożny",
+      "en": "The corner piece"
+     }
+    },
     {
      "type": "image",
      "src": "media/p/stuck-1.jpg",
@@ -649,9 +734,9 @@
     "en": "Sign for a restaurant"
    },
    "text": {
-    "de": "Ein plastisches Schild für die Kutscherstube. Dazu gehört auch die digitale Speisekarte, die Sie ebenfalls in den Projekten finden.",
-    "pl": "Przestrzenny szyld dla lokalu Kutscherstube. Dla tego samego lokalu powstała cyfrowa karta dań, którą też znajdziesz w projektach.",
-    "en": "A three-dimensional sign for the Kutscherstube. The same place also got a digital menu, which you will find among the projects too."
+    "de": "Ein plastisches Schild für die Kutscherstube: Buchstaben, Kutsche und Ornamente kommen aus dem 3D-Drucker und sitzen auf einer goldfarbenen Platte. Dazu gehört auch die digitale Speisekarte, die Sie ebenfalls in den Projekten finden.",
+    "pl": "Przestrzenny szyld dla lokalu Kutscherstube: litery, bryczka i ornamenty z drukarki 3D na złotej płycie. Dla tego samego lokalu powstała cyfrowa karta dań, którą też znajdziesz w projektach.",
+    "en": "A three-dimensional sign for the Kutscherstube: letters, carriage and ornaments are 3D-printed and sit on a gold-coloured panel. The same place also got a digital menu, which you will find among the projects too."
    },
    "points": {
     "de": "Entwurf und Fertigung aus einer Hand|Für ein Lokal in Hamburg",
@@ -659,6 +744,46 @@
     "en": "Design and production in one place|For a restaurant in Hamburg"
    },
    "media": [
+    {
+     "type": "image",
+     "src": "media/p/schild-3.jpg",
+     "thumb": "media/p/schild-3-t.jpg",
+     "cap": {
+      "de": "Das Schild an seinem Platz",
+      "pl": "Szyld na swoim miejscu",
+      "en": "The sign in its place"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/schild-1.jpg",
+     "thumb": "media/p/schild-1-t.jpg",
+     "cap": {
+      "de": "Buchstaben und Ornamente anordnen",
+      "pl": "Układanie liter i ornamentów",
+      "en": "Arranging letters and ornaments"
+     },
+     "step": {
+      "de": "Buchstaben und Ornamente anordnen",
+      "pl": "Układanie liter i ornamentów",
+      "en": "Arranging letters and ornaments"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/schild-2.jpg",
+     "thumb": "media/p/schild-2-t.jpg",
+     "cap": {
+      "de": "Die fertige Tafel",
+      "pl": "Gotowa tablica",
+      "en": "The finished panel"
+     },
+     "step": {
+      "de": "Die fertige Tafel",
+      "pl": "Gotowa tablica",
+      "en": "The finished panel"
+     }
+    },
     {
      "type": "instagram",
      "url": "https://www.instagram.com/reel/DaNkYRTMfbP/",
@@ -668,6 +793,55 @@
      "type": "instagram",
      "url": "https://www.instagram.com/reel/DaBVVcqsBvj/",
      "date": "2026-06-25"
+    }
+   ],
+   "app": "",
+   "site": ""
+  },
+  {
+   "id": "promo-hotdog",
+   "cat": "laser",
+   "status": "",
+   "title": {
+    "de": "Hotdog-Aufsteller für PROMO",
+    "pl": "Szyld hot dogów dla PROMO",
+    "en": "Hot dog sign for PROMO"
+   },
+   "kind": {
+    "de": "Thekenaufsteller aus Holz",
+    "pl": "Drewniany szyld na ladę",
+    "en": "Wooden counter sign"
+   },
+   "text": {
+    "de": "Ein Aufsteller für die Hotdog-Theke im PROMO Supermarkt, einem polnischen Geschäft in Hamburg. Hotdogs, Soßenflasche und Logo liegen in Schichten übereinander, alle Soßen sind eingraviert.",
+    "pl": "Szyld na ladę z hot dogami w PROMO Supermarkt, polskim sklepie w Hamburgu. Hot dogi, butelka sosu i logo są ułożone warstwami, a lista sosów jest wygrawerowana.",
+    "en": "A sign for the hot dog counter at PROMO Supermarkt, a Polish shop in Hamburg. The hot dogs, sauce bottle and logo are built up in layers, and the list of sauces is engraved."
+   },
+   "points": {
+    "de": "Mit dem Laser geschnitten und graviert|Mehrere Schichten für Tiefe|Mit eigenem Standfuß",
+    "pl": "Cięcie i grawer laserem|Kilka warstw dla głębi|Z własną podstawką",
+    "en": "Laser-cut and engraved|Several layers for depth|With its own stand"
+   },
+   "media": [
+    {
+     "type": "image",
+     "src": "media/p/hotdog-1.jpg",
+     "thumb": "media/p/hotdog-1-t.jpg",
+     "cap": {
+      "de": "Hotdogs, Soßen und Logo aus Holz",
+      "pl": "Hot dogi, sosy i logo z drewna",
+      "en": "Hot dogs, sauces and logo in wood"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/hotdog-2.jpg",
+     "thumb": "media/p/hotdog-2-t.jpg",
+     "cap": {
+      "de": "Auf der Theke im Geschäft",
+      "pl": "Na ladzie w sklepie",
+      "en": "On the counter in the shop"
+     }
     }
    ],
    "app": "",
@@ -1277,16 +1451,57 @@
     "en": "Tablet with its own firmware"
    },
    "text": {
-    "de": "Ein Tablet, das von Grund auf selbst gebaut ist: Herzstück ist ein ESP32-P4, die Firmware und das Gehäuse X07 stammen aus eigener Entwicklung.",
-    "pl": "Tablet zbudowany od podstaw: sercem jest ESP32-P4, a firmware i obudowa X07 to własne projekty.",
-    "en": "A tablet built from the ground up: its heart is an ESP32-P4, and both the firmware and the X07 housing are our own designs."
+    "de": "Ein Tablet, das von Grund auf selbst gebaut ist: Herzstück ist ein ESP32-P4, Firmware und Gehäuse X07 sind eigene Entwicklungen. Es steuert den PC, spricht mit Ihnen, zeigt Wetter und Abfahrten und hat ein paar Spiele für die Pause.",
+    "pl": "Tablet zbudowany od podstaw: sercem jest ESP32-P4, a firmware i obudowa X07 to własne projekty. Steruje komputerem, rozmawia z Tobą, pokazuje pogodę i odjazdy, a na przerwę ma kilka gier.",
+    "en": "A tablet built from the ground up: its heart is an ESP32-P4, and both the firmware and the X07 housing are our own designs. It controls your PC, talks with you, shows weather and departures, and has a few games for a break."
    },
    "points": {
-    "de": "ESP32-P4|Eigene Firmware|Eigenes Gehäuse X07",
-    "pl": "ESP32-P4|Własny firmware|Własna obudowa X07",
-    "en": "ESP32-P4|Own firmware|Own X07 housing"
+    "de": "ESP32-P4 mit eigener Firmware|Eigenes Gehäuse X07, Display mit 7 Zoll|PC-Steuerung, Tastatur und Touchpad|IX AI, Kamera, Dateien und Kalender|Hoch- und Querformat",
+    "pl": "ESP32-P4 z własnym firmware|Własna obudowa X07, ekran 7 cali|Sterowanie komputerem, klawiatura i touchpad|IX AI, kamera, pliki i kalendarz|Praca w pionie i w poziomie",
+    "en": "ESP32-P4 with its own firmware|Own X07 housing, 7-inch display|PC control, keyboard and touchpad|IX AI, camera, files and calendar|Portrait and landscape"
    },
-   "media": [],
+   "media": [
+    {
+     "type": "image",
+     "src": "media/p/cyberdeck-1.jpg",
+     "thumb": "media/p/cyberdeck-1-t.jpg",
+     "cap": {
+      "de": "Der Startbildschirm",
+      "pl": "Ekran główny",
+      "en": "The home screen"
+     }
+    },
+    {
+     "type": "video",
+     "src": "media/cyberdeck-widgets.mp4",
+     "thumb": "media/p/cyberdeck-widgets-t.jpg",
+     "cap": {
+      "de": "Uhr, Wetter und Abfahrten auf einen Blick",
+      "pl": "Zegar, pogoda i odjazdy na jednym ekranie",
+      "en": "Clock, weather and departures at a glance"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cyberdeck-3.jpg",
+     "thumb": "media/p/cyberdeck-3-t.jpg",
+     "cap": {
+      "de": "Einstellungen im Querformat",
+      "pl": "Ustawienia w poziomie",
+      "en": "Settings in landscape"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cyberdeck-2.jpg",
+     "thumb": "media/p/cyberdeck-2-t.jpg",
+     "cap": {
+      "de": "Das Wetter in Hamburg",
+      "pl": "Pogoda w Hamburgu",
+      "en": "The weather in Hamburg"
+     }
+    }
+   ],
    "app": "",
    "site": ""
   },
@@ -1301,16 +1516,66 @@
     "en": "Bike computer with IX Bike OS"
    },
    "text": {
-    "de": "Ein Fahrradcomputer auf ESP32-Basis mit eigenem System, dem IX Bike OS. Version 1.0.9 läuft, zurzeit werden Fehler behoben und die Grafik verfeinert. Die Android-App IX Bike Connect Pro gehört dazu.",
-    "pl": "Komputer rowerowy na ESP32 z własnym systemem IX Bike OS. Działa wersja 1.0.9, trwają poprawki błędów i grafiki. Do kompletu jest aplikacja Android IX Bike Connect Pro.",
-    "en": "A bike computer based on ESP32 with its own system, IX Bike OS. Version 1.0.9 is running, and bugs and graphics are being polished. The Android app IX Bike Connect Pro goes with it."
+    "de": "Ein Fahrradcomputer auf ESP32-Basis mit eigenem System, dem IX Bike OS. Er zeigt Tempo, Strecke und Richtung, steuert die Musik auf dem Telefon und spielt Radio. Das Gehäuse kommt aus dem 3D-Drucker, die Android-App IX Bike Connect Pro gehört dazu. Fehler und Grafik werden noch verbessert.",
+    "pl": "Komputer rowerowy na ESP32 z własnym systemem IX Bike OS. Pokazuje prędkość, trasę i kierunek, steruje muzyką w telefonie i gra radio. Obudowa pochodzi z drukarki 3D, a do kompletu jest aplikacja Android IX Bike Connect Pro. Trwają poprawki błędów i grafiki.",
+    "en": "A bike computer based on ESP32 with its own system, IX Bike OS. It shows speed, distance and direction, controls the music on your phone and plays radio. The housing is 3D-printed, and the Android app IX Bike Connect Pro goes with it. Bugs and graphics are still being polished."
    },
    "points": {
-    "de": "IX Bike OS V1.0.9|ESP32|Android-App IX Bike Connect Pro",
-    "pl": "IX Bike OS V1.0.9|ESP32|Aplikacja Android IX Bike Connect Pro",
-    "en": "IX Bike OS V1.0.9|ESP32|Android app IX Bike Connect Pro"
+    "de": "IX Bike OS V1.1 auf ESP32|Fahrt, Navigation, Musik, Radio|Sieben Designs zum Umschalten|Android-App IX Bike Connect Pro",
+    "pl": "IX Bike OS V1.1 na ESP32|Jazda, nawigacja, muzyka, radio|Siedem wyglądów do wyboru|Aplikacja Android IX Bike Connect Pro",
+    "en": "IX Bike OS V1.1 on ESP32|Ride, navigation, music, radio|Seven designs to switch between|Android app IX Bike Connect Pro"
    },
    "media": [
+    {
+     "type": "image",
+     "src": "media/p/bike-1.jpg",
+     "thumb": "media/p/bike-1-t.jpg",
+     "cap": {
+      "de": "Am Lenker, im Gehäuse aus dem 3D-Drucker",
+      "pl": "Na kierownicy, w obudowie z drukarki 3D",
+      "en": "On the handlebar, in a 3D-printed housing"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/bike-3.jpg",
+     "thumb": "media/p/bike-3-t.jpg",
+     "cap": {
+      "de": "Das Menü von IX Bike OS",
+      "pl": "Menu IX Bike OS",
+      "en": "The IX Bike OS menu"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/bike-2.jpg",
+     "thumb": "media/p/bike-2-t.jpg",
+     "cap": {
+      "de": "Fahrtanzeige neben dem Originaldisplay des Fahrrads",
+      "pl": "Ekran jazdy obok fabrycznego wyświetlacza roweru",
+      "en": "Ride screen next to the original bike display"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/bike-4.jpg",
+     "thumb": "media/p/bike-4-t.jpg",
+     "cap": {
+      "de": "Musik auf dem Telefon steuern",
+      "pl": "Sterowanie muzyką w telefonie",
+      "en": "Controlling music on the phone"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/bike-5.jpg",
+     "thumb": "media/p/bike-5-t.jpg",
+     "cap": {
+      "de": "Einstellungen: Aussehen, Drehung, Helligkeit",
+      "pl": "Ustawienia: wygląd, obrót, jasność",
+      "en": "Settings: look, rotation, brightness"
+     }
+    },
     {
      "type": "instagram",
      "url": "https://www.instagram.com/reel/Df5FOKWIRxb/",
@@ -1336,11 +1601,96 @@
     "en": "A connected camera based on the ESP32-S3, developed as a stand-alone device. The prototype is built and still evolving."
    },
    "points": {
-    "de": "ESP32-S3|Prototyp vorhanden",
-    "pl": "ESP32-S3|Gotowy prototyp",
-    "en": "ESP32-S3|Working prototype"
+    "de": "ESP32-S3 mit Kamera OV5640|Bewegungs- und Erschütterungsmelder|Relais zum Schalten von Licht|Alarm über Telegram",
+    "pl": "ESP32-S3 z kamerą OV5640|Czujnik ruchu i wstrząsów|Przekaźnik do włączania światła|Alarm przez Telegram",
+    "en": "ESP32-S3 with an OV5640 camera|Motion and vibration sensor|Relay for switching lights|Alarm via Telegram"
    },
    "media": [
+    {
+     "type": "image",
+     "src": "media/p/cam-6.jpg",
+     "thumb": "media/p/cam-6-t.jpg",
+     "cap": {
+      "de": "Das helle Gehäuse mit Display, Bewegungsmelder und Antenne",
+      "pl": "Jasna obudowa z ekranikiem, czujnikiem ruchu i anteną",
+      "en": "The light housing with display, motion sensor and antenna"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cam-1.jpg",
+     "thumb": "media/p/cam-1-t.jpg",
+     "cap": {
+      "de": "Die Platine mit Kamera",
+      "pl": "Płytka z kamerą",
+      "en": "The board with its camera"
+     },
+     "step": {
+      "de": "Die Platine mit Kamera",
+      "pl": "Płytka z kamerą",
+      "en": "The board with its camera"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cam-2.jpg",
+     "thumb": "media/p/cam-2-t.jpg",
+     "cap": {
+      "de": "Display, Sensoren und Relais",
+      "pl": "Ekranik, czujniki i przekaźnik",
+      "en": "Display, sensors and relay"
+     },
+     "step": {
+      "de": "Display, Sensoren und Relais",
+      "pl": "Ekranik, czujniki i przekaźnik",
+      "en": "Display, sensors and relay"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cam-3.jpg",
+     "thumb": "media/p/cam-3-t.jpg",
+     "cap": {
+      "de": "Der erste Testaufbau",
+      "pl": "Pierwszy układ próbny",
+      "en": "The first test set-up"
+     },
+     "step": {
+      "de": "Der erste Testaufbau",
+      "pl": "Pierwszy układ próbny",
+      "en": "The first test set-up"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cam-4.jpg",
+     "thumb": "media/p/cam-4-t.jpg",
+     "cap": {
+      "de": "Alles auf engem Raum",
+      "pl": "Wszystko w ciasnej obudowie",
+      "en": "Everything in a tight space"
+     },
+     "step": {
+      "de": "Alles auf engem Raum",
+      "pl": "Wszystko w ciasnej obudowie",
+      "en": "Everything in a tight space"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cam-5.jpg",
+     "thumb": "media/p/cam-5-t.jpg",
+     "cap": {
+      "de": "Gehäuse aus Holz, mit Livebild",
+      "pl": "Drewniana obudowa z obrazem na żywo",
+      "en": "Wooden housing with a live image"
+     },
+     "step": {
+      "de": "Gehäuse aus Holz, mit Livebild",
+      "pl": "Drewniana obudowa z obrazem na żywo",
+      "en": "Wooden housing with a live image"
+     }
+    },
     {
      "type": "instagram",
      "url": "https://www.instagram.com/reel/Df48W2mIFna/",
@@ -1637,24 +1987,85 @@
   {
    "id": "jupiter",
    "cat": "print3d",
-   "status": "",
-   "title": "IX OS Jupiter",
+   "status": "done",
+   "title": "IX OS 3.0 Jupiter",
    "kind": {
-    "de": "Oberfläche für 3D-Drucker",
-    "pl": "Interfejs drukarki 3D",
-    "en": "3D printer interface"
+    "de": "Bedienung mit großem und rundem Display",
+    "pl": "Obsługa na dużym i okrągłym ekranie",
+    "en": "Control on a large and a round display"
    },
    "text": {
-    "de": "Eine eigene Bedienoberfläche für 3D-Drucker, die das Standardmenü des Herstellers ersetzt.",
-    "pl": "Własny interfejs do obsługi drukarki 3D zamiast standardowego menu producenta.",
-    "en": "Our own interface for operating a 3D printer in place of the maker's standard menu."
+    "de": "Ein großer Bildschirm zum Arbeiten und ein kleiner runder für das, was gerade zählt: Temperatur, Position, Uhrzeit oder Gerätestatus. Er sitzt direkt am Druckkopf, dazu gibt es einen echten Drehknopf, der unter dem Finger klickt. In den Pausen lässt sich Radio hören oder ein Spiel spielen.",
+    "pl": "Duży ekran do pracy i mały okrągły do tego, co ważne w tej chwili: temperatury, położenia, godziny albo stanu urządzenia. Siedzi prosto na głowicy drukarki, a do tego jest prawdziwe pokrętło, które klika pod palcem. W przerwie możesz włączyć radio albo zagrać w grę.",
+    "en": "A large screen for work and a small round one for what matters right now: temperature, position, time or device status. It sits right on the print head, and there is a real knob that clicks under your finger. During breaks you can listen to the radio or play a game."
    },
    "points": {
-    "de": "Bedienung am Drucker",
-    "pl": "Obsługa przy drukarce",
-    "en": "Operation at the printer"
+    "de": "Touchscreen mit 15 Zoll und rundes Display mit 1,28 Zoll|Drehknopf für Menü, Lautstärke und Werte|Kamerabild und Wasserwaage am Druckkopf|Spiele per Touch, Drehknopf und Neigung|Polnische und deutsche Radiosender|Läuft auf Raspberry Pi, ohne Abo und ohne Konto",
+    "pl": "Ekran dotykowy 15 cali i okrągły ekranik 1,28 cala|Pokrętło do menu, głośności i wartości|Obraz z kamery i poziomica na głowicy|Gry sterowane dotykiem, pokrętłem i przechyłem|Polskie i niemieckie stacje radiowe|Działa na Raspberry Pi, bez abonamentu i bez konta",
+    "en": "15-inch touchscreen and a round 1.28-inch display|Knob for menu, volume and values|Camera image and spirit level on the print head|Games by touch, knob and tilt|Polish and German radio stations|Runs on a Raspberry Pi, no subscription and no account"
    },
-   "media": [],
+   "media": [
+    {
+     "type": "image",
+     "src": "media/p/jupiter-2.jpg",
+     "thumb": "media/p/jupiter-2-t.jpg",
+     "cap": {
+      "de": "Temperatur und Position direkt am Druckkopf",
+      "pl": "Temperatura i położenie prosto na głowicy",
+      "en": "Temperature and position right on the print head"
+     }
+    },
+    {
+     "type": "video",
+     "src": "media/jupiter-demo.mp4",
+     "thumb": "media/p/jupiter-demo-t.jpg",
+     "cap": {
+      "de": "Rundgang durch das Menü, die Kamera und die Wasserwaage",
+      "pl": "Przegląd menu, kamery i poziomicy",
+      "en": "A tour of the menu, camera and spirit level"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/jupiter-1.jpg",
+     "thumb": "media/p/jupiter-1-t.jpg",
+     "cap": {
+      "de": "Die Abdeckung kommt aus dem 3D-Drucker",
+      "pl": "Osłona pochodzi z drukarki 3D",
+      "en": "The cover is 3D-printed"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/jupiter-3.jpg",
+     "thumb": "media/p/jupiter-3-t.jpg",
+     "cap": {
+      "de": "In der Pause schaut ein Auge aus dem Display",
+      "pl": "W przerwie z ekranu patrzy oko",
+      "en": "During breaks an eye looks out of the display"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/jupiter-4.jpg",
+     "thumb": "media/p/jupiter-4-t.jpg",
+     "cap": {
+      "de": "Einstellungen für Design und Helligkeit",
+      "pl": "Ustawienia motywu i jasności",
+      "en": "Settings for theme and brightness"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/jupiter-5.jpg",
+     "thumb": "media/p/jupiter-5-t.jpg",
+     "cap": {
+      "de": "Das runde Display vor dem Einbau",
+      "pl": "Okrągły ekran przed montażem",
+      "en": "The round display before assembly"
+     }
+    }
+   ],
    "app": "",
    "site": ""
   },
@@ -1741,16 +2152,101 @@
     "en": "Device with an e-paper display"
    },
    "text": {
-    "de": "Ein eigenes Gerät mit E-Paper-Display, das wie bedrucktes Papier lesbar ist und kaum Strom braucht.",
-    "pl": "Własne urządzenie z ekranem E-Paper, który czyta się jak zadrukowany papier i prawie nie zużywa prądu.",
-    "en": "Our own device with an e-paper display that reads like printed paper and needs very little power."
+    "de": "Ein kleines Gerät mit E-Paper-Display, das wie bedrucktes Papier lesbar ist und kaum Strom braucht. Bedient wird es mit einem Drehrad und zwei Tasten. Es kommt im Etui mit graviertem Einsatz, Kabel und Anleitungskarte aus Aluminium.",
+    "pl": "Małe urządzenie z ekranem E-Paper, który czyta się jak zadrukowany papier i prawie nie zużywa prądu. Obsługuje się je pokrętłem i dwoma przyciskami. Do kompletu jest etui z grawerowaną wkładką, kabel i aluminiowa karta z instrukcją.",
+    "en": "A small device with an e-paper display that reads like printed paper and needs very little power. You operate it with a wheel and two buttons. It comes in a case with an engraved insert, a cable and an aluminium instruction card."
    },
    "points": {
-    "de": "E-Paper-Display",
-    "pl": "Ekran E-Paper",
-    "en": "E-paper display"
+    "de": "E-Paper-Display mit 1,54 Zoll, ESP32-S3|Drehrad aus einer Computermaus|Uhr, Temperatur, Luftfeuchte, Akkustand|Gehäuse, Etui und Karte aus einer Hand",
+    "pl": "Ekran E-Paper 1,54 cala, ESP32-S3|Pokrętło z myszki komputerowej|Zegar, temperatura, wilgotność, stan baterii|Obudowa, etui i karta z jednej pracowni",
+    "en": "1.54-inch e-paper display, ESP32-S3|Wheel taken from a computer mouse|Clock, temperature, humidity, battery level|Housing, case and card from one workshop"
    },
    "media": [
+    {
+     "type": "image",
+     "src": "media/p/marydex-6.jpg",
+     "thumb": "media/p/marydex-6-t.jpg",
+     "cap": {
+      "de": "Das fertige Set im Etui",
+      "pl": "Gotowy zestaw w etui",
+      "en": "The finished set in its case"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/marydex-1.jpg",
+     "thumb": "media/p/marydex-1-t.jpg",
+     "cap": {
+      "de": "Das erste, ganz kleine Gehäuse",
+      "pl": "Pierwsza, malutka obudowa",
+      "en": "The first, very small housing"
+     },
+     "step": {
+      "de": "Das erste, ganz kleine Gehäuse",
+      "pl": "Pierwsza, malutka obudowa",
+      "en": "The first, very small housing"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/marydex-2.jpg",
+     "thumb": "media/p/marydex-2-t.jpg",
+     "cap": {
+      "de": "Elektronik mit E-Paper-Display",
+      "pl": "Elektronika z ekranem E-Paper",
+      "en": "Electronics with the e-paper display"
+     },
+     "step": {
+      "de": "Elektronik mit E-Paper-Display",
+      "pl": "Elektronika z ekranem E-Paper",
+      "en": "Electronics with the e-paper display"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/marydex-3.jpg",
+     "thumb": "media/p/marydex-3-t.jpg",
+     "cap": {
+      "de": "Anprobe mit Drehrad",
+      "pl": "Przymiarka z pokrętłem",
+      "en": "Test fit with the wheel"
+     },
+     "step": {
+      "de": "Anprobe mit Drehrad",
+      "pl": "Przymiarka z pokrętłem",
+      "en": "Test fit with the wheel"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/marydex-4.jpg",
+     "thumb": "media/p/marydex-4-t.jpg",
+     "cap": {
+      "de": "Neue Form mit orangefarbenem Rad",
+      "pl": "Nowy kształt z pomarańczowym pokrętłem",
+      "en": "New shape with an orange wheel"
+     },
+     "step": {
+      "de": "Neue Form mit orangefarbenem Rad",
+      "pl": "Nowy kształt z pomarańczowym pokrętłem",
+      "en": "New shape with an orange wheel"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/marydex-5.jpg",
+     "thumb": "media/p/marydex-5-t.jpg",
+     "cap": {
+      "de": "Etui mit graviertem Einsatz",
+      "pl": "Etui z grawerowaną wkładką",
+      "en": "Case with an engraved insert"
+     },
+     "step": {
+      "de": "Etui mit graviertem Einsatz",
+      "pl": "Etui z grawerowaną wkładką",
+      "en": "Case with an engraved insert"
+     }
+    },
     {
      "type": "instagram",
      "url": "https://www.instagram.com/reel/DdtJm4hsisk/",
