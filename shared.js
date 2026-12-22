@@ -28,3 +28,11 @@ function el(t,a={},...c){const e=document.createElement(t);for(const k in a){if(
 const svg=(p,c)=>{const s=document.createElement('span');s.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"${c?` class="${c}"`:''}>${p}</svg>`;return s.firstChild};
 /* ikony kategorii dla projektów bez zdjęcia */
 const CATI={prototype:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/>',software:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 13l-2 2 2 2M15 13l2 2-2 2"/>',electronics:'<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',print3d:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',laser:'<path d="M12 3v9"/><circle cx="12" cy="14" r="2"/><path d="M4 20h16M7 17l-2-2M17 17l2-2"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',print:'<path d="M5 6h11v10a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M16 9h2a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2h-2"/>',other:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>'};
+/* pliki na hasło: szyfrowane w przeglądarce (AES-GCM, klucz z hasła przez PBKDF2), na serwerze leży tylko zaszyfrowana wersja.
+   Hasła nie ma nigdzie w plikach strony. Wielkość liter, odstępy i myślniki nie mają znaczenia. */
+const passNorm=s=>s.normalize('NFC').toUpperCase().replace(/[\s\-–—]/g,'');
+async function passKey(pass,salt){const c=crypto.subtle,k=await c.importKey('raw',new TextEncoder().encode(passNorm(pass)),'PBKDF2',false,['deriveKey']);
+ return c.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function lockFile(buf,pass){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),d=await crypto.subtle.encrypt({name:'AES-GCM',iv},await passKey(pass,salt),buf);return new Blob([salt,iv,d])}
+async function openFile(buf,pass){const b=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},await passKey(pass,b.slice(0,16)),b.slice(28))}
+const randPass=()=>{const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',o=[];while(o.length<16){const x=crypto.getRandomValues(new Uint8Array(1))[0];if(x<248)o.push(A[x%31])}return o.join('').replace(/(.{4})(?=.)/g,'$1-')};

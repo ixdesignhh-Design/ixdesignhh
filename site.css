@@ -425,3 +425,7 @@ footer p{margin:0 auto 0 0}
  .pager{height:calc(100dvh - 222px);min-height:360px}
 }
 @media (max-width:640px) and (min-height:501px) and (max-height:690px){.htx p{display:none}.htx h1{margin-bottom:12px}.hbt{flex-wrap:nowrap}.hbt .btn{padding:0 10px;font-size:13px;flex:1 1 0;white-space:nowrap}#hero{--top:clamp(150px,calc(100dvh - 446px),46dvh)}}
+/* okno hasła */
+#pw{border:0;padding:24px;width:min(440px,calc(100vw - 28px));border-radius:var(--r-l);background:var(--bg);color:var(--ink);box-shadow:0 24px 80px rgba(0,0,0,.5)}
+#pw::backdrop{background:rgba(8,9,12,.62)}#pw h2{font-size:24px;margin:0 0 8px}#pw p{margin:0 0 14px;font-weight:500}#pw .in{width:100%;box-sizing:border-box;font-size:17px;letter-spacing:.04em}
+#pw .err{color:var(--acc);min-height:1.4em;margin:8px 0 4px;font-weight:700}#pw .btn{margin-top:0}#pw .askrow{margin:10px 0}

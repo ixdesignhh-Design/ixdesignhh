@@ -2660,20 +2660,54 @@
    }
   },
   {
-   "id": "source-code",
-   "name": "Source Code",
+   "id": "wall-src",
+   "name": "IX Wall Studio Pro",
    "os": [
-    "html",
+    "html"
+   ],
+   "kind": "lock",
+   "version": "",
+   "size": "0,3 MB",
+   "url": "files/wall-src-efeea96f.ixlock",
+   "file": "ix-wall-studio.zip",
+   "text": {
+    "de": "Quellcode (HTML, JavaScript). Kostenpflichtig.",
+    "pl": "Kod źródłowy (HTML, JavaScript). Płatny.",
+    "en": "Source code (HTML, JavaScript). Paid."
+   }
+  },
+  {
+   "id": "heizung-src",
+   "name": "IX Heizkörperverkleidung",
+   "os": [
+    "html"
+   ],
+   "kind": "lock",
+   "version": "",
+   "size": "1,0 MB",
+   "url": "files/heizung-src-6f06dcc0.ixlock",
+   "file": "ix-heizung-app.zip",
+   "text": {
+    "de": "Quellcode (HTML, JavaScript). Kostenpflichtig.",
+    "pl": "Kod źródłowy (HTML, JavaScript). Płatny.",
+    "en": "Source code (HTML, JavaScript). Paid."
+   }
+  },
+  {
+   "id": "touchdesk-src",
+   "name": "IX TouchDesk",
+   "os": [
     "windows"
    ],
-   "kind": "ask",
-   "version": "",
-   "size": "",
-   "url": "https://wa.me/491633909541",
+   "kind": "lock",
+   "version": "4.0",
+   "size": "7,1 MB",
+   "url": "files/touchdesk-src-c9babeae.ixlock",
+   "file": "IX_touch-desk.zip",
    "text": {
-    "de": "Kostenpflichtig: Wall Studio, Heizkörper, TouchDesk.",
-    "pl": "Płatny: Wall Studio, obudowy grzejników, TouchDesk.",
-    "en": "Paid: Wall Studio, radiator covers, TouchDesk."
+    "de": "Quellcode (C#), Testversion. Kostenpflichtig.",
+    "pl": "Kod źródłowy (C#), wersja testowa. Płatny.",
+    "en": "Source code (C#), test version. Paid."
    }
   }
  ]

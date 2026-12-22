@@ -10,6 +10,7 @@ Otwórz `admin.html` na stronie (link „Panel” na dole). Przy pierwszym użyc
 - **Aplikacje**: nazwa i adres aplikacji działającej w przeglądarce, albo plik z „Do pobrania” (np. APK na Androida).
 - **Zrzuty ekranu**: przy projekcie i aplikacji zaznacz „dodaj ramkę telefonu”, a zrzut dostanie obudowę telefonu i tło IX.
 - **Do pobrania**: plik do 50 MB albo link, z wyborem systemu.
+  Plik na hasło: wpisz lub wylosuj hasło przy wybieraniu pliku. Plik jest szyfrowany w przeglądarce, a hasła nie ma nigdzie w repozytorium.
 - **Kontakt**: e-mail, telefon, adres, pinezka na mapie i ID kanału YouTube.
 
 Każdy zapis to commit na `main`. Zmiana jest widoczna po około minucie.

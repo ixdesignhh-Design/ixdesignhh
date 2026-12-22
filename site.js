@@ -160,8 +160,16 @@ function osTabs(){const n=k=>data.downloads.filter(d=>(d.os||[]).includes(k)).le
 const dp=pager('dpager',{minW:small.matches?300:430,minH:small.matches?118:112,maxH:150,card:d=>{const ask=d.kind==='ask',inst=d.kind==='install',local=!/^https?:/.test(d.url),k=os==='all'?(d.os||[])[0]:os;
   const meta=[d.version&&t().ver+' '+d.version,d.size,os==='all'&&(d.os||[]).map(osName).join(', ')].filter(Boolean).join(' · ');
   return el('article',{},el('div',{class:'os'},svg(OSI[k]||OSI.files)),el('div',{class:'dt'},el('b',{},d.name),el('span',{},meta),el('p',{},pickText(d.text,lang))),
-   ask?el('div',{class:'ask2'},el('a',{class:'btn gh',href:wa(t().srcmsg),target:'_blank',rel:'noopener','data-ix-click':true},'WhatsApp'),MAIL()?el('a',{class:'btn gh',href:mailto(d.name,t().srcmsg),'data-ix-click':true},'E-Mail'):null):el('a',{class:'btn'+(inst?' gh':''),href:safeUrl(d.url)||'#',download:local&&!inst,target:inst?'_blank':null,rel:'noopener','data-ix-click':true},inst?t().install:t().get))},
+   d.kind==='lock'?el('button',{class:'btn gh',onclick(){askPass(d)}},t().unlock):ask?el('div',{class:'ask2'},el('a',{class:'btn gh',href:wa(t().srcmsg),target:'_blank',rel:'noopener','data-ix-click':true},'WhatsApp'),MAIL()?el('a',{class:'btn gh',href:mailto(d.name,t().srcmsg),'data-ix-click':true},'E-Mail'):null):el('a',{class:'btn'+(inst?' gh':''),href:safeUrl(d.url)||'#',download:local&&!inst,target:inst?'_blank':null,rel:'noopener','data-ix-click':true},inst?t().install:t().get))},
  empty:()=>failed?el('div',{class:'empty'},t().err):el('div',{class:'empty'},el('p',{},t().dl_none(os==='all'?'':osName(os))),el('a',{class:'btn gh c',href:wa(t().askmsg('App '+(os==='all'?'':osName(os)))),target:'_blank',rel:'noopener','data-ix-click':true},t().dl_ask))});
+/* plik na hasło */
+function askPass(d){const x=t(),dlg=$('pw'),inp=el('input',{class:'in',id:'pw_in',type:'text',autocomplete:'off',autocapitalize:'characters',spellcheck:'false','aria-describedby':'pw_err'}),err=el('p',{class:'err',id:'pw_err',role:'alert'}),go=el('button',{class:'btn',type:'submit'},x.pw_go,el('span',{},d.size||''));
+ const f=el('form',{method:'dialog'},el('h2',{},el('small',{},x.unlock),d.name),el('p',{},x.pw_p),el('label',{class:'fl',for:'pw_in'},x.pw_l),inp,err,go,askRow(x.pw_ask,d.name,x.srcmsg+d.name,' gh'),el('button',{class:'btn gh c',type:'button',onclick(){dlg.close()}},x.pw_x));
+ f.onsubmit=async e=>{e.preventDefault();if(go.disabled||!inp.value.trim()){inp.focus();return}err.textContent='';go.disabled=true;go.firstChild.textContent=x.pw_w;let buf;
+  try{const q=await fetch(d.url);if(!q.ok)throw 0;buf=await q.arrayBuffer()}catch(e){err.textContent=x.err;go.disabled=false;go.firstChild.textContent=x.pw_go;return}
+  try{const o=await openFile(buf,inp.value),u=URL.createObjectURL(new Blob([o])),a=el('a',{href:u,download:d.file||'download.zip'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);FX.feel('done');dlg.close()}
+  catch(e){err.textContent=x.pw_bad;inp.select();go.disabled=false;go.firstChild.textContent=x.pw_go}};
+ dlg.setAttribute('aria-label',d.name);dlg.replaceChildren(f);dlg.showModal();inp.focus();FX.arm(dlg)}
 function downloads(){dp.set(data.downloads.filter(d=>os==='all'||(d.os||[]).includes(os)))}
 
 /* ---------- galeria ---------- */
