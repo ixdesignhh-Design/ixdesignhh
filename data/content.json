@@ -404,11 +404,15 @@
    "id": "kosmos-ar",
    "cat": "software",
    "status": "",
-   "title": "Kosmos w pokoju",
+   "title": {
+    "de": "Weltraum im Zimmer",
+    "pl": "Kosmos w pokoju",
+    "en": "Space in Your Room"
+   },
    "kind": {
-    "de": "Weltraum im Zimmer, in AR",
+    "de": "Planeten und Schwarze Löcher in AR",
     "pl": "Planety i czarne dziury w AR",
-    "en": "Space in your room, in AR"
+    "en": "Planets and black holes in AR"
    },
    "text": {
     "de": "Stellen Sie den Saturn neben das Sofa, gehen Sie um ein Schwarzes Loch herum und sehen Sie, was passiert, wenn die Erde der Sonne zu nahe kommt. Seite öffnen, Kamera erlauben, fertig. Keine Installation.",
@@ -464,9 +468,9 @@
       "en": "Requirements and privacy"
      },
      "p": {
-      "de": "iPhone oder iPad ab System 16.4 (Safari) oder Android-Smartphone (Chrome)|Am Computer läuft die 3D-Vorschau|Das Kamerabild wird auf dem Gerät verarbeitet und nirgendwohin gesendet|Die App ist derzeit auf Polnisch",
-      "pl": "iPhone lub iPad z systemem 16.4 albo nowszym (Safari) lub telefon z Androidem (Chrome)|Na komputerze działa podgląd 3D|Obraz z aparatu jest przetwarzany na urządzeniu i nigdzie nie jest wysyłany",
-      "en": "iPhone or iPad with system 16.4 or newer (Safari), or an Android phone (Chrome)|On a computer the 3D preview works|The camera image is processed on the device and is not sent anywhere|The app is currently in Polish"
+      "de": "iPhone oder iPad ab System 16.4 (Safari) oder Android-Smartphone (Chrome)|Am Computer läuft die 3D-Vorschau|Das Kamerabild wird auf dem Gerät verarbeitet und nirgendwohin gesendet|App auf Deutsch, Polnisch und Englisch",
+      "pl": "iPhone lub iPad z systemem 16.4 albo nowszym (Safari) lub telefon z Androidem (Chrome)|Na komputerze działa podgląd 3D|Obraz z aparatu jest przetwarzany na urządzeniu i nigdzie nie jest wysyłany|Aplikacja po polsku, niemiecku i angielsku",
+      "en": "iPhone or iPad with system 16.4 or newer (Safari), or an Android phone (Chrome)|On a computer the 3D preview works|The camera image is processed on the device and is not sent anywhere|App in English, German and Polish"
      }
     }
    ],
@@ -2608,10 +2612,16 @@
    "ar": true,
    "img": "media/app-kosmos.jpg",
    "text": {
-    "de": "Planeten, Sterne und Schwarze Löcher im eigenen Zimmer. App auf Polnisch.",
+    "de": "Planeten, Sterne und Schwarze Löcher im eigenen Zimmer.",
     "pl": "Planety, gwiazdy i czarne dziury w Twoim pokoju.",
-    "en": "Planets, stars and black holes in your room. App in Polish."
-   }
+    "en": "Planets, stars and black holes in your room."
+   },
+   "names": {
+    "de": "Weltraum im Zimmer",
+    "pl": "Kosmos w pokoju",
+    "en": "Space in Your Room"
+   },
+   "i18n": true
   },
   {
    "id": "wall",

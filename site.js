@@ -102,22 +102,25 @@ function services(){
 const press=(id,i)=>[...$(id).children].forEach((c,j)=>c.setAttribute('aria-pressed',String(j===i)));
 
 /* ---------- aplikacje ---------- */
+/* nazwa w języku strony, a aplikacje wielojęzyczne dostają język w adresie */
+const appName=a=>a.names?pickText(a.names,lang):a.name;
+const appUrl=a=>{const u=safeUrl(a.url);return u&&a.i18n?u+(u.includes('?')?'&':'?')+'lang='+lang:u};
 function apps(){
- $('applist').replaceChildren(...data.apps.map((a,i)=>el('button',{class:'card','aria-pressed':String(i===app),onclick(){go(i)}},safeUrl(a.img||'')?el('img',{src:a.img,alt:'',loading:'lazy'}):null,el('b',{},a.name))));
+ $('applist').replaceChildren(...data.apps.map((a,i)=>el('button',{class:'card','aria-pressed':String(i===app),onclick(){go(i)}},safeUrl(a.img||'')?el('img',{src:a.img,alt:'',loading:'lazy'}):null,el('b',{},appName(a)))));
  stage()}
 function go(i,run){const n=data.apps.length;if(!n)return;app=(i+n)%n;running=!!run;press('applist',app);const c=$('applist').children[app];if(small.matches&&!full())$('applist').scrollTo({left:c.offsetLeft-20,behavior:'smooth'});stage()}
 /* aplikacja na telefon lub komputer: zamiast uruchamiania w ramce jest pobieranie */
 const dlOf=a=>a&&a.dl?data.downloads.find(d=>d.id===a.dl):null;
 const dlBtn=(d,c='')=>el('a',{class:'btn '+c,href:safeUrl(d.url)||'#',download:!/^https?:/.test(d.url),rel:'noopener','data-ix-click':true},t().get,el('span',{},[(d.os||[]).map(k=>OS[k]).join(', '),d.size].filter(Boolean).join(' · ')));
 /* AR działa tylko poza ramką: na telefonie i tablecie główny przycisk otwiera aplikację osobno */
-const arBtn=(a,c='')=>a.ar&&navigator.maxTouchPoints>0?el('a',{class:'btn '+c,href:safeUrl(a.url)||'#',target:'_blank',rel:'noopener','data-ix-click':true},t().run_ar,el('span',{},'→')):null;
+const arBtn=(a,c='')=>a.ar&&navigator.maxTouchPoints>0?el('a',{class:'btn '+c,href:appUrl(a)||'#',target:'_blank',rel:'noopener','data-ix-click':true},t().run_ar,el('span',{},'→')):null;
 let shown='';
 function stage(){const a=data.apps[app];$('appstage').hidden=!a;if(!a)return;
- $('app_n').textContent=a.name;$('app_tab').href=safeUrl(a.url)||'#';
+ $('app_n').textContent=appName(a);$('app_tab').href=appUrl(a)||'#';
  const d=dlOf(a);for(const i of['app_tab','app_full'])$(i).hidden=!!d;if(d)running=false;
  const b=$('app_body'),key=a.id+running;if(running&&shown===key&&b.querySelector('iframe'))return;shown=key; /* zmiana języka nie restartuje aplikacji */
- if(running)b.replaceChildren(el('iframe',{src:safeUrl(a.url),title:a.name,allow:'camera; microphone; fullscreen; accelerometer; gyroscope; magnetometer; geolocation; clipboard-write; autoplay; web-share'}));
- else b.replaceChildren(safeUrl(a.img||'')?el('img',{src:a.img,alt:a.name,loading:'lazy'}):'',el('div',{class:'alaunch'},el('p',{},pickText(a.text,lang)),arBtn(a,'c'),d?dlBtn(d,'c'):el('button',{class:'btn c'+(arBtn(a)?' gh':''),onclick(){running=true;if(small.matches)setFull(true);stage()}},a.ar?t().pre3d:t().run)));
+ if(running)b.replaceChildren(el('iframe',{src:appUrl(a),title:appName(a),allow:'camera; microphone; fullscreen; accelerometer; gyroscope; magnetometer; geolocation; clipboard-write; autoplay; web-share'}));
+ else b.replaceChildren(safeUrl(a.img||'')?el('img',{src:a.img,alt:appName(a),loading:'lazy'}):'',el('div',{class:'alaunch'},el('p',{},pickText(a.text,lang)),arBtn(a,'c'),d?dlBtn(d,'c'):el('button',{class:'btn c'+(arBtn(a)?' gh':''),onclick(){running=true;if(small.matches)setFull(true);stage()}},a.ar?t().pre3d:t().run)));
  FX.arm(b)}
 const full=()=>$('appstage').classList.contains('full');
 function setFull(v){$('appstage').classList.toggle('full',v);document.body.classList.toggle('lock',v);$('app_full').setAttribute('aria-pressed',String(v));if(!v&&small.matches&&running){running=false;stage()}}
