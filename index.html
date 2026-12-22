@@ -58,6 +58,7 @@
   </div>
   <div class="say" id="say" aria-live="off"><p id="say_t"></p><button class="btn" id="say_go"></button></div>
   <div class="reel" id="reel"></div>
+  <button class="pill" id="to3d" data-go="robot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.500v9L12 21l-8-4.500v-9z"/><path d="m4 7.500 8 4.500 8-4.500M12 12v9"/></svg><span data-t="see3d">In 3D bewegen</span></button>
   <button class="ib" id="tour" aria-pressed="false"></button>
  </div>
 </section>
@@ -71,6 +72,20 @@
  <div class="duo wide">
   <div class="panel" id="pinfo"></div>
   <div class="stage" id="pmedia"></div>
+ </div>
+</section>
+
+<section class="view" id="v-robot" hidden>
+ <div class="duo wide">
+  <div class="panel" id="rx_panel">
+   <div class="ptop"><button class="pill" data-go="projekt-robot-x"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>Robot X</button><button class="ib" id="rx_zero" data-tl="rx_zero"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.500-5.400L5 9"/><path d="M5 4v5h5"/></svg></button></div>
+   <h2 data-t="rx_h">Robot X live</h2>
+   <div class="rxp" id="rx_pre"></div>
+   <div id="rx_moves"></div>
+   <div class="rxb"><button class="btn gh" id="rx_shell"><b></b></button><button class="btn gh" id="rx_live"><b></b></button></div>
+   <button class="btn" id="rx_wow"><b data-t="rx_wow">Große Show starten</b><span aria-hidden="true">→</span></button>
+  </div>
+  <div class="stage" id="rx_stage"><div class="over b" style="justify-content:center"><span class="pill" data-t="rx_drag">Zum Drehen ziehen</span></div></div>
  </div>
 </section>
 
@@ -166,6 +181,7 @@
 <script src="texts.js"></script>
 <script src="shared.js"></script>
 <script src="hero.js"></script>
+<script src="robot.js"></script>
 <script src="site.js"></script>
 </body>
 </html>

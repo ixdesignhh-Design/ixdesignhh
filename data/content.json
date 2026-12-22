@@ -67,7 +67,8 @@
     }
    ],
    "app": "robot",
-   "site": ""
+   "site": "",
+   "live": "robot"
   },
   {
    "id": "touchdesk",

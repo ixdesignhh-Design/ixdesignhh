@@ -43,7 +43,7 @@ addEventListener('pointermove',e=>{if(!on)return;seen=performance.now();lookAt(e
 addEventListener('pointerdown',e=>{if(on)lookAt(e.clientX,e.clientY)},{passive:true});
 
 /* ---------- mówienie ---------- */
-function say(s,p,quick){clearInterval(typing);const o=$('say_t'),b=$('say_go');b.hidden=!p;b.textContent=t().see;b.onclick=p?()=>{location.hash='projekt-'+p.id}:null;
+function say(s,p,quick,go){clearInterval(typing);const o=$('say_t'),b=$('say_go');go=go||p&&(p.live||'projekt-'+p.id);b.hidden=!go;b.textContent=p?t().see:'3D →';b.onclick=go?()=>{location.hash=go}:null;
  if(quick||still.matches){o.textContent=s;return}
  /* pełny tekst od razu w układzie, odsłaniany znak po znaku */
  const a=document.createElement('span'),r=document.createElement('span');r.style.opacity=0;let i=0;r.textContent=s;o.replaceChildren(a,r);
@@ -57,7 +57,7 @@ function plan(){clearTimeout(timer);if(on&&tour&&items.length)timer=setTimeout((
 function mark(){const b=$('tour'),l=tour?t().tour_off:t().tour_on;b.title=l;b.setAttribute('aria-label',l);b.setAttribute('aria-pressed',String(tour));b.replaceChildren(svg(tour?'<path d="M9 6v12M15 6v12"/>':'<path d="M8 5.500v13l10-6.500z"/>'))}
 $('tour').onclick=()=>{tour=!tour;mark();if(tour)pick(cur+1);plan()};
 const MOODS=['happy','wow','wink','love','happy'];let tap=0;
-head.onclick=()=>{const k=tap++%MOODS.length;feel(MOODS[k]);say(t().bot_q[k],null);clearTimeout(timer);if(tour)timer=setTimeout(()=>{pick(cur+1);plan()},5200)};
+head.onclick=()=>{const k=tap++%MOODS.length;feel(MOODS[k]);say(t().bot_q[k],null,false,'robot');clearTimeout(timer);if(tour)timer=setTimeout(()=>{pick(cur+1);plan()},5200)};
 
 function size(){const w=box.clientWidth,h=box.clientHeight;if(!w)return;box.style.setProperty('--k',(small.matches?Math.min(.62,w/640):Math.max(.5,Math.min(1.05,h/930,w/1330))).toFixed(3))}
 new ResizeObserver(size).observe(box);size();
