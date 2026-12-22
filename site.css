@@ -153,7 +153,14 @@ body.lock{overflow:hidden}
 .pact .btn{margin-bottom:0;margin-top:12px}
 #pmedia{display:flex;flex-direction:column;background:#17181c}
 .mtrack{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:-3px}
-.mtrack>div{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:14px}
+.mtrack>div{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:14px}
+.mcap{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 48px);margin:0;padding:9px 16px;border-radius:18px;background:rgba(18,20,25,.82);color:#fff;font-weight:600;font-size:14.5px;line-height:1.35;text-align:center;pointer-events:none}
+video+.mcap{bottom:auto;top:24px}
+.steps h3{margin:4px 0 8px;font-size:17px}
+.steps ol{list-style:none;margin:0;padding:0 0 16px;display:grid;gap:2px}
+.steps button{all:unset;box-sizing:border-box;width:100%;min-height:44px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;cursor:pointer;border-radius:14px}
+.steps button:focus-visible{outline:2px solid var(--acc)}.steps button:hover{color:var(--acc)}
+.steps i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;color:var(--acc);box-shadow:var(--in)}
 .zoom{all:unset;width:100%;height:100%;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
 .zoom:focus-visible{outline:2px solid var(--acc)}
 .mtrack img,.mtrack video{max-width:100%;max-height:100%;object-fit:contain;border-radius:var(--r-s);display:block}

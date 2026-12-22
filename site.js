@@ -98,18 +98,21 @@ const pp=pager('ppager',{minW:small.matches?150:210,minH:small.matches?138:178,c
 function projTabs(){const l=data.projects;$('pcount').textContent=l.length?t().nproj(l.length):'→';seg('pseg',[['all',t().all,l.length],...CATS.filter(c=>l.some(p=>p.cat===c)).map(c=>[c,t().cats[c],l.filter(p=>p.cat===c).length])],pcat,k=>{pcat=k;projects()})}
 const plist=()=>data.projects.filter(p=>pcat==='all'||p.cat===pcat);
 function projects(){pp.set(plist())}
+/* etapy budowy: zdjęcia z polem „step” tworzą listę, dotknięcie pokazuje dane zdjęcie */
+function buildSteps(p){const l=(p.media||[]).map((m,k)=>[m,k]).filter(([m])=>m.step);if(l.length<2)return null;
+ return el('div',{class:'steps'},el('h3',{},t().built),el('ol',{},l.map(([m,k],i)=>el('li',{},el('button',{onclick(){const x=$('pmedia').querySelector('.mtrack');x.scrollTo({left:k*x.clientWidth,behavior:still.matches?'instant':'smooth'});if(small.matches)$('pmedia').scrollIntoView({block:'center',behavior:still.matches?'instant':'smooth'})}},el('i',{},String(i+1)),pickText(m.step,lang))))))}
 function project(){const p=proj;let l=plist();if(!l.includes(p))l=data.projects;const i=l.indexOf(p),n=l.length,name=pickText(p.title,lang),to=d=>'projekt-'+l[(i+d+n)%n].id;
  const ar=(d,k)=>el('button',{class:'ib','data-go':to(d),title:t()[k],'aria-label':t()[k]},svg(d<0?'<path d="m15 5-7 7 7 7"/>':'<path d="m9 5 7 7-7 7"/>'));
  const a=data.apps.findIndex(x=>x.id===p.app);
  $('pinfo').replaceChildren(el('div',{class:'ptop'},el('button',{class:'pill','data-go':'projekte'},svg('<path d="m15 5-7 7 7 7"/>'),t().list),ar(-1,'prev'),ar(1,'next')),
-  el('div',{class:'pbody'},el('h2',{},el('small',{},pickText(p.kind,lang)),name),chip(p.status),el('p',{},pickText(p.text,lang)),el('ul',{class:'dots'},(pickText(p.points,lang)||'').split('|').filter(Boolean).map(x=>el('li',{},x)))),
+  el('div',{class:'pbody'},el('h2',{},el('small',{},pickText(p.kind,lang)),name),chip(p.status),el('p',{},pickText(p.text,lang)),buildSteps(p),el('ul',{class:'dots'},(pickText(p.points,lang)||'').split('|').filter(Boolean).map(x=>el('li',{},x)))),
   el('div',{class:'pact'},p.live?el('button',{class:'btn','data-go':p.live},t().see3d,el('span',{},'3D →')):null,a>=0&&!p.live?el('button',{class:'btn',onclick(){app=a;running=!small.matches;press('applist',a);location.hash='apps';stage()}},t().run,el('span',{},'→')):null,
    safeUrl(p.site||'')&&p.site?el('a',{class:'btn',href:p.site,target:'_blank',rel:'noopener','data-ix-click':true},t().site,el('span',{},'→')):null,
    el('a',{class:'btn gh',href:wa(t().askmsg(name)),target:'_blank',rel:'noopener','data-ix-click':true},t().ask2,el('span',{},'WhatsApp →'))));
  $('pinfo').scrollTop=0;
- const ms=(p.media||[]),v=ms.map(m=>({...m,title:p.title,text:p.kind,cat:p.cat}));
+ const ms=(p.media||[]),v=ms.map(m=>({...m,title:p.title,text:m.cap||p.kind,cat:p.cat}));
  if(!ms.length){$('pmedia').replaceChildren(tile(p,true));FX.arm($('pinfo'));return}
- const tr=el('div',{class:'mtrack',tabindex:0},v.map((m,k)=>el('div',{},m.type==='image'?el('button',{class:'zoom','aria-label':t().full,onclick(){view=v;openLb(k)}},el('img',{src:safeUrl(m.src),alt:name,loading:k?'lazy':'eager'})):slide(m,true))));
+ const tr=el('div',{class:'mtrack',tabindex:0},v.map((m,k)=>el('div',{},m.type==='image'?el('button',{class:'zoom','aria-label':t().full,onclick(){view=v;openLb(k)}},el('img',{src:safeUrl(m.src),alt:name,loading:k?'lazy':'eager'})):slide(m,true),m.cap?el('p',{class:'mcap'},pickText(m.cap,lang)):null)));
  const th=el('div',{class:'mthumb',hidden:ms.length<2},v.map((m,k)=>el('button',{class:'th','aria-pressed':String(!k),'aria-label':`${k+1} / ${v.length}`,onclick(){tr.scrollTo({left:k*tr.clientWidth,behavior:still.matches?'instant':'smooth'})}},m.thumb?el('img',{src:safeUrl(m.thumb),alt:''}):svg(BRAND[m.type]||BRAND.video),m.type!=='image'?el('i',{},svg(BRAND[m.type]||BRAND.video)):null)));
  let q=0;tr.addEventListener('scroll',()=>{const k=Math.round(tr.scrollLeft/tr.clientWidth);if(k===q||!th.children[k])return;q=k;FX.feel('tick');tr.querySelectorAll('video').forEach(x=>x.pause());[...th.children].forEach((c,x)=>c.setAttribute('aria-pressed',String(x===k)));const c=th.children[k];th.scrollTo({left:c.offsetLeft-th.clientWidth/2+36,behavior:'smooth'})},{passive:true});
  tr.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d&&e.target===tr){e.preventDefault();tr.scrollTo({left:(q+d)*tr.clientWidth,behavior:'smooth'})}});
@@ -131,7 +134,7 @@ function downloads(){dp.set(data.downloads.filter(d=>os==='all'||(d.os||[]).incl
 /* ---------- galeria ---------- */
 let view=[];
 /* galeria = pojedyncze wpisy + zdjęcia i filmy ze wszystkich projektów (bez powtórek), najpierw okładki) */
-function shots(){const seen=new Set();return[...data.gallery,...data.projects.flatMap(p=>(p.media||[]).map((m,n)=>({...m,n,cat:p.cat,title:p.title,text:p.kind,go:'projekt-'+p.id}))).sort((a,b)=>a.n-b.n)].filter(g=>{const k=g.src||g.url;if(seen.has(k))return false;seen.add(k);return true})}
+function shots(){const seen=new Set();return[...data.gallery,...data.projects.flatMap(p=>(p.media||[]).map((m,n)=>({...m,n,cat:p.cat,title:p.title,text:m.cap||p.kind,go:'projekt-'+p.id}))).sort((a,b)=>a.n-b.n)].filter(g=>{const k=g.src||g.url;if(seen.has(k))return false;seen.add(k);return true})}
 const cats=()=>CATS.filter(c=>shots().some(g=>g.cat===c));
 function catTabs(){const s=shots();seg('catseg',[['all',t().all,s.length],...cats().map(c=>[c,t().cats[c],s.filter(g=>g.cat===c).length])],cat,k=>{cat=k;gallery()})}
 const gp=pager('gpager',{minW:small.matches?108:180,minH:small.matches?118:150,card:(g,i)=>{const th=safeUrl(g.thumb||(g.type==='image'?g.src:'')||'');
@@ -227,7 +230,7 @@ function socials(){const all3=SOCIAL.every(s=>ok[s.k]),x=t(),b=$('socall');$('so
  b.className='btn c'+(all3?' gh':'');b.textContent=all3?x.so_off:x.so_all;b.onclick=()=>{if(all3){for(const k in ok)delete ok[k];saveOk();socials()}else allow(SOCIAL.map(s=>s.k))};
  FX.arm($('v-social'));
  for(const s of SOCIAL){const n=NAMES[s.k],feed=s.k==='youtube'?ytFeed():s.feed,
-   posts=shots().filter(g=>g.type===s.k).map(g=>({...parseSocial(g.url||''),title:pickText(g.title,lang)})).filter(p=>p.embed).slice(0,6),
+   posts=shots().filter(g=>g.type===s.k).map(g=>({...parseSocial(g.url||''),title:pickText(g.title,lang),date:g.date||'9'})).filter(p=>p.embed).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,24),
    sig=[lang,!!ok[s.k],feed,posts.map(p=>p.key)].join('|');
   let box=$('soc-'+s.k);if(box&&box.dataset.sig===sig)continue; /* bez przeładowania już otwartych ramek */
   const nb=el('article',{class:'soc',id:'soc-'+s.k,'data-sig':sig},

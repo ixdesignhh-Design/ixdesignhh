@@ -32,6 +32,166 @@
    "media": [
     {
      "type": "image",
+     "src": "media/p/robot-b01.jpg",
+     "thumb": "media/p/robot-b01-t.jpg",
+     "cap": {
+      "de": "Robot X in der Werkstatt",
+      "pl": "Robot X w pracowni",
+      "en": "Robot X in the workshop"
+     }
+    },
+    {
+     "type": "video",
+     "src": "media/robot-reaktion.mp4",
+     "thumb": "media/p/robot-reaktion-t.jpg",
+     "cap": {
+      "de": "Das Smartphone kommt in den Bauch, Robot X reagiert",
+      "pl": "Telefon trafia do brzucha, a Robot X reaguje",
+      "en": "The phone goes into the belly and Robot X reacts"
+     }
+    },
+    {
+     "type": "video",
+     "src": "media/robot-3d-live.mp4",
+     "thumb": "media/p/robot-3d-live-t.jpg",
+     "cap": {
+      "de": "Roboter und 3D-Modell nebeneinander",
+      "pl": "Robot i jego model 3D obok siebie",
+      "en": "The robot and its 3D model side by side"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/robot-b11.jpg",
+     "thumb": "media/p/robot-b11-t.jpg",
+     "cap": {
+      "de": "Gelenke aus dem 3D-Drucker und Schrittmotoren",
+      "pl": "Przeguby z drukarki 3D i silniki krokowe",
+      "en": "3D-printed joints and stepper motors"
+     },
+     "step": {
+      "de": "Die ersten Teile",
+      "pl": "Pierwsze części",
+      "en": "The first parts"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/robot-b10.jpg",
+     "thumb": "media/p/robot-b10-t.jpg",
+     "cap": {
+      "de": "Display-Elektronik der Oculus DK2 und kleine Servos",
+      "pl": "Elektronika ekranu Oculus DK2 i małe serwa",
+      "en": "Oculus DK2 display electronics and small servos"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/robot-b09.jpg",
+     "thumb": "media/p/robot-b09-t.jpg",
+     "cap": {
+      "de": "Steuerplatine GT2560 mit Bedienfeld",
+      "pl": "Płyta sterująca GT2560 z wyświetlaczem",
+      "en": "GT2560 control board with display"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/robot-b08.jpg",
+     "thumb": "media/p/robot-b08-t.jpg",
+     "cap": {
+      "de": "Der Kopf bewegt sich, noch auf einer Holzkiste",
+      "pl": "Głowa już się rusza, jeszcze na drewnianej skrzynce",
+      "en": "The head moves, still on a wooden box"
+     },
+     "step": {
+      "de": "Die erste Bewegung",
+      "pl": "Pierwszy ruch",
+      "en": "The first movement"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/robot-b07.jpg",
+     "thumb": "media/p/robot-b07-t.jpg",
+     "cap": {
+      "de": "Nicken, Neigen, Höhe und Drehung am Bedienfeld",
+      "pl": "Kiwanie, przechył, wysokość i obrót na wyświetlaczu",
+      "en": "Nod, tilt, height and turn on the display"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/robot-b06.jpg",
+     "thumb": "media/p/robot-b06-t.jpg",
+     "cap": {
+      "de": "Mechanik und Kabel in der durchsichtigen Kuppel",
+      "pl": "Mechanizm i kable w przezroczystej kopule",
+      "en": "Mechanism and cables in the clear dome"
+     },
+     "step": {
+      "de": "Der erste Körper",
+      "pl": "Pierwszy korpus",
+      "en": "The first body"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/robot-b05.jpg",
+     "thumb": "media/p/robot-b05-t.jpg",
+     "cap": {
+      "de": "Drehlager, Zahnrad und Lautsprecher",
+      "pl": "Łożysko obrotowe, zębatka i głośniki",
+      "en": "Turntable bearing, gear and speakers"
+     },
+     "step": {
+      "de": "Der drehbare Sockel",
+      "pl": "Obrotowa podstawa",
+      "en": "The rotating base"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/robot-b04.jpg",
+     "thumb": "media/p/robot-b04-t.jpg",
+     "cap": {
+      "de": "Arme, Ring und Elektronik beim Zusammenbau",
+      "pl": "Ramiona, pierścień i elektronika podczas montażu",
+      "en": "Arms, ring and electronics during assembly"
+     },
+     "step": {
+      "de": "Alles kommt zusammen",
+      "pl": "Składanie w całość",
+      "en": "Coming together"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/robot-b03.jpg",
+     "thumb": "media/p/robot-b03-t.jpg",
+     "cap": {
+      "de": "Ladespule für das Smartphone im Bauch",
+      "pl": "Ładowarka bezprzewodowa na telefon w brzuchu",
+      "en": "Wireless charger for the phone in the belly"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/robot-b02.jpg",
+     "thumb": "media/p/robot-b02-t.jpg",
+     "cap": {
+      "de": "Seitenansicht mit Lautsprecherarm und Zahnkranz",
+      "pl": "Widok z boku: ramię z głośnikiem i zębatka",
+      "en": "Side view with speaker arm and gear ring"
+     },
+     "step": {
+      "de": "Robot X lebt",
+      "pl": "Robot X działa",
+      "en": "Robot X comes alive"
+     }
+    },
+    {
+     "type": "image",
      "src": "media/robot-5.jpg",
      "thumb": "media/robot-5-t.jpg"
     },
@@ -94,6 +254,12 @@
     {
      "type": "image",
      "src": "media/touchdesk-setup.jpg",
+     "thumb": "media/touchdesk-setup-t.jpg"
+    },
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Dd68TNzs4ei/",
+     "date": "2026-09-30",
      "thumb": "media/touchdesk-setup-t.jpg"
     },
     {
@@ -256,6 +422,24 @@
      "thumb": "media/p/doorview-1-t.jpg"
     },
     {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Dgo3iOpo0_8/",
+     "date": "2026-12-07",
+     "thumb": "media/p/doorview-1-t.jpg"
+    },
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Dgc2WC_IIix/",
+     "date": "2026-12-02",
+     "thumb": "media/p/doorview-1-t.jpg"
+    },
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Dgc0pXJoDx3/",
+     "date": "2026-12-02",
+     "thumb": "media/p/doorview-1-t.jpg"
+    },
+    {
      "type": "image",
      "src": "media/p/doorview-2.jpg",
      "thumb": "media/p/doorview-2-t.jpg"
@@ -362,6 +546,126 @@
     }
    ],
    "app": "hmi",
+   "site": ""
+  },
+  {
+   "id": "stuck",
+   "cat": "print3d",
+   "status": "",
+   "title": {
+    "de": "Altbau-Stuck aus der 3D-Form",
+    "pl": "Sztukateria z formy 3D",
+    "en": "Period stucco from a 3D mould"
+   },
+   "kind": {
+    "de": "3D-Scan, Druckform und Gipsguss",
+    "pl": "Skan 3D, drukowana forma i odlew z gipsu",
+    "en": "3D scan, printed mould and plaster cast"
+   },
+   "text": {
+    "de": "Alter Deckenstuck lässt sich nicht nachkaufen. Darum wird das Muster direkt an der Decke gescannt, am Computer angepasst und als Gussform gedruckt. Aus dieser Form entstehen neue Stücke aus Gips.",
+    "pl": "Starej sztukaterii z sufitu nie da się dokupić. Dlatego wzór jest skanowany prosto na suficie, dopasowany na komputerze i drukowany jako forma. Z tej formy powstają nowe elementy z gipsu.",
+    "en": "Old ceiling stucco cannot be bought again. So the pattern is scanned right on the ceiling, adjusted on the computer and printed as a mould. New plaster pieces are cast from it."
+   },
+   "points": {
+    "de": "3D-Scan direkt an der Decke|Digitalisierung und Anpassung am PC|Gussform aus dem 3D-Drucker|Zusammenfügen, Verkleben, Finish|Gipsguss",
+    "pl": "Skan 3D prosto na suficie|Obróbka i dopasowanie na komputerze|Forma z drukarki 3D|Składanie, klejenie, wykończenie|Odlew z gipsu",
+    "en": "3D scan right on the ceiling|Digitising and adjusting on the PC|Mould from the 3D printer|Joining, gluing, finishing|Plaster casting"
+   },
+   "media": [
+    {
+     "type": "image",
+     "src": "media/p/stuck-1.jpg",
+     "thumb": "media/p/stuck-1-t.jpg"
+    },
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Dbxm0PustVb/",
+     "date": "2026-08-08",
+     "thumb": "media/p/stuck-1-t.jpg"
+    },
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Db5KaK3s2QX/",
+     "date": "2026-08-11",
+     "thumb": "media/p/stuck-1-t.jpg"
+    }
+   ],
+   "app": "",
+   "site": ""
+  },
+  {
+   "id": "rolex",
+   "cat": "print3d",
+   "status": "",
+   "title": "IX Rolex",
+   "kind": {
+    "de": "Selbst entworfen und 3D-gedruckt",
+    "pl": "Własny projekt, wydruk 3D",
+    "en": "Own design, 3D printed"
+   },
+   "text": {
+    "de": "Am Computer entworfen und im eigenen 3D-Drucker gefertigt. Die Videos zeigen das Ergebnis.",
+    "pl": "Zaprojektowany na komputerze i wydrukowany na własnej drukarce 3D. Efekt zobaczysz na filmach.",
+    "en": "Designed on the computer and made on our own 3D printer. The videos show the result."
+   },
+   "points": {
+    "de": "Eigener Entwurf|3D-Druck",
+    "pl": "Własny projekt|Druk 3D",
+    "en": "Own design|3D printing"
+   },
+   "media": [
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Dau4KS4s_4K/",
+     "date": "2026-07-13"
+    },
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Dau5lZUM9gu/",
+     "date": "2026-07-13"
+    }
+   ],
+   "app": "",
+   "site": ""
+  },
+  {
+   "id": "schild-kutscherstube",
+   "cat": "print3d",
+   "status": "",
+   "title": {
+    "de": "3D-Schild Kutscherstube",
+    "pl": "Szyld 3D Kutscherstube",
+    "en": "Kutscherstube 3D sign"
+   },
+   "kind": {
+    "de": "Schild für ein Lokal",
+    "pl": "Szyld dla lokalu",
+    "en": "Sign for a restaurant"
+   },
+   "text": {
+    "de": "Ein plastisches Schild für die Kutscherstube. Dazu gehört auch die digitale Speisekarte, die Sie ebenfalls in den Projekten finden.",
+    "pl": "Przestrzenny szyld dla lokalu Kutscherstube. Dla tego samego lokalu powstała cyfrowa karta dań, którą też znajdziesz w projektach.",
+    "en": "A three-dimensional sign for the Kutscherstube. The same place also got a digital menu, which you will find among the projects too."
+   },
+   "points": {
+    "de": "Entwurf und Fertigung aus einer Hand|Für ein Lokal in Hamburg",
+    "pl": "Projekt i wykonanie w jednym miejscu|Dla lokalu w Hamburgu",
+    "en": "Design and production in one place|For a restaurant in Hamburg"
+   },
+   "media": [
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/DaNkYRTMfbP/",
+     "date": "2026-06-30"
+    },
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/DaBVVcqsBvj/",
+     "date": "2026-06-25"
+    }
+   ],
+   "app": "",
    "site": ""
   },
   {
@@ -1001,7 +1305,13 @@
     "pl": "IX Bike OS V1.0.9|ESP32|Aplikacja Android IX Bike Connect Pro",
     "en": "IX Bike OS V1.0.9|ESP32|Android app IX Bike Connect Pro"
    },
-   "media": [],
+   "media": [
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Df5FOKWIRxb/",
+     "date": "2026-11-18"
+    }
+   ],
    "app": "",
    "site": ""
   },
@@ -1025,7 +1335,18 @@
     "pl": "ESP32-S3|Gotowy prototyp",
     "en": "ESP32-S3|Working prototype"
    },
-   "media": [],
+   "media": [
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Df48W2mIFna/",
+     "date": "2026-11-18"
+    },
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Df4pXjTMFtO/",
+     "date": "2026-11-18"
+    }
+   ],
    "app": "",
    "site": ""
   },
@@ -1053,7 +1374,13 @@
     "pl": "Prototyp z drukarki 3D|Obudowa w przeprojektowaniu",
     "en": "3D-printed prototype|Housing being redesigned"
    },
-   "media": [],
+   "media": [
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Df489idI3Ei/",
+     "date": "2026-11-18"
+    }
+   ],
    "app": "",
    "site": ""
   },
@@ -1133,7 +1460,18 @@
     "pl": "Na macOS|Dalej rozwijany",
     "en": "For macOS|In active development"
    },
-   "media": [],
+   "media": [
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/DgAK8hBo9Av/",
+     "date": "2026-11-21"
+    },
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Df6nNAbMoRs/",
+     "date": "2026-11-19"
+    }
+   ],
    "app": "",
    "site": ""
   },
@@ -1361,7 +1699,13 @@
     "pl": "Ekran E-Paper",
     "en": "E-paper display"
    },
-   "media": [],
+   "media": [
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/DdtJm4hsisk/",
+     "date": "2026-09-25"
+    }
+   ],
    "app": "",
    "site": ""
   },
@@ -1371,21 +1715,27 @@
    "status": "",
    "title": "IX Note++",
    "kind": {
-    "de": "Software für ein BLE-Notizgerät",
-    "pl": "Oprogramowanie notatnika BLE",
-    "en": "Software for a BLE notepad"
+    "de": "Treiber und App für ein Notizgerät",
+    "pl": "Sterownik i aplikacja do notesu",
+    "en": "Driver and app for a notepad"
    },
    "text": {
-    "de": "Software, die ein Bluetooth-Notizgerät mit dem Computer verbindet.",
-    "pl": "Oprogramowanie, które łączy notatnik Bluetooth z komputerem.",
-    "en": "Software that connects a Bluetooth notepad to the computer."
+    "de": "Treiber und App, die ein Bluetooth-Notizgerät mit dem Computer verbinden und bedienbar machen.",
+    "pl": "Sterownik i aplikacja, które łączą notes Bluetooth z komputerem i pozwalają go obsługiwać.",
+    "en": "A driver and an app that connect a Bluetooth notepad to the computer and let you operate it."
    },
    "points": {
     "de": "Bluetooth Low Energy",
     "pl": "Bluetooth Low Energy",
     "en": "Bluetooth Low Energy"
    },
-   "media": [],
+   "media": [
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/DfzksgVMENY/",
+     "date": "2026-11-16"
+    }
+   ],
    "app": "",
    "site": ""
   },
