@@ -2677,7 +2677,8 @@
     "de": "Touch-Oberfläche für 3D-Drucker mit zwölf Designs, hier als Simulation.",
     "pl": "Panel drukarki 3D z dwunastoma wyglądami, tutaj jako symulacja.",
     "en": "3D printer interface with twelve designs, here as a simulation."
-   }
+   },
+   "i18n": true
   },
   {
    "id": "ixanalyzer",

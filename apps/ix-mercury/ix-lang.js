@@ -54,7 +54,7 @@
   var ATTR = ['placeholder', 'title', 'aria-label', 'alt', 'label'], SKIP = /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/, last = new WeakMap();
   function raw(e) { return !e || SKIP.test(e.nodeName) || e.closest && e.closest('[data-ix-raw],[contenteditable=""],[contenteditable=true]'); }
   function text(n) { if (last.get(n) === n.data || raw(n.parentNode)) return; var r = t(n.data); if (r !== n.data) { var q = n.parentNode; if (q.nodeName === 'OPTION' && !q.hasAttribute('value')) q.setAttribute('value', q.value); n.data = r; } last.set(n, n.data); }
-  function attrs(e) { for (var i = 0; i < ATTR.length; i++) { var v = e.getAttribute(ATTR[i]); if (v) { var r = t(v); if (r !== v && !raw(e)) e.setAttribute(ATTR[i], r); } } if (e.nodeName === 'INPUT' && /^(button|submit)$/.test(e.type)) e.value = t(e.value); }
+  function attrs(e) { for (var i = 0; i < ATTR.length; i++) { var v = e.getAttribute(ATTR[i]); if (v) { var r = t(v); if (r !== v && !raw(e.nodeName === 'TEXTAREA' ? e.parentNode : e)) e.setAttribute(ATTR[i], r); } } if (e.nodeName === 'INPUT' && /^(button|submit)$/.test(e.type)) e.value = t(e.value); }
   function walk(n) {
     if (n.nodeType === 3) return text(n); if (n.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(n.nodeName)) return;
     attrs(n); for (var c = n.firstChild; c; c = c.nextSibling) walk(c);

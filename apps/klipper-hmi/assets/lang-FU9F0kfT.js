@@ -1,0 +1,1 @@
+const o=typeof window<"u"?window.IXLANG:void 0,c=(o==null?void 0:o.locale)??"pl-PL",t=(e,s)=>{const n=s.toLowerCase();return e.toLowerCase().includes(n)||String((o==null?void 0:o.t(e))??e).toLowerCase().includes(n)};export{t as m,c as u};
