@@ -223,7 +223,12 @@
     {
      "type": "image",
      "src": "media/p/robot-sim.jpg",
-     "thumb": "media/p/robot-sim-t.jpg"
+     "thumb": "media/p/robot-sim-t.jpg",
+     "cap": {
+      "de": "3D-Modell mit dem neuen Gehäuse v0.6",
+      "pl": "Model 3D z nową obudową v0.6",
+      "en": "3D model with the new v0.6 housing"
+     }
     }
    ],
    "app": "robot",
@@ -1790,13 +1795,13 @@
   },
   {
    "id": "robot",
-   "name": "Robot X Simulator",
-   "url": "https://ixdesignhh-design.github.io/iX-3RRS/",
+   "name": "Robot X 3D",
+   "url": "apps/robot-x/index.html",
    "img": "media/app-robot.jpg",
    "text": {
-    "de": "Den Hals von Robot X in 3D bewegen und die Mechanik ansehen.",
-    "pl": "Poruszaj szyją Robota X w 3D i zobacz mechanizm.",
-    "en": "Move the neck of Robot X in 3D and see the mechanism."
+    "de": "Das neue Gehäuse von Robot X in 3D: bewegen, zerlegen und von allen Seiten ansehen.",
+    "pl": "Nowa obudowa Robota X w 3D: poruszaj, rozkładaj na części i oglądaj z każdej strony.",
+    "en": "The new housing of Robot X in 3D: move it, take it apart and look at it from every side."
    }
   },
   {

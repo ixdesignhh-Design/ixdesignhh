@@ -20,7 +20,7 @@ Każdy zapis to commit na `main`. Zmiana jest widoczna po około minucie.
 | `texts.js` | teksty DE / PL / EN, usługi |
 | `data/content.json` | projekty, galeria, aplikacje, pliki do pobrania, e-mail |
 | `fx.js` | wibracje |
-| `robot.js` | ekran „Robot X na żywo”; model to `apps/robot-x/index.html`, wystarczy podmienić ten plik |
+| `robot.js` | ekran „Robot X na żywo”; nowy model wstawia `python3 tools/robot-model.py PLIK.html` |
 | `hero.js` | Robot X na stronie głównej: oczy, dymek, lista pokazywanych projektów (`FEAT`) |
 | `shared.js` | wspólne funkcje strony i panelu |
 | `admin.html`, `admin.js`, `admin.css` | panel |
