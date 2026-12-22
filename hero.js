@@ -59,7 +59,7 @@ $('tour').onclick=()=>{tour=!tour;mark();if(tour)pick(cur+1);plan()};
 const MOODS=['happy','wow','wink','love','happy'];let tap=0;
 head.onclick=()=>{const k=tap++%MOODS.length;feel(MOODS[k]);say(t().bot_q[k],null,false,'robot');clearTimeout(timer);if(tour)timer=setTimeout(()=>{pick(cur+1);plan()},5200)};
 
-function size(){const w=box.clientWidth,h=box.clientHeight;if(!w)return;box.style.setProperty('--k',(small.matches?Math.min(.62,w/640):Math.max(.5,Math.min(1.05,h/930,w/1330))).toFixed(3))}
+function size(){const w=box.clientWidth,h=box.clientHeight;if(!w)return;box.style.setProperty('--k',(small.matches?innerHeight<=500?.42:Math.min(w>640?.86:.62,w/640):Math.max(.5,Math.min(1.05,h/930,w/1330))).toFixed(3))}
 new ResizeObserver(size).observe(box);size();
 document.addEventListener('visibilitychange',run);
 return{

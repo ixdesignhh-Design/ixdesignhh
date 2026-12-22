@@ -14,6 +14,24 @@ let svc=0,app=0,running=false,os='all',cat='all',pcat='all',proj=null;
 const t=()=>T[lang],still=matchMedia('(prefers-reduced-motion:reduce)');
 const wa=m=>'https://wa.me/'+TEL().replace(/\D/g,'')+'?text='+encodeURIComponent(m);
 const small=matchMedia('(max-width:980px)');
+/* zapytanie: WhatsApp i e-mail obok siebie (e-mail, gdy adres jest wpisany w panelu) */
+const mailto=(s,m)=>`mailto:${MAIL()}?subject=${encodeURIComponent('IX Design: '+s)}&body=${encodeURIComponent(m)}`;
+const askRow=(label,s,m,c='')=>el('div',{class:'askrow'},
+ el('a',{class:'btn'+c,href:wa(m),target:'_blank',rel:'noopener','aria-label':label+': WhatsApp','data-ix-click':true},c&&MAIL()?'WhatsApp':label,el('span',{},c&&MAIL()?'→':'WhatsApp →')),
+ MAIL()?el('a',{class:'btn gh',href:mailto(s,m),'aria-label':label+': E-Mail','data-ix-click':true},'E-Mail',el('span',{},'→')):null);
+/* Chrome na iPadzie po obrocie potrafi zostawić układ dla starej szerokości: wymuszamy ponowne przeliczenie */
+if(navigator.maxTouchPoints&&window.visualViewport){
+ const meta=document.querySelector('meta[name=viewport]'),base=meta.content,vv=visualViewport;let forced=0,tm=[];
+ const want=()=>{if(Math.abs(vv.scale-1)>.02)return 0;const w=document.documentElement.clientWidth,a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height),
+   o=window.orientation,land=o!=null&&Math.abs(o)===90;
+  if(Math.abs(vv.width-w)>24)return Math.round(vv.width);
+  if(o!=null&&land&&w===a&&innerHeight>innerWidth)return b;
+  if(o!=null&&!land&&w===b&&innerWidth>innerHeight)return a;
+  return 0};
+ const check=()=>{const w=want();if(w&&w!==forced){forced=w;meta.content=base.replace('device-width',w)}pagers.forEach(p=>p.fit())};
+ const turn=()=>{forced=0;meta.content=base+',minimum-scale=1';requestAnimationFrame(()=>{meta.content=base});tm.forEach(clearTimeout);tm=[350,900,1800].map(ms=>setTimeout(check,ms))};
+ addEventListener('orientationchange',turn);
+ addEventListener('pageshow',()=>setTimeout(check,400));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(check,400)})}
 
 /* ---------- język ---------- */
 function texts(){
@@ -44,7 +62,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b
 addEventListener('hashchange',route);
 /* strony kart: tyle, ile mieści ekran; przesuwanie palcem, strzałki */
 const pagers=[];
-function pager(id,{minW,minH,maxH=1e9,card,empty}){
+function pager(id,{minW,minH,ratio=0,maxH=1e9,card,empty}){
  const box=$(id),tr=el('div',{class:'ptrack',tabindex:0}),nav=el('div',{class:'pnav'}),lbl=el('span',{class:'pill'}),
   arrow=(d,k)=>el('button',{class:'ib','data-tl':k,onclick(){go(at+d)}},svg(d<0?'<path d="m15 5-7 7 7 7"/>':'<path d="m9 5 7 7-7 7"/>')),L=arrow(-1,'prev'),R=arrow(1,'next');
  let items=[],at=0,n=0,sig='';nav.append(L,lbl,R);box.append(tr,nav);
@@ -54,7 +72,11 @@ function pager(id,{minW,minH,maxH=1e9,card,empty}){
  tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(at+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(at-1)}});
  const o={set(l){items=l;at=0;sig='';o.fit()},fit(){
   if(box.closest('.view').hidden)return;const w=box.clientWidth,h=box.clientHeight-70,g=16;
-  const c=Math.max(small.matches&&minW<250?2:1,Math.floor((w+g)/(minW+g))),r=Math.max(1,Math.floor((h+g)/(minH+g))),s=[c,r,items.length,lang,Math.round(w)].join();if(s===sig)return;
+  const big=innerWidth>640&&innerHeight>500,mw=big&&minW<250?ratio?232:180:minW;
+  let c=Math.max(small.matches&&minW<250?2:1,Math.floor((w+g)/(mw+g)));
+  const rows=()=>Math.max(1,Math.floor((h+g)/((big&&ratio?Math.max(150,((w+g)/c-g)*ratio+58):minH)+g)));
+  while(big&&ratio&&rows()<2&&(w+g)/(c+1)-g>170)c++; /* niski ekran: węższe karty zamiast jednego rzędu */
+  const r=rows(),s=[c,r,items.length,lang,Math.round(w)].join();if(s===sig)return;
   const keep=at*(o.per||1);sig=s;o.per=c*r;n=Math.max(1,Math.ceil(items.length/o.per));at=Math.min(n-1,Math.floor(keep/o.per));
   tr.replaceChildren(...(items.length?Array.from({length:n},(_,i)=>el('div',{class:'page',style:`grid-template-columns:repeat(${c},minmax(0,1fr));grid-template-rows:repeat(${r},minmax(0,${maxH<1e9?maxH+'px':'1fr'}))`},items.slice(i*o.per,(i+1)*o.per).map((x,k)=>card(x,i*o.per+k)))):[el('div',{class:'page one'},empty())]));
   tr.scrollTo({left:at*tr.clientWidth,behavior:'instant'});mark();FX.arm(box)}};
@@ -68,7 +90,7 @@ function services(){
  $('svc').replaceChildren(...SERVICES.map((s,i)=>el('button',{class:'card','aria-pressed':String(i===svc),onclick(){svc=i;mk();press('svc',i)}},svg(s.ic),el('b',{},s[lang][0]))));
  function mk(){const s=SERVICES[svc],[a,b,c]=s[lang];
   $('svcstage').replaceChildren(el('div',{class:'tx'},el('h3',{},a),el('p',{},b),el('ul',{},c.split('|').map(x=>el('li',{},x))),
-   el('a',{class:'btn',href:wa(t().askmsg(a)),target:'_blank',rel:'noopener','data-ix-click':true},t().ask,el('span',{},'WhatsApp →'))),el('div',{class:'im'},el('img',{src:s.img,alt:'',loading:'lazy'})))}
+   askRow(t().ask,a,t().askmsg(a))),el('div',{class:'im'},el('img',{class:'bl',src:s.img,alt:''}),el('img',{src:s.img,alt:a})))}
  mk()}
 const press=(id,i)=>[...$(id).children].forEach((c,j)=>c.setAttribute('aria-pressed',String(j===i)));
 
@@ -98,7 +120,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&full())setFull(false)});
 const chip=s=>s&&t().st[s]?el('span',{class:'st '+s},t().st[s]):null;
 const cover=p=>(p.media||[]).find(m=>safeUrl(m.thumb||m.src||''));
 const tile=(p,big)=>el('span',{class:'img none'+(big?' big':'')},svg(CATI[p.cat]||CATI.other),big?el('em',{},t().photos):null);
-const pp=pager('ppager',{minW:small.matches?150:210,minH:small.matches?138:178,card:p=>{const c=cover(p);return el('button',{class:'card pc','data-go':'projekt-'+p.id},c?el('img',{class:'img',src:c.thumb||c.src,alt:'',loading:'lazy'}):tile(p),el('b',{},pickText(p.title,lang)),el('span',{class:'k'},pickText(p.kind,lang)),p.status?el('span',{class:'corner'},chip(p.status)):null)},empty:()=>el('div',{class:'empty'},failed?t().err:t().g_none)});
+const pp=pager('ppager',{minW:small.matches?150:210,minH:small.matches?138:178,ratio:.58,card:p=>{const c=cover(p);return el('button',{class:'card pc','data-go':'projekt-'+p.id},c?el('img',{class:'img',src:c.thumb||c.src,alt:'',loading:'lazy'}):tile(p),el('b',{},pickText(p.title,lang)),el('span',{class:'k'},pickText(p.kind,lang)),p.status?el('span',{class:'corner'},chip(p.status)):null)},empty:()=>el('div',{class:'empty'},failed?t().err:t().g_none)});
 function projTabs(){const l=data.projects;$('pcount').textContent=l.length?t().nproj(l.length):'→';seg('pseg',[['all',t().all,l.length],...CATS.filter(c=>l.some(p=>p.cat===c)).map(c=>[c,t().cats[c],l.filter(p=>p.cat===c).length])],pcat,k=>{pcat=k;projects()})}
 const plist=()=>data.projects.filter(p=>pcat==='all'||p.cat===pcat);
 function projects(){pp.set(plist())}
@@ -112,7 +134,7 @@ function project(){const p=proj;let l=plist();if(!l.includes(p))l=data.projects;
   el('div',{class:'pbody'},el('h2',{},el('small',{},pickText(p.kind,lang)),name),chip(p.status),el('p',{},pickText(p.text,lang)),buildSteps(p),el('ul',{class:'dots'},(pickText(p.points,lang)||'').split('|').filter(Boolean).map(x=>el('li',{},x)))),
   el('div',{class:'pact'},p.live?el('button',{class:'btn','data-go':p.live},t().see3d,el('span',{},'3D →')):null,a>=0&&!p.live?dlOf(data.apps[a])?dlBtn(dlOf(data.apps[a])):el('button',{class:'btn',onclick(){app=a;running=!small.matches;press('applist',a);location.hash='apps';stage()}},t().run,el('span',{},'→')):null,
    safeUrl(p.site||'')&&p.site?el('a',{class:'btn',href:p.site,target:'_blank',rel:'noopener','data-ix-click':true},t().site,el('span',{},'→')):null,
-   el('a',{class:'btn gh',href:wa(t().askmsg(name)),target:'_blank',rel:'noopener','data-ix-click':true},t().ask2,el('span',{},'WhatsApp →'))));
+   askRow(t().ask2,name,t().askmsg(name),' gh')));
  $('pinfo').scrollTop=0;
  const ms=(p.media||[]),v=ms.map(m=>({...m,title:p.title,text:m.cap||p.kind,cat:p.cat}));
  if(!ms.length){$('pmedia').replaceChildren(tile(p,true));FX.arm($('pinfo'));return}
@@ -128,10 +150,10 @@ function seg(id,opts,val,set){$(id).replaceChildren(...opts.map(([k,n,c])=>el('b
 function osTabs(){const n=k=>data.downloads.filter(d=>(d.os||[]).includes(k)).length;
  const keys=Object.keys(OS).filter(k=>n(k)||['android','ios','windows','macos'].includes(k));
  seg('osseg',[['all',t().all,data.downloads.length],...keys.map(k=>[k,osName(k),n(k)])],os,k=>{os=k;downloads()})}
-const dp=pager('dpager',{minW:small.matches?300:430,minH:small.matches?118:112,maxH:150,card:d=>{const ask=d.kind==='ask',inst=d.kind==='install'||ask,local=!/^https?:/.test(d.url),k=os==='all'?(d.os||[])[0]:os;
+const dp=pager('dpager',{minW:small.matches?300:430,minH:small.matches?118:112,maxH:150,card:d=>{const ask=d.kind==='ask',inst=d.kind==='install',local=!/^https?:/.test(d.url),k=os==='all'?(d.os||[])[0]:os;
   const meta=[d.version&&t().ver+' '+d.version,d.size,os==='all'&&(d.os||[]).map(osName).join(', ')].filter(Boolean).join(' · ');
   return el('article',{},el('div',{class:'os'},svg(OSI[k]||OSI.files)),el('div',{class:'dt'},el('b',{},d.name),el('span',{},meta),el('p',{},pickText(d.text,lang))),
-   el('a',{class:'btn'+(inst?' gh':''),href:ask?wa(t().srcmsg):safeUrl(d.url)||'#',download:local&&!inst,target:inst?'_blank':null,rel:'noopener','data-ix-click':true},ask?t().ask_src:inst?t().install:t().get))},
+   ask?el('div',{class:'ask2'},el('a',{class:'btn gh',href:wa(t().srcmsg),target:'_blank',rel:'noopener','data-ix-click':true},'WhatsApp'),MAIL()?el('a',{class:'btn gh',href:mailto(d.name,t().srcmsg),'data-ix-click':true},'E-Mail'):null):el('a',{class:'btn'+(inst?' gh':''),href:safeUrl(d.url)||'#',download:local&&!inst,target:inst?'_blank':null,rel:'noopener','data-ix-click':true},inst?t().install:t().get))},
  empty:()=>failed?el('div',{class:'empty'},t().err):el('div',{class:'empty'},el('p',{},t().dl_none(os==='all'?'':osName(os))),el('a',{class:'btn gh c',href:wa(t().askmsg('App '+(os==='all'?'':osName(os)))),target:'_blank',rel:'noopener','data-ix-click':true},t().dl_ask))});
 function downloads(){dp.set(data.downloads.filter(d=>os==='all'||(d.os||[]).includes(os)))}
 
