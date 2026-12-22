@@ -21,7 +21,7 @@ function texts(){
  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t()[e.dataset.t]});
  document.querySelectorAll('[data-tl]').forEach(e=>{e.setAttribute('aria-label',t()[e.dataset.tl]);if(e.matches('.ib'))e.title=t()[e.dataset.tl]});
  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang))}
-function all(){texts();hero();services();apps();projTabs();projects();if(proj)project();osTabs();downloads();catTabs();gallery();dims();steps();colors();printer();socials();contact();FX.arm()}
+function all(){texts();window.HERO&&HERO.set(data.projects,lang);services();apps();projTabs();projects();if(proj)project();osTabs();downloads();catTabs();gallery();dims();steps();colors();printer();socials();contact();FX.arm()}
 $('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.lang;store.set('ix-lang',lang);all()});
 
 /* ---------- widoki: jeden na ekran, adres po # ---------- */
@@ -38,6 +38,7 @@ function route(){let h=location.hash.slice(1)||'start',id=h;proj=null;
  document.querySelectorAll('main video').forEach(v=>v.pause());
  if(proj)project();else if(id==='projekt')$('pinfo').replaceChildren();
  for(const p of pagers)p.fit();
+ window.HERO&&HERO.show(id==='start');
  if(moved&&!first)scrollTo({top:0,behavior:'instant'})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&location.hash!=='#'+b.dataset.go)location.hash=b.dataset.go});
 addEventListener('hashchange',route);
@@ -61,13 +62,6 @@ function pager(id,{minW,minH,maxH=1e9,card,empty}){
 let rz=0;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>pagers.forEach(p=>p.fit()))});
 /* poziome listy: „tyk” przy każdej kolejnej karcie */
 function detents(box){let last=0;box.addEventListener('scroll',()=>{const c=box.firstElementChild;if(!c)return;const n=Math.round(box.scrollLeft/(c.offsetWidth+12));if(n!==last){last=n;FX.feel('tick')}},{passive:true})}
-
-/* ---------- start: etapy budowy robota ---------- */
-const HS=[1,2,3,4,5].map(n=>`media/robot-${n}.jpg`),hs=$('hs'),himg=[];
-function hero(){const n=+hs.value;$('hs_t').textContent=t().steps[n-1];$('hs_n').textContent=t().step(n,HS.length);
- if(!himg.length)HS.forEach((s,i)=>{const im=i===HS.length-1?$('herostage').querySelector('img'):el('img',{src:s,alt:'',loading:'lazy'});himg.push(im);if(i<HS.length-1)$('herostage').prepend(im)});
- himg.forEach((im,i)=>{im.classList.toggle('on',i===n-1);im.alt=i===n-1?'Robot X: '+t().steps[i]:''})}
-hs.addEventListener('input',hero);
 
 /* ---------- usługi ---------- */
 function services(){

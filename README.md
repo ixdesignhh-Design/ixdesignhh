@@ -20,6 +20,7 @@ Każdy zapis to commit na `main`. Zmiana jest widoczna po około minucie.
 | `texts.js` | teksty DE / PL / EN, usługi |
 | `data/content.json` | projekty, galeria, aplikacje, pliki do pobrania, e-mail |
 | `fx.js` | wibracje |
+| `hero.js` | Robot X na stronie głównej: oczy, dymek, lista pokazywanych projektów (`FEAT`) |
 | `shared.js` | wspólne funkcje strony i panelu |
 | `admin.html`, `admin.js`, `admin.css` | panel |
 | `apps/` | zbudowane aplikacje: Klipper HMI, IX Analyzer, Mercury |

@@ -46,19 +46,20 @@
 
 <main>
 <section class="view" id="v-start">
- <div class="duo hero">
- <div class="panel">
-  <h1 data-t="h1">Prototypen, Software und 3D-Druck</h1>
-  <p class="lead" data-t="hero_p">Aus einer Idee wird ein Gerät, das funktioniert: Wir konstruieren, drucken, bauen die Elektronik ein und schreiben die App dazu.</p>
-  <button class="btn" data-go="projekte"><b data-t="hero_b1">Projekte ansehen</b><span id="pcount"></span></button>
-  <button class="btn gh" data-go="apps"><b data-t="hero_b2">Apps ausprobieren</b><span aria-hidden="true">→</span></button>
-  <button class="btn gh" data-go="druck"><b data-t="hero_b3">3D-Druck anfragen</b><span aria-hidden="true">→</span></button>
+ <div class="stage" id="hero">
+  <div class="bot" id="bot">
+   <img class="bb" src="media/hero-body.jpg" width="1000" height="1080" alt="">
+   <button class="bh" id="bothead" data-tl="bot_l"><img src="media/hero-head.webp" width="345" height="248" alt=""><canvas id="eyes" width="520" height="312" aria-hidden="true"></canvas></button>
+  </div>
+  <div class="htx">
+   <h1 data-t="h1">Wir bauen, was es noch nicht gibt.</h1>
+   <p data-t="hero_p">Prototypen, Software und 3D-Druck. Aus einer Idee wird ein Gerät, das funktioniert, mit eigener App.</p>
+   <div class="hbt"><button class="btn" data-go="projekte"><b data-t="hero_b1">Projekte ansehen</b><span id="pcount"></span></button><button class="btn gh" data-go="apps"><b data-t="hero_b2">Apps ausprobieren</b></button></div>
+  </div>
+  <div class="say" id="say" aria-live="off"><p id="say_t"></p><button class="btn" id="say_go"></button></div>
+  <div class="reel" id="reel"></div>
+  <button class="ib" id="tour" aria-pressed="false"></button>
  </div>
- <div class="stage" id="herostage">
-  <img class="on" src="media/robot-5.jpg" alt="Robot X">
-  <div class="over t"><button class="pill" data-go="projekt-robot-x">Robot X →</button></div>
-  <div class="over b"><div class="scrub"><b id="hs_t"></b><span id="hs_n"></span><div class="rg"><input type="range" id="hs" min="1" max="5" step="1" value="5" data-tl="hs"></div></div></div>
- </div></div>
 </section>
 
 <section class="view" id="v-projekte" hidden>
@@ -164,6 +165,7 @@
 <script src="fx.js"></script>
 <script src="texts.js"></script>
 <script src="shared.js"></script>
+<script src="hero.js"></script>
 <script src="site.js"></script>
 </body>
 </html>
