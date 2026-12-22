@@ -129,7 +129,7 @@ async function build(){
   const name=val('a_name'),url=val('a_url');need(name,'Wpisz nazwę aplikacji.');const dl=val('a_dl');if(!dl&&!(edit&&url===edit.url&&/^apps\//.test(url)))web(url,'Wpisz pełny adres aplikacji, zaczynający się od https://, albo wybierz plik do pobrania.');
   const a={id:old||uid(),name,url,dl,text},up=[];if(files[0]){const s=await loadImg(files[0]),i=phoneOn()?IXFrame.set([s]):s,p={path:`media/app-${slug(name)}-${uid()}.jpg`,blob:await jpg(i,i.naturalWidth||i.width,i.naturalHeight||i.height,1280,.82)};up.push(p);a.img=p.path}
   return{msg:'Panel: aplikacja '+name,uploads:up,change:put('apps',[a])}}
- const name=val('d_name'),os=[...document.querySelectorAll('[name=os]:checked')].map(i=>i.value),kind=$('d_inst').checked?'install':'file';let url=val('d_url');
+ const name=val('d_name'),os=[...document.querySelectorAll('[name=os]:checked')].map(i=>i.value),kind=$('d_inst').checked?'install':edit&&edit.kind==='ask'?'ask':'file';let url=val('d_url');
  need(name,'Wpisz nazwę.');need(os.length,'Zaznacz co najmniej jeden system.');const x={id:old||uid(),name,os,kind,version:val('d_ver'),text},up=[];
  if(files[0]){const f=files[0];big(f);const e=(f.name.match(/\.[a-z0-9]{1,8}$/i)||[''])[0].toLowerCase();url=`files/${slug(name+' '+x.version)}-${uid()}${e}`;up.push({path:url,blob:f});x.size=mb(f.size)}
  else{need(url,'Wybierz plik albo wklej link.');if(!/^files\//.test(url))web(url,'Link musi zaczynać się od https://');if(edit&&url!==edit.url)x.size=''}

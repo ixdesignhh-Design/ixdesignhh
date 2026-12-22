@@ -2660,51 +2660,20 @@
    }
   },
   {
-   "id": "wall-zip",
-   "name": "IX Wall Studio Pro",
+   "id": "source-code",
+   "name": "Source Code",
    "os": [
-    "html"
-   ],
-   "kind": "file",
-   "version": "",
-   "size": "",
-   "url": "https://github.com/ixdesignhh-Design/ix-wall-studio/archive/refs/heads/main.zip",
-   "text": {
-    "de": "Komplettes HTML-Paket als ZIP. Entpacken und index.html öffnen.",
-    "pl": "Kompletny pakiet HTML jako ZIP. Rozpakuj i otwórz index.html.",
-    "en": "Complete HTML package as a ZIP. Unpack it and open index.html."
-   }
-  },
-  {
-   "id": "heizung-zip",
-   "name": "IX Heizkörperverkleidung",
-   "os": [
-    "html"
-   ],
-   "kind": "file",
-   "version": "",
-   "size": "",
-   "url": "https://github.com/ixdesignhh-Design/ix-heizung-app/archive/refs/heads/main.zip",
-   "text": {
-    "de": "Komplettes HTML-Paket als ZIP. Entpacken und index.html öffnen.",
-    "pl": "Kompletny pakiet HTML jako ZIP. Rozpakuj i otwórz index.html.",
-    "en": "Complete HTML package as a ZIP. Unpack it and open index.html."
-   }
-  },
-  {
-   "id": "touchdesk-zip",
-   "name": "IX TouchDesk",
-   "os": [
+    "html",
     "windows"
    ],
-   "kind": "file",
-   "version": "4.0",
-   "size": "ZIP",
-   "url": "https://github.com/ixdesignhh-Design/IX_touch-desk/archive/refs/heads/main.zip",
+   "kind": "ask",
+   "version": "",
+   "size": "",
+   "url": "https://wa.me/491633909541",
    "text": {
-    "de": "Testversion als Quellcode, noch nicht stabil. Benötigt Kinect v1, Kinect SDK 1.8, .NET und einen Projektor.",
-    "pl": "Wersja testowa jako kod źródłowy, jeszcze niestabilna. Wymaga Kinect v1, Kinect SDK 1.8, .NET i projektora.",
-    "en": "Test version as source code, not yet stable. Needs a Kinect v1, Kinect SDK 1.8, .NET and a projector."
+    "de": "Kostenpflichtig: Wall Studio, Heizkörper, TouchDesk.",
+    "pl": "Płatny: Wall Studio, obudowy grzejników, TouchDesk.",
+    "en": "Paid: Wall Studio, radiator covers, TouchDesk."
    }
   }
  ]

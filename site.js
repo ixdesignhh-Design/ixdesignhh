@@ -128,10 +128,10 @@ function seg(id,opts,val,set){$(id).replaceChildren(...opts.map(([k,n,c])=>el('b
 function osTabs(){const n=k=>data.downloads.filter(d=>(d.os||[]).includes(k)).length;
  const keys=Object.keys(OS).filter(k=>n(k)||['android','ios','windows','macos'].includes(k));
  seg('osseg',[['all',t().all,data.downloads.length],...keys.map(k=>[k,osName(k),n(k)])],os,k=>{os=k;downloads()})}
-const dp=pager('dpager',{minW:small.matches?300:430,minH:small.matches?118:112,maxH:150,card:d=>{const inst=d.kind==='install',local=!/^https?:/.test(d.url),k=os==='all'?(d.os||[])[0]:os;
+const dp=pager('dpager',{minW:small.matches?300:430,minH:small.matches?118:112,maxH:150,card:d=>{const ask=d.kind==='ask',inst=d.kind==='install'||ask,local=!/^https?:/.test(d.url),k=os==='all'?(d.os||[])[0]:os;
   const meta=[d.version&&t().ver+' '+d.version,d.size,os==='all'&&(d.os||[]).map(osName).join(', ')].filter(Boolean).join(' · ');
   return el('article',{},el('div',{class:'os'},svg(OSI[k]||OSI.files)),el('div',{class:'dt'},el('b',{},d.name),el('span',{},meta),el('p',{},pickText(d.text,lang))),
-   el('a',{class:'btn'+(inst?' gh':''),href:safeUrl(d.url)||'#',download:local&&!inst,target:inst?'_blank':null,rel:'noopener','data-ix-click':true},inst?t().install:t().get))},
+   el('a',{class:'btn'+(inst?' gh':''),href:ask?wa(t().srcmsg):safeUrl(d.url)||'#',download:local&&!inst,target:inst?'_blank':null,rel:'noopener','data-ix-click':true},ask?t().ask_src:inst?t().install:t().get))},
  empty:()=>failed?el('div',{class:'empty'},t().err):el('div',{class:'empty'},el('p',{},t().dl_none(os==='all'?'':osName(os))),el('a',{class:'btn gh c',href:wa(t().askmsg('App '+(os==='all'?'':osName(os)))),target:'_blank',rel:'noopener','data-ix-click':true},t().dl_ask))});
 function downloads(){dp.set(data.downloads.filter(d=>os==='all'||(d.os||[]).includes(os)))}
 
@@ -269,11 +269,11 @@ $('route').addEventListener('submit',e=>{e.preventDefault();open(`https://www.go
 /* własny szkic okolicy, działa bez wysyłania danych */
 const SKETCH=`<svg viewBox="60 215 940 880"><path class="g" d="M600 285 985 315 900 510 850 700 805 975 360 895 395 780 545 800 520 640 560 460z"/>
 <g class="r"><path d="M570-700 395 0 330 260 185 600 110 850 60 1040-60 1500"/><path d="M-900 0 320 250 620 280 1090 320 1900 390"/><path d="M-900 620 130 850 450 920 830 995 1900 1200"/><path d="M1400-500 985 320 900 510 850 700 740 1500"/><path d="M845 872 1900 960"/><path d="M-900 240 190 600"/></g>
-<g class="d"><path d="M345 890 380 780 410 740 432 640 425 610"/><path d="M400 768 540 800"/></g>
+<g class="d"><path d="M345 890 380 780 394 768 412 690 416 640 434 593 446 545 526 549 526 580"/><path d="M400 768 540 800"/></g>
 <path class="h" d="M450 565 500 575 490 700 540 725 530 765 425 745z"/>
-<path class="w" d="M345 893 380 780 410 740 432 640 442 612"/>
+<path class="w" d="M345 893 380 780 394 768 412 690 416 640 434 593 446 543 526 549 526 580 510 582"/>
 <g class="t"><text transform="translate(162 775) rotate(-68)">Schönningstedter Str.</text><text transform="translate(690 292) rotate(4)">Reuterweg</text><text transform="translate(560 950) rotate(11)">Goetheallee</text><text transform="translate(868 690) rotate(-76)">Schillerstraße</text></g>
-<g class="p" transform="translate(470 590)"><path d="M0 0C-9-30-40-46-40-82a40 40 0 1 1 80 0C40-46 9-30 0 0z"/><circle cy="-82" r="15"/></g><text class="n" x="526" y="520">IX Design</text></svg>`;
+<g class="p" transform="translate(498 584) scale(.85)"><path d="M0 0C-9-30-40-46-40-82a40 40 0 1 1 80 0C40-46 9-30 0 0z"/><circle cy="-82" r="15"/></g><text class="n" x="546" y="526">iX Studio</text></svg>`;
 $('yr').textContent=new Date().getFullYear();
 detents($('svc'));detents($('applist'));
 let loaded=false;all();route();
