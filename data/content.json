@@ -236,6 +236,256 @@
    "live": "robot"
   },
   {
+   "id": "cyberdeck",
+   "cat": "electronics",
+   "status": "wip",
+   "title": "IX CyberDeck",
+   "kind": {
+    "de": "Tastatur, Touchpad und Gamepad in einem Gerät",
+    "pl": "Klawiatura, touchpad i pad w jednym urządzeniu",
+    "en": "Keyboard, touchpad and gamepad in one device"
+   },
+   "text": {
+    "de": "Ein Gerät, das zur Tastatur, zum Touchpad oder zum Gamepad wird: für PC, Laptop und Smartphone, per Bluetooth oder Kabel. Daneben ist es ein eigenständiges Tablet mit Wetter, Abfahrten, Flugradar, Musik, Spielen und IX AI. Firmware und Gehäuse X07 sind eigene Entwicklungen.",
+    "pl": "Jedno urządzenie, które zmienia się w klawiaturę, touchpad albo pad do gier: do komputera, laptopa i telefonu, przez Bluetooth lub kabel. Poza tym to samodzielny tablet z pogodą, odjazdami, radarem lotów, muzyką, grami i IX AI. Firmware i obudowa X07 to własne projekty.",
+    "en": "One device that turns into a keyboard, a touchpad or a gamepad: for PC, laptop and phone, over Bluetooth or cable. It is also a stand-alone tablet with weather, departures, flight radar, music, games and IX AI. The firmware and the X07 housing are our own designs."
+   },
+   "points": {
+    "de": "Tastatur mit Makros und eigener Touch-Leiste|Touchpad mit Klick, Ziehen und Scrollen|Gamepad mit zwei Sticks und Schultertasten|Verbindung per Bluetooth oder USB-Kabel|Funk- und Flugradar, Abfahrten, SSTV-Decoder|Halterung mit Gelenk für das Smartphone|ESP32-P4, Display mit 7 Zoll",
+    "pl": "Klawiatura z makrami i własnym paskiem dotykowym|Touchpad z klikaniem, przeciąganiem i przewijaniem|Pad z dwiema gałkami i przyciskami bocznymi|Połączenie przez Bluetooth albo kabel USB|Radar sygnałów i lotów, odjazdy, dekoder SSTV|Uchwyt na telefon na zawiasie|ESP32-P4, ekran 7 cali",
+    "en": "Keyboard with macros and its own touch bar|Touchpad with click, drag and scroll|Gamepad with two sticks and shoulder buttons|Connects over Bluetooth or USB cable|Signal and flight radar, departures, SSTV decoder|Hinged holder for the phone|ESP32-P4, 7-inch display"
+   },
+   "media": [
+    {
+     "type": "image",
+     "src": "media/p/cyberdeck-gamepad.jpg",
+     "thumb": "media/p/cyberdeck-gamepad-t.jpg",
+     "cap": {
+      "de": "Gamepad: Das CyberDeck steuert ein Spiel auf dem Smartphone",
+      "pl": "Pad: CyberDeck steruje grą w telefonie",
+      "en": "Gamepad: the CyberDeck controls a game on the phone"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cyberdeck-keyboard.jpg",
+     "thumb": "media/p/cyberdeck-keyboard-t.jpg",
+     "cap": {
+      "de": "Tastatur mit Makros",
+      "pl": "Klawiatura z makrami",
+      "en": "Keyboard with macros"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cyberdeck-touchpad.jpg",
+     "thumb": "media/p/cyberdeck-touchpad-t.jpg",
+     "cap": {
+      "de": "Touchpad: Finger bewegen, tippen, scrollen",
+      "pl": "Touchpad: przesuwanie, klikanie, przewijanie",
+      "en": "Touchpad: move, tap, scroll"
+     }
+    },
+    {
+     "type": "video",
+     "src": "media/cyberdeck-tour.mp4",
+     "thumb": "media/p/cyberdeck-tour-t.jpg",
+     "cap": {
+      "de": "Menü, Abfahrten und Flugradar",
+      "pl": "Menu, odjazdy i radar lotów",
+      "en": "Menu, departures and flight radar"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cyberdeck-home.jpg",
+     "thumb": "media/p/cyberdeck-home-t.jpg",
+     "cap": {
+      "de": "Der Startbildschirm",
+      "pl": "Ekran główny",
+      "en": "The home screen"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cyberdeck-keys.jpg",
+     "thumb": "media/p/cyberdeck-keys-t.jpg",
+     "cap": {
+      "de": "Tastatur im Querformat, mit F-Tasten",
+      "pl": "Klawiatura w poziomie, z klawiszami F",
+      "en": "Keyboard in landscape, with F keys"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cyberdeck-media.jpg",
+     "thumb": "media/p/cyberdeck-media-t.jpg",
+     "cap": {
+      "de": "Radio, Musik, Laser, Radar und mehr",
+      "pl": "Radio, muzyka, laser, radar i nie tylko",
+      "en": "Radio, music, laser, radar and more"
+     }
+    },
+    {
+     "type": "video",
+     "src": "media/cyberdeck-sstv.mp4",
+     "thumb": "media/p/cyberdeck-sstv-t.jpg",
+     "cap": {
+      "de": "SSTV-Decoder: Bilder über Ton empfangen",
+      "pl": "Dekoder SSTV: odbiór obrazów przez dźwięk",
+      "en": "SSTV decoder: receiving pictures through sound"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cyberdeck-weather.jpg",
+     "thumb": "media/p/cyberdeck-weather-t.jpg",
+     "cap": {
+      "de": "Das Wetter in Hamburg",
+      "pl": "Pogoda w Hamburgu",
+      "en": "The weather in Hamburg"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cyberdeck-clock.jpg",
+     "thumb": "media/p/cyberdeck-clock-t.jpg",
+     "cap": {
+      "de": "Uhr, Wecker, Timer und Stoppuhr",
+      "pl": "Zegar, alarmy, minutnik i stoper",
+      "en": "Clock, alarms, timer and stopwatch"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cyberdeck-pinball.jpg",
+     "thumb": "media/p/cyberdeck-pinball-t.jpg",
+     "cap": {
+      "de": "Flipper für die Pause",
+      "pl": "Pinball na przerwę",
+      "en": "Pinball for a break"
+     }
+    },
+    {
+     "type": "video",
+     "src": "media/cyberdeck-widgets.mp4",
+     "thumb": "media/p/cyberdeck-widgets-t.jpg",
+     "cap": {
+      "de": "Uhr, Wetter und Abfahrten auf einen Blick",
+      "pl": "Zegar, pogoda i odjazdy na jednym ekranie",
+      "en": "Clock, weather and departures at a glance"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cyberdeck-1.jpg",
+     "thumb": "media/p/cyberdeck-1-t.jpg",
+     "cap": {
+      "de": "Das Menü im Hochformat",
+      "pl": "Menu w pionie",
+      "en": "The menu in portrait"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cyberdeck-3.jpg",
+     "thumb": "media/p/cyberdeck-3-t.jpg",
+     "cap": {
+      "de": "Einstellungen im Querformat",
+      "pl": "Ustawienia w poziomie",
+      "en": "Settings in landscape"
+     }
+    }
+   ],
+   "app": "",
+   "site": ""
+  },
+  {
+   "id": "jupiter",
+   "cat": "print3d",
+   "status": "done",
+   "title": "IX OS 3.0 Jupiter",
+   "kind": {
+    "de": "Bedienung mit großem und rundem Display",
+    "pl": "Obsługa na dużym i okrągłym ekranie",
+    "en": "Control on a large and a round display"
+   },
+   "text": {
+    "de": "Ein großer Bildschirm zum Arbeiten und ein kleiner runder für das, was gerade zählt: Temperatur, Position, Uhrzeit oder Gerätestatus. Er sitzt direkt am Druckkopf, dazu gibt es einen echten Drehknopf, der unter dem Finger klickt. In den Pausen lässt sich Radio hören oder ein Spiel spielen.",
+    "pl": "Duży ekran do pracy i mały okrągły do tego, co ważne w tej chwili: temperatury, położenia, godziny albo stanu urządzenia. Siedzi prosto na głowicy drukarki, a do tego jest prawdziwe pokrętło, które klika pod palcem. W przerwie możesz włączyć radio albo zagrać w grę.",
+    "en": "A large screen for work and a small round one for what matters right now: temperature, position, time or device status. It sits right on the print head, and there is a real knob that clicks under your finger. During breaks you can listen to the radio or play a game."
+   },
+   "points": {
+    "de": "Touchscreen mit 15 Zoll und rundes Display mit 1,28 Zoll|Drehknopf für Menü, Lautstärke und Werte|Kamerabild und Wasserwaage am Druckkopf|Spiele per Touch, Drehknopf und Neigung|Polnische und deutsche Radiosender|Läuft auf Raspberry Pi, ohne Abo und ohne Konto",
+    "pl": "Ekran dotykowy 15 cali i okrągły ekranik 1,28 cala|Pokrętło do menu, głośności i wartości|Obraz z kamery i poziomica na głowicy|Gry sterowane dotykiem, pokrętłem i przechyłem|Polskie i niemieckie stacje radiowe|Działa na Raspberry Pi, bez abonamentu i bez konta",
+    "en": "15-inch touchscreen and a round 1.28-inch display|Knob for menu, volume and values|Camera image and spirit level on the print head|Games by touch, knob and tilt|Polish and German radio stations|Runs on a Raspberry Pi, no subscription and no account"
+   },
+   "media": [
+    {
+     "type": "image",
+     "src": "media/p/jupiter-2.jpg",
+     "thumb": "media/p/jupiter-2-t.jpg",
+     "cap": {
+      "de": "Temperatur und Position direkt am Druckkopf",
+      "pl": "Temperatura i położenie prosto na głowicy",
+      "en": "Temperature and position right on the print head"
+     }
+    },
+    {
+     "type": "video",
+     "src": "media/jupiter-demo.mp4",
+     "thumb": "media/p/jupiter-demo-t.jpg",
+     "cap": {
+      "de": "Rundgang durch das Menü, die Kamera und die Wasserwaage",
+      "pl": "Przegląd menu, kamery i poziomicy",
+      "en": "A tour of the menu, camera and spirit level"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/jupiter-1.jpg",
+     "thumb": "media/p/jupiter-1-t.jpg",
+     "cap": {
+      "de": "Die Abdeckung kommt aus dem 3D-Drucker",
+      "pl": "Osłona pochodzi z drukarki 3D",
+      "en": "The cover is 3D-printed"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/jupiter-3.jpg",
+     "thumb": "media/p/jupiter-3-t.jpg",
+     "cap": {
+      "de": "In der Pause schaut ein Auge aus dem Display",
+      "pl": "W przerwie z ekranu patrzy oko",
+      "en": "During breaks an eye looks out of the display"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/jupiter-4.jpg",
+     "thumb": "media/p/jupiter-4-t.jpg",
+     "cap": {
+      "de": "Einstellungen für Design und Helligkeit",
+      "pl": "Ustawienia motywu i jasności",
+      "en": "Settings for theme and brightness"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/jupiter-5.jpg",
+     "thumb": "media/p/jupiter-5-t.jpg",
+     "cap": {
+      "de": "Das runde Display vor dem Einbau",
+      "pl": "Okrągły ekran przed montażem",
+      "en": "The round display before assembly"
+     }
+    }
+   ],
+   "app": "",
+   "site": ""
+  },
+  {
    "id": "touchdesk",
    "cat": "prototype",
    "status": "wip",
@@ -307,250 +557,433 @@
    "site": ""
   },
   {
-   "id": "wall-studio",
-   "cat": "software",
-   "status": "",
-   "title": "IX Wall Studio Pro",
-   "kind": {
-    "de": "Konfigurator für 3D-Wandpaneele",
-    "pl": "Konfigurator paneli ściennych 3D",
-    "en": "3D wall panel configurator"
-   },
-   "text": {
-    "de": "Vom Muster zur fertigen Fräsdatei in einem Programm. Sie wählen eine Vorlage, geben die Wandmaße ein und sehen das Paneel sofort in 3D, auch im Raum. Die App verteilt die Teile auf Platten und zeigt Plattenzahl, Ausnutzung und Schnittlänge.",
-    "pl": "Od wzoru do gotowego pliku dla frezarki w jednym programie. Wybierasz gotowy projekt, wpisujesz wymiary ściany i od razu widzisz panel w 3D, także we wnętrzu. Aplikacja rozkłada części na arkusze i pokazuje ich liczbę, wykorzystanie i długość cięcia.",
-    "en": "From pattern to finished milling file in one program. You pick a template, enter the wall size and see the panel in 3D at once, also in a room. The app places the parts on sheets and shows sheet count, usage and cutting length."
-   },
-   "points": {
-    "de": "Lamellen, Schichten, Kacheln und Reliefs aus der Platte|Neun Schritte von der Vorlage bis zum Export|Export als SVG, DXF und STL|Läuft offline auf iPad, Android und Computer",
-    "pl": "Lamele, warstwy, kafle i reliefy z płyty|Dziewięć kroków od wzoru do eksportu|Eksport SVG, DXF i STL|Działa offline na iPadzie, Androidzie i komputerze",
-    "en": "Slats, layers, tiles and reliefs from solid board|Nine steps from template to export|Export as SVG, DXF and STL|Works offline on iPad, Android and computer"
-   },
-   "media": [
-    {
-     "type": "image",
-     "src": "media/p/wall-1.jpg",
-     "thumb": "media/p/wall-1-t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "media/p/wall-2.jpg",
-     "thumb": "media/p/wall-2-t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "media/p/wall-3.jpg",
-     "thumb": "media/p/wall-3-t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "media/p/wall-4.jpg",
-     "thumb": "media/p/wall-4-t.jpg"
-    }
-   ],
-   "app": "wall",
-   "site": ""
-  },
-  {
-   "id": "heizung",
-   "cat": "software",
-   "status": "",
-   "title": {
-    "de": "IX Heizkörperverkleidung",
-    "pl": "IX Obudowy grzejników",
-    "en": "IX Radiator Covers"
-   },
-   "kind": {
-    "de": "Planer für Heizkörperverkleidungen",
-    "pl": "Projektowanie obudów grzejników",
-    "en": "Radiator cover planner"
-   },
-   "text": {
-    "de": "Eine schöne Verkleidung darf die Wärme nicht einsperren. Deshalb rechnet diese App beim Entwerfen mit: Sie zeigt, wie viel Leistung der Heizkörper hinter dem Muster noch abgibt und ob das für den Raum reicht. Am Ende steht die Datei für den Laser.",
-    "pl": "Ładna obudowa nie może zatrzymywać ciepła. Dlatego ta aplikacja liczy je podczas projektowania: pokazuje, ile mocy oddaje grzejnik za wybranym wzorem i czy wystarczy to dla pokoju. Na końcu powstaje plik do lasera.",
-    "en": "A good-looking cover must not trap the heat. So this app calculates as you design: it shows how much power the radiator still gives off behind the pattern and whether that is enough for the room. The result is a file for the laser."
-   },
-   "points": {
-    "de": "Durchbrochene Muster von Kieseln bis Art déco|Ansicht im Maßstab 1:1, Raum und Verkleidung in 3D|Heizleistung und Wärmebedarf des Raums|SVG für den Laser, Rahmen aus 18-mm-MDF",
-    "pl": "Ażurowe wzory od kamyków po art déco|Widok 1:1, pokój i obudowa w 3D|Moc grzejnika i zapotrzebowanie pokoju na ciepło|SVG do lasera, rama z MDF 18 mm",
-    "en": "Openwork patterns from pebbles to art deco|1:1 view, room and cover in 3D|Radiator output and heat demand of the room|SVG for the laser, frame in 18 mm MDF"
-   },
-   "media": [
-    {
-     "type": "image",
-     "src": "media/p/heizung-3.jpg",
-     "thumb": "media/p/heizung-3-t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "media/p/heizung-2.jpg",
-     "thumb": "media/p/heizung-2-t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "media/p/heizung-1.jpg",
-     "thumb": "media/p/heizung-1-t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "media/p/heizung-4.jpg",
-     "thumb": "media/p/heizung-4-t.jpg"
-    }
-   ],
-   "app": "heizung",
-   "site": ""
-  },
-  {
-   "id": "doorview",
-   "cat": "software",
+   "id": "smart-camera",
+   "cat": "electronics",
    "status": "wip",
-   "title": "IX DoorView",
+   "title": "IX Smart Camera Pro",
    "kind": {
-    "de": "Die „unsichtbare“ Tür",
-    "pl": "„Niewidzialne drzwi”",
-    "en": "The “invisible” door"
+    "de": "Intelligente IoT-Kamera",
+    "pl": "Inteligentna kamera IoT",
+    "en": "Smart IoT camera"
    },
    "text": {
-    "de": "Es klingelt, und die Tür wird durchsichtig: Ein Projektor zeigt das Kamerabild von draußen direkt auf der Innenseite der Tür. Rahmen, Spion und Klinke werden einmal eingemessen, danach passt sich das Bild genau an. Die erste Etappe der Web-Version läuft bereits gut.",
-    "pl": "Dzwonek dzwoni, a drzwi stają się przezroczyste: projektor pokazuje obraz z kamery na wewnętrznej stronie drzwi. Raz zaznaczasz ramę, wizjer i klamkę, a obraz sam się do nich dopasowuje. Pierwszy etap wersji webowej działa już dobrze.",
-    "en": "The bell rings and the door turns transparent: a projector shows the outside camera view on the inside of the door. Frame, peephole and handle are mapped once, then the picture fits exactly. The first stage of the web version already works well."
+    "de": "Eine eigenständige Kamera auf Basis des ESP32-S3. Sie erkennt Bewegung, schaltet Licht und meldet sich bei Alarm. Das Livebild und alle Einstellungen öffnen Sie im Browser. Der Prototyp läuft und wird weiterentwickelt.",
+    "pl": "Samodzielna kamera na ESP32-S3. Wykrywa ruch, włącza światło i daje znać przy alarmie. Obraz na żywo i ustawienia otwierasz w przeglądarce. Prototyp działa i jest dalej rozwijany.",
+    "en": "A stand-alone camera based on the ESP32-S3. It detects motion, switches lights and alerts you. The live image and all settings open in your browser. The prototype is running and still evolving."
    },
    "points": {
-    "de": "Reagiert auf Klingel und Bewegung|Projektionsflächen direkt auf der Tür zeichnen|Lichteffekte und Hinweisschilder|Kamerabild bleibt live, nichts wird gespeichert",
-    "pl": "Reaguje na dzwonek i ruch|Powierzchnie projekcji zaznaczasz wprost na drzwiach|Efekty świetlne i podświetlane znaki|Obraz z kamery tylko na żywo, nic nie jest zapisywane",
-    "en": "Reacts to the bell and to movement|Draw projection areas right on the door|Light effects and signs|Camera picture stays live, nothing is stored"
+    "de": "ESP32-S3 mit Kamera OV5640|Bewegungs- und Erschütterungsmelder|Relais zum Schalten von Licht|Alarm über Telegram",
+    "pl": "ESP32-S3 z kamerą OV5640|Czujnik ruchu i wstrząsów|Przekaźnik do włączania światła|Alarm przez Telegram",
+    "en": "ESP32-S3 with an OV5640 camera|Motion and vibration sensor|Relay for switching lights|Alarm via Telegram"
    },
    "media": [
     {
      "type": "image",
-     "src": "media/p/doorview-1.jpg",
-     "thumb": "media/p/doorview-1-t.jpg"
-    },
-    {
-     "type": "instagram",
-     "url": "https://www.instagram.com/reel/Dgo3iOpo0_8/",
-     "date": "2026-12-07",
-     "thumb": "media/p/doorview-1-t.jpg"
-    },
-    {
-     "type": "instagram",
-     "url": "https://www.instagram.com/reel/Dgc2WC_IIix/",
-     "date": "2026-12-02",
-     "thumb": "media/p/doorview-1-t.jpg"
-    },
-    {
-     "type": "instagram",
-     "url": "https://www.instagram.com/reel/Dgc0pXJoDx3/",
-     "date": "2026-12-02",
-     "thumb": "media/p/doorview-1-t.jpg"
+     "src": "media/p/cam-8.jpg",
+     "thumb": "media/p/cam-8-t.jpg",
+     "cap": {
+      "de": "Die aktuelle Version auf ihrem Ständer",
+      "pl": "Obecna wersja na podstawce",
+      "en": "The current version on its stand"
+     }
     },
     {
      "type": "image",
-     "src": "media/p/doorview-2.jpg",
-     "thumb": "media/p/doorview-2-t.jpg"
+     "src": "media/p/cam-7.jpg",
+     "thumb": "media/p/cam-7-t.jpg",
+     "cap": {
+      "de": "Display, Bewegungsmelder, Kamera und Signallicht",
+      "pl": "Ekranik, czujnik ruchu, kamera i światło sygnału",
+      "en": "Display, motion sensor, camera and signal light"
+     }
     },
     {
      "type": "image",
-     "src": "media/p/doorview-3.jpg",
-     "thumb": "media/p/doorview-3-t.jpg"
+     "src": "media/p/cam-1.jpg",
+     "thumb": "media/p/cam-1-t.jpg",
+     "cap": {
+      "de": "Die Platine mit Kamera",
+      "pl": "Płytka z kamerą",
+      "en": "The board with its camera"
+     },
+     "step": {
+      "de": "Die Platine mit Kamera",
+      "pl": "Płytka z kamerą",
+      "en": "The board with its camera"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cam-2.jpg",
+     "thumb": "media/p/cam-2-t.jpg",
+     "cap": {
+      "de": "Display, Sensoren und Relais",
+      "pl": "Ekranik, czujniki i przekaźnik",
+      "en": "Display, sensors and relay"
+     },
+     "step": {
+      "de": "Display, Sensoren und Relais",
+      "pl": "Ekranik, czujniki i przekaźnik",
+      "en": "Display, sensors and relay"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cam-3.jpg",
+     "thumb": "media/p/cam-3-t.jpg",
+     "cap": {
+      "de": "Der erste Testaufbau",
+      "pl": "Pierwszy układ próbny",
+      "en": "The first test set-up"
+     },
+     "step": {
+      "de": "Der erste Testaufbau",
+      "pl": "Pierwszy układ próbny",
+      "en": "The first test set-up"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cam-4.jpg",
+     "thumb": "media/p/cam-4-t.jpg",
+     "cap": {
+      "de": "Alles auf engem Raum",
+      "pl": "Wszystko w ciasnej obudowie",
+      "en": "Everything in a tight space"
+     },
+     "step": {
+      "de": "Alles auf engem Raum",
+      "pl": "Wszystko w ciasnej obudowie",
+      "en": "Everything in a tight space"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cam-5.jpg",
+     "thumb": "media/p/cam-5-t.jpg",
+     "cap": {
+      "de": "Gehäuse aus Holz, mit Livebild",
+      "pl": "Drewniana obudowa z obrazem na żywo",
+      "en": "Wooden housing with a live image"
+     },
+     "step": {
+      "de": "Gehäuse aus Holz, mit Livebild",
+      "pl": "Drewniana obudowa z obrazem na żywo",
+      "en": "Wooden housing with a live image"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cam-6.jpg",
+     "thumb": "media/p/cam-6-t.jpg",
+     "cap": {
+      "de": "Das helle Gehäuse mit Display, Bewegungsmelder und Antenne",
+      "pl": "Jasna obudowa z ekranikiem, czujnikiem ruchu i anteną",
+      "en": "The light housing with display, motion sensor and antenna"
+     },
+     "step": {
+      "de": "Das helle Gehäuse",
+      "pl": "Jasna obudowa",
+      "en": "The light housing"
+     }
+    },
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Df48W2mIFna/",
+     "date": "2026-11-18"
+    },
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Df4pXjTMFtO/",
+     "date": "2026-11-18"
     }
    ],
-   "app": "doorview",
+   "app": "",
    "site": ""
   },
   {
-   "id": "projektor",
-   "cat": "software",
+   "id": "drill-level",
+   "cat": "prototype",
    "status": "wip",
-   "title": "iX Projektor",
+   "title": "IX Measure Pro",
    "kind": {
-    "de": "Vorschau an der echten Wand",
-    "pl": "Podgląd na prawdziwej ścianie",
-    "en": "Preview on the real wall"
+    "de": "Wasserwaage und Messgerät für den Akkuschrauber",
+    "pl": "Poziomica i miarka na wkrętarkę",
+    "en": "Level and measuring tool for cordless drills"
    },
    "text": {
-    "de": "Kunden sehen Stuck, Kamin oder Spiegel an der eigenen Wand, bevor etwas gebaut wird. Die App projiziert das Produkt in echter Größe und passt Licht und Schatten an den Raum an. Gemacht für Vorführungen vor Ort mit einem kleinen Projektor.",
-    "pl": "Klient widzi gzyms, kominek lub lustro na własnej ścianie, zanim cokolwiek powstanie. Aplikacja wyświetla produkt w prawdziwym rozmiarze i dopasowuje światło oraz cienie do pomieszczenia. Powstała do pokazów u klienta z małym projektorem.",
-    "en": "Customers see a cornice, fireplace or mirror on their own wall before anything is built. The app projects the product at real size and matches light and shadow to the room. Made for on-site demos with a small projector."
+    "de": "Ein Aufsatz für den Akkuschrauber, der beim Bohren den Winkel zeigt. Rollt man das kleine Rad über eine Fläche, misst er die Strecke, dazu Bohrungen und Flächeninhalt. Es gibt zwei Bauformen: das Modell Pro und eine kompakte Version. Beide sind noch Prototypen.",
+    "pl": "Nakładka na wkrętarkę, która podczas wiercenia pokazuje kąt. Gdy przeciągniesz małe kółko po powierzchni, zmierzy odcinek, a także otwory i pole powierzchni. Powstaje w dwóch wersjach: Pro i kompaktowej. Obie są jeszcze prototypami.",
+    "en": "An attachment for a cordless drill that shows the angle while you drill. Roll its small wheel across a surface and it measures the distance, plus holes and area. There are two versions: the Pro model and a compact one. Both are still prototypes."
    },
    "points": {
-    "de": "Eingebaute Modelle mit echten Maßen|Eigene Modelle aus Blender laden (GLB)|Projektion an schräge Wände anpassen|Skizzieren mit Apple Pencil",
-    "pl": "Wbudowane modele z prawdziwymi wymiarami|Własne modele z Blendera (GLB)|Korekcja obrazu na skośnej ścianie|Szkicowanie rysikiem Apple Pencil",
-    "en": "Built-in models with real dimensions|Load your own models from Blender (GLB)|Correct the picture on angled walls|Sketch with Apple Pencil"
+    "de": "Wasserwaage und Winkelmesser|Messrad mit Encoder für Strecken|Bohrungen und Flächen messen|Schwingungen anzeigen|Auswahl durch Neigen und Klicken|ESP32-S3 mit rundem Display 1,28 Zoll und Akku",
+    "pl": "Poziomica i kątomierz|Kółko z enkoderem do mierzenia odcinków|Pomiar otworów i pola powierzchni|Podgląd drgań|Wybór przez przechylenie i kliknięcie|ESP32-S3 z okrągłym ekranem 1,28 cala i akumulatorem",
+    "en": "Spirit level and protractor|Encoder wheel for measuring distances|Measures holes and areas|Shows vibration|Select by tilting and clicking|ESP32-S3 with a round 1.28-inch display and battery"
    },
    "media": [
     {
      "type": "image",
-     "src": "media/p/projektor-1.jpg",
-     "thumb": "media/p/projektor-1-t.jpg"
+     "src": "media/p/level-1.jpg",
+     "thumb": "media/p/level-1-t.jpg",
+     "cap": {
+      "de": "Modell Pro: der Prototyp",
+      "pl": "Wersja Pro: prototyp",
+      "en": "Pro model: the prototype"
+     }
     },
     {
      "type": "image",
-     "src": "media/p/projektor-2.jpg",
-     "thumb": "media/p/projektor-2-t.jpg"
+     "src": "media/p/level-render.jpg",
+     "thumb": "media/p/level-render-t.jpg",
+     "cap": {
+      "de": "Entwurf: So soll das Modell Pro aussehen",
+      "pl": "Projekt: tak ma wyglądać wersja Pro",
+      "en": "Design: how the Pro model is meant to look"
+     }
+    },
+    {
+     "type": "video",
+     "src": "media/level-demo.mp4",
+     "thumb": "media/p/level-demo-t.jpg",
+     "cap": {
+      "de": "Kompakte Version: die Wasserwaage in Aktion",
+      "pl": "Wersja kompaktowa: poziomica w działaniu",
+      "en": "Compact version: the level in action"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/level-c1.jpg",
+     "thumb": "media/p/level-c1-t.jpg",
+     "cap": {
+      "de": "Kompakte Version: das Menü mit allen Messfunktionen",
+      "pl": "Wersja kompaktowa: menu z funkcjami pomiaru",
+      "en": "Compact version: the menu with its measuring functions"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/level-2.jpg",
+     "thumb": "media/p/level-2-t.jpg",
+     "cap": {
+      "de": "Modell Pro: Platine im gedruckten Gehäuse",
+      "pl": "Wersja Pro: płytka w drukowanej obudowie",
+      "en": "Pro model: the board in its printed housing"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/level-c2.jpg",
+     "thumb": "media/p/level-c2-t.jpg",
+     "cap": {
+      "de": "Kompakte Version: Akku, Messrad und Elektronik",
+      "pl": "Wersja kompaktowa: akumulator, kółko i elektronika",
+      "en": "Compact version: battery, wheel and electronics"
+     }
+    },
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Df489idI3Ei/",
+     "date": "2026-11-18"
     }
    ],
-   "app": "projektor",
+   "app": "",
    "site": ""
   },
   {
-   "id": "klipper-hmi",
-   "cat": "print3d",
+   "id": "marydex",
+   "cat": "electronics",
    "status": "",
-   "title": "IX Klipper HMI",
+   "title": "MARYDEX",
    "kind": {
-    "de": "Touch-Oberfläche für 3D-Drucker",
-    "pl": "Panel dotykowy do drukarek 3D",
-    "en": "Touch interface for 3D printers"
+    "de": "Gerät mit E-Paper-Display",
+    "pl": "Urządzenie z ekranem E-Paper",
+    "en": "Device with an e-paper display"
    },
    "text": {
-    "de": "Ein großer Touchscreen statt eines winzigen Druckerdisplays. Die Oberfläche steuert Klipper-Drucker über Moonraker und wechselt das Aussehen: vom CNC-Pult der 90er über ein Jet-Cockpit bis zum DJ-Mixer. Im Browser läuft sie als Simulation.",
-    "pl": "Duży ekran dotykowy zamiast małego wyświetlacza drukarki. Interfejs steruje drukarkami z Klipperem przez Moonraker i zmienia wygląd: od pulpitu CNC z lat 90. przez kokpit myśliwca po konsolę DJ-a. W przeglądarce działa jako symulacja.",
-    "en": "A big touchscreen in place of a tiny printer display. The interface controls Klipper printers through Moonraker and changes its look, from a 90s CNC desk to a jet cockpit or a DJ mixer. In the browser it runs as a simulation."
+    "de": "Ein kleines Gerät mit E-Paper-Display, das wie bedrucktes Papier lesbar ist und kaum Strom braucht. Bedient wird es mit einem Drehrad und zwei Tasten. Es kommt im Etui mit graviertem Einsatz, Kabel und Anleitungskarte aus Aluminium.",
+    "pl": "Małe urządzenie z ekranem E-Paper, który czyta się jak zadrukowany papier i prawie nie zużywa prądu. Obsługuje się je pokrętłem i dwoma przyciskami. Do kompletu jest etui z grawerowaną wkładką, kabel i aluminiowa karta z instrukcją.",
+    "en": "A small device with an e-paper display that reads like printed paper and needs very little power. You operate it with a wheel and two buttons. It comes in a case with an engraved insert, a cable and an aluminium instruction card."
    },
    "points": {
-    "de": "Zwölf Designs zum Umschalten|Temperatur, Achsen, G-Code und Kalibrierung|Vibrationsanalyse und Wartungskalender|Radio und kleine Spiele für lange Drucke",
-    "pl": "Dwanaście wyglądów do wyboru|Temperatury, osie, G-code i kalibracja|Analiza drgań i kalendarz konserwacji|Radio i małe gry na długie wydruki",
-    "en": "Twelve designs to switch between|Temperatures, axes, G-code and calibration|Vibration analysis and maintenance calendar|Radio and small games for long prints"
+    "de": "E-Paper-Display mit 1,54 Zoll, ESP32-S3|Drehrad aus einer Computermaus|Uhr, Temperatur, Luftfeuchte, Akkustand|Gehäuse, Etui und Karte aus einer Hand",
+    "pl": "Ekran E-Paper 1,54 cala, ESP32-S3|Pokrętło z myszki komputerowej|Zegar, temperatura, wilgotność, stan baterii|Obudowa, etui i karta z jednej pracowni",
+    "en": "1.54-inch e-paper display, ESP32-S3|Wheel taken from a computer mouse|Clock, temperature, humidity, battery level|Housing, case and card from one workshop"
    },
    "media": [
     {
      "type": "image",
-     "src": "media/p/hmi-1.jpg",
-     "thumb": "media/p/hmi-1-t.jpg"
+     "src": "media/p/marydex-6.jpg",
+     "thumb": "media/p/marydex-6-t.jpg",
+     "cap": {
+      "de": "Das fertige Set im Etui",
+      "pl": "Gotowy zestaw w etui",
+      "en": "The finished set in its case"
+     }
     },
     {
      "type": "image",
-     "src": "media/p/hmi-2.jpg",
-     "thumb": "media/p/hmi-2-t.jpg"
+     "src": "media/p/marydex-1.jpg",
+     "thumb": "media/p/marydex-1-t.jpg",
+     "cap": {
+      "de": "Das erste, ganz kleine Gehäuse",
+      "pl": "Pierwsza, malutka obudowa",
+      "en": "The first, very small housing"
+     },
+     "step": {
+      "de": "Das erste, ganz kleine Gehäuse",
+      "pl": "Pierwsza, malutka obudowa",
+      "en": "The first, very small housing"
+     }
     },
     {
      "type": "image",
-     "src": "media/p/hmi-3.jpg",
-     "thumb": "media/p/hmi-3-t.jpg"
+     "src": "media/p/marydex-2.jpg",
+     "thumb": "media/p/marydex-2-t.jpg",
+     "cap": {
+      "de": "Elektronik mit E-Paper-Display",
+      "pl": "Elektronika z ekranem E-Paper",
+      "en": "Electronics with the e-paper display"
+     },
+     "step": {
+      "de": "Elektronik mit E-Paper-Display",
+      "pl": "Elektronika z ekranem E-Paper",
+      "en": "Electronics with the e-paper display"
+     }
     },
     {
      "type": "image",
-     "src": "media/p/hmi-4.jpg",
-     "thumb": "media/p/hmi-4-t.jpg"
+     "src": "media/p/marydex-3.jpg",
+     "thumb": "media/p/marydex-3-t.jpg",
+     "cap": {
+      "de": "Anprobe mit Drehrad",
+      "pl": "Przymiarka z pokrętłem",
+      "en": "Test fit with the wheel"
+     },
+     "step": {
+      "de": "Anprobe mit Drehrad",
+      "pl": "Przymiarka z pokrętłem",
+      "en": "Test fit with the wheel"
+     }
     },
     {
      "type": "image",
-     "src": "media/p/hmi-5.jpg",
-     "thumb": "media/p/hmi-5-t.jpg"
+     "src": "media/p/marydex-4.jpg",
+     "thumb": "media/p/marydex-4-t.jpg",
+     "cap": {
+      "de": "Neue Form mit orangefarbenem Rad",
+      "pl": "Nowy kształt z pomarańczowym pokrętłem",
+      "en": "New shape with an orange wheel"
+     },
+     "step": {
+      "de": "Neue Form mit orangefarbenem Rad",
+      "pl": "Nowy kształt z pomarańczowym pokrętłem",
+      "en": "New shape with an orange wheel"
+     }
     },
     {
      "type": "image",
-     "src": "media/p/hmi-6.jpg",
-     "thumb": "media/p/hmi-6-t.jpg"
+     "src": "media/p/marydex-5.jpg",
+     "thumb": "media/p/marydex-5-t.jpg",
+     "cap": {
+      "de": "Etui mit graviertem Einsatz",
+      "pl": "Etui z grawerowaną wkładką",
+      "en": "Case with an engraved insert"
+     },
+     "step": {
+      "de": "Etui mit graviertem Einsatz",
+      "pl": "Etui z grawerowaną wkładką",
+      "en": "Case with an engraved insert"
+     }
     },
     {
-     "type": "image",
-     "src": "media/p/hmi-7.jpg",
-     "thumb": "media/p/hmi-7-t.jpg"
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/DdtJm4hsisk/",
+     "date": "2026-09-25"
     }
    ],
-   "app": "hmi",
+   "app": "",
+   "site": ""
+  },
+  {
+   "id": "bike",
+   "cat": "electronics",
+   "status": "wip",
+   "title": "IX Bike Computer Pro",
+   "kind": {
+    "de": "Fahrradcomputer mit IX Bike OS",
+    "pl": "Licznik rowerowy z IX Bike OS",
+    "en": "Bike computer with IX Bike OS"
+   },
+   "text": {
+    "de": "Ein Fahrradcomputer auf ESP32-Basis mit eigenem System, dem IX Bike OS. Er zeigt Tempo, Strecke und Richtung, steuert die Musik auf dem Telefon und spielt Radio. Das Gehäuse kommt aus dem 3D-Drucker, die Android-App IX Bike Connect Pro gehört dazu. Fehler und Grafik werden noch verbessert.",
+    "pl": "Komputer rowerowy na ESP32 z własnym systemem IX Bike OS. Pokazuje prędkość, trasę i kierunek, steruje muzyką w telefonie i gra radio. Obudowa pochodzi z drukarki 3D, a do kompletu jest aplikacja Android IX Bike Connect Pro. Trwają poprawki błędów i grafiki.",
+    "en": "A bike computer based on ESP32 with its own system, IX Bike OS. It shows speed, distance and direction, controls the music on your phone and plays radio. The housing is 3D-printed, and the Android app IX Bike Connect Pro goes with it. Bugs and graphics are still being polished."
+   },
+   "points": {
+    "de": "IX Bike OS V1.1 auf ESP32|Fahrt, Navigation, Musik, Radio|Sieben Designs zum Umschalten|Android-App IX Bike Connect Pro",
+    "pl": "IX Bike OS V1.1 na ESP32|Jazda, nawigacja, muzyka, radio|Siedem wyglądów do wyboru|Aplikacja Android IX Bike Connect Pro",
+    "en": "IX Bike OS V1.1 on ESP32|Ride, navigation, music, radio|Seven designs to switch between|Android app IX Bike Connect Pro"
+   },
+   "media": [
+    {
+     "type": "image",
+     "src": "media/p/bike-1.jpg",
+     "thumb": "media/p/bike-1-t.jpg",
+     "cap": {
+      "de": "Am Lenker, im Gehäuse aus dem 3D-Drucker",
+      "pl": "Na kierownicy, w obudowie z drukarki 3D",
+      "en": "On the handlebar, in a 3D-printed housing"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/bike-3.jpg",
+     "thumb": "media/p/bike-3-t.jpg",
+     "cap": {
+      "de": "Das Menü von IX Bike OS",
+      "pl": "Menu IX Bike OS",
+      "en": "The IX Bike OS menu"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/bike-2.jpg",
+     "thumb": "media/p/bike-2-t.jpg",
+     "cap": {
+      "de": "Fahrtanzeige neben dem Originaldisplay des Fahrrads",
+      "pl": "Ekran jazdy obok fabrycznego wyświetlacza roweru",
+      "en": "Ride screen next to the original bike display"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/bike-4.jpg",
+     "thumb": "media/p/bike-4-t.jpg",
+     "cap": {
+      "de": "Musik auf dem Telefon steuern",
+      "pl": "Sterowanie muzyką w telefonie",
+      "en": "Controlling music on the phone"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/bike-5.jpg",
+     "thumb": "media/p/bike-5-t.jpg",
+     "cap": {
+      "de": "Einstellungen: Aussehen, Drehung, Helligkeit",
+      "pl": "Ustawienia: wygląd, obrót, jasność",
+      "en": "Settings: look, rotation, brightness"
+     }
+    },
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Df5FOKWIRxb/",
+     "date": "2026-11-18"
+    }
+   ],
+   "app": "",
    "site": ""
   },
   {
@@ -685,38 +1118,320 @@
    "site": ""
   },
   {
-   "id": "rolex",
-   "cat": "print3d",
-   "status": "",
-   "title": "IX Rolex",
+   "id": "doorview",
+   "cat": "software",
+   "status": "wip",
+   "title": "IX DoorView",
    "kind": {
-    "de": "Selbst entworfen und 3D-gedruckt",
-    "pl": "Własny projekt, wydruk 3D",
-    "en": "Own design, 3D printed"
+    "de": "Die „unsichtbare“ Tür",
+    "pl": "„Niewidzialne drzwi”",
+    "en": "The “invisible” door"
    },
    "text": {
-    "de": "Am Computer entworfen und im eigenen 3D-Drucker gefertigt. Die Videos zeigen das Ergebnis.",
-    "pl": "Zaprojektowany na komputerze i wydrukowany na własnej drukarce 3D. Efekt zobaczysz na filmach.",
-    "en": "Designed on the computer and made on our own 3D printer. The videos show the result."
+    "de": "Es klingelt, und die Tür wird durchsichtig: Ein Projektor zeigt das Kamerabild von draußen direkt auf der Innenseite der Tür. Rahmen, Spion und Klinke werden einmal eingemessen, danach passt sich das Bild genau an. Die erste Etappe der Web-Version läuft bereits gut.",
+    "pl": "Dzwonek dzwoni, a drzwi stają się przezroczyste: projektor pokazuje obraz z kamery na wewnętrznej stronie drzwi. Raz zaznaczasz ramę, wizjer i klamkę, a obraz sam się do nich dopasowuje. Pierwszy etap wersji webowej działa już dobrze.",
+    "en": "The bell rings and the door turns transparent: a projector shows the outside camera view on the inside of the door. Frame, peephole and handle are mapped once, then the picture fits exactly. The first stage of the web version already works well."
    },
    "points": {
-    "de": "Eigener Entwurf|3D-Druck",
-    "pl": "Własny projekt|Druk 3D",
-    "en": "Own design|3D printing"
+    "de": "Reagiert auf Klingel und Bewegung|Projektionsflächen direkt auf der Tür zeichnen|Lichteffekte und Hinweisschilder|Kamerabild bleibt live, nichts wird gespeichert",
+    "pl": "Reaguje na dzwonek i ruch|Powierzchnie projekcji zaznaczasz wprost na drzwiach|Efekty świetlne i podświetlane znaki|Obraz z kamery tylko na żywo, nic nie jest zapisywane",
+    "en": "Reacts to the bell and to movement|Draw projection areas right on the door|Light effects and signs|Camera picture stays live, nothing is stored"
    },
    "media": [
     {
-     "type": "instagram",
-     "url": "https://www.instagram.com/reel/Dau4KS4s_4K/",
-     "date": "2026-07-13"
+     "type": "image",
+     "src": "media/p/doorview-1.jpg",
+     "thumb": "media/p/doorview-1-t.jpg"
     },
     {
      "type": "instagram",
-     "url": "https://www.instagram.com/reel/Dau5lZUM9gu/",
-     "date": "2026-07-13"
+     "url": "https://www.instagram.com/reel/Dgo3iOpo0_8/",
+     "date": "2026-12-07",
+     "thumb": "media/p/doorview-1-t.jpg"
+    },
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Dgc2WC_IIix/",
+     "date": "2026-12-02",
+     "thumb": "media/p/doorview-1-t.jpg"
+    },
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Dgc0pXJoDx3/",
+     "date": "2026-12-02",
+     "thumb": "media/p/doorview-1-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/doorview-2.jpg",
+     "thumb": "media/p/doorview-2-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/doorview-3.jpg",
+     "thumb": "media/p/doorview-3-t.jpg"
     }
    ],
-   "app": "",
+   "app": "doorview",
+   "site": ""
+  },
+  {
+   "id": "klipper-hmi",
+   "cat": "print3d",
+   "status": "",
+   "title": "IX Klipper HMI",
+   "kind": {
+    "de": "Touch-Oberfläche für 3D-Drucker",
+    "pl": "Panel dotykowy do drukarek 3D",
+    "en": "Touch interface for 3D printers"
+   },
+   "text": {
+    "de": "Ein großer Touchscreen statt eines winzigen Druckerdisplays. Die Oberfläche steuert Klipper-Drucker über Moonraker und wechselt das Aussehen: vom CNC-Pult der 90er über ein Jet-Cockpit bis zum DJ-Mixer. Im Browser läuft sie als Simulation.",
+    "pl": "Duży ekran dotykowy zamiast małego wyświetlacza drukarki. Interfejs steruje drukarkami z Klipperem przez Moonraker i zmienia wygląd: od pulpitu CNC z lat 90. przez kokpit myśliwca po konsolę DJ-a. W przeglądarce działa jako symulacja.",
+    "en": "A big touchscreen in place of a tiny printer display. The interface controls Klipper printers through Moonraker and changes its look, from a 90s CNC desk to a jet cockpit or a DJ mixer. In the browser it runs as a simulation."
+   },
+   "points": {
+    "de": "Zwölf Designs zum Umschalten|Temperatur, Achsen, G-Code und Kalibrierung|Vibrationsanalyse und Wartungskalender|Radio und kleine Spiele für lange Drucke",
+    "pl": "Dwanaście wyglądów do wyboru|Temperatury, osie, G-code i kalibracja|Analiza drgań i kalendarz konserwacji|Radio i małe gry na długie wydruki",
+    "en": "Twelve designs to switch between|Temperatures, axes, G-code and calibration|Vibration analysis and maintenance calendar|Radio and small games for long prints"
+   },
+   "media": [
+    {
+     "type": "image",
+     "src": "media/p/hmi-1.jpg",
+     "thumb": "media/p/hmi-1-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/hmi-2.jpg",
+     "thumb": "media/p/hmi-2-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/hmi-3.jpg",
+     "thumb": "media/p/hmi-3-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/hmi-4.jpg",
+     "thumb": "media/p/hmi-4-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/hmi-5.jpg",
+     "thumb": "media/p/hmi-5-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/hmi-6.jpg",
+     "thumb": "media/p/hmi-6-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/hmi-7.jpg",
+     "thumb": "media/p/hmi-7-t.jpg"
+    }
+   ],
+   "app": "hmi",
+   "site": ""
+  },
+  {
+   "id": "wall-studio",
+   "cat": "software",
+   "status": "",
+   "title": "IX Wall Studio Pro",
+   "kind": {
+    "de": "Konfigurator für 3D-Wandpaneele",
+    "pl": "Konfigurator paneli ściennych 3D",
+    "en": "3D wall panel configurator"
+   },
+   "text": {
+    "de": "Vom Muster zur fertigen Fräsdatei in einem Programm. Sie wählen eine Vorlage, geben die Wandmaße ein und sehen das Paneel sofort in 3D, auch im Raum. Die App verteilt die Teile auf Platten und zeigt Plattenzahl, Ausnutzung und Schnittlänge.",
+    "pl": "Od wzoru do gotowego pliku dla frezarki w jednym programie. Wybierasz gotowy projekt, wpisujesz wymiary ściany i od razu widzisz panel w 3D, także we wnętrzu. Aplikacja rozkłada części na arkusze i pokazuje ich liczbę, wykorzystanie i długość cięcia.",
+    "en": "From pattern to finished milling file in one program. You pick a template, enter the wall size and see the panel in 3D at once, also in a room. The app places the parts on sheets and shows sheet count, usage and cutting length."
+   },
+   "points": {
+    "de": "Lamellen, Schichten, Kacheln und Reliefs aus der Platte|Neun Schritte von der Vorlage bis zum Export|Export als SVG, DXF und STL|Läuft offline auf iPad, Android und Computer",
+    "pl": "Lamele, warstwy, kafle i reliefy z płyty|Dziewięć kroków od wzoru do eksportu|Eksport SVG, DXF i STL|Działa offline na iPadzie, Androidzie i komputerze",
+    "en": "Slats, layers, tiles and reliefs from solid board|Nine steps from template to export|Export as SVG, DXF and STL|Works offline on iPad, Android and computer"
+   },
+   "media": [
+    {
+     "type": "image",
+     "src": "media/p/wall-1.jpg",
+     "thumb": "media/p/wall-1-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/wall-2.jpg",
+     "thumb": "media/p/wall-2-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/wall-3.jpg",
+     "thumb": "media/p/wall-3-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/wall-4.jpg",
+     "thumb": "media/p/wall-4-t.jpg"
+    }
+   ],
+   "app": "wall",
+   "site": ""
+  },
+  {
+   "id": "viewer3d",
+   "cat": "software",
+   "status": "done",
+   "title": "iX 3D Viewer",
+   "kind": {
+    "de": "3D-Dateien ansehen auf Android",
+    "pl": "Przeglądarka plików 3D na Androida",
+    "en": "3D file viewer for Android"
+   },
+   "text": {
+    "de": "Die Datei ist da, der Drucker wartet, der Computer ist aus? iX 3D Viewer zeigt das Modell direkt auf dem Smartphone. Sie drehen es mit dem Finger, messen Abstände, färben einzelne Teile ein und schicken die Datei per WLAN an den Computer.",
+    "pl": "Masz plik, drukarka czeka, a komputer jest wyłączony? iX 3D Viewer pokaże model od razu na telefonie. Obracasz go palcem, mierzysz odległości, zmieniasz kolor pojedynczych części i wysyłasz plik na komputer przez Wi-Fi.",
+    "en": "The file is here, the printer is waiting and the computer is off? iX 3D Viewer shows the model right on your phone. Turn it with a finger, measure distances, colour single parts and send the file to your computer over Wi-Fi."
+   },
+   "points": {
+    "de": "Öffnet STL, OBJ, PLY, 3MF, OFF und GLB|Lineal, das an Eckpunkten einrastet|Farbe, Glanz und Metall für jedes Teil|Senden an macOS, Windows und Linux im eigenen WLAN|Version 2.0, wird weiterentwickelt",
+    "pl": "Otwiera STL, OBJ, PLY, 3MF, OFF i GLB|Linijka, która przyciąga do wierzchołków|Kolor, połysk i metal dla każdej części|Wysyłanie na macOS, Windows i Linux we własnym Wi-Fi|Wersja 2.0, dalej rozwijana",
+    "en": "Opens STL, OBJ, PLY, 3MF, OFF and GLB|Ruler that snaps to vertices|Colour, gloss and metal for each part|Sends to macOS, Windows and Linux on your own Wi-Fi|Version 2.0, in active development"
+   },
+   "media": [
+    {
+     "type": "image",
+     "src": "media/p/viewer3d-0.jpg",
+     "thumb": "media/p/viewer3d-0-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/viewer3d-1.jpg",
+     "thumb": "media/p/viewer3d-1-t.jpg",
+     "cap": {
+      "de": "Modell aus sechs Teilen, jedes mit eigener Farbe",
+      "pl": "Model z sześciu części, każda z własnym kolorem",
+      "en": "A model of six parts, each with its own colour"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/viewer3d-2.jpg",
+     "thumb": "media/p/viewer3d-2-t.jpg",
+     "cap": {
+      "de": "Dateien per WLAN an den Computer senden",
+      "pl": "Wysyłanie plików na komputer przez Wi-Fi",
+      "en": "Sending files to the computer over Wi-Fi"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/viewer3d-3.jpg",
+     "thumb": "media/p/viewer3d-3-t.jpg",
+     "cap": {
+      "de": "Startbildschirm",
+      "pl": "Ekran startowy",
+      "en": "Start screen"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/viewer3d-4.jpg",
+     "thumb": "media/p/viewer3d-4-t.jpg",
+     "cap": {
+      "de": "Beim Start setzt sich das Logo zusammen",
+      "pl": "Przy starcie logo składa się z części",
+      "en": "The logo assembles itself on start"
+     }
+    }
+   ],
+   "app": "viewer3d",
+   "site": ""
+  },
+  {
+   "id": "heizung",
+   "cat": "software",
+   "status": "",
+   "title": {
+    "de": "IX Heizkörperverkleidung",
+    "pl": "IX Obudowy grzejników",
+    "en": "IX Radiator Covers"
+   },
+   "kind": {
+    "de": "Planer für Heizkörperverkleidungen",
+    "pl": "Projektowanie obudów grzejników",
+    "en": "Radiator cover planner"
+   },
+   "text": {
+    "de": "Eine schöne Verkleidung darf die Wärme nicht einsperren. Deshalb rechnet diese App beim Entwerfen mit: Sie zeigt, wie viel Leistung der Heizkörper hinter dem Muster noch abgibt und ob das für den Raum reicht. Am Ende steht die Datei für den Laser.",
+    "pl": "Ładna obudowa nie może zatrzymywać ciepła. Dlatego ta aplikacja liczy je podczas projektowania: pokazuje, ile mocy oddaje grzejnik za wybranym wzorem i czy wystarczy to dla pokoju. Na końcu powstaje plik do lasera.",
+    "en": "A good-looking cover must not trap the heat. So this app calculates as you design: it shows how much power the radiator still gives off behind the pattern and whether that is enough for the room. The result is a file for the laser."
+   },
+   "points": {
+    "de": "Durchbrochene Muster von Kieseln bis Art déco|Ansicht im Maßstab 1:1, Raum und Verkleidung in 3D|Heizleistung und Wärmebedarf des Raums|SVG für den Laser, Rahmen aus 18-mm-MDF",
+    "pl": "Ażurowe wzory od kamyków po art déco|Widok 1:1, pokój i obudowa w 3D|Moc grzejnika i zapotrzebowanie pokoju na ciepło|SVG do lasera, rama z MDF 18 mm",
+    "en": "Openwork patterns from pebbles to art deco|1:1 view, room and cover in 3D|Radiator output and heat demand of the room|SVG for the laser, frame in 18 mm MDF"
+   },
+   "media": [
+    {
+     "type": "image",
+     "src": "media/p/heizung-3.jpg",
+     "thumb": "media/p/heizung-3-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/heizung-2.jpg",
+     "thumb": "media/p/heizung-2-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/heizung-1.jpg",
+     "thumb": "media/p/heizung-1-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/heizung-4.jpg",
+     "thumb": "media/p/heizung-4-t.jpg"
+    }
+   ],
+   "app": "heizung",
+   "site": ""
+  },
+  {
+   "id": "mercury",
+   "cat": "electronics",
+   "status": "",
+   "title": "Xiaozhi OS 1.0 Mercury",
+   "kind": {
+    "de": "Sprachassistent für ESP32",
+    "pl": "Asystent głosowy na ESP32",
+    "en": "Voice assistant for ESP32"
+   },
+   "text": {
+    "de": "Ein Sprachassistent im Taschenformat mit eigenem Betriebssystem: gedacht für ein ESP32-S3-Board mit 2,8-Zoll-Touchscreen. Man wischt durch die Bildschirme wie auf einem Smartphone. Die Web-Vorschau zeigt die Oberfläche, Sprachantworten brauchen den Server.",
+    "pl": "Kieszonkowy asystent głosowy z własnym systemem, przygotowany dla płytki ESP32-S3 z ekranem dotykowym 2,8 cala. Ekrany przesuwa się jak w telefonie. Podgląd w przeglądarce pokazuje interfejs, a odpowiedzi głosowe wymagają serwera.",
+    "en": "A pocket-sized voice assistant with its own system, made for an ESP32-S3 board with a 2.8-inch touchscreen. You swipe through screens as on a phone. The web preview shows the interface; spoken replies need the server."
+   },
+   "points": {
+    "de": "Webradio und Player im Winamp-Stil|Wetter, Wecker und Übersetzer|Smart-Home-Schalter|PC-Fernbedienung",
+    "pl": "Radio internetowe i odtwarzacz w stylu Winampa|Pogoda, budzik i tłumacz|Przełączniki smart home|Pilot do komputera",
+    "en": "Web radio and a Winamp-style player|Weather, alarm and translator|Smart home switches|PC remote control"
+   },
+   "media": [
+    {
+     "type": "image",
+     "src": "media/p/mercury-1.jpg",
+     "thumb": "media/p/mercury-1-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/mercury-2.jpg",
+     "thumb": "media/p/mercury-2-t.jpg"
+    }
+   ],
+   "app": "mercury",
    "site": ""
   },
   {
@@ -893,6 +1608,41 @@
    "site": ""
   },
   {
+   "id": "projektor",
+   "cat": "software",
+   "status": "wip",
+   "title": "iX Projektor",
+   "kind": {
+    "de": "Vorschau an der echten Wand",
+    "pl": "Podgląd na prawdziwej ścianie",
+    "en": "Preview on the real wall"
+   },
+   "text": {
+    "de": "Kunden sehen Stuck, Kamin oder Spiegel an der eigenen Wand, bevor etwas gebaut wird. Die App projiziert das Produkt in echter Größe und passt Licht und Schatten an den Raum an. Gemacht für Vorführungen vor Ort mit einem kleinen Projektor.",
+    "pl": "Klient widzi gzyms, kominek lub lustro na własnej ścianie, zanim cokolwiek powstanie. Aplikacja wyświetla produkt w prawdziwym rozmiarze i dopasowuje światło oraz cienie do pomieszczenia. Powstała do pokazów u klienta z małym projektorem.",
+    "en": "Customers see a cornice, fireplace or mirror on their own wall before anything is built. The app projects the product at real size and matches light and shadow to the room. Made for on-site demos with a small projector."
+   },
+   "points": {
+    "de": "Eingebaute Modelle mit echten Maßen|Eigene Modelle aus Blender laden (GLB)|Projektion an schräge Wände anpassen|Skizzieren mit Apple Pencil",
+    "pl": "Wbudowane modele z prawdziwymi wymiarami|Własne modele z Blendera (GLB)|Korekcja obrazu na skośnej ścianie|Szkicowanie rysikiem Apple Pencil",
+    "en": "Built-in models with real dimensions|Load your own models from Blender (GLB)|Correct the picture on angled walls|Sketch with Apple Pencil"
+   },
+   "media": [
+    {
+     "type": "image",
+     "src": "media/p/projektor-1.jpg",
+     "thumb": "media/p/projektor-1-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/projektor-2.jpg",
+     "thumb": "media/p/projektor-2-t.jpg"
+    }
+   ],
+   "app": "projektor",
+   "site": ""
+  },
+  {
    "id": "klipper-shaper",
    "cat": "print3d",
    "status": "",
@@ -930,41 +1680,6 @@
     }
    ],
    "app": "shaper",
-   "site": ""
-  },
-  {
-   "id": "mercury",
-   "cat": "electronics",
-   "status": "",
-   "title": "Xiaozhi OS 1.0 Mercury",
-   "kind": {
-    "de": "Sprachassistent für ESP32",
-    "pl": "Asystent głosowy na ESP32",
-    "en": "Voice assistant for ESP32"
-   },
-   "text": {
-    "de": "Ein Sprachassistent im Taschenformat mit eigenem Betriebssystem: gedacht für ein ESP32-S3-Board mit 2,8-Zoll-Touchscreen. Man wischt durch die Bildschirme wie auf einem Smartphone. Die Web-Vorschau zeigt die Oberfläche, Sprachantworten brauchen den Server.",
-    "pl": "Kieszonkowy asystent głosowy z własnym systemem, przygotowany dla płytki ESP32-S3 z ekranem dotykowym 2,8 cala. Ekrany przesuwa się jak w telefonie. Podgląd w przeglądarce pokazuje interfejs, a odpowiedzi głosowe wymagają serwera.",
-    "en": "A pocket-sized voice assistant with its own system, made for an ESP32-S3 board with a 2.8-inch touchscreen. You swipe through screens as on a phone. The web preview shows the interface; spoken replies need the server."
-   },
-   "points": {
-    "de": "Webradio und Player im Winamp-Stil|Wetter, Wecker und Übersetzer|Smart-Home-Schalter|PC-Fernbedienung",
-    "pl": "Radio internetowe i odtwarzacz w stylu Winampa|Pogoda, budzik i tłumacz|Przełączniki smart home|Pilot do komputera",
-    "en": "Web radio and a Winamp-style player|Weather, alarm and translator|Smart home switches|PC remote control"
-   },
-   "media": [
-    {
-     "type": "image",
-     "src": "media/p/mercury-1.jpg",
-     "thumb": "media/p/mercury-1-t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "media/p/mercury-2.jpg",
-     "thumb": "media/p/mercury-2-t.jpg"
-    }
-   ],
-   "app": "mercury",
    "site": ""
   },
   {
@@ -1033,30 +1748,70 @@
    "site": ""
   },
   {
-   "id": "design-system",
-   "cat": "web",
+   "id": "rolex",
+   "cat": "print3d",
    "status": "",
-   "title": "IX Design System",
+   "title": "IX Rolex",
    "kind": {
-    "de": "Gestaltung für alle IX-Apps",
-    "pl": "Wygląd wszystkich aplikacji IX",
-    "en": "The look of all IX apps"
+    "de": "Selbst entworfen und 3D-gedruckt",
+    "pl": "Własny projekt, wydruk 3D",
+    "en": "Own design, 3D printed"
    },
    "text": {
-    "de": "Ein Baukasten, damit jede IX-App gleich aussieht und sich gleich anfühlt: Farben, Schatten, Regler, Töne. Auch diese Website ist damit gebaut.",
-    "pl": "Zestaw elementów, dzięki któremu każda aplikacja IX wygląda i działa tak samo: kolory, cienie, suwaki, dźwięki. Ta strona też z niego korzysta.",
-    "en": "A kit that makes every IX app look and feel the same: colours, shadows, sliders, sounds. This website is built with it too."
+    "de": "Am Computer entworfen und im eigenen 3D-Drucker gefertigt. Die Videos zeigen das Ergebnis.",
+    "pl": "Zaprojektowany na komputerze i wydrukowany na własnej drukarce 3D. Efekt zobaczysz na filmach.",
+    "en": "Designed on the computer and made on our own 3D printer. The videos show the result."
    },
    "points": {
-    "de": "Hell und dunkel|Klickgeräusche ohne Audiodateien|Für Smartphone, Tablet und Computer",
-    "pl": "Jasny i ciemny motyw|Dźwięki kliknięć bez plików audio|Na telefon, tablet i komputer",
-    "en": "Light and dark|Click sounds without audio files|For phone, tablet and computer"
+    "de": "Eigener Entwurf|3D-Druck",
+    "pl": "Własny projekt|Druk 3D",
+    "en": "Own design|3D printing"
    },
    "media": [
     {
-     "type": "image",
-     "src": "media/p/designsystem-1.jpg",
-     "thumb": "media/p/designsystem-1-t.jpg"
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Dau4KS4s_4K/",
+     "date": "2026-07-13"
+    },
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Dau5lZUM9gu/",
+     "date": "2026-07-13"
+    }
+   ],
+   "app": "",
+   "site": ""
+  },
+  {
+   "id": "touchbar",
+   "cat": "software",
+   "status": "done",
+   "title": "IX Touchbar Studio",
+   "kind": {
+    "de": "App für die MacBook Touch Bar",
+    "pl": "Aplikacja do Touch Bara w MacBooku",
+    "en": "App for the MacBook Touch Bar"
+   },
+   "text": {
+    "de": "Die Touch Bar des MacBook wird wieder nützlich: Das Programm macht aus dem schmalen Display eine eigene Bedienleiste. Es läuft und wird weiter ausgebaut.",
+    "pl": "Touch Bar w MacBooku znów się przydaje: program zamienia wąski ekran we własny panel sterowania. Działa i jest dalej rozwijany.",
+    "en": "The MacBook Touch Bar becomes useful again: the program turns the narrow display into your own control strip. It works and keeps growing."
+   },
+   "points": {
+    "de": "Für macOS|Wird weiterentwickelt",
+    "pl": "Na macOS|Dalej rozwijany",
+    "en": "For macOS|In active development"
+   },
+   "media": [
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/DgAK8hBo9Av/",
+     "date": "2026-11-21"
+    },
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Df6nNAbMoRs/",
+     "date": "2026-11-19"
     }
    ],
    "app": "",
@@ -1203,6 +1958,36 @@
    "site": "https://ixdesignhh-design.github.io/GrowPack/"
   },
   {
+   "id": "design-system",
+   "cat": "web",
+   "status": "",
+   "title": "IX Design System",
+   "kind": {
+    "de": "Gestaltung für alle IX-Apps",
+    "pl": "Wygląd wszystkich aplikacji IX",
+    "en": "The look of all IX apps"
+   },
+   "text": {
+    "de": "Ein Baukasten, damit jede IX-App gleich aussieht und sich gleich anfühlt: Farben, Schatten, Regler, Töne. Auch diese Website ist damit gebaut.",
+    "pl": "Zestaw elementów, dzięki któremu każda aplikacja IX wygląda i działa tak samo: kolory, cienie, suwaki, dźwięki. Ta strona też z niego korzysta.",
+    "en": "A kit that makes every IX app look and feel the same: colours, shadows, sliders, sounds. This website is built with it too."
+   },
+   "points": {
+    "de": "Hell und dunkel|Klickgeräusche ohne Audiodateien|Für Smartphone, Tablet und Computer",
+    "pl": "Jasny i ciemny motyw|Dźwięki kliknięć bez plików audio|Na telefon, tablet i komputer",
+    "en": "Light and dark|Click sounds without audio files|For phone, tablet and computer"
+   },
+   "media": [
+    {
+     "type": "image",
+     "src": "media/p/designsystem-1.jpg",
+     "thumb": "media/p/designsystem-1-t.jpg"
+    }
+   ],
+   "app": "",
+   "site": ""
+  },
+  {
    "id": "apartment",
    "cat": "web",
    "status": "",
@@ -1237,40 +2022,6 @@
    "site": ""
   },
   {
-   "id": "eiffelturm",
-   "cat": "laser",
-   "status": "",
-   "title": {
-    "de": "Eiffelturm aus Holz",
-    "pl": "Wieża Eiffla z drewna",
-    "en": "Wooden Eiffel Tower"
-   },
-   "kind": {
-    "de": "Laserarbeit",
-    "pl": "Praca laserowa",
-    "en": "Laser work"
-   },
-   "text": {
-    "de": "Ein Turm aus feinem Holzgitter. Jedes Teil ist mit dem Laser geschnitten und wird von Hand zusammengesetzt.",
-    "pl": "Wieża z delikatnej drewnianej kratownicy. Każdy element jest wycięty laserem i składany ręcznie.",
-    "en": "A tower of fine wooden lattice. Every part is laser-cut and assembled by hand."
-   },
-   "points": {
-    "de": "Lasergeschnittene Einzelteile|Montage von Hand",
-    "pl": "Elementy cięte laserem|Ręczny montaż",
-    "en": "Laser-cut parts|Assembled by hand"
-   },
-   "media": [
-    {
-     "type": "image",
-     "src": "media/eiffelturm.jpg",
-     "thumb": "media/eiffelturm-t.jpg"
-    }
-   ],
-   "app": "",
-   "site": ""
-  },
-  {
    "id": "uhr",
    "cat": "laser",
    "status": "",
@@ -1299,6 +2050,40 @@
      "type": "image",
      "src": "media/uhr-leuchtrahmen.jpg",
      "thumb": "media/uhr-leuchtrahmen-t.jpg"
+    }
+   ],
+   "app": "",
+   "site": ""
+  },
+  {
+   "id": "eiffelturm",
+   "cat": "laser",
+   "status": "",
+   "title": {
+    "de": "Eiffelturm aus Holz",
+    "pl": "Wieża Eiffla z drewna",
+    "en": "Wooden Eiffel Tower"
+   },
+   "kind": {
+    "de": "Laserarbeit",
+    "pl": "Praca laserowa",
+    "en": "Laser work"
+   },
+   "text": {
+    "de": "Ein Turm aus feinem Holzgitter. Jedes Teil ist mit dem Laser geschnitten und wird von Hand zusammengesetzt.",
+    "pl": "Wieża z delikatnej drewnianej kratownicy. Każdy element jest wycięty laserem i składany ręcznie.",
+    "en": "A tower of fine wooden lattice. Every part is laser-cut and assembled by hand."
+   },
+   "points": {
+    "de": "Lasergeschnittene Einzelteile|Montage von Hand",
+    "pl": "Elementy cięte laserem|Ręczny montaż",
+    "en": "Laser-cut parts|Assembled by hand"
+   },
+   "media": [
+    {
+     "type": "image",
+     "src": "media/eiffelturm.jpg",
+     "thumb": "media/eiffelturm-t.jpg"
     }
    ],
    "app": "",
@@ -1441,301 +2226,56 @@
    "site": ""
   },
   {
-   "id": "cyberdeck",
-   "cat": "electronics",
-   "status": "wip",
-   "title": "IX CyberDeck",
+   "id": "note",
+   "cat": "software",
+   "status": "",
+   "title": "IX Note++",
    "kind": {
-    "de": "Tablet mit eigener Firmware",
-    "pl": "Tablet z własnym firmware",
-    "en": "Tablet with its own firmware"
+    "de": "Treiber und App für ein Notizgerät",
+    "pl": "Sterownik i aplikacja do notesu",
+    "en": "Driver and app for a notepad"
    },
    "text": {
-    "de": "Ein Tablet, das von Grund auf selbst gebaut ist: Herzstück ist ein ESP32-P4, Firmware und Gehäuse X07 sind eigene Entwicklungen. Es steuert den PC, spricht mit Ihnen, zeigt Wetter und Abfahrten und hat ein paar Spiele für die Pause.",
-    "pl": "Tablet zbudowany od podstaw: sercem jest ESP32-P4, a firmware i obudowa X07 to własne projekty. Steruje komputerem, rozmawia z Tobą, pokazuje pogodę i odjazdy, a na przerwę ma kilka gier.",
-    "en": "A tablet built from the ground up: its heart is an ESP32-P4, and both the firmware and the X07 housing are our own designs. It controls your PC, talks with you, shows weather and departures, and has a few games for a break."
+    "de": "Treiber und App, die ein Bluetooth-Notizgerät mit dem Computer verbinden und bedienbar machen.",
+    "pl": "Sterownik i aplikacja, które łączą notes Bluetooth z komputerem i pozwalają go obsługiwać.",
+    "en": "A driver and an app that connect a Bluetooth notepad to the computer and let you operate it."
    },
    "points": {
-    "de": "ESP32-P4 mit eigener Firmware|Eigenes Gehäuse X07, Display mit 7 Zoll|PC-Steuerung, Tastatur und Touchpad|IX AI, Kamera, Dateien und Kalender|Hoch- und Querformat",
-    "pl": "ESP32-P4 z własnym firmware|Własna obudowa X07, ekran 7 cali|Sterowanie komputerem, klawiatura i touchpad|IX AI, kamera, pliki i kalendarz|Praca w pionie i w poziomie",
-    "en": "ESP32-P4 with its own firmware|Own X07 housing, 7-inch display|PC control, keyboard and touchpad|IX AI, camera, files and calendar|Portrait and landscape"
+    "de": "Bluetooth Low Energy",
+    "pl": "Bluetooth Low Energy",
+    "en": "Bluetooth Low Energy"
    },
    "media": [
     {
-     "type": "image",
-     "src": "media/p/cyberdeck-1.jpg",
-     "thumb": "media/p/cyberdeck-1-t.jpg",
-     "cap": {
-      "de": "Der Startbildschirm",
-      "pl": "Ekran główny",
-      "en": "The home screen"
-     }
-    },
-    {
-     "type": "video",
-     "src": "media/cyberdeck-widgets.mp4",
-     "thumb": "media/p/cyberdeck-widgets-t.jpg",
-     "cap": {
-      "de": "Uhr, Wetter und Abfahrten auf einen Blick",
-      "pl": "Zegar, pogoda i odjazdy na jednym ekranie",
-      "en": "Clock, weather and departures at a glance"
-     }
-    },
-    {
-     "type": "image",
-     "src": "media/p/cyberdeck-3.jpg",
-     "thumb": "media/p/cyberdeck-3-t.jpg",
-     "cap": {
-      "de": "Einstellungen im Querformat",
-      "pl": "Ustawienia w poziomie",
-      "en": "Settings in landscape"
-     }
-    },
-    {
-     "type": "image",
-     "src": "media/p/cyberdeck-2.jpg",
-     "thumb": "media/p/cyberdeck-2-t.jpg",
-     "cap": {
-      "de": "Das Wetter in Hamburg",
-      "pl": "Pogoda w Hamburgu",
-      "en": "The weather in Hamburg"
-     }
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/DfzksgVMENY/",
+     "date": "2026-11-16"
     }
    ],
    "app": "",
    "site": ""
   },
   {
-   "id": "bike",
-   "cat": "electronics",
-   "status": "wip",
-   "title": "IX Bike Computer Pro",
+   "id": "ar-studio",
+   "cat": "software",
+   "status": "",
+   "title": "IX AR Studio",
    "kind": {
-    "de": "Fahrradcomputer mit IX Bike OS",
-    "pl": "Licznik rowerowy z IX Bike OS",
-    "en": "Bike computer with IX Bike OS"
+    "de": "Gestalten mit Augmented Reality",
+    "pl": "Projektowanie w AR",
+    "en": "Designing in AR"
    },
    "text": {
-    "de": "Ein Fahrradcomputer auf ESP32-Basis mit eigenem System, dem IX Bike OS. Er zeigt Tempo, Strecke und Richtung, steuert die Musik auf dem Telefon und spielt Radio. Das Gehäuse kommt aus dem 3D-Drucker, die Android-App IX Bike Connect Pro gehört dazu. Fehler und Grafik werden noch verbessert.",
-    "pl": "Komputer rowerowy na ESP32 z własnym systemem IX Bike OS. Pokazuje prędkość, trasę i kierunek, steruje muzyką w telefonie i gra radio. Obudowa pochodzi z drukarki 3D, a do kompletu jest aplikacja Android IX Bike Connect Pro. Trwają poprawki błędów i grafiki.",
-    "en": "A bike computer based on ESP32 with its own system, IX Bike OS. It shows speed, distance and direction, controls the music on your phone and plays radio. The housing is 3D-printed, and the Android app IX Bike Connect Pro goes with it. Bugs and graphics are still being polished."
+    "de": "Entwürfe im echten Raum ansehen und bearbeiten: Das Modell steht über die Kamera dort, wo es später hinsoll.",
+    "pl": "Projekty oglądane i zmieniane w prawdziwej przestrzeni: dzięki kamerze model stoi tam, gdzie ma się znaleźć.",
+    "en": "View and edit designs in real space: through the camera the model stands where it will end up."
    },
    "points": {
-    "de": "IX Bike OS V1.1 auf ESP32|Fahrt, Navigation, Musik, Radio|Sieben Designs zum Umschalten|Android-App IX Bike Connect Pro",
-    "pl": "IX Bike OS V1.1 na ESP32|Jazda, nawigacja, muzyka, radio|Siedem wyglądów do wyboru|Aplikacja Android IX Bike Connect Pro",
-    "en": "IX Bike OS V1.1 on ESP32|Ride, navigation, music, radio|Seven designs to switch between|Android app IX Bike Connect Pro"
+    "de": "Augmented Reality|3D-Modelle",
+    "pl": "Rozszerzona rzeczywistość|Modele 3D",
+    "en": "Augmented reality|3D models"
    },
-   "media": [
-    {
-     "type": "image",
-     "src": "media/p/bike-1.jpg",
-     "thumb": "media/p/bike-1-t.jpg",
-     "cap": {
-      "de": "Am Lenker, im Gehäuse aus dem 3D-Drucker",
-      "pl": "Na kierownicy, w obudowie z drukarki 3D",
-      "en": "On the handlebar, in a 3D-printed housing"
-     }
-    },
-    {
-     "type": "image",
-     "src": "media/p/bike-3.jpg",
-     "thumb": "media/p/bike-3-t.jpg",
-     "cap": {
-      "de": "Das Menü von IX Bike OS",
-      "pl": "Menu IX Bike OS",
-      "en": "The IX Bike OS menu"
-     }
-    },
-    {
-     "type": "image",
-     "src": "media/p/bike-2.jpg",
-     "thumb": "media/p/bike-2-t.jpg",
-     "cap": {
-      "de": "Fahrtanzeige neben dem Originaldisplay des Fahrrads",
-      "pl": "Ekran jazdy obok fabrycznego wyświetlacza roweru",
-      "en": "Ride screen next to the original bike display"
-     }
-    },
-    {
-     "type": "image",
-     "src": "media/p/bike-4.jpg",
-     "thumb": "media/p/bike-4-t.jpg",
-     "cap": {
-      "de": "Musik auf dem Telefon steuern",
-      "pl": "Sterowanie muzyką w telefonie",
-      "en": "Controlling music on the phone"
-     }
-    },
-    {
-     "type": "image",
-     "src": "media/p/bike-5.jpg",
-     "thumb": "media/p/bike-5-t.jpg",
-     "cap": {
-      "de": "Einstellungen: Aussehen, Drehung, Helligkeit",
-      "pl": "Ustawienia: wygląd, obrót, jasność",
-      "en": "Settings: look, rotation, brightness"
-     }
-    },
-    {
-     "type": "instagram",
-     "url": "https://www.instagram.com/reel/Df5FOKWIRxb/",
-     "date": "2026-11-18"
-    }
-   ],
-   "app": "",
-   "site": ""
-  },
-  {
-   "id": "smart-camera",
-   "cat": "electronics",
-   "status": "wip",
-   "title": "IX Smart Camera Pro",
-   "kind": {
-    "de": "Intelligente IoT-Kamera",
-    "pl": "Inteligentna kamera IoT",
-    "en": "Smart IoT camera"
-   },
-   "text": {
-    "de": "Eine vernetzte Kamera auf Basis des ESP32-S3, entwickelt als eigenständiges Gerät. Der Prototyp ist gebaut und wird weiterentwickelt.",
-    "pl": "Kamera sieciowa na ESP32-S3, projektowana jako samodzielne urządzenie. Prototyp jest gotowy i dalej rozwijany.",
-    "en": "A connected camera based on the ESP32-S3, developed as a stand-alone device. The prototype is built and still evolving."
-   },
-   "points": {
-    "de": "ESP32-S3 mit Kamera OV5640|Bewegungs- und Erschütterungsmelder|Relais zum Schalten von Licht|Alarm über Telegram",
-    "pl": "ESP32-S3 z kamerą OV5640|Czujnik ruchu i wstrząsów|Przekaźnik do włączania światła|Alarm przez Telegram",
-    "en": "ESP32-S3 with an OV5640 camera|Motion and vibration sensor|Relay for switching lights|Alarm via Telegram"
-   },
-   "media": [
-    {
-     "type": "image",
-     "src": "media/p/cam-6.jpg",
-     "thumb": "media/p/cam-6-t.jpg",
-     "cap": {
-      "de": "Das helle Gehäuse mit Display, Bewegungsmelder und Antenne",
-      "pl": "Jasna obudowa z ekranikiem, czujnikiem ruchu i anteną",
-      "en": "The light housing with display, motion sensor and antenna"
-     }
-    },
-    {
-     "type": "image",
-     "src": "media/p/cam-1.jpg",
-     "thumb": "media/p/cam-1-t.jpg",
-     "cap": {
-      "de": "Die Platine mit Kamera",
-      "pl": "Płytka z kamerą",
-      "en": "The board with its camera"
-     },
-     "step": {
-      "de": "Die Platine mit Kamera",
-      "pl": "Płytka z kamerą",
-      "en": "The board with its camera"
-     }
-    },
-    {
-     "type": "image",
-     "src": "media/p/cam-2.jpg",
-     "thumb": "media/p/cam-2-t.jpg",
-     "cap": {
-      "de": "Display, Sensoren und Relais",
-      "pl": "Ekranik, czujniki i przekaźnik",
-      "en": "Display, sensors and relay"
-     },
-     "step": {
-      "de": "Display, Sensoren und Relais",
-      "pl": "Ekranik, czujniki i przekaźnik",
-      "en": "Display, sensors and relay"
-     }
-    },
-    {
-     "type": "image",
-     "src": "media/p/cam-3.jpg",
-     "thumb": "media/p/cam-3-t.jpg",
-     "cap": {
-      "de": "Der erste Testaufbau",
-      "pl": "Pierwszy układ próbny",
-      "en": "The first test set-up"
-     },
-     "step": {
-      "de": "Der erste Testaufbau",
-      "pl": "Pierwszy układ próbny",
-      "en": "The first test set-up"
-     }
-    },
-    {
-     "type": "image",
-     "src": "media/p/cam-4.jpg",
-     "thumb": "media/p/cam-4-t.jpg",
-     "cap": {
-      "de": "Alles auf engem Raum",
-      "pl": "Wszystko w ciasnej obudowie",
-      "en": "Everything in a tight space"
-     },
-     "step": {
-      "de": "Alles auf engem Raum",
-      "pl": "Wszystko w ciasnej obudowie",
-      "en": "Everything in a tight space"
-     }
-    },
-    {
-     "type": "image",
-     "src": "media/p/cam-5.jpg",
-     "thumb": "media/p/cam-5-t.jpg",
-     "cap": {
-      "de": "Gehäuse aus Holz, mit Livebild",
-      "pl": "Drewniana obudowa z obrazem na żywo",
-      "en": "Wooden housing with a live image"
-     },
-     "step": {
-      "de": "Gehäuse aus Holz, mit Livebild",
-      "pl": "Drewniana obudowa z obrazem na żywo",
-      "en": "Wooden housing with a live image"
-     }
-    },
-    {
-     "type": "instagram",
-     "url": "https://www.instagram.com/reel/Df48W2mIFna/",
-     "date": "2026-11-18"
-    },
-    {
-     "type": "instagram",
-     "url": "https://www.instagram.com/reel/Df4pXjTMFtO/",
-     "date": "2026-11-18"
-    }
-   ],
-   "app": "",
-   "site": ""
-  },
-  {
-   "id": "drill-level",
-   "cat": "prototype",
-   "status": "wip",
-   "title": {
-    "de": "Wasserwaage für Akkuschrauber",
-    "pl": "Poziomica i miernik na wkrętarkę",
-    "en": "Level and gauge for cordless drills"
-   },
-   "kind": {
-    "de": "Werkzeugaufsatz",
-    "pl": "Nakładka na narzędzie",
-    "en": "Tool attachment"
-   },
-   "text": {
-    "de": "Ein Aufsatz für den Akkuschrauber, der beim Bohren Lage und Maß anzeigt. Der erste Prototyp ist gedruckt, jetzt bekommt das Gehäuse eine neue Form.",
-    "pl": "Nakładka na wkrętarkę, która podczas wiercenia pokazuje położenie i wymiar. Pierwszy prototyp jest wydrukowany, teraz obudowa dostaje nowy kształt.",
-    "en": "An attachment for a cordless drill that shows position and measurement while you drill. The first prototype is printed, and the housing is now being redesigned."
-   },
-   "points": {
-    "de": "3D-gedruckter Prototyp|Gehäuse wird überarbeitet",
-    "pl": "Prototyp z drukarki 3D|Obudowa w przeprojektowaniu",
-    "en": "3D-printed prototype|Housing being redesigned"
-   },
-   "media": [
-    {
-     "type": "instagram",
-     "url": "https://www.instagram.com/reel/Df489idI3Ei/",
-     "date": "2026-11-18"
-    }
-   ],
+   "media": [],
    "app": "",
    "site": ""
   },
@@ -1796,111 +2336,6 @@
    "site": ""
   },
   {
-   "id": "touchbar",
-   "cat": "software",
-   "status": "done",
-   "title": "IX Touchbar Studio",
-   "kind": {
-    "de": "App für die MacBook Touch Bar",
-    "pl": "Aplikacja do Touch Bara w MacBooku",
-    "en": "App for the MacBook Touch Bar"
-   },
-   "text": {
-    "de": "Die Touch Bar des MacBook wird wieder nützlich: Das Programm macht aus dem schmalen Display eine eigene Bedienleiste. Es läuft und wird weiter ausgebaut.",
-    "pl": "Touch Bar w MacBooku znów się przydaje: program zamienia wąski ekran we własny panel sterowania. Działa i jest dalej rozwijany.",
-    "en": "The MacBook Touch Bar becomes useful again: the program turns the narrow display into your own control strip. It works and keeps growing."
-   },
-   "points": {
-    "de": "Für macOS|Wird weiterentwickelt",
-    "pl": "Na macOS|Dalej rozwijany",
-    "en": "For macOS|In active development"
-   },
-   "media": [
-    {
-     "type": "instagram",
-     "url": "https://www.instagram.com/reel/DgAK8hBo9Av/",
-     "date": "2026-11-21"
-    },
-    {
-     "type": "instagram",
-     "url": "https://www.instagram.com/reel/Df6nNAbMoRs/",
-     "date": "2026-11-19"
-    }
-   ],
-   "app": "",
-   "site": ""
-  },
-  {
-   "id": "viewer3d",
-   "cat": "software",
-   "status": "done",
-   "title": "iX 3D Viewer",
-   "kind": {
-    "de": "3D-Dateien ansehen auf Android",
-    "pl": "Przeglądarka plików 3D na Androida",
-    "en": "3D file viewer for Android"
-   },
-   "text": {
-    "de": "Die Datei ist da, der Drucker wartet, der Computer ist aus? iX 3D Viewer zeigt das Modell direkt auf dem Smartphone. Sie drehen es mit dem Finger, messen Abstände, färben einzelne Teile ein und schicken die Datei per WLAN an den Computer.",
-    "pl": "Masz plik, drukarka czeka, a komputer jest wyłączony? iX 3D Viewer pokaże model od razu na telefonie. Obracasz go palcem, mierzysz odległości, zmieniasz kolor pojedynczych części i wysyłasz plik na komputer przez Wi-Fi.",
-    "en": "The file is here, the printer is waiting and the computer is off? iX 3D Viewer shows the model right on your phone. Turn it with a finger, measure distances, colour single parts and send the file to your computer over Wi-Fi."
-   },
-   "points": {
-    "de": "Öffnet STL, OBJ, PLY, 3MF, OFF und GLB|Lineal, das an Eckpunkten einrastet|Farbe, Glanz und Metall für jedes Teil|Senden an macOS, Windows und Linux im eigenen WLAN|Version 2.0, wird weiterentwickelt",
-    "pl": "Otwiera STL, OBJ, PLY, 3MF, OFF i GLB|Linijka, która przyciąga do wierzchołków|Kolor, połysk i metal dla każdej części|Wysyłanie na macOS, Windows i Linux we własnym Wi-Fi|Wersja 2.0, dalej rozwijana",
-    "en": "Opens STL, OBJ, PLY, 3MF, OFF and GLB|Ruler that snaps to vertices|Colour, gloss and metal for each part|Sends to macOS, Windows and Linux on your own Wi-Fi|Version 2.0, in active development"
-   },
-   "media": [
-    {
-     "type": "image",
-     "src": "media/p/viewer3d-0.jpg",
-     "thumb": "media/p/viewer3d-0-t.jpg"
-    },
-    {
-     "type": "image",
-     "src": "media/p/viewer3d-1.jpg",
-     "thumb": "media/p/viewer3d-1-t.jpg",
-     "cap": {
-      "de": "Modell aus sechs Teilen, jedes mit eigener Farbe",
-      "pl": "Model z sześciu części, każda z własnym kolorem",
-      "en": "A model of six parts, each with its own colour"
-     }
-    },
-    {
-     "type": "image",
-     "src": "media/p/viewer3d-2.jpg",
-     "thumb": "media/p/viewer3d-2-t.jpg",
-     "cap": {
-      "de": "Dateien per WLAN an den Computer senden",
-      "pl": "Wysyłanie plików na komputer przez Wi-Fi",
-      "en": "Sending files to the computer over Wi-Fi"
-     }
-    },
-    {
-     "type": "image",
-     "src": "media/p/viewer3d-3.jpg",
-     "thumb": "media/p/viewer3d-3-t.jpg",
-     "cap": {
-      "de": "Startbildschirm",
-      "pl": "Ekran startowy",
-      "en": "Start screen"
-     }
-    },
-    {
-     "type": "image",
-     "src": "media/p/viewer3d-4.jpg",
-     "thumb": "media/p/viewer3d-4-t.jpg",
-     "cap": {
-      "de": "Beim Start setzt sich das Logo zusammen",
-      "pl": "Przy starcie logo składa się z części",
-      "en": "The logo assembles itself on start"
-     }
-    }
-   ],
-   "app": "viewer3d",
-   "site": ""
-  },
-  {
    "id": "usb-ir",
    "cat": "software",
    "status": "wip",
@@ -1923,6 +2358,54 @@
     "de": "DK2-Infrarotkamera|USB-Kameras",
     "pl": "Kamera podczerwieni z DK2|Kamery USB",
     "en": "DK2 infrared camera|USB cameras"
+   },
+   "media": [],
+   "app": "",
+   "site": ""
+  },
+  {
+   "id": "touch-keyboard",
+   "cat": "software",
+   "status": "",
+   "title": "IX Touch Keyboard Pro",
+   "kind": {
+    "de": "Tastatur, Touchpad und Gamepad",
+    "pl": "Klawiatura, touchpad i gamepad",
+    "en": "Keyboard, touchpad and gamepad"
+   },
+   "text": {
+    "de": "Drei Eingabegeräte in einem: Tastatur zum Schreiben, Touchpad für die Maus und Gamepad zum Spielen.",
+    "pl": "Trzy urządzenia w jednym: klawiatura do pisania, touchpad zamiast myszy i gamepad do gier.",
+    "en": "Three input devices in one: a keyboard for typing, a touchpad for the mouse and a gamepad for playing."
+   },
+   "points": {
+    "de": "Tastatur|Touchpad|Gamepad",
+    "pl": "Klawiatura|Touchpad|Gamepad",
+    "en": "Keyboard|Touchpad|Gamepad"
+   },
+   "media": [],
+   "app": "",
+   "site": ""
+  },
+  {
+   "id": "signalcrypt",
+   "cat": "software",
+   "status": "",
+   "title": "IX SignalCrypt",
+   "kind": {
+    "de": "Nachrichten verschlüsseln",
+    "pl": "Szyfrowanie wiadomości",
+    "en": "Message encryption"
+   },
+   "text": {
+    "de": "Text eingeben, geheimen Schlüssel wählen, verschlüsselt versenden. Nur wer den Schlüssel kennt, kann die Nachricht wieder lesen.",
+    "pl": "Wpisujesz tekst, wybierasz tajny klucz i wysyłasz szyfr. Odczyta go tylko ktoś, kto zna klucz.",
+    "en": "Type a text, choose a secret key and send it encrypted. Only someone with the key can read it."
+   },
+   "points": {
+    "de": "AES-256|Android-App in Python",
+    "pl": "AES-256|Aplikacja Android w Pythonie",
+    "en": "AES-256|Android app in Python"
    },
    "media": [],
    "app": "",
@@ -1979,332 +2462,6 @@
     "de": "Webradio|MP3-Player|Wechselbare Skins",
     "pl": "Radio internetowe|Odtwarzacz MP3|Wymienne skórki",
     "en": "Web radio|MP3 player|Changeable skins"
-   },
-   "media": [],
-   "app": "",
-   "site": ""
-  },
-  {
-   "id": "jupiter",
-   "cat": "print3d",
-   "status": "done",
-   "title": "IX OS 3.0 Jupiter",
-   "kind": {
-    "de": "Bedienung mit großem und rundem Display",
-    "pl": "Obsługa na dużym i okrągłym ekranie",
-    "en": "Control on a large and a round display"
-   },
-   "text": {
-    "de": "Ein großer Bildschirm zum Arbeiten und ein kleiner runder für das, was gerade zählt: Temperatur, Position, Uhrzeit oder Gerätestatus. Er sitzt direkt am Druckkopf, dazu gibt es einen echten Drehknopf, der unter dem Finger klickt. In den Pausen lässt sich Radio hören oder ein Spiel spielen.",
-    "pl": "Duży ekran do pracy i mały okrągły do tego, co ważne w tej chwili: temperatury, położenia, godziny albo stanu urządzenia. Siedzi prosto na głowicy drukarki, a do tego jest prawdziwe pokrętło, które klika pod palcem. W przerwie możesz włączyć radio albo zagrać w grę.",
-    "en": "A large screen for work and a small round one for what matters right now: temperature, position, time or device status. It sits right on the print head, and there is a real knob that clicks under your finger. During breaks you can listen to the radio or play a game."
-   },
-   "points": {
-    "de": "Touchscreen mit 15 Zoll und rundes Display mit 1,28 Zoll|Drehknopf für Menü, Lautstärke und Werte|Kamerabild und Wasserwaage am Druckkopf|Spiele per Touch, Drehknopf und Neigung|Polnische und deutsche Radiosender|Läuft auf Raspberry Pi, ohne Abo und ohne Konto",
-    "pl": "Ekran dotykowy 15 cali i okrągły ekranik 1,28 cala|Pokrętło do menu, głośności i wartości|Obraz z kamery i poziomica na głowicy|Gry sterowane dotykiem, pokrętłem i przechyłem|Polskie i niemieckie stacje radiowe|Działa na Raspberry Pi, bez abonamentu i bez konta",
-    "en": "15-inch touchscreen and a round 1.28-inch display|Knob for menu, volume and values|Camera image and spirit level on the print head|Games by touch, knob and tilt|Polish and German radio stations|Runs on a Raspberry Pi, no subscription and no account"
-   },
-   "media": [
-    {
-     "type": "image",
-     "src": "media/p/jupiter-2.jpg",
-     "thumb": "media/p/jupiter-2-t.jpg",
-     "cap": {
-      "de": "Temperatur und Position direkt am Druckkopf",
-      "pl": "Temperatura i położenie prosto na głowicy",
-      "en": "Temperature and position right on the print head"
-     }
-    },
-    {
-     "type": "video",
-     "src": "media/jupiter-demo.mp4",
-     "thumb": "media/p/jupiter-demo-t.jpg",
-     "cap": {
-      "de": "Rundgang durch das Menü, die Kamera und die Wasserwaage",
-      "pl": "Przegląd menu, kamery i poziomicy",
-      "en": "A tour of the menu, camera and spirit level"
-     }
-    },
-    {
-     "type": "image",
-     "src": "media/p/jupiter-1.jpg",
-     "thumb": "media/p/jupiter-1-t.jpg",
-     "cap": {
-      "de": "Die Abdeckung kommt aus dem 3D-Drucker",
-      "pl": "Osłona pochodzi z drukarki 3D",
-      "en": "The cover is 3D-printed"
-     }
-    },
-    {
-     "type": "image",
-     "src": "media/p/jupiter-3.jpg",
-     "thumb": "media/p/jupiter-3-t.jpg",
-     "cap": {
-      "de": "In der Pause schaut ein Auge aus dem Display",
-      "pl": "W przerwie z ekranu patrzy oko",
-      "en": "During breaks an eye looks out of the display"
-     }
-    },
-    {
-     "type": "image",
-     "src": "media/p/jupiter-4.jpg",
-     "thumb": "media/p/jupiter-4-t.jpg",
-     "cap": {
-      "de": "Einstellungen für Design und Helligkeit",
-      "pl": "Ustawienia motywu i jasności",
-      "en": "Settings for theme and brightness"
-     }
-    },
-    {
-     "type": "image",
-     "src": "media/p/jupiter-5.jpg",
-     "thumb": "media/p/jupiter-5-t.jpg",
-     "cap": {
-      "de": "Das runde Display vor dem Einbau",
-      "pl": "Okrągły ekran przed montażem",
-      "en": "The round display before assembly"
-     }
-    }
-   ],
-   "app": "",
-   "site": ""
-  },
-  {
-   "id": "ar-studio",
-   "cat": "software",
-   "status": "",
-   "title": "IX AR Studio",
-   "kind": {
-    "de": "Gestalten mit Augmented Reality",
-    "pl": "Projektowanie w AR",
-    "en": "Designing in AR"
-   },
-   "text": {
-    "de": "Entwürfe im echten Raum ansehen und bearbeiten: Das Modell steht über die Kamera dort, wo es später hinsoll.",
-    "pl": "Projekty oglądane i zmieniane w prawdziwej przestrzeni: dzięki kamerze model stoi tam, gdzie ma się znaleźć.",
-    "en": "View and edit designs in real space: through the camera the model stands where it will end up."
-   },
-   "points": {
-    "de": "Augmented Reality|3D-Modelle",
-    "pl": "Rozszerzona rzeczywistość|Modele 3D",
-    "en": "Augmented reality|3D models"
-   },
-   "media": [],
-   "app": "",
-   "site": ""
-  },
-  {
-   "id": "measure",
-   "cat": "software",
-   "status": "",
-   "title": "IX Measure Pro",
-   "kind": {
-    "de": "Digitale Wasserwaage",
-    "pl": "Cyfrowa poziomnica",
-    "en": "Digital spirit level"
-   },
-   "text": {
-    "de": "Eine Wasserwaage mit mehreren Messfunktionen in einem digitalen Werkzeug.",
-    "pl": "Poziomnica z kilkoma funkcjami pomiarowymi w jednym cyfrowym narzędziu.",
-    "en": "A spirit level with several measuring functions in one digital tool."
-   },
-   "points": {
-    "de": "Mehrere Messfunktionen",
-    "pl": "Wiele funkcji pomiarowych",
-    "en": "Several measuring functions"
-   },
-   "media": [],
-   "app": "",
-   "site": ""
-  },
-  {
-   "id": "touch-keyboard",
-   "cat": "software",
-   "status": "",
-   "title": "IX Touch Keyboard Pro",
-   "kind": {
-    "de": "Tastatur, Touchpad und Gamepad",
-    "pl": "Klawiatura, touchpad i gamepad",
-    "en": "Keyboard, touchpad and gamepad"
-   },
-   "text": {
-    "de": "Drei Eingabegeräte in einem: Tastatur zum Schreiben, Touchpad für die Maus und Gamepad zum Spielen.",
-    "pl": "Trzy urządzenia w jednym: klawiatura do pisania, touchpad zamiast myszy i gamepad do gier.",
-    "en": "Three input devices in one: a keyboard for typing, a touchpad for the mouse and a gamepad for playing."
-   },
-   "points": {
-    "de": "Tastatur|Touchpad|Gamepad",
-    "pl": "Klawiatura|Touchpad|Gamepad",
-    "en": "Keyboard|Touchpad|Gamepad"
-   },
-   "media": [],
-   "app": "",
-   "site": ""
-  },
-  {
-   "id": "marydex",
-   "cat": "electronics",
-   "status": "",
-   "title": "MARYDEX",
-   "kind": {
-    "de": "Gerät mit E-Paper-Display",
-    "pl": "Urządzenie z ekranem E-Paper",
-    "en": "Device with an e-paper display"
-   },
-   "text": {
-    "de": "Ein kleines Gerät mit E-Paper-Display, das wie bedrucktes Papier lesbar ist und kaum Strom braucht. Bedient wird es mit einem Drehrad und zwei Tasten. Es kommt im Etui mit graviertem Einsatz, Kabel und Anleitungskarte aus Aluminium.",
-    "pl": "Małe urządzenie z ekranem E-Paper, który czyta się jak zadrukowany papier i prawie nie zużywa prądu. Obsługuje się je pokrętłem i dwoma przyciskami. Do kompletu jest etui z grawerowaną wkładką, kabel i aluminiowa karta z instrukcją.",
-    "en": "A small device with an e-paper display that reads like printed paper and needs very little power. You operate it with a wheel and two buttons. It comes in a case with an engraved insert, a cable and an aluminium instruction card."
-   },
-   "points": {
-    "de": "E-Paper-Display mit 1,54 Zoll, ESP32-S3|Drehrad aus einer Computermaus|Uhr, Temperatur, Luftfeuchte, Akkustand|Gehäuse, Etui und Karte aus einer Hand",
-    "pl": "Ekran E-Paper 1,54 cala, ESP32-S3|Pokrętło z myszki komputerowej|Zegar, temperatura, wilgotność, stan baterii|Obudowa, etui i karta z jednej pracowni",
-    "en": "1.54-inch e-paper display, ESP32-S3|Wheel taken from a computer mouse|Clock, temperature, humidity, battery level|Housing, case and card from one workshop"
-   },
-   "media": [
-    {
-     "type": "image",
-     "src": "media/p/marydex-6.jpg",
-     "thumb": "media/p/marydex-6-t.jpg",
-     "cap": {
-      "de": "Das fertige Set im Etui",
-      "pl": "Gotowy zestaw w etui",
-      "en": "The finished set in its case"
-     }
-    },
-    {
-     "type": "image",
-     "src": "media/p/marydex-1.jpg",
-     "thumb": "media/p/marydex-1-t.jpg",
-     "cap": {
-      "de": "Das erste, ganz kleine Gehäuse",
-      "pl": "Pierwsza, malutka obudowa",
-      "en": "The first, very small housing"
-     },
-     "step": {
-      "de": "Das erste, ganz kleine Gehäuse",
-      "pl": "Pierwsza, malutka obudowa",
-      "en": "The first, very small housing"
-     }
-    },
-    {
-     "type": "image",
-     "src": "media/p/marydex-2.jpg",
-     "thumb": "media/p/marydex-2-t.jpg",
-     "cap": {
-      "de": "Elektronik mit E-Paper-Display",
-      "pl": "Elektronika z ekranem E-Paper",
-      "en": "Electronics with the e-paper display"
-     },
-     "step": {
-      "de": "Elektronik mit E-Paper-Display",
-      "pl": "Elektronika z ekranem E-Paper",
-      "en": "Electronics with the e-paper display"
-     }
-    },
-    {
-     "type": "image",
-     "src": "media/p/marydex-3.jpg",
-     "thumb": "media/p/marydex-3-t.jpg",
-     "cap": {
-      "de": "Anprobe mit Drehrad",
-      "pl": "Przymiarka z pokrętłem",
-      "en": "Test fit with the wheel"
-     },
-     "step": {
-      "de": "Anprobe mit Drehrad",
-      "pl": "Przymiarka z pokrętłem",
-      "en": "Test fit with the wheel"
-     }
-    },
-    {
-     "type": "image",
-     "src": "media/p/marydex-4.jpg",
-     "thumb": "media/p/marydex-4-t.jpg",
-     "cap": {
-      "de": "Neue Form mit orangefarbenem Rad",
-      "pl": "Nowy kształt z pomarańczowym pokrętłem",
-      "en": "New shape with an orange wheel"
-     },
-     "step": {
-      "de": "Neue Form mit orangefarbenem Rad",
-      "pl": "Nowy kształt z pomarańczowym pokrętłem",
-      "en": "New shape with an orange wheel"
-     }
-    },
-    {
-     "type": "image",
-     "src": "media/p/marydex-5.jpg",
-     "thumb": "media/p/marydex-5-t.jpg",
-     "cap": {
-      "de": "Etui mit graviertem Einsatz",
-      "pl": "Etui z grawerowaną wkładką",
-      "en": "Case with an engraved insert"
-     },
-     "step": {
-      "de": "Etui mit graviertem Einsatz",
-      "pl": "Etui z grawerowaną wkładką",
-      "en": "Case with an engraved insert"
-     }
-    },
-    {
-     "type": "instagram",
-     "url": "https://www.instagram.com/reel/DdtJm4hsisk/",
-     "date": "2026-09-25"
-    }
-   ],
-   "app": "",
-   "site": ""
-  },
-  {
-   "id": "note",
-   "cat": "software",
-   "status": "",
-   "title": "IX Note++",
-   "kind": {
-    "de": "Treiber und App für ein Notizgerät",
-    "pl": "Sterownik i aplikacja do notesu",
-    "en": "Driver and app for a notepad"
-   },
-   "text": {
-    "de": "Treiber und App, die ein Bluetooth-Notizgerät mit dem Computer verbinden und bedienbar machen.",
-    "pl": "Sterownik i aplikacja, które łączą notes Bluetooth z komputerem i pozwalają go obsługiwać.",
-    "en": "A driver and an app that connect a Bluetooth notepad to the computer and let you operate it."
-   },
-   "points": {
-    "de": "Bluetooth Low Energy",
-    "pl": "Bluetooth Low Energy",
-    "en": "Bluetooth Low Energy"
-   },
-   "media": [
-    {
-     "type": "instagram",
-     "url": "https://www.instagram.com/reel/DfzksgVMENY/",
-     "date": "2026-11-16"
-    }
-   ],
-   "app": "",
-   "site": ""
-  },
-  {
-   "id": "signalcrypt",
-   "cat": "software",
-   "status": "",
-   "title": "IX SignalCrypt",
-   "kind": {
-    "de": "Nachrichten verschlüsseln",
-    "pl": "Szyfrowanie wiadomości",
-    "en": "Message encryption"
-   },
-   "text": {
-    "de": "Text eingeben, geheimen Schlüssel wählen, verschlüsselt versenden. Nur wer den Schlüssel kennt, kann die Nachricht wieder lesen.",
-    "pl": "Wpisujesz tekst, wybierasz tajny klucz i wysyłasz szyfr. Odczyta go tylko ktoś, kto zna klucz.",
-    "en": "Type a text, choose a secret key and send it encrypted. Only someone with the key can read it."
-   },
-   "points": {
-    "de": "AES-256|Android-App in Python",
-    "pl": "AES-256|Aplikacja Android w Pythonie",
-    "en": "AES-256|Android app in Python"
    },
    "media": [],
    "app": "",
