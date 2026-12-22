@@ -19,19 +19,26 @@ const mailto=(s,m)=>`mailto:${MAIL()}?subject=${encodeURIComponent('IX Design: '
 const askRow=(label,s,m,c='')=>el('div',{class:'askrow'},
  el('a',{class:'btn'+c,href:wa(m),target:'_blank',rel:'noopener','aria-label':label+': WhatsApp','data-ix-click':true},c&&MAIL()?'WhatsApp':label,el('span',{},c&&MAIL()?'→':'WhatsApp →')),
  MAIL()?el('a',{class:'btn gh',href:mailto(s,m),'aria-label':label+': E-Mail','data-ix-click':true},'E-Mail',el('span',{},'→')):null);
-/* Chrome na iPadzie po obrocie potrafi zostawić układ dla starej szerokości: wymuszamy ponowne przeliczenie */
-if(navigator.maxTouchPoints&&window.visualViewport){
- const meta=document.querySelector('meta[name=viewport]'),base=meta.content,vv=visualViewport;let forced=0,tm=[];
- const want=()=>{if(Math.abs(vv.scale-1)>.02)return 0;const w=document.documentElement.clientWidth,a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height),
-   o=window.orientation,land=o!=null&&Math.abs(o)===90;
-  if(Math.abs(vv.width-w)>24)return Math.round(vv.width);
-  if(o!=null&&land&&w===a&&innerHeight>innerWidth)return b;
-  if(o!=null&&!land&&w===b&&innerWidth>innerHeight)return a;
+/* Chrome na iPadzie po obrocie potrafi zostawić układ dla starej szerokości: najpierw odświeżamy stronę, a jeśli to nie pomoże, wymuszamy szerokość */
+if(navigator.maxTouchPoints){
+ const meta=document.querySelector('meta[name=viewport]'),base=meta.content,vv=window.visualViewport,cw=()=>document.documentElement.clientWidth;let forced=0,bad=0;
+ const land=()=>{const o=window.orientation,so=screen.orientation;return o!=null?Math.abs(o)===90:so&&so.type?so.type.startsWith('landscape'):screen.width>screen.height};
+ const want=()=>{if(vv&&Math.abs(vv.scale-1)>.02)return 0;const w=cw(),a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height);
+  if(vv&&vv.width-w>24)return Math.round(vv.width);
+  if(b>900&&land()&&Math.abs(w-a)<3&&innerHeight>innerWidth)return b;
+  if(b>900&&!land()&&Math.abs(w-b)<3&&innerWidth>innerHeight)return a;
   return 0};
- const check=()=>{const w=want();if(w&&w!==forced){forced=w;meta.content=base.replace('device-width',w)}pagers.forEach(p=>p.fit())};
- const turn=()=>{forced=0;meta.content=base+',minimum-scale=1';requestAnimationFrame(()=>{meta.content=base});tm.forEach(clearTimeout);tm=[350,900,1800].map(ms=>setTimeout(check,ms))};
- addEventListener('orientationchange',turn);
- addEventListener('pageshow',()=>setTimeout(check,400));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(check,400)})}
+ const check=()=>{const w=want();if(!w){bad=0;return}
+  if(++bad<2)return;bad=0; /* dwa razy z rzędu, żeby nie reagować w trakcie obrotu */
+  let last=0,cnt=0;try{[last,cnt]=(sessionStorage.getItem('ix-rot')||'0,0').split(',').map(Number)}catch(e){}
+  if(cnt<4&&Date.now()-last>15000&&!running){try{sessionStorage.setItem('ix-rot',Date.now()+','+(cnt+1));location.reload();return}catch(e){}}
+  forced=w;meta.content=base.replace('device-width',w);if(w>980)document.body.style.height=Math.min(screen.width,screen.height)-84+'px'};
+ const turn=()=>{if(forced){forced=0;meta.content=base;document.body.style.height=''}bad=0};
+ addEventListener('orientationchange',turn);if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',turn);
+ setInterval(()=>{if(!document.hidden)check()},700);
+ /* ?ekran: podgląd wymiarów do szukania błędów, nic nie wysyła */
+ if(/[?&]ekran/.test(location.search)){const d=el('pre',{style:'position:absolute;left:8px;top:70px;z-index:99;margin:0;padding:12px;background:#000;color:#6f6;font:700 15px/1.5 monospace;border-radius:10px;white-space:pre-wrap;max-width:560px'});document.body.append(d);
+  setInterval(()=>{d.textContent=[`strona ${cw()} x ${document.documentElement.clientHeight}`,`inner ${innerWidth} x ${innerHeight}`,`outer ${outerWidth} x ${outerHeight}`,vv?`visual ${Math.round(vv.width)} x ${Math.round(vv.height)} skala ${vv.scale.toFixed(2)}`:'',`screen ${screen.width} x ${screen.height}`,`obrot ${window.orientation} / ${screen.orientation&&screen.orientation.type}`,`wymuszone ${forced} chce ${want()}`,(navigator.userAgent.match(/(OS [\d_]+|CriOS\/[\d.]+|Version\/[\d.]+|Macintosh)/g)||[]).join(' ')].filter(Boolean).join('\n')},500)}}
 
 /* ---------- język ---------- */
 function texts(){
