@@ -2608,7 +2608,7 @@
   {
    "id": "kosmos",
    "name": "Kosmos w pokoju",
-   "url": "https://ixdesignhh-design.github.io/ix-kosmos-ar/",
+   "url": "https://ix-kosmos.pages.dev/",
    "ar": true,
    "img": "media/app-kosmos.jpg",
    "text": {
@@ -2626,7 +2626,7 @@
   {
    "id": "wall",
    "name": "IX Wall Studio Pro",
-   "url": "https://ixdesignhh-design.github.io/ix-wall-studio/",
+   "url": "https://ix-wall-studio.pages.dev/",
    "img": "media/app-wall.jpg",
    "text": {
     "de": "3D-Wandpaneele entwerfen und für CNC-Fräse oder Laser vorbereiten.",
@@ -2708,7 +2708,7 @@
   {
    "id": "doorview",
    "name": "IX DoorView",
-   "url": "https://ixdesignhh-design.github.io/ixdoorview/",
+   "url": "https://ix-doorview.pages.dev/",
    "img": "media/app-doorview.jpg",
    "text": {
     "de": "Interaktive Türansicht mit Live-Kamera und Demo-Modus.",
@@ -2732,7 +2732,7 @@
   {
    "id": "shaper",
    "name": "Klipper Shaper Pro Suite",
-   "url": "https://ixdesignhh-design.github.io/Klippershaper-ix/",
+   "url": "https://ix-klipper-shaper.pages.dev/",
    "img": "media/p/shaper-1.jpg",
    "text": {
     "de": "Schwingungen am 3D-Drucker messen und filtern.",
@@ -2744,7 +2744,7 @@
   {
    "id": "analyzer",
    "name": "OmniLab Pro Station",
-   "url": "https://ixdesignhh-design.github.io/IX-Ai-analyzer-/",
+   "url": "https://ix-ai-analyzer.pages.dev/",
    "img": "media/app-analyzer.jpg",
    "text": {
     "de": "Messstation im Browser: Kamera, Kompass, Lautstärke, Vibration.",
@@ -2795,7 +2795,7 @@
    "kind": "install",
    "version": "",
    "size": "",
-   "url": "https://ixdesignhh-design.github.io/ix-wall-studio/",
+   "url": "https://ix-wall-studio.pages.dev/",
    "text": {
     "de": "Öffnen, dann „Zum Home-Bildschirm“ oder „App installieren“ wählen. Läuft danach auch offline.",
     "pl": "Otwórz, potem wybierz „Do ekranu początkowego” lub „Zainstaluj aplikację”. Później działa też bez internetu.",
