@@ -2688,7 +2688,8 @@
     "de": "Dreißig Messwerkzeuge für die Werkstatt.",
     "pl": "Trzydzieści narzędzi pomiarowych do warsztatu.",
     "en": "Thirty measuring tools for the workshop."
-   }
+   },
+   "i18n": true
   },
   {
    "id": "projektor",
@@ -2699,7 +2700,8 @@
     "de": "Gesimse, Rosetten und Spiegel in echter Größe an die Wand projizieren.",
     "pl": "Gzymsy, rozety i lustra wyświetlane na ścianie w prawdziwym wymiarze.",
     "en": "Project cornices, rosettes and mirrors onto a wall at real size."
-   }
+   },
+   "i18n": true
   },
   {
    "id": "doorview",
@@ -2710,7 +2712,8 @@
     "de": "Interaktive Türansicht mit Live-Kamera und Demo-Modus.",
     "pl": "Interaktywny widok drzwi z kamerą na żywo i trybem demo.",
     "en": "Interactive door view with live camera and demo mode."
-   }
+   },
+   "i18n": true
   },
   {
    "id": "mercury",
@@ -2721,7 +2724,8 @@
     "de": "Oberfläche eines Sprachassistenten für ESP32. Sprachantworten brauchen den Server.",
     "pl": "Interfejs asystenta głosowego na ESP32. Odpowiedzi głosowe wymagają serwera.",
     "en": "Interface of a voice assistant for ESP32. Spoken replies need the server."
-   }
+   },
+   "i18n": true
   },
   {
    "id": "shaper",
@@ -2732,7 +2736,8 @@
     "de": "Schwingungen am 3D-Drucker messen und filtern.",
     "pl": "Pomiar i filtrowanie drgań drukarki 3D.",
     "en": "Measure and filter vibration on a 3D printer."
-   }
+   },
+   "i18n": true
   },
   {
    "id": "analyzer",
@@ -2743,7 +2748,8 @@
     "de": "Messstation im Browser: Kamera, Kompass, Lautstärke, Vibration.",
     "pl": "Stacja pomiarowa w przeglądarce: kamera, kompas, hałas, drgania.",
     "en": "A measuring station in the browser: camera, compass, sound level, vibration."
-   }
+   },
+   "i18n": true
   },
   {
    "id": "nfc",
@@ -2754,7 +2760,8 @@
     "de": "Demo eines digitalen Servicehefts für Autos.",
     "pl": "Demo cyfrowej książki serwisowej auta.",
     "en": "Demo of a digital service book for cars."
-   }
+   },
+   "i18n": true
   }
  ],
  "downloads": [
