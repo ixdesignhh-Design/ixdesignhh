@@ -401,6 +401,137 @@
    "site": ""
   },
   {
+   "id": "kosmos-ar",
+   "cat": "software",
+   "status": "",
+   "title": "Kosmos w pokoju",
+   "kind": {
+    "de": "Weltraum im Zimmer, in AR",
+    "pl": "Planety i czarne dziury w AR",
+    "en": "Space in your room, in AR"
+   },
+   "text": {
+    "de": "Stellen Sie den Saturn neben das Sofa, gehen Sie um ein Schwarzes Loch herum und sehen Sie, was passiert, wenn die Erde der Sonne zu nahe kommt. Seite öffnen, Kamera erlauben, fertig. Keine Installation.",
+    "pl": "Postaw Saturna obok kanapy, obejdź czarną dziurę dookoła i zobacz, co się stanie, gdy Ziemia znajdzie się za blisko Słońca. Wystarczy otworzyć stronę i zezwolić na użycie aparatu, bez instalowania.",
+    "en": "Put Saturn next to the sofa, walk around a black hole and see what happens when the Earth gets too close to the Sun. Just open the page and allow the camera, nothing to install."
+   },
+   "points": {
+    "de": "Objekte im Raum aufstellen, Größe ändern, von allen Seiten ansehen|Ein Schwarzes Loch zerreißt Planeten samt Monden|Schwarze Löcher und ganze Galaxien kollidieren lassen|Den Mond aus der Bahn werfen, einen Planeten schmelzen, die Sonne kollabieren lassen|Durch das Sonnensystem gehen, mit den Planeten dort, wo sie heute stehen",
+    "pl": "Ustawianie obiektów w pokoju, zmiana rozmiaru, oglądanie z każdej strony|Czarna dziura rozrywa planety razem z księżycami|Zderzenia czarnych dziur i całych galaktyk|Wytrącanie Księżyca z orbity, topienie planety, zapadanie się Słońca|Spacer po Układzie Słonecznym, z planetami tam, gdzie są dzisiaj",
+    "en": "Place objects in the room, resize them and view them from every side|A black hole tears planets apart, moons included|Collide black holes and whole galaxies|Knock the Moon out of orbit, melt a planet, collapse the Sun|Walk through the Solar System with the planets where they are today"
+   },
+   "more": [
+    {
+     "h": {
+      "de": "Was es zu sehen gibt",
+      "pl": "Co można zobaczyć",
+      "en": "What you can see"
+     },
+     "p": {
+      "de": "Sonne, acht Planeten und der Mond|11 weitere Sterne, u. a. Beteigeuze, Sirius und der Krebspulsar|12 Exoplaneten, u. a. Kepler-186f und TRAPPIST-1e|Schwarze Löcher mit Namen, u. a. Sagittarius A*, M87* und TON 618|6 Nebel und 6 Sternbilder in drei Dimensionen",
+      "pl": "Słońce, osiem planet i Księżyc|11 innych gwiazd, m.in. Betelgeza, Syriusz i Pulsar Kraba|12 planet pozasłonecznych, m.in. Kepler-186f i TRAPPIST-1e|Czarne dziury z nazwami, m.in. Sagittarius A*, M87* i TON 618|6 mgławic i 6 gwiazdozbiorów w trzech wymiarach",
+      "en": "The Sun, eight planets and the Moon|11 other stars, including Betelgeuse, Sirius and the Crab Pulsar|12 exoplanets, including Kepler-186f and TRAPPIST-1e|Named black holes, including Sagittarius A*, M87* and TON 618|6 nebulae and 6 constellations in three dimensions"
+     }
+    },
+    {
+     "h": {
+      "de": "Vier Modi",
+      "pl": "Cztery tryby",
+      "en": "Four modes"
+     },
+     "p": {
+      "de": "Zimmer: eigene Anordnung und Versuche mit der Schwerkraft|System: Modell des Sonnensystems mit regelbarem Zeittempo|Abstände: echte Proportionen, vom Zimmer bis zur ganzen Straße|Galaxie: Milchstraße aus Tausenden Sternen und Galaxienkollisionen",
+      "pl": "Pokój: własna aranżacja i eksperymenty z grawitacją|Układ: model Układu Słonecznego z regulowanym tempem czasu|Odległości: prawdziwe proporcje, od pokoju po całą ulicę|Galaktyka: Droga Mleczna z tysięcy gwiazd i zderzenia galaktyk",
+      "en": "Room: your own arrangement and gravity experiments|System: a model of the Solar System with adjustable time speed|Distances: true proportions, from a room to a whole street|Galaxy: the Milky Way made of thousands of stars, and galaxy collisions"
+     }
+    },
+    {
+     "h": {
+      "de": "Was echt ist und was vereinfacht",
+      "pl": "Co jest prawdziwe, a co umowne",
+      "en": "What is real and what is simplified"
+     },
+     "p": {
+      "de": "Die Planetenpositionen werden aus Bahndaten von NASA/JPL berechnet, die Lichtkrümmung um das Schwarze Loch aus den Gleichungen der Relativitätstheorie.|In den Modi Zimmer und Galaxie sind Größen und Massen vereinfacht und die Zeit läuft schneller.|Das Aussehen der meisten Exoplaneten ist eine künstlerische Darstellung.",
+      "pl": "Położenie planet jest liczone z danych orbitalnych NASA/JPL, a zagięcie światła wokół czarnej dziury z równań teorii względności.|W trybach Pokój i Galaktyka rozmiary i masy są umowne, a czas przyspieszony.|Wygląd większości planet pozasłonecznych to wizja artystyczna.",
+      "en": "Planet positions are calculated from NASA/JPL orbital data, and the bending of light around the black hole from the equations of relativity.|In the Room and Galaxy modes sizes and masses are simplified and time runs faster.|The look of most exoplanets is an artistic impression."
+     }
+    },
+    {
+     "h": {
+      "de": "Voraussetzungen und Datenschutz",
+      "pl": "Wymagania i prywatność",
+      "en": "Requirements and privacy"
+     },
+     "p": {
+      "de": "iPhone oder iPad ab System 16.4 (Safari) oder Android-Smartphone (Chrome)|Am Computer läuft die 3D-Vorschau|Das Kamerabild wird auf dem Gerät verarbeitet und nirgendwohin gesendet|Die App ist derzeit auf Polnisch",
+      "pl": "iPhone lub iPad z systemem 16.4 albo nowszym (Safari) lub telefon z Androidem (Chrome)|Na komputerze działa podgląd 3D|Obraz z aparatu jest przetwarzany na urządzeniu i nigdzie nie jest wysyłany",
+      "en": "iPhone or iPad with system 16.4 or newer (Safari), or an Android phone (Chrome)|On a computer the 3D preview works|The camera image is processed on the device and is not sent anywhere|The app is currently in Polish"
+     }
+    }
+   ],
+   "credit": "© 2026 IX AI Software. Textures: Solar System Scope (CC BY 4.0). AR: 8th Wall, © 2026 Niantic Spatial, Inc.",
+   "media": [
+    {
+     "type": "image",
+     "src": "media/p/kosmos-1.jpg",
+     "thumb": "media/p/kosmos-1-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/kosmos-2.jpg",
+     "thumb": "media/p/kosmos-2-t.jpg",
+     "cap": {
+      "de": "Schwarzes Loch im Zimmer: Es krümmt das Bild dahinter",
+      "pl": "Czarna dziura w pokoju zagina obraz za sobą",
+      "en": "A black hole in the room bends the view behind it"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/kosmos-3.jpg",
+     "thumb": "media/p/kosmos-3-t.jpg",
+     "cap": {
+      "de": "Zimmer: Himmelskörper frei aufstellen",
+      "pl": "Pokój: ustawiasz obiekty, jak chcesz",
+      "en": "Room: place objects as you like"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/kosmos-4.jpg",
+     "thumb": "media/p/kosmos-4-t.jpg",
+     "cap": {
+      "de": "System: Modell mit regelbarem Zeittempo",
+      "pl": "Układ: model z regulowanym tempem czasu",
+      "en": "System: a model with adjustable time speed"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/kosmos-5.jpg",
+     "thumb": "media/p/kosmos-5-t.jpg",
+     "cap": {
+      "de": "Abstände: echte Proportionen",
+      "pl": "Odległości: prawdziwe proporcje",
+      "en": "Distances: true proportions"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/kosmos-6.jpg",
+     "thumb": "media/p/kosmos-6-t.jpg",
+     "cap": {
+      "de": "Galaxie: Milchstraße aus Tausenden Sternen",
+      "pl": "Galaktyka: Droga Mleczna z tysięcy gwiazd",
+      "en": "Galaxy: the Milky Way made of thousands of stars"
+     }
+    }
+   ],
+   "app": "kosmos",
+   "site": ""
+  },
+  {
    "id": "jupiter",
    "cat": "print3d",
    "status": "done",
@@ -2470,6 +2601,18 @@
  ],
  "gallery": [],
  "apps": [
+  {
+   "id": "kosmos",
+   "name": "Kosmos w pokoju",
+   "url": "https://ixdesignhh-design.github.io/ix-kosmos-ar/",
+   "ar": true,
+   "img": "media/app-kosmos.jpg",
+   "text": {
+    "de": "Planeten, Sterne und Schwarze Löcher im eigenen Zimmer. App auf Polnisch.",
+    "pl": "Planety, gwiazdy i czarne dziury w Twoim pokoju.",
+    "en": "Planets, stars and black holes in your room. App in Polish."
+   }
+  },
   {
    "id": "wall",
    "name": "IX Wall Studio Pro",

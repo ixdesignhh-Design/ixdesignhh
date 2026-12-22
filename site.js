@@ -109,13 +109,15 @@ function go(i,run){const n=data.apps.length;if(!n)return;app=(i+n)%n;running=!!r
 /* aplikacja na telefon lub komputer: zamiast uruchamiania w ramce jest pobieranie */
 const dlOf=a=>a&&a.dl?data.downloads.find(d=>d.id===a.dl):null;
 const dlBtn=(d,c='')=>el('a',{class:'btn '+c,href:safeUrl(d.url)||'#',download:!/^https?:/.test(d.url),rel:'noopener','data-ix-click':true},t().get,el('span',{},[(d.os||[]).map(k=>OS[k]).join(', '),d.size].filter(Boolean).join(' · ')));
+/* AR działa tylko poza ramką: na telefonie i tablecie główny przycisk otwiera aplikację osobno */
+const arBtn=(a,c='')=>a.ar&&navigator.maxTouchPoints>0?el('a',{class:'btn '+c,href:safeUrl(a.url)||'#',target:'_blank',rel:'noopener','data-ix-click':true},t().run_ar,el('span',{},'→')):null;
 let shown='';
 function stage(){const a=data.apps[app];$('appstage').hidden=!a;if(!a)return;
  $('app_n').textContent=a.name;$('app_tab').href=safeUrl(a.url)||'#';
  const d=dlOf(a);for(const i of['app_tab','app_full'])$(i).hidden=!!d;if(d)running=false;
  const b=$('app_body'),key=a.id+running;if(running&&shown===key&&b.querySelector('iframe'))return;shown=key; /* zmiana języka nie restartuje aplikacji */
  if(running)b.replaceChildren(el('iframe',{src:safeUrl(a.url),title:a.name,allow:'camera; microphone; fullscreen; accelerometer; gyroscope; magnetometer; geolocation; clipboard-write; autoplay; web-share'}));
- else b.replaceChildren(safeUrl(a.img||'')?el('img',{src:a.img,alt:a.name,loading:'lazy'}):'',el('div',{class:'alaunch'},el('p',{},pickText(a.text,lang)),d?dlBtn(d,'c'):el('button',{class:'btn c',onclick(){running=true;if(small.matches)setFull(true);stage()}},t().run)));
+ else b.replaceChildren(safeUrl(a.img||'')?el('img',{src:a.img,alt:a.name,loading:'lazy'}):'',el('div',{class:'alaunch'},el('p',{},pickText(a.text,lang)),arBtn(a,'c'),d?dlBtn(d,'c'):el('button',{class:'btn c'+(arBtn(a)?' gh':''),onclick(){running=true;if(small.matches)setFull(true);stage()}},a.ar?t().pre3d:t().run)));
  FX.arm(b)}
 const full=()=>$('appstage').classList.contains('full');
 function setFull(v){$('appstage').classList.toggle('full',v);document.body.classList.toggle('lock',v);$('app_full').setAttribute('aria-pressed',String(v));if(!v&&small.matches&&running){running=false;stage()}}
@@ -138,8 +140,8 @@ function project(){const p=proj;let l=plist();if(!l.includes(p))l=data.projects;
  const ar=(d,k)=>el('button',{class:'ib','data-go':to(d),title:t()[k],'aria-label':t()[k]},svg(d<0?'<path d="m15 5-7 7 7 7"/>':'<path d="m9 5 7 7-7 7"/>'));
  const a=data.apps.findIndex(x=>x.id===p.app);
  $('pinfo').replaceChildren(el('div',{class:'ptop'},el('button',{class:'pill','data-go':'projekte'},svg('<path d="m15 5-7 7 7 7"/>'),t().list),ar(-1,'prev'),ar(1,'next')),
-  el('div',{class:'pbody'},el('h2',{},el('small',{},pickText(p.kind,lang)),name),chip(p.status),el('p',{},pickText(p.text,lang)),buildSteps(p),el('ul',{class:'dots'},(pickText(p.points,lang)||'').split('|').filter(Boolean).map(x=>el('li',{},x)))),
-  el('div',{class:'pact'},p.live?el('button',{class:'btn','data-go':p.live},t().see3d,el('span',{},'3D →')):null,a>=0&&!p.live?dlOf(data.apps[a])?dlBtn(dlOf(data.apps[a])):el('button',{class:'btn',onclick(){app=a;running=!small.matches;press('applist',a);location.hash='apps';stage()}},t().run,el('span',{},'→')):null,
+  el('div',{class:'pbody'},el('h2',{},el('small',{},pickText(p.kind,lang)),name),chip(p.status),el('p',{},pickText(p.text,lang)),buildSteps(p),el('ul',{class:'dots'},(pickText(p.points,lang)||'').split('|').filter(Boolean).map(x=>el('li',{},x))),(p.more||[]).map(s=>el('details',{class:'more'},el('summary',{},pickText(s.h,lang)),el('ul',{class:'dots'},pickText(s.p,lang).split('|').map(x=>el('li',{},x))))),p.credit?el('p',{class:'credit'},p.credit):null),
+  el('div',{class:'pact'},p.live?el('button',{class:'btn','data-go':p.live},t().see3d,el('span',{},'3D →')):null,a>=0&&!p.live?dlOf(data.apps[a])?dlBtn(dlOf(data.apps[a])):[arBtn(data.apps[a]),el('button',{class:'btn'+(arBtn(data.apps[a])?' gh':''),onclick(){app=a;running=!small.matches;press('applist',a);location.hash='apps';stage()}},data.apps[a].ar?t().pre3d:t().run,el('span',{},'→'))]:null,
    safeUrl(p.site||'')&&p.site?el('a',{class:'btn',href:p.site,target:'_blank',rel:'noopener','data-ix-click':true},t().site,el('span',{},'→')):null,
    askRow(t().ask2,name,t().askmsg(name),' gh')));
  $('pinfo').scrollTop=0;

@@ -3,7 +3,7 @@
 window.HERO=(()=>{
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)'),small=matchMedia('(max-width:980px)');
 const box=$('hero'),bot=$('bot'),head=$('bothead'),cv=$('eyes'),g=cv.getContext('2d'),W=520,H=312;
-const FEAT=['cyberdeck','jupiter','smart-camera','drill-level','touchdesk','marydex','robot-x'];
+const FEAT=['cyberdeck','kosmos-ar','jupiter','smart-camera','drill-level','touchdesk','marydex','robot-x'];
 let lang='de',items=[],cur=-1,on=false,visible=true,tour=!still.matches,timer=0,typing=0;
 const t=()=>T[lang];
 
@@ -43,6 +43,7 @@ addEventListener('pointermove',e=>{if(!on)return;seen=performance.now();lookAt(e
 addEventListener('pointerdown',e=>{if(on)lookAt(e.clientX,e.clientY)},{passive:true});
 
 /* ---------- mówienie ---------- */
+const line=p=>t().feat[p.id]||pickText(p.kind,lang)||pickText(p.title,lang);
 function say(s,p,quick,go){clearInterval(typing);const o=$('say_t'),b=$('say_go');go=go||p&&(p.live||'projekt-'+p.id);b.hidden=!go;b.textContent=p?t().see:'3D →';b.onclick=go?()=>{location.hash=go}:null;
  if(quick||still.matches){o.textContent=s;return}
  /* pełny tekst od razu w układzie, odsłaniany znak po znaku */
@@ -52,7 +53,7 @@ function pick(i,user){if(!items.length)return;cur=(i+items.length)%items.length;
  [...$('reel').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===cur)));
  if(small.matches&&!user)$('reel').scrollTo({left:c.offsetLeft-16,behavior:'smooth'});
  if(!user||performance.now()-seen>1500){const r=c.getBoundingClientRect();lookAt(r.left+r.width/2,r.top+r.height/2);setTimeout(()=>{if(performance.now()-seen>1500)aim={x:0,y:.05}},1700)}
- say(t().feat[p.id],p)}
+ say(line(p),p)}
 function plan(){clearTimeout(timer);if(on&&tour&&items.length)timer=setTimeout(()=>{pick(cur+1);plan()},cur<0?4200:6200)}
 function mark(){const b=$('tour'),l=tour?t().tour_off:t().tour_on;b.title=l;b.setAttribute('aria-label',l);b.setAttribute('aria-pressed',String(tour));b.replaceChildren(svg(tour?'<path d="M9 6v12M15 6v12"/>':'<path d="M8 5.500v13l10-6.500z"/>'))}
 $('tour').onclick=()=>{tour=!tour;mark();if(tour)pick(cur+1);plan()};
@@ -66,6 +67,6 @@ return{
  set(projects,l){const first=!items.length,chg=l!==lang;lang=l;items=FEAT.map(id=>projects.find(p=>p.id===id)).filter(p=>p&&(p.media||[])[0]);
   $('reel').replaceChildren(...items.map((p,i)=>{const b=el('button',{class:'rc','aria-pressed':String(i===cur),onclick(){if(cur===i){location.hash='projekt-'+p.id;return}tour=false;mark();clearTimeout(timer);pick(i,true)}},el('img',{src:safeUrl(p.media[0].thumb||p.media[0].src),alt:''}),el('b',{},pickText(p.title,lang)));
    b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&cur!==i){clearTimeout(timer);pick(i,true)}});b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')plan()});return b}));
-  mark();if(cur<0||chg&&cur<0)say(t().bot_hi,null,!first);else if(chg)say(t().feat[items[cur].id],items[cur],true);if(on)plan()},
+  mark();if(cur<0||chg&&cur<0)say(t().bot_hi,null,!first);else if(chg)say(line(items[cur]),items[cur],true);if(on)plan()},
  show(v){visible=v;run();if(v)size()}}
 })();
