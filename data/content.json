@@ -10,6 +10,91 @@
  },
  "projects": [
   {
+   "id": "voicedock",
+   "cat": "electronics",
+   "status": "wip",
+   "title": "IX Voice Dock",
+   "kind": {
+    "de": "Dockingstation mit Sprachassistenten",
+    "pl": "Stacja dokująca z asystentami głosowymi",
+    "en": "Docking station with voice assistants"
+   },
+   "text": {
+    "de": "Eine Station für den Schreibtisch, in der ein Smartphone fest auf USB-C sitzt. Auf Knopfdruck am Schlüsselanhänger hören ChatGPT oder Claude zu, die Antwort kommt aus dem Lautsprecher der Station. Dazwischen ist sie Uhr, Wecker, Kalender und Radio. Die Bedienung lässt sich schon im Browser ausprobieren, Elektronik und Gehäuse sind in Arbeit.",
+    "pl": "Stacja na biurko, w której telefon na stałe siedzi na USB-C. Po naciśnięciu breloka słucha ChatGPT albo Claude, a odpowiedź płynie z głośnika stacji. Poza tym to zegar, budzik, kalendarz i radio. Obsługę można już wypróbować w przeglądarce, elektronika i obudowa są w przygotowaniu.",
+    "en": "A desk station that holds a phone permanently on USB-C. Press the key fob and ChatGPT or Claude listens; the answer comes from the station’s speaker. The rest of the time it is a clock, alarm, calendar and radio. You can already try the interface in the browser; electronics and housing are in the works."
+   },
+   "points": {
+    "de": "Schlüsselanhänger mit Mikrofon und eigenem Display|Zwei animierte Roboter zeigen, wer gerade spricht|Fünf Zifferblätter und vier Bildschirmschoner|Kalender, Wecker, Erinnerungen, Internetradio und MP3|Display ohne Hintergrundbeleuchtung, lesbar wie Papier",
+    "pl": "Brelok z mikrofonem i własnym ekranem|Dwa animowane roboty pokazują, kto właśnie mówi|Pięć tarcz zegara i cztery wygaszacze|Kalendarz, budzik, przypomnienia, radio internetowe i MP3|Ekran bez podświetlenia, czytelny jak papier",
+    "en": "Key fob with a microphone and its own display|Two animated robots show who is speaking|Five clock faces and four screensavers|Calendar, alarm, reminders, internet radio and MP3|Display without a backlight, readable like paper"
+   },
+   "more": [
+    {
+     "h": {
+      "de": "So wird die Station aufgebaut",
+      "pl": "Jak będzie zbudowana stacja",
+      "en": "How the station will be built"
+     },
+     "p": {
+      "de": "Das Smartphone steckt auf USB-C und hängt an einem Hub|Vom Hub geht der Ton an den eingebauten Lautsprecher|Ein zusätzlicher Audioausgang versorgt externe Lautsprecher|Zwei ESP32-Boards: eines für das 4,2-Zoll-Display, eines im Schlüsselanhänger",
+      "pl": "Telefon siedzi na USB-C i jest podłączony do huba|Z huba dźwięk idzie do wbudowanego głośnika|Dodatkowe wyjście audio zasila głośniki zewnętrzne|Dwie płytki ESP32: jedna do ekranu 4,2 cala, druga w breloku",
+      "en": "The phone sits on USB-C and connects to a hub|The hub feeds sound to the built-in speaker|An extra audio output serves external speakers|Two ESP32 boards: one for the 4.2-inch display, one in the key fob"
+     }
+    }
+   ],
+   "media": [
+    {
+     "type": "image",
+     "src": "media/p/voicedock-1.jpg",
+     "thumb": "media/p/voicedock-1-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/voicedock-2.jpg",
+     "thumb": "media/p/voicedock-2-t.jpg",
+     "cap": {
+      "de": "Hauptmenü der Station",
+      "pl": "Menu główne stacji",
+      "en": "The station’s main menu"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/voicedock-3.jpg",
+     "thumb": "media/p/voicedock-3-t.jpg",
+     "cap": {
+      "de": "Claude antwortet, der Anhänger nimmt die Frage auf",
+      "pl": "Claude odpowiada, brelok nagrywa pytanie",
+      "en": "Claude replies, the key fob records the question"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/voicedock-4.jpg",
+     "thumb": "media/p/voicedock-4-t.jpg",
+     "cap": {
+      "de": "Zifferblätter und Bildschirmschoner",
+      "pl": "Tarcze i wygaszacze",
+      "en": "Clock faces and screensavers"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/voicedock-5.jpg",
+     "thumb": "media/p/voicedock-5-t.jpg",
+     "cap": {
+      "de": "Internetradio, gesteuert vom Schlüsselanhänger",
+      "pl": "Radio internetowe sterowane z breloka",
+      "en": "Internet radio, controlled from the key fob"
+     }
+    }
+   ],
+   "credit": "© 2026 IX AI Software. ChatGPT: OpenAI. Claude: Anthropic.",
+   "app": "voicedock",
+   "site": ""
+  },
+  {
    "id": "robot-x",
    "cat": "prototype",
    "status": "wip",
@@ -2605,6 +2690,18 @@
  ],
  "gallery": [],
  "apps": [
+  {
+   "id": "voicedock",
+   "name": "IX Voice Dock",
+   "url": "https://ix-voice-dock.pages.dev/",
+   "img": "media/app-voicedock.jpg",
+   "text": {
+    "de": "Bildschirm-Menü der Dockingstation und Schlüsselanhänger zum Durchklicken.",
+    "pl": "Menu ekranowe stacji dokującej i brelok do przeklikania.",
+    "en": "Click through the docking station’s on-screen menu and the key fob."
+   },
+   "i18n": true
+  },
   {
    "id": "kosmos",
    "name": "Kosmos w pokoju",
