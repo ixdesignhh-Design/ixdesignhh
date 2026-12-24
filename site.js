@@ -198,6 +198,7 @@ function allow(l){for(const k of l)ok[k]=1;saveOk();socials()}
 const lb=$('lb'),tr=$('lbtrack');let at=0;
 function slide(g,inline){
  if(g.type==='image')return el('img',{src:safeUrl(g.src),alt:pickText(g.title,lang),loading:'lazy'});
+ if(g.type==='anim')return el('iframe',{class:'anim',src:(safeUrl(g.src)||'')+'?lang='+lang,title:pickText(g.title,lang),loading:'lazy'}); /* animacja z apps/, w języku strony */
  if(g.type==='video')return el('video',{src:safeUrl(g.src),poster:g.thumb||null,controls:true,playsinline:true,preload:'none'});
  const s=parseSocial(g.url||'');if(!s)return el('p',{},'–');
  const n=NAMES[s.type],box=el('div',{class:'consent'},svg(BRAND[s.type]),el('p',{},t().consent(n)),el('button',{class:'btn c',onclick(){allow([s.type]);if(tr.contains(box))fillFrames();else box.replaceWith(box.frame())}},t().load),el('br'),el('a',{href:safeUrl(g.url),target:'_blank',rel:'noopener'},t().openat(n)));

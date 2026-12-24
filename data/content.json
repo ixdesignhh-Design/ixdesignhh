@@ -45,6 +45,11 @@
    ],
    "media": [
     {
+     "type": "anim",
+     "src": "apps/voice-dock/index.html",
+     "thumb": "media/p/voicedock-anim-t.jpg"
+    },
+    {
      "type": "image",
      "src": "media/p/voicedock-1.jpg",
      "thumb": "media/p/voicedock-1-t.jpg"

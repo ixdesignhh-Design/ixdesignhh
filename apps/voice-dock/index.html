@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IX Voice Dock · IX AI Software</title>
+<meta name="description" content="Animation: how IX Voice Dock works, from the key fob to the answer in the speaker.">
+<link rel="icon" href="../../ix-logo.png">
+<!-- Ekrany stacji i breloka to klatki z prawdziwego programu urządzeń (stacja-*.png 4x5 po 400x300, brelok-*.png 4x5 po 128x64). -->
+<style>
+@font-face{font-family:Manrope;src:url(../../fonts/manrope-latin-ext-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Manrope;src:url(../../fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:#1c1f20;color:#eef0ec;font:600 17px/1.35 Manrope,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#scene{flex:1;min-height:0;width:100%;display:block;background:#f46c3f}
+#scene text{font:700 40px Manrope,system-ui,sans-serif;fill:#1b1e1f}
+@media (min-width:1100px){image{image-rendering:pixelated}}
+.dev{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.panel{flex:none;padding:12px 16px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
+#cap{margin:0;min-height:2.7em;display:flex;align-items:center;text-wrap:balance}
+#play{width:48px;height:48px;border:0;border-radius:50%;background:#f46c3f;color:#1b1e1f;display:grid;place-items:center;cursor:pointer;padding:0}
+#play svg{width:24px;height:24px;fill:currentColor}
+#steps{grid-column:1/-1;display:flex;gap:6px;margin:0 -2px}
+#steps button{flex:1;height:32px;padding:0 2px;border:0;background:none;cursor:pointer}
+#steps i{display:block;height:6px;border-radius:3px;background:#4a4f50;overflow:hidden}
+#steps b{display:block;height:100%;width:100%;background:#f46c3f;transform-origin:0 0;transform:scaleX(0)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:8px}
+#play:focus-visible{border-radius:50%}
+#sig{grid-column:1/-1;margin:2px 0 0;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:#a9b0ac}
+#sig img{width:32px;height:32px;border-radius:8px}
+.in #sig{display:none}
+@media (min-width:700px){body{font-size:21px}.panel{padding:16px 24px 18px;gap:6px 20px}#cap{min-height:1.4em}}
+@media (max-height:360px){body{font-size:15px}.panel{padding:8px 14px}#play{width:40px;height:40px}#steps button{height:24px}}
+@media (prefers-reduced-motion:reduce){.dev{transition:none}}
+</style>
+</head>
+<body>
+<svg id="scene" viewBox="0 0 1280 940" role="img">
+ <rect x="-4000" y="-4000" width="9280" height="4700" fill="#f46c3f"/>
+ <rect x="-4000" y="700" width="9280" height="5000" fill="#c94c24"/>
+
+ <!-- kabel USB: ze stacji do gniazda na dole telefonu -->
+ <path id="usb" d="M930 215C1150 205 1245 330 1245 560S1225 905 1150 905 1073 890 1073 830" fill="none" stroke="#1c1f20" stroke-width="20" stroke-linecap="round"/>
+ <path id="usbf" fill="none" stroke="#ffe9df" stroke-width="12" stroke-linecap="round" stroke-dasharray=".1 38"/>
+
+ <g class="dev" id="d_st">
+  <rect x="352" y="60" width="596" height="484" rx="38" fill="#8d2f10" opacity=".45" transform="translate(0 20)"/>
+  <rect x="352" y="60" width="596" height="484" rx="38" fill="#1c1f20"/>
+  <svg x="380" y="100" width="540" height="405" viewBox="0 0 400 300"><image id="scr" width="1600" height="1500"/></svg>
+ </g>
+
+ <!-- fale radiowe brelok → stacja -->
+ <g id="radio" fill="none" stroke="#1c1f20" stroke-width="11" stroke-linecap="round"><path d="M-22 0a22 22 0 0 1 44 0"/><path d="M-50 0a50 50 0 0 1 100 0"/><path d="M-78 0a78 78 0 0 1 156 0"/></g>
+
+ <g class="dev" id="d_fo">
+  <circle cx="92" cy="684" r="27" fill="none" stroke="#1c1f20" stroke-width="11"/>
+  <rect x="40" y="700" width="424" height="184" rx="34" fill="#8d2f10" opacity=".5" transform="translate(0 16)"/>
+  <rect x="40" y="700" width="424" height="184" rx="34" fill="#1c1f20"/>
+  <svg x="64" y="724" width="272" height="136" viewBox="0 0 128 64"><image id="fscr" width="512" height="320"/></svg>
+  <circle cx="400" cy="792" r="42" fill="#0c0e0f"/><circle id="key" cx="400" cy="786" r="34" fill="#f46c3f"/>
+  <circle id="ring" cx="400" cy="786" r="34" fill="none" stroke="#fff" stroke-width="7"/>
+ </g>
+
+ <!-- pytanie -->
+ <g id="ask"><path d="M58 330h226a30 30 0 0 1 30 30v176a30 30 0 0 1-30 30h-92l-34 60-14-60H58a30 30 0 0 1-30-30V360a30 30 0 0 1 30-30z" fill="#fff"/><g id="askt"></g></g>
+
+ <g class="dev" id="d_ph">
+  <rect x="973" y="420" width="200" height="410" rx="34" fill="#8d2f10" opacity=".5" transform="translate(0 14)"/>
+  <rect x="973" y="420" width="200" height="410" rx="34" fill="#1c1f20"/><rect x="985" y="432" width="176" height="386" rx="24" fill="#f3efe9"/>
+  <circle cx="1073" cy="452" r="6" fill="#1c1f20"/>
+  <circle id="orb2" cx="1073" cy="600" r="66" fill="#f46c3f" opacity=".25"/><circle id="orb" cx="1073" cy="600" r="46" fill="#f46c3f"/>
+  <g id="dots" fill="#fff"><circle cx="1053" cy="600" r="6"/><circle cx="1073" cy="600" r="6"/><circle cx="1093" cy="600" r="6"/></g>
+  <text id="who" x="1073" y="745" text-anchor="middle" style="font-size:36px"></text>
+ </g>
+
+ <g class="dev" id="d_sp">
+  <rect x="560" y="690" width="230" height="180" rx="40" fill="#8d2f10" opacity=".5" transform="translate(0 14)"/>
+  <rect x="560" y="690" width="230" height="180" rx="40" fill="#1c1f20"/>
+  <circle cx="675" cy="780" r="66" fill="#3a3f40"/><circle id="cone" cx="675" cy="780" r="46" fill="#a8b0ac"/><circle cx="675" cy="780" r="16" fill="#1c1f20"/>
+ </g>
+ <g id="out" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"><path d="M532 735q-34 45 0 90"/><path d="M500 710q-54 70 0 140"/></g>
+ <path id="bt" d="M958 770H812" fill="none" stroke="#1c1f20" stroke-width="14" stroke-linecap="round" stroke-dasharray=".1 26"/>
+
+ <g id="l_now"><text x="506" y="640">ESP-NOW</text></g>
+ <g id="l_usb"><text x="1090" y="190">USB-C</text></g>
+ <g id="l_bt"><text x="884" y="910" text-anchor="middle">Bluetooth</text></g>
+</svg>
+<div class="panel">
+ <button id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="pi"/></svg></button>
+ <p id="cap" aria-live="polite"></p>
+ <div id="steps"></div>
+ <p id="sig"><img src="../../ix-logo.png" alt="">© 2026 IX AI Software</p>
+</div>
+<script>
+(()=>{
+const T={
+ de:{t:'So funktioniert IX Voice Dock',play:'Abspielen',pause:'Pause',step:'Schritt',ask:['Wie löse ich','den Druck','vom Bett?'],
+  s:['Taste am Schlüsselanhänger halten und sprechen.','Die Stimme geht per Funk direkt zur Station, ohne Router.','Die Station gibt sie über das USB-Kabel ans Smartphone weiter.','Claude oder ChatGPT hört zu und denkt nach.','Die Antwort kommt über dasselbe Kabel zurück. Die Station zeigt, wer spricht.','Zu hören ist sie aus dem Bluetooth-Lautsprecher am Smartphone.','Zweimal klicken wechselt den Assistenten, einmal klicken beendet das Gespräch.']},
+ pl:{t:'Jak działa IX Voice Dock',play:'Odtwórz',pause:'Zatrzymaj',step:'Krok',ask:['Jak odkleić','wydruk','od stołu?'],
+  s:['Trzymasz przycisk breloka i mówisz.','Głos leci radiem prosto do stacji, bez routera.','Stacja przekazuje go kablem USB do telefonu.','Claude albo ChatGPT słucha i myśli.','Odpowiedź wraca tym samym kablem. Stacja pokazuje, kto mówi.','Słychać ją z głośnika Bluetooth połączonego z telefonem.','Dwa kliknięcia zmieniają asystenta, jedno kończy rozmowę.']},
+ en:{t:'How IX Voice Dock works',play:'Play',pause:'Pause',step:'Step',ask:['How do I get','the print','off the bed?'],
+  s:['Hold the button on the key fob and speak.','Your voice goes by radio straight to the station, no router needed.','The station passes it to the phone over the USB cable.','Claude or ChatGPT listens and thinks.','The answer comes back over the same cable. The station shows who is speaking.','You hear it from the Bluetooth speaker paired with the phone.','Click twice to switch assistants, click once to end the chat.']}};
+const q=new URLSearchParams(location.search).get('lang'),L=T[q]?q:(navigator.languages||[]).map(l=>l.slice(0,2)).find(l=>T[l])||'de',X=T[L],$=i=>document.getElementById(i);
+document.documentElement.lang=L;document.title=X.t+' · IX AI Software';$('scene').setAttribute('aria-label',X.t);
+if(window!==window.top)document.documentElement.classList.add('in');
+$('scr').setAttribute('href','stacja-'+L+'.png');$('fscr').setAttribute('href','brelok-'+L+'.png');
+$('usbf').setAttribute('d',$('usb').getAttribute('d'));
+X.ask.forEach((w,i)=>{const e=document.createElementNS('http://www.w3.org/2000/svg','text');e.setAttribute('x',52);e.setAttribute('y',402+i*50);e.style.fontSize='37px';e.textContent=w;$('askt').append(e)});
+const DUR=[4,4,4.2,3.6,5,5,6.5],N=DUR.length,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const bars=DUR.map((_,i)=>{const b=document.createElement('button'),k=document.createElement('i'),f=document.createElement('b');b.setAttribute('aria-label',X.step+' '+(i+1)+': '+X.s[i]);k.append(f);b.append(k);b.onclick=()=>{s=i;t=still?DUR[i]*.6:0;last=-1;paint()};$('steps').append(b);return f});
+let s=0,t=0,g=0,on=!still,vis=true,last=-1,prev=0;
+if(still)t=DUR[0]*.6;
+const ease=(x,a,b)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},op=(i,v)=>$(i).style.opacity=v;
+/* klatka arkusza: numer → przesunięcie obrazka */
+const fr=(id,n,w,h)=>{$(id).setAttribute('x',-(n%4)*w);$(id).setAttribute('y',-(n>>2)*h)},cyc=(a,n,f)=>a+Math.floor(g*f)%n;
+const lift=(id,v)=>$(id).style.transform=v?'translateY(-12px)':'';
+function paint(){
+ if(last!==s){last=s;$('cap').textContent=X.s[s];bars.forEach((b,i)=>{b.style.transform='scaleX('+(i<s?1:0)+')';b.parentNode.parentNode.setAttribute('aria-current',i===s?'step':'false')})}
+ bars[s].style.transform='scaleX('+t/DUR[s]+')';
+ /* krok 7: dwa kliknięcia, potem znowu trzymanie, na końcu jedno kliknięcie */
+ const k7=s===6,clk=k7&&((t>.5&&t<.7)||(t>.95&&t<1.15)||(t>5.3&&t<5.5)),hold2=k7&&t>2.2&&t<4.7,talk=(s===0&&t>.5)||s===1||(s===2&&t<3.7)||hold2,down=talk||clk;
+ $('key').setAttribute('cy',down?792:786);$('key').setAttribute('fill',down?'#ff9466':'#f46c3f');
+ const r=talk?g*1.1%1:clk?.3:1;$('ring').setAttribute('r',34+r*44);op('ring',1-r);
+ /* ekrany */
+ const listen=(s===0&&t>.5)||s===1||s===2,gpt=k7&&t>1.15;
+ fr('fscr',s===3?cyc(5,3,3):s===4||s===5?cyc(8,4,6):hold2?cyc(12,4,7):gpt?16:listen?cyc(1,4,7):0,128,64);
+ fr('scr',s===0?0:s===1?(t>1?cyc(1,4,7):0):s===2?cyc(1,4,7):s===3?cyc(5,3,3):s===4?(t>1.4?cyc(8,4,6):cyc(5,3,3)):s===5?cyc(8,4,6):hold2&&t>2.7?cyc(12,4,7):t<2.8?16:t<5.4?12:17,400,300);
+ /* drogi głosu */
+ const a=s===0?ease(t,.5,.9):s<2||s===2&&t<3.7?1:s===2?1-ease(t,3.7,4.1):0;op('ask',a);$('ask').style.transform='translateY('+(1-a)*14+'px)';
+ const rad=s===1?ease(t,.2,.6):s===2?1-ease(t,3.6,4):hold2?ease(t,2.2,2.5):0;op('radio',rad);op('l_now',rad);
+ const w=g*.9%1;$('radio').setAttribute('transform','translate(415 '+(690-w*85)+') scale('+(.55+w*.4)+')');[...$('radio').children].forEach((c,i)=>c.style.opacity=.35+.65*Math.max(0,Math.sin(g*6-i*1.1)));
+ /* kabel: do telefonu, a przy odpowiedzi najpierw do stacji, potem z powrotem */
+ const up=s===4&&t<2.6,cab=s===2?ease(t,.2,.6)*(1-ease(t,3.8,4.2)):s===4?ease(t,.1,.5)*(t<2.6?1-ease(t,2.3,2.6):ease(t,2.6,2.9)):s===5?1:hold2?ease(t,2.7,3):0;
+ op('usbf',cab);$('usbf').setAttribute('stroke-dashoffset',(up?1:-1)*g*190%38);$('usbf').setAttribute('stroke',s>3&&s<6?'#ffd23f':'#ffe9df');op('l_usb',s===2||s===4?1:0);
+ /* telefon */
+ const v=Math.abs(Math.sin(g*7)*Math.sin(g*2.3+1)),ans=s===4||s===5,act=s===3||ans||s===2&&t>1||hold2&&t>3;
+ $('orb').setAttribute('r',act&&s!==3?40+14*v:44);$('orb2').setAttribute('r',act?60+(s===3?6*Math.sin(g*3):18*v):54);op('dots',s===3?1:0);[...$('dots').children].forEach((c,i)=>c.setAttribute('cy',600+(s===3?8*Math.sin(g*5-i):0)));
+ $('who').textContent=k7&&t>2.7?'ChatGPT':'Claude';op('d_ph',1);
+ /* głośnik */
+ const m=s===5?ease(t,.6,1):0,b=s===5?ease(t,.1,.5):0;op('bt',b);op('l_bt',b);$('bt').setAttribute('stroke-dashoffset',-g*110%26);
+ $('cone').setAttribute('r',46+(m?9*v:0));[...$('out').children].forEach((c,i)=>c.style.opacity=m*(.25+.75*Math.max(0,Math.sin(g*8-i*1.2))));
+ lift('d_fo',s===0||k7);lift('d_st',s===1||s===4||k7&&t>2.7);lift('d_ph',s===2||s===3);lift('d_sp',s===5)}
+function mark(){$('pi').setAttribute('d',on?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z');$('play').setAttribute('aria-label',on?X.pause:X.play)}
+function tick(n){const d=Math.min(.1,(n-prev)/1000);prev=n;if(on&&vis){g+=d;t+=d;if(t>=DUR[s]){t=0;s=(s+1)%N}paint()}requestAnimationFrame(tick)}
+$('play').onclick=()=>{on=!on;mark()};
+addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){s=(s+d+N)%N;t=still?DUR[s]*.6:0;paint()}});
+new IntersectionObserver(e=>vis=e[e.length-1].isIntersecting).observe($('scene'));
+/* podgląd jednej chwili, np. do okładki: ?krok=5&chwila=2 */
+const P=new URLSearchParams(location.search);if(P.has('krok')){s=Math.min(N,Math.max(1,+P.get('krok')||1))-1;t=Math.min(DUR[s],+P.get('chwila')||0);g=t+3;on=false}
+mark();paint();requestAnimationFrame(n=>{prev=n;tick(n)});
+})();
+</script>
+</body>
+</html>

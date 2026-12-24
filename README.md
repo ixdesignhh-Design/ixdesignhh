@@ -28,6 +28,7 @@ Każdy zapis to commit na `main`. Zmiana jest widoczna po około minucie.
 | `shared.js` | wspólne funkcje strony i panelu |
 | `admin.html`, `admin.js`, `admin.css` | panel |
 | `apps/` | zbudowane aplikacje: Klipper HMI, IX Analyzer, Mercury, ESP Flasher |
+| `apps/voice-dock/` | animacja „jak działa IX Voice Dock” na stronie projektu (w `content.json` wpis `"type":"anim"`); ekrany to klatki z programu stacji i breloka |
 | `media/`, `files/` | zdjęcia i filmy, pliki do pobrania |
 
 ## ESP Flasher: katalog gotowych programów

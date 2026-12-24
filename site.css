@@ -368,6 +368,7 @@ footer p{margin:0 auto 0 0}
  #pinfo,#cpanel,#rx_panel{padding-left:16px;padding-right:16px}#cpanel{padding-top:16px;padding-bottom:12px}
  .ptop .pill{min-height:36px;font-size:13px;padding:0 13px}
  #pmedia:has(.ig,.consent){height:70dvh;max-height:620px}
+ #pmedia:has(.anim){height:62dvh;max-height:560px}
  .mcap{font-size:12.5px;padding:6px 12px;bottom:20px;border-radius:14px}.th{width:56px;height:42px}.mthumb{gap:8px;padding:2px 12px 12px}
  .steps button{font-size:14px}.steps i{width:27px;height:27px;font-size:12.5px}.dots{font-size:13.5px}
  #dpager article{grid-template-columns:38px minmax(0,1fr) auto}#dpager .os{width:38px;height:38px}#dpager .os svg{width:20px;height:20px}.dt b{font-size:14.5px;hyphens:auto;overflow-wrap:anywhere}.dt span{font-size:12px;line-height:1.3;display:block}.dt p{font-size:12.5px;-webkit-line-clamp:2}
