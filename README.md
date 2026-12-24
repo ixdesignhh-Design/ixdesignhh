@@ -27,7 +27,16 @@ Każdy zapis to commit na `main`. Zmiana jest widoczna po około minucie.
 | `frame.js` | ramka telefonu dla zrzutów ekranu; kilka naraz z okładką: `node tools/app-shots.js NAZWA zrzut1.png zrzut2.png` |
 | `shared.js` | wspólne funkcje strony i panelu |
 | `admin.html`, `admin.js`, `admin.css` | panel |
-| `apps/` | zbudowane aplikacje: Klipper HMI, IX Analyzer, Mercury |
+| `apps/` | zbudowane aplikacje: Klipper HMI, IX Analyzer, Mercury, ESP Flasher |
 | `media/`, `files/` | zdjęcia i filmy, pliki do pobrania |
+
+## ESP Flasher: dodawanie gotowych programów
+Wgraj plik `.bin` do `apps/esp-flasher/firmware/` i dopisz go w `firmware/index.json`. Program pojawi się w aplikacji jako kafelek, a wersja dobierze się sama do podłączonego układu.
+```json
+[{"name":"Nazwa programu","version":"1.0","builds":[
+  {"chipFamily":"ESP32-S3","parts":[{"path":"program.merged.bin","offset":0}]}
+]}]
+```
+`offset` to liczba dziesiętna (0x10000 = 65536). `name` może być też obiektem `{"de":"…","pl":"…","en":"…"}`.
 
 Podgląd lokalny: `python3 -m http.server`, potem `http://localhost:8000`.

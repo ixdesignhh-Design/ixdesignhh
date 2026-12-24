@@ -95,6 +95,91 @@
    "site": ""
   },
   {
+   "id": "esp-flasher",
+   "cat": "software",
+   "status": "wip",
+   "title": "IX ESP Flasher",
+   "kind": {
+    "de": "Web-App zum Programmieren von ESP32-Platinen",
+    "pl": "Aplikacja webowa do programowania płytek ESP32",
+    "en": "Web app for programming ESP32 boards"
+   },
+   "text": {
+    "de": "Eine Platine per USB anschließen, Programm wählen, übertragen: Das geht direkt im Browser, ohne Installation und auch vom Android-Handy. Die gezeichnete Platine zeigt dabei jeden Schritt. Die App erkennt den Chip, setzt die Speicheradressen selbst und prüft am Ende, ob alles richtig angekommen ist. Danach zeigt die Konsole, was die Platine meldet.",
+    "pl": "Podłączasz płytkę kablem USB, wybierasz program i wgrywasz. Wszystko dzieje się w przeglądarce, bez instalowania, także z telefonu z Androidem. Narysowana płytka pokazuje każdy krok. Aplikacja rozpoznaje układ, sama ustawia adresy w pamięci i na końcu sprawdza, czy wszystko dobrze się zapisało. Potem w konsoli widać, co płytka wypisuje.",
+    "en": "Plug in a board by USB, choose a program, flash it: all in the browser, with nothing to install, and from an Android phone too. The drawn board shows every step. The app recognises the chip, sets the memory addresses itself and checks at the end that everything arrived correctly. The console then shows what the board reports."
+   },
+   "points": {
+    "de": "Für ESP32, ESP32-S2, S3, C3, C6 und ESP8266|Erkennt Chip, Speichergröße und passende Adressen|Sperrt Programme, die für einen anderen Chip gebaut sind|Speicherkarte zeigt, wo jede Datei landet|Konsole mit farbigen Meldungen und Neustart der Platine",
+    "pl": "Dla ESP32, ESP32-S2, S3, C3, C6 i ESP8266|Rozpoznaje układ, wielkość pamięci i właściwe adresy|Blokuje programy zbudowane dla innego układu|Mapa pamięci pokazuje, gdzie trafia każdy plik|Konsola z kolorowymi komunikatami i restartem płytki",
+    "en": "For ESP32, ESP32-S2, S3, C3, C6 and ESP8266|Recognises the chip, memory size and right addresses|Blocks programs built for a different chip|Memory map shows where each file goes|Console with coloured messages and board restart"
+   },
+   "more": [
+    {
+     "h": {
+      "de": "Was du brauchst",
+      "pl": "Czego potrzebujesz",
+      "en": "What you need"
+     },
+     "p": {
+      "de": "Am Computer: Chrome oder Edge und ein USB-Datenkabel|Am Android-Handy: Chrome und ein USB-OTG-Adapter|Ein fertiges Programm als .bin-Datei, zum Beispiel aus der Arduino IDE|iPhone und iPad geben Webseiten keinen Zugriff auf USB",
+      "pl": "Na komputerze: Chrome lub Edge i kabel USB do przesyłania danych|Na telefonie z Androidem: Chrome i przejściówka USB OTG|Gotowy program w pliku .bin, na przykład z Arduino IDE|iPhone i iPad nie dają stronom dostępu do USB",
+      "en": "On a computer: Chrome or Edge and a USB data cable|On an Android phone: Chrome and a USB OTG adapter|A finished program as a .bin file, for example from Arduino IDE|iPhone and iPad do not give websites access to USB"
+     }
+    }
+   ],
+   "media": [
+    {
+     "type": "image",
+     "src": "media/p/espflasher-5.jpg",
+     "thumb": "media/p/espflasher-5-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/espflasher-0.jpg",
+     "thumb": "media/p/espflasher-0-t.jpg",
+     "cap": {
+      "de": "Auf dem Handy",
+      "pl": "Na telefonie",
+      "en": "On the phone"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/espflasher-2.jpg",
+     "thumb": "media/p/espflasher-2-t.jpg",
+     "cap": {
+      "de": "Programm wählen, die Adressen stehen schon",
+      "pl": "Wybór programu, adresy ustawione od razu",
+      "en": "Choosing a program, addresses already set"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/espflasher-3.jpg",
+     "thumb": "media/p/espflasher-3-t.jpg",
+     "cap": {
+      "de": "Konsole nach dem Übertragen",
+      "pl": "Konsola po wgraniu",
+      "en": "Console after flashing"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/espflasher-4.jpg",
+     "thumb": "media/p/espflasher-4-t.jpg",
+     "cap": {
+      "de": "Antwortet die Platine nicht, zeigt die Zeichnung die richtigen Tasten",
+      "pl": "Gdy płytka nie odpowiada, rysunek wskazuje właściwe przyciski",
+      "en": "If the board does not respond, the drawing shows which buttons to press"
+     }
+    }
+   ],
+   "credit": "© 2026 IX AI Software. esptool-js: Espressif Systems, Apache 2.0.",
+   "app": "espflasher",
+   "site": ""
+  },
+  {
    "id": "robot-x",
    "cat": "prototype",
    "status": "wip",
@@ -2754,6 +2839,18 @@
    "i18n": true
   },
   {
+   "id": "espflasher",
+   "name": "IX ESP Flasher",
+   "url": "apps/esp-flasher/index.html",
+   "img": "media/app-espflasher.jpg",
+   "text": {
+    "de": "Programme direkt aus dem Browser auf ESP32 und ESP8266 übertragen, auch vom Android-Handy.",
+    "pl": "Wgrywanie programów na ESP32 i ESP8266 prosto z przeglądarki, także z telefonu z Androidem.",
+    "en": "Flash programs to ESP32 and ESP8266 straight from the browser, also from an Android phone."
+   },
+   "i18n": true
+  },
+  {
    "id": "kosmos",
    "name": "Kosmos w pokoju",
    "url": "https://ix-kosmos.pages.dev/",
@@ -2967,6 +3064,24 @@
     "de": "Öffnen, dann „Zum Home-Bildschirm“ oder „App installieren“ wählen. Läuft danach auch offline.",
     "pl": "Otwórz, potem wybierz „Do ekranu początkowego” lub „Zainstaluj aplikację”. Później działa też bez internetu.",
     "en": "Open it, then choose “Add to Home Screen” or “Install app”. It then also works offline."
+   }
+  },
+  {
+   "id": "espflasher-pwa",
+   "name": "IX ESP Flasher",
+   "os": [
+    "android",
+    "windows",
+    "macos"
+   ],
+   "kind": "install",
+   "version": "",
+   "size": "",
+   "url": "https://ixdesignhh-design.github.io/ixdesignhh/apps/esp-flasher/index.html",
+   "text": {
+    "de": "In Chrome oder Edge öffnen, dann „App installieren“ wählen. Braucht eine Internetverbindung.",
+    "pl": "Otwórz w Chrome lub Edge, potem wybierz „Zainstaluj aplikację”. Wymaga połączenia z internetem.",
+    "en": "Open in Chrome or Edge, then choose “Install app”. Needs an internet connection."
    }
   },
   {
