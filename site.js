@@ -92,6 +92,19 @@ let rz=0;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnima
 /* poziome listy: „tyk” przy każdej kolejnej karcie */
 function detents(box){let last=0;box.addEventListener('scroll',()=>{const c=box.firstElementChild;if(!c)return;const n=Math.round(box.scrollLeft/(c.offsetWidth+12));if(n!==last){last=n;FX.feel('tick')}},{passive:true})}
 
+/* ---------- kolor akcentu (accent.js) ---------- */
+const ACCS=['#ff6a2b','#e5322d','#f0388b','#9b45e4','#5a5ff0','#1f8fff','#12b3b8','#23a559','#8bc926','#ffc400','#9a5b34','#4a5060'];
+$('accbtn').onclick=()=>{const x=t().acc,d=$('accdlg'),now=()=>ACCENT.get()||ACCS[0];
+ const hue=h=>{const[r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),m=Math.max(r,g,b),c=m-Math.min(r,g,b);return c?Math.round(60*(m===r?((g-b)/c+6)%6:m===g?(b-r)/c+2:(r-g)/c+4)):0};
+ const hex=h=>'#'+[0,8,4].map(n=>{const k=(n+h/30)%12;return Math.round(255*(.55-.43*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')}).join('');
+ const sw=el('div',{class:'sws'},ACCS.map((c,i)=>el('button',{type:'button',style:'--c:'+c,title:x.n[i],'aria-label':x.n[i],onclick(){pick(i?c:null)}}))),
+  sl=el('input',{type:'range',id:'acc_h',min:0,max:359,class:'hue',oninput(){pick(hex(+sl.value),sl)}}),any=el('input',{type:'color',id:'acc_c',oninput(){pick(any.value,any)}});
+ function pick(c,from){ACCENT.set(c);const h=now();[...sw.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(ACCS[i]===h)));if(from!==sl)sl.value=hue(h);if(from!==any)any.value=h}
+ d.setAttribute('aria-label',x.h);d.replaceChildren(el('h2',{},x.h),sw,el('label',{class:'fl',for:'acc_h'},x.hue),sl,el('label',{class:'anyc',for:'acc_c'},x.any,any),
+  el('div',{class:'accb'},el('button',{class:'btn gh c',type:'button',onclick(){pick(null)}},x.reset),el('button',{class:'btn c',type:'button',onclick(){d.close()}},x.ok)));
+ pick(ACCENT.get());d.showModal()};
+$('accdlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+
 /* ---------- usługi ---------- */
 function services(){
  $('svc').replaceChildren(...SERVICES.map((s,i)=>el('button',{class:'card','aria-pressed':String(i===svc),onclick(){svc=i;mk();press('svc',i)}},svg(s.ic),el('b',{},s[lang][0]))));
@@ -265,13 +278,13 @@ function draw(){raf=0;const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
  const hole=P.shape==='gear'?.26:.86,floor=P.prog<8&&P.shape!=='gear';
  if(!floor){path(o,z,hole);g.save();g.clip();g.fillStyle=shade(base,.38);g.fillRect(0,0,w,h);if(P.shape!=='gear'){path(o,Math.max(0,z-P.h*.35),hole);g.fillStyle=shade(base,.5);g.fill()}g.restore();path(o,z,hole);g.strokeStyle=rim;g.stroke()}
  /* dysza */
- if(P.prog<100){const k=o[Math.floor(o.length*.12)],[x,y]=pr(k,z);g.fillStyle='#ff6a2b';g.beginPath();g.moveTo(x,y);g.lineTo(x-9,y-14);g.lineTo(x+9,y-14);g.closePath();g.fill();g.fillStyle=dark?'#c9ccd4':'#4a4e58';g.beginPath();g.roundRect(x-14,y-42,28,28,5);g.fill()}
+ if(P.prog<100){const k=o[Math.floor(o.length*.12)],[x,y]=pr(k,z);g.fillStyle=ACCENT.get()||'#ff6a2b';g.beginPath();g.moveTo(x,y);g.lineTo(x-9,y-14);g.lineTo(x+9,y-14);g.closePath();g.fill();g.fillStyle=dark?'#c9ccd4':'#4a4e58';g.beginPath();g.roundRect(x-14,y-42,28,28,5);g.fill()}
 }
 {const st=$('pstage');let px=null,py=0,on=false,acc=0;st.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;on=e.pointerType==='mouse'});
  addEventListener('pointermove',e=>{if(px==null)return;const dx=e.clientX-px;if(!on){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(e.clientY-py)*1.3)return;on=true;px=e.clientX;return}const d=dx*.01;px=e.clientX;P.yaw-=d;acc+=Math.abs(d);if(acc>.2618){acc=0;FX.feel('tick')}if(!raf)raf=requestAnimationFrame(draw)});
  for(const k of['pointerup','pointercancel'])addEventListener(k,()=>{px=null})}
 const ro=new ResizeObserver(()=>draw());ro.observe(cv);
-const mo=new MutationObserver(()=>draw());mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+const mo=new MutationObserver(()=>draw());mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-acc','style']});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>draw());
 
 /* ---------- social: trzy kanały obok siebie ---------- */

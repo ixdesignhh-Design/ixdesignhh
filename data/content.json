@@ -20,9 +20,9 @@
     "en": "Docking station with voice assistants"
    },
    "text": {
-    "de": "Eine Station für den Schreibtisch, in der ein Smartphone fest auf USB-C sitzt. Auf Knopfdruck am Schlüsselanhänger hören ChatGPT oder Claude zu, die Antwort kommt aus dem Lautsprecher der Station. Dazwischen ist sie Uhr, Wecker, Kalender und Radio. Die Bedienung lässt sich schon im Browser ausprobieren, Elektronik und Gehäuse sind in Arbeit.",
-    "pl": "Stacja na biurko, w której telefon na stałe siedzi na USB-C. Po naciśnięciu breloka słucha ChatGPT albo Claude, a odpowiedź płynie z głośnika stacji. Poza tym to zegar, budzik, kalendarz i radio. Obsługę można już wypróbować w przeglądarce, elektronika i obudowa są w przygotowaniu.",
-    "en": "A desk station that holds a phone permanently on USB-C. Press the key fob and ChatGPT or Claude listens; the answer comes from the station’s speaker. The rest of the time it is a clock, alarm, calendar and radio. You can already try the interface in the browser; electronics and housing are in the works."
+    "de": "Eine Station für den Schreibtisch, in der ein Smartphone fest auf USB-C sitzt. Auf Knopfdruck am Schlüsselanhänger hören ChatGPT oder Claude zu, die Antwort kommt aus dem Bluetooth-Lautsprecher, der mit dem Smartphone verbunden ist. Dazwischen ist sie Uhr, Wecker, Kalender und Radio. Die Bedienung lässt sich schon im Browser ausprobieren, Elektronik und Gehäuse sind in Arbeit.",
+    "pl": "Stacja na biurko, w której telefon na stałe siedzi na USB-C. Po naciśnięciu breloka słucha ChatGPT albo Claude, a odpowiedź płynie z głośnika Bluetooth połączonego z telefonem. Poza tym to zegar, budzik, kalendarz i radio. Obsługę można już wypróbować w przeglądarce, elektronika i obudowa są w przygotowaniu.",
+    "en": "A desk station that holds a phone permanently on USB-C. Press the key fob and ChatGPT or Claude listens; the answer comes from a Bluetooth speaker paired with the phone. The rest of the time it is a clock, alarm, calendar and radio. You can already try the interface in the browser; electronics and housing are in the works."
    },
    "points": {
     "de": "Schlüsselanhänger mit Mikrofon und eigenem Display|Zwei animierte Roboter zeigen, wer gerade spricht|Fünf Zifferblätter und vier Bildschirmschoner|Kalender, Wecker, Erinnerungen, Internetradio und MP3|Display ohne Hintergrundbeleuchtung, lesbar wie Papier",

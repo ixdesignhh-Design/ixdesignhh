@@ -22,6 +22,7 @@ Każdy zapis to commit na `main`. Zmiana jest widoczna po około minucie.
 | `texts.js` | teksty DE / PL / EN, usługi |
 | `data/content.json` | projekty, galeria, aplikacje, pliki do pobrania, e-mail |
 | `fx.js` | wibracje |
+| `accent.js` | kolor akcentu wybierany przyciskiem z paletą w nagłówku (pamięta go urządzenie odwiedzającego) |
 | `robot.js` | ekran „Robot X na żywo”; nowy model wstawia `python3 tools/robot-model.py PLIK.html` |
 | `hero.js` | Robot X na stronie głównej: oczy, dymek, lista pokazywanych projektów (`FEAT`) |
 | `frame.js` | ramka telefonu dla zrzutów ekranu; kilka naraz z okładką: `node tools/app-shots.js NAZWA zrzut1.png zrzut2.png` |

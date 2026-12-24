@@ -17,8 +17,9 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="ix-ui.css?v=8">
-<link rel="stylesheet" href="site.css?v=9">
+<link rel="stylesheet" href="site.css?v=10">
 <script>try{const t=JSON.parse(localStorage.getItem('ix-theme'));if(t&&t!=='auto')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="accent.js?v=9"></script>
 </head>
 <body class="site-body">
 <header class="top">
@@ -27,6 +28,7 @@
   <div class="seg lang" id="lang" role="group" aria-label="Sprache"><button data-lang="de" aria-pressed="true">DE</button><button data-lang="pl" aria-pressed="false">PL</button><button data-lang="en" aria-pressed="false">EN</button></div>
   <button class="ib" data-ix-sound data-tl="sound"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
   <button class="ib" data-fx-haptic data-tl="haptic" hidden><svg viewBox="0 0 24 24"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.500 8.500v7M1.800 10.500v3M19.500 8.500v7M22.200 10.500v3"/></svg></button>
+  <button class="ib" id="accbtn" data-tl="accent" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 2-2 0-1.500-1-1.800-1-3s1-2 2.500-2H18a3 3 0 0 0 3-3c0-4.500-4-8-9-8z"/><circle cx="7.500" cy="11.500" r="1.200"/><circle cx="11" cy="7.500" r="1.200"/><circle cx="15.800" cy="8.500" r="1.200"/></svg></button>
   <button class="ib" data-ix-theme data-tl="theme"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
  </div>
 </header>
@@ -167,6 +169,7 @@
 </div>
 
 <dialog id="pw"></dialog>
+<dialog id="accdlg"></dialog>
 <dialog id="lb" aria-label="Galerie">
  <div class="bar"><span class="pill" id="lbn"></span>
   <button class="ib" id="lbprev" data-tl="prev"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
@@ -178,10 +181,10 @@
 <div id="toast" role="status"></div>
 <script src="ix-ui.js?v=8"></script>
 <script src="fx.js?v=8"></script>
-<script src="texts.js?v=8"></script>
+<script src="texts.js?v=9"></script>
 <script src="shared.js?v=8"></script>
 <script src="hero.js?v=9"></script>
 <script src="robot.js?v=8"></script>
-<script src="site.js?v=9"></script>
+<script src="site.js?v=10"></script>
 </body>
 </html>
