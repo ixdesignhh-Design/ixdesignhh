@@ -30,13 +30,18 @@ Każdy zapis to commit na `main`. Zmiana jest widoczna po około minucie.
 | `apps/` | zbudowane aplikacje: Klipper HMI, IX Analyzer, Mercury, ESP Flasher |
 | `media/`, `files/` | zdjęcia i filmy, pliki do pobrania |
 
-## ESP Flasher: dodawanie gotowych programów
-Wgraj plik `.bin` do `apps/esp-flasher/firmware/` i dopisz go w `firmware/index.json`. Program pojawi się w aplikacji jako kafelek, a wersja dobierze się sama do podłączonego układu.
+## ESP Flasher: katalog gotowych programów
+Lista jest w `apps/esp-flasher/firmware/index.json`, własne pliki `.bin` w tym samym folderze. Najprostszy wpis:
 ```json
-[{"name":"Nazwa programu","version":"1.0","builds":[
-  {"chipFamily":"ESP32-S3","parts":[{"path":"program.merged.bin","offset":0}]}
-]}]
+{"id":"nazwa","cat":["cam"],"name":"Nazwa programu","version":"1.0","by":"IX AI Software","builds":[
+  {"chipFamily":"ESP32-S3","parts":[{"path":"ix/program.bin","offset":0}]}
+]}
 ```
-`offset` to liczba dziesiętna (0x10000 = 65536). `name` może być też obiektem `{"de":"…","pl":"…","en":"…"}`.
+- `cat`: `cam`, `lcd`, `led`, `home`, `radio`, `test`. Pierwsza decyduje o ikonie.
+- `path`: plik z folderu `firmware/` albo pełny adres `https://…`. `offset` to liczba dziesiętna (0x10000 = 65536).
+- `text`, `boards`, `after` (co dalej po wgraniu) i `name` mogą być w językach: `{"de":"…","pl":"…","en":"…"}`.
+- `variants`: `[{"name":"Płytka","builds":[…]}]`, gdy każda płytka ma inny plik.
+- Kod programów IX jest w `firmware/src/` (Arduino, pakiet esp32 2.0.9, schemat pamięci `huge_app`; IX Ekran wymaga biblioteki LovyanGFX).
+- Tasmota, Meshtastic, rejestrator wideo i demo LilyGO są pobierane od autorów z przypiętej wersji. Nową wersję wpisuje się w `index.json`. WLED (EUPL-1.2) leży w `firmware/wled/`.
 
 Podgląd lokalny: `python3 -m http.server`, potem `http://localhost:8000`.

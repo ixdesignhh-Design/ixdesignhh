@@ -11,13 +11,13 @@ let L=(()=>{const q=new URLSearchParams(location.search).get('lang');if(T[q])ret
 let msg=null; /* [klucz, czy błąd] */
 const say=(k,err)=>{msg=k?[k,!!err]:null;ready()};
 /* stan ekranu: rysunek płytki, komunikat i główny przycisk */
-const IC={usb:'<path d="M12 21V4M9 6.500 12 3l3 3.500M12 17l-5-3v-3M12 14l5-3V8"/><circle cx="7" cy="10" r="1.300"/><path d="M15.700 6.500h2.600V8h-2.600z"/>',file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',go:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.500 6V3M14.500 6V3M9.500 21v-3M14.500 21v-3M6 9.500H3M6 14.500H3M21 9.500h-3M21 14.500h-3"/>',add:'<path d="M6 3h8l4 4v14H6z"/><path d="M12 10v7M8.500 13.500h7"/>'};
+const IC={usb:'<path d="M12 21V4M9 6.500 12 3l3 3.500M12 17l-5-3v-3M12 14l5-3V8"/><circle cx="7" cy="10" r="1.300"/><path d="M15.700 6.500h2.600V8h-2.600z"/>',file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',go:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.500 6V3M14.500 6V3M9.500 21v-3M14.500 21v-3M6 9.500H3M6 14.500H3M21 9.500h-3M21 14.500h-3"/>',cam:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="m8 7 1.500-3h5L16 7"/><circle cx="12" cy="13.500" r="3.500"/>',lcd:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',led:'<path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0c-.6.5-.9 1.200-1 2h-5c-.1-.8-.4-1.500-1-2z"/>',home:'<path d="m3 11 9-7 9 7M6 9.500V20h12V9.500M10 20v-6h4v6"/>',radio:'<path d="M12 11v10M8 21h8"/><circle cx="12" cy="9" r="2"/><path d="M7.500 13.500a6.300 6.300 0 0 1 0-9M16.500 4.500a6.300 6.300 0 0 1 0 9M4.500 16.500a10.600 10.600 0 0 1 0-15M19.500 1.500a10.600 10.600 0 0 1 0 15"/>',test:'<path d="M9 11.500 11.500 14 21 4.500"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',add:'<path d="M6 3h8l4 4v14H6z"/><path d="M12 10v7M8.500 13.500h7"/>'};
 const icon=n=>{const e=document.createElement('span');e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>';return e.firstChild};
-let stops=false;
-function ready(){const t=T[L],k=msg?.[0],err=msg?.[1],step=!port?'conn':files.length&&!stops?'go':'pick';
- $('msg').textContent=k?t[k]:!ok?t.nosup:step==='conn'?t.rOff:step==='go'?t.rGo:t.rPick;$('msg').className=err||!ok?'err':'';
+let stops=false,loading=0;
+function ready(){const t=T[L],k=msg?.[0],err=msg?.[1],step=!port?'conn':files.length&&!stops?'go':picked&&picked.variants&&!files.length?'board':'pick';
+ $('msg').textContent=k?t[k]:!ok?t.nosup:step==='conn'?t.rOff:step==='go'?t.rGo:step==='board'?t.rBoard:t.rPick;$('msg').className=err||!ok?'err':'';
  document.body.dataset.s=err&&k==='eConn'?'boot':err?'off':busy?(k==='mWr'||k==='mEr'?'write':'conn'):k==='mDone'?'done':port?'on':'off';
- $('main').replaceChildren(icon(step==='conn'?'usb':step==='go'?'go':'file'),step==='conn'?t.conn:step==='go'?(k==='mDone'?t.again:t.go):t.pickB);$('main').dataset.step=step;$('main').disabled=busy||!ok}
+ $('main').replaceChildren(icon(step==='conn'?'usb':step==='go'?'go':'file'),step==='conn'?t.conn:step==='go'?(k==='mDone'?t.again:t.go):step==='board'?t.boardB:t.pickB);$('main').dataset.step=step;$('main').disabled=busy||loading||!ok}
 function texts(){const t=T[L];document.documentElement.lang=L;
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);document.querySelectorAll('[data-a]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.a]));document.querySelectorAll('[data-p]').forEach(e=>{e.placeholder=t[e.dataset.p];e.setAttribute('aria-label',t[e.dataset.p])});
  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
@@ -62,8 +62,8 @@ function fail(e,key){console.error(e);out((e&&e.message||e)+'\n','e');const s=St
 async function run(fn,key){if(busy)return;busy=true;draw();let lock;try{lock=await navigator.wakeLock?.request('screen')}catch(e){}
  try{return await fn()}catch(e){fail(e,key);await drop()}finally{busy=false;lock?.release().catch(()=>{});$('pct').textContent='';$('prg').style.removeProperty('--w');draw()}}
 async function choose(usb){let p;try{p=usb?await pickUsb():await navigator.serial.requestPort()}catch(e){if(e.name!=='NotFoundError')fail(e,'eConn');return}
- await run(async()=>{await drop();port=p;await enter();if(picked)await loadFw(picked);readdress();say('mOk')},'eConn')}
-$('main').onclick=()=>({conn:()=>choose(useUsb),pick:()=>{tab('prog');$('files').click()},go:write})[$('main').dataset.step]();
+ await run(async()=>{await drop();port=p;await enter();if(picked){say('mGet');if(!fits(picked)){picked=null;files=[]}else{if(picked.variants&&variant>=0&&!picked.variants[variant].builds.some(b=>b.chipFamily===chip))variant=-1;await loadFw(picked)}}readdress();say('mOk')},'eConn')}
+$('main').onclick=()=>({conn:()=>choose(useUsb),board:()=>{tab('prog');$('var').scrollIntoView({block:'center',behavior:'smooth'});$('var').focus()},pick:()=>{tab('prog');$('files').click()},go:write})[$('main').dataset.step]();
 $('conn2').onclick=e=>{e.preventDefault();choose(!useUsb)};
 let cut=null; /* przerywa wgrywanie od razu po odłączeniu kabla */
 const gone=()=>{if(cut){cut(new Error('device lost'));return}if(!port||busy)return;drop();port=null;blank();chip='';flash=0;say('eLost',true);draw()};
@@ -73,7 +73,7 @@ function readdress(){for(const f of files)if(!f.manual)f.at=address(f,files,chip
 const add=(name,data,at)=>files.push({name,data,...identify(name,data),manual:at!=null,at});
 /* nowa wersja zastępuje starą tego samego rodzaju, a kompletny obraz zastępuje wszystko */
 function merge(old){const now=files,full=now.find(f=>f.kind==='merged');files=full?[full]:[...old.filter(o=>o.kind!=='merged'&&!now.some(n=>n.name===o.name||(n.kind===o.kind&&!['fs','other'].includes(n.kind)))),...now]}
-async function take(fl){if(busy)return;if(picked){picked=null;files=[]}
+async function take(fl){if(busy)return;if(picked){picked=null;files=[];$('erase').checked=false}
  const old=files,got=[];for(const f of fl){if(!/\.bin$/i.test(f.name)){IX.toast(fmt(T[L].eFile,f.name));continue}got.push([f.name,new Uint8Array(await f.arrayBuffer())])}
  files=[];got.forEach(g=>add(...g));merge(old);
  done=null;say();readdress()}
@@ -84,13 +84,27 @@ for(const n of['dragover','dragleave','drop'])own.addEventListener(n,e=>{e.preve
 /* ---------- gotowe programy: firmware/index.json ---------- */
 let picked=null;
 const tx=v=>v&&typeof v==='object'?v[L]||v.pl||v.en||'':v||'';
-function fwList(){own.children[1].textContent=T[L].own;own.children[2].textContent=T[L].ownT;
- $('apps').replaceChildren(...catalog.map(c=>el('button',{className:'pg',ariaPressed:String(c===picked),disabled:busy||!!chip&&!c.builds.some(b=>b.chipFamily===chip),onclick:()=>pick(c)},icon('chip'),el('b',{},tx(c.name)),el('span',{},[c.version,c.builds.map(b=>b.chipFamily).join(', ')].filter(Boolean).join(' · ')))),own)}
-async function pick(c){picked=c;files=[];fwMiss=false;done=null;say();try{await loadFw(c)}catch(x){fail(x,'eFw')}draw()}
-async function loadFw(c){fwMiss=false;files=[];const b=chip?c.builds.find(b=>b.chipFamily===chip):c.builds.length===1?c.builds[0]:null;
- if(!b){fwMiss=!!chip;return}
- const got=await Promise.all(b.parts.map(async p=>{const r=await fetch('firmware/'+p.path);if(!r.ok)throw new Error(p.path+': '+r.status);return[p.path.split('/').pop(),new Uint8Array(await r.arrayBuffer()),p.offset]}));
- if(picked===c){files=[];got.forEach(g=>add(...g))}}
+let cat='',variant=-1;
+const fams=c=>[...new Set((c.variants||[c]).flatMap(v=>v.builds.map(b=>b.chipFamily)))],fits=c=>!chip||fams(c).includes(chip);
+function fwList(){const t=T[L];own.children[1].textContent=t.own;own.children[2].textContent=t.ownT;
+ const cats=['cam','lcd','led','home','radio','test'].filter(k=>catalog.some(c=>(c.cat||[]).includes(k)));
+ $('cats').hidden=!cats.length;$('cats').replaceChildren(...['',...cats].map(k=>el('button',{className:'cat',ariaPressed:String(k===cat),onclick(){cat=k;fwList();$('cats').children[['',...cats].indexOf(k)].focus()}},k?t.c[k]:t.c.all)));
+ const l=catalog.filter(c=>!cat||(c.cat||[]).includes(cat)).sort((a,b)=>fits(b)-fits(a));
+ $('apps').replaceChildren(own,...l.map(c=>el('button',{className:'pg',ariaPressed:String(c===picked),disabled:busy||!fits(c),onclick:()=>pick(c)},icon((c.cat||[])[0]||'chip'),el('b',{},tx(c.name)),el('span',{},fits(c)?fams(c).join(', ').replace(/ESP32-/g,''):fmt(t.notFor,chip)))));
+ detail()}
+function detail(){const t=T[L],c=picked;$('info').hidden=!c;if(!c)return;const row=(h,v)=>v.length?[el('dt',{},h),el('dd',{},...[v].flat())]:[],code=s=>s?s.split('`').map((x,i)=>i%2?el('code',{},x):x):[];
+ const kids=[el('h3',{},tx(c.name),c.version?el('small',{},' '+c.version):''),el('p',{},tx(c.text)),el('dl',{},...row(t.boards,tx(c.boards)||fams(c).join(', ')),...row(t.after,code(tx(c.after))))];
+ if(c.variants){const s=el('select',{className:'in',id:'var',disabled:busy,onchange(e){variant=+e.target.value;get(c)}},el('option',{value:-1},t.boardB+'…'),...c.variants.map((v,i)=>!chip||v.builds.some(b=>b.chipFamily===chip)?el('option',{value:i},tx(v.name)):''));s.value=variant;kids.splice(2,0,el('label',{className:'fl',htmlFor:'var'},t.board),s)}
+ if(c.src&&/^https:/.test(c.src))kids.push(el('p',{className:'note'},[c.by,c.license].filter(Boolean).join(' · ')+' · ',el('a',{href:c.src,target:'_blank',rel:'noopener'},t.src)));
+ $('info').replaceChildren(...kids);$('info').classList.toggle('hot',msg?.[0]==='mDone')}
+async function pick(c){picked=c;variant=-1;$('erase').checked=true;await get(c);$('info').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+async function get(c){files=[];fwMiss=false;done=null;loading++;say('mGet');draw();let bad;try{await loadFw(c)}catch(x){bad=x}loading--;if(picked===c){bad?fail(bad,'eFw'):msg?.[0]==='mGet'&&say()}draw()}
+async function loadFw(c){fwMiss=false;files=[];const v=variant,bs=(c.variants?c.variants[v]:c)?.builds||[],b=chip?bs.find(b=>b.chipFamily===chip):bs.length===1?bs[0]:null;
+ if(!b){fwMiss=!!chip&&bs.length>0;return}
+ const got=await Promise.all(b.parts.map(async p=>{const u=/^https:/.test(p.path)?p.path:'firmware/'+p.path,r=await fetch(u);if(!r.ok)throw new Error(p.path+': '+r.status);return{name:p.path.split('/').pop(),data:new Uint8Array(await r.arrayBuffer()),at:p.offset,manual:true}}));
+ if(picked!==c||variant!==v)return;
+ /* układ podaje katalog; obraz ESP8266 nie ma go w nagłówku */
+ files=got.map(f=>{const i=identify(f.name,f.data);return{...f,kind:f.at===0?'merged':i.kind,chip:b.chipFamily}})}
 fetch('firmware/index.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{catalog=Array.isArray(d)?d:[];draw()}).catch(()=>{});
 /* ---------- widok ---------- */
 let done=null; /* postęp na plik 0–1 */
@@ -125,7 +139,7 @@ const write=()=>run(async()=>{done=files.map(()=>0);
  tr.setDeviceLostCallback(()=>cut?.(new Error('device lost')));
  try{await Promise.race([new Promise((_,no)=>cut=no),loader.writeFlash({fileArray:files.map(f=>({data:f.data,address:f.at})),flashMode:'keep',flashFreq:'keep',flashSize:'keep',eraseAll:er,compress:true,
   reportProgress(i,w,all){if(msg?.[0]==='mEr')say('mWr');done[i]=w/all;const p=Math.floor(files.reduce((s,f,j)=>s+f.data.length*done[j],0)/total*100)+'%';$('pct').textContent=p;$('prg').style.setProperty('--w',p);const b=$('bar').children[i];b&&b.style.setProperty('--d',done[i]*100+'%')}})])}finally{cut=null}
- await loader.after('hard_reset');say('mDone');
+ await loader.after('hard_reset');say('mDone');if(picked?.after)out('\n'+tx(picked.after).replace(/`/g,'')+'\n','n');detail();
  try{await monitor()}catch(e){console.warn(e)}},'eWr');
 /* ---------- podgląd ---------- */
 async function monitor(){await drop();const t=new Transport(port,false);tr=t;await t.connect(+$('baud').value);

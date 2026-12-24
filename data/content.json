@@ -110,11 +110,23 @@
     "en": "Plug in a board by USB, choose a program, flash it: all in the browser, with nothing to install, and from an Android phone too. The drawn board shows every step. The app recognises the chip, sets the memory addresses itself and checks at the end that everything arrived correctly. The console then shows what the board reports."
    },
    "points": {
-    "de": "Für ESP32, ESP32-S2, S3, C3, C6 und ESP8266|Erkennt Chip, Speichergröße und passende Adressen|Sperrt Programme, die für einen anderen Chip gebaut sind|Speicherkarte zeigt, wo jede Datei landet|Konsole mit farbigen Meldungen und Neustart der Platine",
-    "pl": "Dla ESP32, ESP32-S2, S3, C3, C6 i ESP8266|Rozpoznaje układ, wielkość pamięci i właściwe adresy|Blokuje programy zbudowane dla innego układu|Mapa pamięci pokazuje, gdzie trafia każdy plik|Konsola z kolorowymi komunikatami i restartem płytki",
-    "en": "For ESP32, ESP32-S2, S3, C3, C6 and ESP8266|Recognises the chip, memory size and right addresses|Blocks programs built for a different chip|Memory map shows where each file goes|Console with coloured messages and board restart"
+    "de": "Fertige Programme zur Auswahl: Kamera, Display, LED-Licht, Smart Home, Funk|Für ESP32, ESP32-S2, S3, C3, C6 und ESP8266|Erkennt Chip, Speichergröße und passende Adressen|Sperrt Programme, die für einen anderen Chip gebaut sind|Speicherkarte zeigt, wo jede Datei landet|Konsole mit farbigen Meldungen und Neustart der Platine",
+    "pl": "Gotowe programy do wyboru: kamera, ekran, światło LED, inteligentny dom, radio|Dla ESP32, ESP32-S2, S3, C3, C6 i ESP8266|Rozpoznaje układ, wielkość pamięci i właściwe adresy|Blokuje programy zbudowane dla innego układu|Mapa pamięci pokazuje, gdzie trafia każdy plik|Konsola z kolorowymi komunikatami i restartem płytki",
+    "en": "Ready-made programs to choose from: camera, display, LED light, smart home, radio|For ESP32, ESP32-S2, S3, C3, C6 and ESP8266|Recognises the chip, memory size and right addresses|Blocks programs built for a different chip|Memory map shows where each file goes|Console with coloured messages and board restart"
    },
    "more": [
+    {
+     "h": {
+      "de": "Fertige Programme",
+      "pl": "Gotowe programy",
+      "en": "Ready-made programs"
+     },
+     "p": {
+      "de": "Von uns: IX Kamera, IX Display und IX Platinentest|LED-Streifen: WLED|Smart Home: Tasmota, auch für Kamera und Display|Funk ohne Internet: Meshtastic für neun LoRa-Platinen|Videorekorder für die ESP32-CAM und die Demo für das LilyGO T-Display-S3",
+      "pl": "Nasze: IX Kamera, IX Ekran i IX Test płytki|Taśmy LED: WLED|Inteligentny dom: Tasmota, także do kamery i ekranu|Łączność bez internetu: Meshtastic na dziewięć płytek LoRa|Rejestrator wideo na ESP32-CAM i pokaz na LilyGO T-Display-S3",
+      "en": "Ours: IX Camera, IX Display and IX Board test|LED strips: WLED|Smart home: Tasmota, also for camera and display|Radio without internet: Meshtastic for nine LoRa boards|Video recorder for the ESP32-CAM and the demo for the LilyGO T-Display-S3"
+     }
+    },
     {
      "h": {
       "de": "Was du brauchst",
@@ -122,9 +134,9 @@
       "en": "What you need"
      },
      "p": {
-      "de": "Am Computer: Chrome oder Edge und ein USB-Datenkabel|Am Android-Handy: Chrome und ein USB-OTG-Adapter|Ein fertiges Programm als .bin-Datei, zum Beispiel aus der Arduino IDE|iPhone und iPad geben Webseiten keinen Zugriff auf USB",
-      "pl": "Na komputerze: Chrome lub Edge i kabel USB do przesyłania danych|Na telefonie z Androidem: Chrome i przejściówka USB OTG|Gotowy program w pliku .bin, na przykład z Arduino IDE|iPhone i iPad nie dają stronom dostępu do USB",
-      "en": "On a computer: Chrome or Edge and a USB data cable|On an Android phone: Chrome and a USB OTG adapter|A finished program as a .bin file, for example from Arduino IDE|iPhone and iPad do not give websites access to USB"
+      "de": "Am Computer: Chrome oder Edge und ein USB-Datenkabel|Am Android-Handy: Chrome und ein USB-OTG-Adapter|Für eigene Programme eine .bin-Datei, zum Beispiel aus der Arduino IDE|iPhone und iPad geben Webseiten keinen Zugriff auf USB",
+      "pl": "Na komputerze: Chrome lub Edge i kabel USB do przesyłania danych|Na telefonie z Androidem: Chrome i przejściówka USB OTG|Do własnych programów plik .bin, na przykład z Arduino IDE|iPhone i iPad nie dają stronom dostępu do USB",
+      "en": "On a computer: Chrome or Edge and a USB data cable|On an Android phone: Chrome and a USB OTG adapter|For your own programs a .bin file, for example from Arduino IDE|iPhone and iPad do not give websites access to USB"
      }
     }
    ],
@@ -149,9 +161,9 @@
      "src": "media/p/espflasher-2.jpg",
      "thumb": "media/p/espflasher-2-t.jpg",
      "cap": {
-      "de": "Programm wählen, die Adressen stehen schon",
-      "pl": "Wybór programu, adresy ustawione od razu",
-      "en": "Choosing a program, addresses already set"
+      "de": "Fertige Programme, hier für Kameras",
+      "pl": "Gotowe programy, tu do kamer",
+      "en": "Ready-made programs, here for cameras"
      }
     },
     {
@@ -175,7 +187,7 @@
      }
     }
    ],
-   "credit": "© 2026 IX AI Software. esptool-js: Espressif Systems, Apache 2.0.",
+   "credit": "© 2026 IX AI Software. esptool-js: Espressif Systems, Apache 2.0. WLED: EUPL-1.2. Tasmota, Meshtastic, ESP32-CAM Video Recorder: GPL-3.0.",
    "app": "espflasher",
    "site": ""
   },
@@ -2844,9 +2856,9 @@
    "url": "apps/esp-flasher/index.html",
    "img": "media/app-espflasher.jpg",
    "text": {
-    "de": "Programme direkt aus dem Browser auf ESP32 und ESP8266 übertragen, auch vom Android-Handy.",
-    "pl": "Wgrywanie programów na ESP32 i ESP8266 prosto z przeglądarki, także z telefonu z Androidem.",
-    "en": "Flash programs to ESP32 and ESP8266 straight from the browser, also from an Android phone."
+    "de": "ESP32 und ESP8266 direkt im Browser programmieren: mit fertigen Programmen oder eigenen Dateien.",
+    "pl": "Programowanie ESP32 i ESP8266 prosto z przeglądarki: gotowe programy albo własne pliki.",
+    "en": "Program ESP32 and ESP8266 straight from the browser: ready-made programs or your own files."
    },
    "i18n": true
   },
