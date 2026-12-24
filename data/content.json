@@ -110,16 +110,28 @@
     "en": "Web app for programming ESP32 boards"
    },
    "text": {
-    "de": "Eine Platine per USB anschließen, Programm wählen, übertragen: Das geht direkt im Browser, ohne Installation und auch vom Android-Handy. Die gezeichnete Platine zeigt dabei jeden Schritt. Die App erkennt den Chip, setzt die Speicheradressen selbst und prüft am Ende, ob alles richtig angekommen ist. Danach zeigt die Konsole, was die Platine meldet.",
-    "pl": "Podłączasz płytkę kablem USB, wybierasz program i wgrywasz. Wszystko dzieje się w przeglądarce, bez instalowania, także z telefonu z Androidem. Narysowana płytka pokazuje każdy krok. Aplikacja rozpoznaje układ, sama ustawia adresy w pamięci i na końcu sprawdza, czy wszystko dobrze się zapisało. Potem w konsoli widać, co płytka wypisuje.",
-    "en": "Plug in a board by USB, choose a program, flash it: all in the browser, with nothing to install, and from an Android phone too. The drawn board shows every step. The app recognises the chip, sets the memory addresses itself and checks at the end that everything arrived correctly. The console then shows what the board reports."
+    "de": "Eine Platine per USB anschließen, Programm wählen, übertragen: Das geht direkt im Browser, ohne Installation und auch vom Android-Handy. Die gezeichnete Platine zeigt dabei jeden Schritt. Die App erkennt den Chip, setzt die Speicheradressen selbst und prüft am Ende, ob alles richtig angekommen ist. Danach zeigt die Konsole, was die Platine meldet. Du kannst dein Projekt auch zuerst am Bildschirm aufbauen: Die Seite prüft, ob alles zusammenpasst, und zeigt eine Simulation.",
+    "pl": "Podłączasz płytkę kablem USB, wybierasz program i wgrywasz. Wszystko dzieje się w przeglądarce, bez instalowania, także z telefonu z Androidem. Narysowana płytka pokazuje każdy krok. Aplikacja rozpoznaje układ, sama ustawia adresy w pamięci i na końcu sprawdza, czy wszystko dobrze się zapisało. Potem w konsoli widać, co płytka wypisuje. Możesz też złożyć projekt na ekranie, zanim cokolwiek podłączysz: strona sprawdza zgodność i pokazuje symulację.",
+    "en": "Plug in a board by USB, choose a program, flash it: all in the browser, with nothing to install, and from an Android phone too. The drawn board shows every step. The app recognises the chip, sets the memory addresses itself and checks at the end that everything arrived correctly. The console then shows what the board reports. You can also build your project on screen before you connect anything: the page checks that it all works together and shows a simulation."
    },
    "points": {
-    "de": "Fertige Programme zur Auswahl: Kamera, Display, LED-Licht, Smart Home, Funk|Für ESP32, ESP32-S2, S3, C3, C6 und ESP8266|Erkennt Chip, Speichergröße und passende Adressen|Sperrt Programme, die für einen anderen Chip gebaut sind|Speicherkarte zeigt, wo jede Datei landet|Konsole mit farbigen Meldungen und Neustart der Platine",
-    "pl": "Gotowe programy do wyboru: kamera, ekran, światło LED, inteligentny dom, radio|Dla ESP32, ESP32-S2, S3, C3, C6 i ESP8266|Rozpoznaje układ, wielkość pamięci i właściwe adresy|Blokuje programy zbudowane dla innego układu|Mapa pamięci pokazuje, gdzie trafia każdy plik|Konsola z kolorowymi komunikatami i restartem płytki",
-    "en": "Ready-made programs to choose from: camera, display, LED light, smart home, radio|For ESP32, ESP32-S2, S3, C3, C6 and ESP8266|Recognises the chip, memory size and right addresses|Blocks programs built for a different chip|Memory map shows where each file goes|Console with coloured messages and board restart"
+    "de": "Pinouts von 14 Platinen, Katalog mit 46 Modulen und Labor mit Verträglichkeitstest|Fertige Programme zur Auswahl: Kamera, Display, LED-Licht, Smart Home, Funk|Für ESP32, ESP32-S2, S3, C3, C6 und ESP8266|Erkennt Chip, Speichergröße und passende Adressen|Sperrt Programme, die für einen anderen Chip gebaut sind|Speicherkarte zeigt, wo jede Datei landet|Konsole mit farbigen Meldungen und Neustart der Platine",
+    "pl": "Pinouty 14 płytek, katalog 46 modułów i laboratorium z testem zgodności|Gotowe programy do wyboru: kamera, ekran, światło LED, inteligentny dom, radio|Dla ESP32, ESP32-S2, S3, C3, C6 i ESP8266|Rozpoznaje układ, wielkość pamięci i właściwe adresy|Blokuje programy zbudowane dla innego układu|Mapa pamięci pokazuje, gdzie trafia każdy plik|Konsola z kolorowymi komunikatami i restartem płytki",
+    "en": "Pinouts for 14 boards, a catalogue of 46 modules and a lab with a compatibility test|Ready-made programs to choose from: camera, display, LED light, smart home, radio|For ESP32, ESP32-S2, S3, C3, C6 and ESP8266|Recognises the chip, memory size and right addresses|Blocks programs built for a different chip|Memory map shows where each file goes|Console with coloured messages and board restart"
    },
    "more": [
+    {
+     "h": {
+      "de": "Labor",
+      "pl": "Laboratorium",
+      "en": "Lab"
+     },
+     "p": {
+      "de": "Platine und Module wählen, Schaltplan, Pins und Verdrahtungsliste entstehen von selbst|Der Test findet Konflikte bei Pins und I2C-Adressen, falsche Spannung und zu wenig Strom und behebt vieles per Knopfdruck|Simulation: Sensorregler, Displays, Wärmebild, Licht und Relais reagieren auf deine Regeln|Fertiger Code für die Arduino IDE und ein Link zum Teilen|Die Simulation zeigt das Verhalten der Module, sie führt kein kompiliertes Programm aus",
+      "pl": "Wybierasz płytkę i moduły, a schemat, piny i lista połączeń powstają same|Test wykrywa konflikty pinów i adresów I2C, złe napięcie i brak prądu, a wiele z nich naprawia jednym przyciskiem|Symulacja: suwaki czujników, ekrany, obraz termowizyjny, światło i przekaźniki reagują na Twoje reguły|Gotowy kod dla Arduino IDE i link do udostępnienia projektu|Symulacja pokazuje zachowanie modułów, nie wykonuje skompilowanego programu",
+      "en": "Pick a board and modules; the diagram, pins and wiring list are made for you|The test finds pin and I2C address conflicts, wrong voltage and too little current, and fixes many with one button|Simulation: sensor sliders, displays, thermal picture, light and relays react to your rules|Ready code for Arduino IDE and a link to share the project|The simulation shows how modules behave, it does not run a compiled program"
+     }
+    },
     {
      "h": {
       "de": "Fertige Programme",
@@ -150,6 +162,36 @@
      "type": "image",
      "src": "media/p/espflasher-5.jpg",
      "thumb": "media/p/espflasher-5-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/esplab-1.jpg",
+     "thumb": "media/p/esplab-1-t.jpg",
+     "cap": {
+      "de": "Labor: Schaltplan entsteht von selbst",
+      "pl": "Laboratorium: schemat powstaje sam",
+      "en": "Lab: the diagram draws itself"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/esplab-2.jpg",
+     "thumb": "media/p/esplab-2-t.jpg",
+     "cap": {
+      "de": "Simulation mit Wärmebildkamera",
+      "pl": "Symulacja z kamerą termowizyjną",
+      "en": "Simulation with a thermal camera"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/esplab-3.jpg",
+     "thumb": "media/p/esplab-3-t.jpg",
+     "cap": {
+      "de": "Pinout: antippen zeigt, was ein Pin kann",
+      "pl": "Pinout: kliknięcie pokazuje, co potrafi pin",
+      "en": "Pinout: tap to see what a pin can do"
+     }
     },
     {
      "type": "image",
@@ -2861,9 +2903,9 @@
    "url": "apps/esp-flasher/index.html",
    "img": "media/app-espflasher.jpg",
    "text": {
-    "de": "ESP32 und ESP8266 direkt im Browser programmieren: mit fertigen Programmen oder eigenen Dateien.",
-    "pl": "Programowanie ESP32 i ESP8266 prosto z przeglądarki: gotowe programy albo własne pliki.",
-    "en": "Program ESP32 and ESP8266 straight from the browser: ready-made programs or your own files."
+    "de": "ESP32 und ESP8266 im Browser programmieren, Pinouts nachschlagen und Module im Labor vor dem Verdrahten testen.",
+    "pl": "Programowanie ESP32 i ESP8266 z przeglądarki, pinouty i laboratorium, które sprawdza moduły przed podłączeniem.",
+    "en": "Program ESP32 and ESP8266 in the browser, look up pinouts and test modules in the lab before wiring."
    },
    "i18n": true
   },

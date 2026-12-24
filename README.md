@@ -47,4 +47,10 @@ Lista jest w `apps/esp-flasher/firmware/index.json`, własne pliki `.bin` w tym 
 - Kod programów IX jest w `firmware/src/` (Arduino, pakiet esp32 2.0.9, schemat pamięci `huge_app`; IX Ekran wymaga biblioteki LovyanGFX). IX Kamera Mini i Pro mają wspólny kod, Pro włącza flaga `-DIX_PRO=1`. Stronę kamery edytuje się w `src/ix-kamera-ui/`.
 - Tasmota, Meshtastic, rejestrator wideo i demo LilyGO są pobierane od autorów z przypiętej wersji. Nową wersję wpisuje się w `index.json`. WLED (EUPL-1.2) leży w `firmware/wled/`.
 
+## ESP Flasher: płytki, moduły i laboratorium
+Strona `apps/esp-flasher/lab.html`, dane i kod w `apps/esp-flasher/lab/`.
+- `boards.js`: układy i płytki (piny lewego i prawego rzędu, zajęte piny, prąd stabilizatora). `modules.js`: moduły (napięcie, prąd, adres I2C, piny, biblioteka, kod).
+- `engine.js`: dobór pinów, test zgodności, naprawa i generator kodu. `texts.js`: teksty w trzech językach. `ui.js`: ekrany i symulacja.
+- Nowy moduł to jeden wpis w `modules.js`. Pole `c` zawiera fragmenty kodu, które trafiają do szkicu Arduino.
+
 Podgląd lokalny: `python3 -m http.server`, potem `http://localhost:8000`.

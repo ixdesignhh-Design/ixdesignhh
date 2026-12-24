@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IX ESP Lab · IX AI Software</title>
+<meta name="description" content="Pinouty płytek ESP32 i ESP8266, katalog modułów oraz laboratorium: połącz sprzęt na ekranie, sprawdź zgodność i zobacz symulację.">
+<link rel="icon" href="../../ix-logo.png">
+<link rel="stylesheet" href="../../ix-ui.css">
+<link rel="stylesheet" href="lab/nav.css">
+<link rel="stylesheet" href="lab/lab.css">
+<script>try{const t=JSON.parse(localStorage.getItem('ix-theme'));if(t&&t!=='auto')document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>@font-face{font-family:Manrope;src:url(../../fonts/manrope-latin-ext-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:Manrope;src:url(../../fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="../../index.html#apps" target="_top" style="color:inherit;text-decoration:none"><img src="../../ix-logo.png" alt="IX" width="40" height="40"><div><b>IX ESP Lab</b><span>IX AI Software</span></div></a>
+ <div class="acts"><div class="seg lang" id="lang" role="group" aria-label="Język"><button data-l="de">DE</button><button data-l="pl">PL</button><button data-l="en">EN</button></div>
+ <button class="ib" data-ix-theme data-a="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button></div>
+</header>
+<nav class="nav"><a href="index.html" data-t="nFlash"></a><a data-v="plytki" href="#plytki" data-t="nBoards"></a><a data-v="moduly" href="#moduly" data-t="nMods"></a><a data-v="lab" href="#lab" data-t="nLab"></a></nav>
+<main id="app"></main>
+<dialog id="dlg"></dialog>
+<footer>© 2026 IX AI Software</footer>
+<script src="../../ix-ui.js"></script>
+<script type="module" src="lab/ui.js"></script>
+</body>
+</html>
