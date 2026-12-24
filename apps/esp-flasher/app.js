@@ -63,10 +63,12 @@ async function enter(){ /* płytka w tryb wgrywania */
  const name=await l.main();chip=family(name);$('h_chip').textContent=name.replace(/ \(rev.*/,'');$('b_chip').textContent=chip;
  try{$('h_mac').textContent=(await l.chip.readMac(l)).toUpperCase()}catch(e){}
  usb=port.getInfo().usbVendorId;
+ /* pamięć PSRAM w układzie: 8 MB i 2 MB wymagają innego programu */
+ psram=0;try{psram=+(/PSRAM (\d+)MB/.exec((await l.chip.getChipFeatures(l)).join())||[])[1]||0}catch(e){}
  let s;try{s=await l.detectFlashSize()}catch(e){}
  const m=/^(\d+)(KB|MB)/.exec(s||'');flash=m?m[1]*(m[2]==='MB'?1048576:1024):0;$('h_size').textContent=flash?kb(flash):'–';$('b_mem').textContent=flash?kb(flash):'';
  l.ixSpeed=$('speed').value;loader=l}
-let usb=0;
+let usb=0,psram=0;
 function blank(){for(const i of['h_chip','h_size','h_mac'])$(i).textContent='–';$('b_chip').textContent='ESP32';$('b_mem').textContent=''}
 function fail(e,key){console.error(e);out((e&&e.message||e)+'\n','e');const s=String(e);
  say(/claim|open serial port|already open|Access denied|SecurityError/i.test(s)?'eBusy':/lost|disconnect|NetworkError|No device/i.test(s)?'eLost':key,true)}
@@ -112,7 +114,7 @@ function detail(){const t=T[L],c=picked;$('info').hidden=!c;if(!c)return;const r
  $('info').replaceChildren(...kids);$('info').classList.toggle('hot',msg?.[0]==='mDone')}
 async function pick(c){picked=c;variant=-1;$('erase').checked=true;await get(c);$('info').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 async function get(c){files=[];fwMiss=false;done=null;loading++;say('mGet');draw();let bad;try{await loadFw(c)}catch(x){bad=x}loading--;if(picked===c){bad?fail(bad,'eFw'):msg?.[0]==='mGet'&&say()}draw()}
-async function loadFw(c){fwMiss=false;files=[];const v=variant,bs=(c.variants?c.variants[v]:c)?.builds||[],b=chip?bs.find(b=>b.chipFamily===chip):bs.length===1?bs[0]:null;
+async function loadFw(c){fwMiss=false;files=[];const v=variant,bs=(c.variants?c.variants[v]:c)?.builds||[],b=chip?bs.filter(b=>b.chipFamily===chip).sort((a,b)=>(b.psram===psram)-(a.psram===psram))[0]:bs.length===1?bs[0]:null;
  if(!b){fwMiss=!!chip&&bs.length>0;return}
  const got=await Promise.all(b.parts.map(async p=>{const u=/^https:/.test(p.path)?p.path:'firmware/'+p.path,r=await fetch(u);if(!r.ok)throw new Error(p.path+': '+r.status);return{name:p.path.split('/').pop(),data:new Uint8Array(await r.arrayBuffer()),at:p.offset,manual:true}}));
  if(picked!==c||variant!==v)return;

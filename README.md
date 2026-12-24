@@ -42,8 +42,9 @@ Lista jest w `apps/esp-flasher/firmware/index.json`, własne pliki `.bin` w tym 
 - `cat`: `cam`, `lcd`, `led`, `home`, `radio`, `test`. Pierwsza decyduje o ikonie.
 - `path`: plik z folderu `firmware/` albo pełny adres `https://…`. `offset` to liczba dziesiętna (0x10000 = 65536).
 - `text`, `boards`, `after` (co dalej po wgraniu) i `name` mogą być w językach: `{"de":"…","pl":"…","en":"…"}`.
+- `psram` w `builds`: 8 albo 2 (MB), gdy ten sam układ ma osobne pliki dla różnej pamięci PSRAM.
 - `variants`: `[{"name":"Płytka","builds":[…]}]`, gdy każda płytka ma inny plik.
-- Kod programów IX jest w `firmware/src/` (Arduino, pakiet esp32 2.0.9, schemat pamięci `huge_app`; IX Ekran wymaga biblioteki LovyanGFX).
+- Kod programów IX jest w `firmware/src/` (Arduino, pakiet esp32 2.0.9, schemat pamięci `huge_app`; IX Ekran wymaga biblioteki LovyanGFX). IX Kamera Mini i Pro mają wspólny kod, Pro włącza flaga `-DIX_PRO=1`. Stronę kamery edytuje się w `src/ix-kamera-ui/`.
 - Tasmota, Meshtastic, rejestrator wideo i demo LilyGO są pobierane od autorów z przypiętej wersji. Nową wersję wpisuje się w `index.json`. WLED (EUPL-1.2) leży w `firmware/wled/`.
 
 Podgląd lokalny: `python3 -m http.server`, potem `http://localhost:8000`.
