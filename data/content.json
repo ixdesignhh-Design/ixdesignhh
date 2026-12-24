@@ -706,6 +706,57 @@
    "site": ""
   },
   {
+   "id": "ai-talk",
+   "cat": "software",
+   "status": "wip",
+   "title": "iX Ai Talk",
+   "kind": {
+    "de": "Sprachgespräche mit KI auf Android",
+    "pl": "Rozmowy głosowe z AI na Androidzie",
+    "en": "Voice chats with AI on Android"
+   },
+   "text": {
+    "de": "Ein Tippen, und das Gespräch läuft. iX Ai Talk legt kleine Tasten über jede App: Sie öffnen ChatGPT oder Claude und starten sofort den Sprachmodus. Eine andere Taste beendet das laufende Gespräch und beginnt ein neues. Die App arbeitet mit den offiziellen Apps und Ihren eigenen Konten.",
+    "pl": "Jedno dotknięcie i rozmowa trwa. iX Ai Talk pokazuje małe przyciski nad każdą aplikacją: otwierają ChatGPT albo Claude i od razu włączają tryb głosowy. Inny przycisk kończy bieżącą rozmowę i zaczyna nową. Aplikacja korzysta z oficjalnych aplikacji i Twoich własnych kont.",
+    "en": "One tap and you are talking. iX Ai Talk places small buttons over any app: they open ChatGPT or Claude and start voice mode straight away. Another button ends the current chat and starts a new one. It works with the official apps and your own accounts."
+   },
+   "points": {
+    "de": "Schwebende Tasten, frei verschiebbar|Name, Farbe, Symbol, Größe und Reihenfolge wählbar|Anlernen: einmal zeigen, die App wiederholt die Schritte|Start auch über USB-Tasten (F13 bis F15)|Kein Zugriff auf Internet oder Mikrofon|Version 0.4 ab Android 10, Oberfläche auf Polnisch",
+    "pl": "Pływające przyciski, które można przesuwać|Własna nazwa, kolor, ikona, rozmiar i kolejność|„Naucz”: pokazujesz raz, aplikacja powtarza kroki|Start także klawiszami USB (F13–F15)|Bez dostępu do internetu i mikrofonu|Wersja 0.4, Android 10 lub nowszy, po polsku",
+    "en": "Floating buttons you can move anywhere|Choose name, colour, icon, size and order|Teach mode: show it once and the app repeats the steps|Also starts from USB keys (F13 to F15)|No access to the internet or microphone|Version 0.4 for Android 10 or later, interface in Polish"
+   },
+   "media": [
+    {
+     "type": "image",
+     "src": "media/p/aitalk-1.jpg",
+     "thumb": "media/p/aitalk-1-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/aitalk-2.jpg",
+     "thumb": "media/p/aitalk-2-t.jpg",
+     "cap": {
+      "de": "Jede Taste lässt sich anpassen",
+      "pl": "Każdy przycisk można dopasować",
+      "en": "Every button can be customised"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/aitalk-3.jpg",
+     "thumb": "media/p/aitalk-3-t.jpg",
+     "cap": {
+      "de": "Tasten mit Text oder Symbolen, waagerecht oder senkrecht",
+      "pl": "Przyciski z napisami lub ikonami, poziomo lub pionowo",
+      "en": "Buttons with text or icons, horizontal or vertical"
+     }
+    }
+   ],
+   "credit": "© 2026 IX AI Software. ChatGPT: OpenAI. Claude: Anthropic.",
+   "app": "",
+   "site": ""
+  },
+  {
    "id": "touchdesk",
    "cat": "prototype",
    "status": "wip",
