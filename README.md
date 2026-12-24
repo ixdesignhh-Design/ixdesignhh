@@ -51,6 +51,8 @@ Lista jest w `apps/esp-flasher/firmware/index.json`, własne pliki `.bin` w tym 
 Strona `apps/esp-flasher/lab.html`, dane i kod w `apps/esp-flasher/lab/`.
 - `boards.js`: układy i płytki (piny lewego i prawego rzędu, zajęte piny, prąd stabilizatora). `modules.js`: moduły (napięcie, prąd, adres I2C, piny, biblioteka, kod).
 - `engine.js`: dobór pinów, test zgodności, naprawa i generator kodu. `texts.js`: teksty w trzech językach. `ui.js`: ekrany i symulacja.
-- Nowy moduł to jeden wpis w `modules.js`. Pole `c` zawiera fragmenty kodu, które trafiają do szkicu Arduino.
+- `waveshare.js`: lista wszystkich płytek Waveshare z docs.waveshare.com. Pole `lab` łączy wpis z płytką w `boards.js`. `modules2.js`: druga część modułów, `art.js` i `screens.js`: rysunki modułów, płytek i ekranów.
+- Pole `ob` w `boards.js` to układy I2C wlutowane na płytce, `conn:1` oznacza piny ułożone według numerów, bo producent nie podaje kolejności.
+- Nowy moduł to jeden wpis w `modules.js`. Rysunek dodaje się w `art.js` pod tym samym `id`. Pole `c` zawiera fragmenty kodu, które trafiają do szkicu Arduino.
 
 Podgląd lokalny: `python3 -m http.server`, potem `http://localhost:8000`.

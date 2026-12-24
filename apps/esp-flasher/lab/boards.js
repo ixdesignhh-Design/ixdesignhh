@@ -6,7 +6,11 @@ export const CHIP={
  c3:{n:'ESP32-C3',cpu:'1 × RISC-V, 160 MHz',ram:'400 KB',radio:'Wi-Fi 4, BLE 5',usb:1,adc1:[0,1,2,3,4],adc2:[5],touch:[],dac:[],inOnly:[],strap:{2:'hi',8:'hi',9:'boot'},never:[12,13,14,15,16,17],uart:[20,21],usbp:[18,19],i2s:1,uarts:2,mA:335,fqbn:'esp32:esp32:esp32c3'},
  c6:{n:'ESP32-C6',cpu:'1 × RISC-V, 160 MHz',ram:'512 KB',radio:'Wi-Fi 6, BLE 5, Zigbee, Thread',usb:1,adc1:[0,1,2,3,4,5,6],adc2:[],touch:[],dac:[],inOnly:[],strap:{4:'jtag',5:'jtag',8:'hi',9:'boot',15:'jtag'},never:[24,25,26,27,28,29,30],uart:[16,17],usbp:[12,13],i2s:1,uarts:2,mA:380,fqbn:'esp32:esp32:esp32c6'},
  s2:{n:'ESP32-S2',cpu:'1 × Xtensa LX7, 240 MHz',ram:'320 KB',radio:'Wi-Fi 4',usb:1,adc1:[1,2,3,4,5,6,7,8,9,10],adc2:[11,12,13,14,15,16,17,18,19,20],touch:[1,2,3,4,5,6,7,8,9,10,11,12,13,14],dac:[17,18],inOnly:[46],strap:{0:'boot',45:'v',46:'low'},never:[26,27,28,29,30,31,32],uart:[],usbp:[19,20],i2s:1,uarts:2,mA:310,fqbn:'esp32:esp32:esp32s2'},
- e8:{n:'ESP8266',cpu:'1 × Xtensa L106, 80/160 MHz',ram:'80 KB',radio:'Wi-Fi 4',usb:0,adc1:['A0'],adc2:[],touch:[],dac:[],inOnly:[],strap:{0:'boot',2:'hi',15:'low'},never:[6,7,8,9,10,11],uart:[1,3],usbp:[],i2s:0,uarts:1,mA:350,no:[16],fqbn:'esp8266:esp8266:d1_mini'}};
+ e8:{n:'ESP8266',cpu:'1 × Xtensa L106, 80/160 MHz',ram:'80 KB',radio:'Wi-Fi 4',usb:0,adc1:['A0'],adc2:[],touch:[],dac:[],inOnly:[],strap:{0:'boot',2:'hi',15:'low'},never:[6,7,8,9,10,11],uart:[1,3],usbp:[],i2s:0,uarts:1,mA:350,no:[16],fqbn:'esp8266:esp8266:d1_mini'},
+ c5:{n:'ESP32-C5',cpu:'1 × RISC-V, 240 MHz',ram:'384 KB',radio:'Wi-Fi 6 (2,4 + 5 GHz), BLE 5, Zigbee, Thread',usb:1,adc1:[1,2,3,4,5,6],adc2:[],touch:[],dac:[],inOnly:[],strap:{2:'jtag',3:'jtag',7:'jtag',25:'jtag',27:'hi',28:'boot'},never:[16,17,18,19,20,21,22],uart:[11,12],usbp:[13,14],i2s:1,uarts:2,mA:400,fqbn:'esp32:esp32:esp32c5'},
+ p4:{n:'ESP32-P4',cpu:'2 × RISC-V, 360–400 MHz',ram:'768 KB',radio:'–',usb:1,adc1:[],adc2:[],touch:[],dac:[],inOnly:[],strap:{35:'boot'},never:[],uart:[37,38],usbp:[],i2s:3,uarts:5,mA:500,fqbn:'esp32:esp32:esp32p4'},
+ m328:{n:'ATmega328P',cpu:'1 × AVR, 16 MHz',ram:'2 KB',radio:'–',usb:0,avr:1,v5:1,adc1:[14,15,16,17,18,19,20,21],adc2:[],aOnly:[20,21],touch:[],dac:[],inOnly:[],strap:{},never:[],uart:[0,1],usbp:[],i2s:0,uarts:2,mA:50,fqbn:'arduino:avr:uno'},
+ m2560:{n:'ATmega2560',cpu:'1 × AVR, 16 MHz',ram:'8 KB',radio:'–',usb:0,avr:1,v5:1,adc1:[54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69],adc2:[],touch:[],dac:[],inOnly:[],strap:{},never:[],uart:[0,1],usbp:[],i2s:0,uarts:4,hw:[[19,18],[17,16],[15,14]],mA:80,fqbn:'arduino:avr:mega'}};
 const P=s=>s.trim().split(/\s+/).map(x=>{const[n,g]=x.split('=');if(n==='P3')return{n:'3V3',p:'3v3'};if(n==='P5')return{n:g||'5V',p:'5v'};if(n==='G')return{n:'GND',p:'gnd'};if(g==='x')return{n,p:'x'};const v=g??n;return{n,g:/^\d+$/.test(v)?+v:v}});
 const T=(pl,de,en)=>({pl,de,en});
 export const BOARDS=[
@@ -20,9 +24,9 @@ export const BOARDS=[
  l:P('P5 G 12 13 15 14 2 4'),r:P('P3 16 0 G P5=VCC RX=3 TX=1 G'),
  d:T('Mała kamera z czytnikiem kart. Nie ma USB, a wolnych pinów jest niewiele i tylko bez karty SD.','Kleine Kamera mit Kartenleser. Kein USB, wenige freie Pins und die nur ohne SD-Karte.','Small camera with a card reader. No USB, few free pins, and only without an SD card.')},
 {id:'cyd',chip:'esp32',name:'ESP32-2432S028 (CYD)',sub:'2,8″ 320 × 240',size:'86 × 50 mm',flash:'4 MB',psram:'',usb:'CH340',i2c:[27,22],spi:[],reg:500,used:{},cond:{21:'bl'},
- l:P('P5=VIN TX=1 RX=3 G'),r:P('G 35 22 21 G 22 27 P3'),capL:[[0,'P1']],capR:[[0,'P3'],[4,'CN1']],screen:1,
+ l:P('P5=VIN TX=1 RX=3 G'),r:P('G 35 22 21 G 22 27 P3'),capL:[[0,'P1']],capR:[[0,'P3'],[4,'CN1']],scr:['lcd','',320,240],
  d:T('Gotowy ekran dotykowy. Na złączach P3 i CN1 zostały tylko piny 22, 27 i 35 (sam odczyt).','Fertiges Touchdisplay. An P3 und CN1 sind nur 22, 27 und 35 (nur Eingang) frei.','Ready-made touch display. Only 22, 27 and 35 (input only) are free on P3 and CN1.')},
-{id:'tdisplay',chip:'esp32',name:'LilyGO T-Display',sub:'1,14″ 240 × 135',size:'25 × 51 mm',flash:'4 / 16 MB',psram:'',usb:'CH9102F',i2c:[21,22],spi:[25,27,26],reg:500,screen:1,
+{id:'tdisplay',chip:'esp32',name:'LilyGO T-Display',sub:'1,14″ 240 × 135',size:'25 × 51 mm',flash:'4 / 16 MB',psram:'',usb:'CH9102F',i2c:[21,22],spi:[25,27,26],reg:500,scr:['lcd','',135,240],
  l:P('G G 21 22 17 2 15 13 12 G G P3'),r:P('P3 36 37 38 39 32 33 25 26 27 G P5'),
  d:T('Mały kolorowy ekran i złącze akumulatora. Piny 4, 5, 16, 18, 19 i 23 zajmuje ekran.','Kleines Farbdisplay und Akkuanschluss. 4, 5, 16, 18, 19 und 23 belegt das Display.','Small colour screen and battery socket. Pins 4, 5, 16, 18, 19 and 23 are used by the screen.')},
 {id:'s3devkit',chip:'s3',name:'ESP32-S3-DevKitC-1',sub:'44 pin',size:'26 × 63 mm',flash:'8 / 16 MB',psram:'0 / 2 / 8 MB',usb:'2 × USB',i2c:[8,9],spi:[12,13,11],reg:700,led:48,rgb:1,used:{35:'psram',36:'psram',37:'psram'},cond:{38:'rgb',48:'rgb'},
@@ -51,8 +55,66 @@ export const BOARDS=[
  d:T('Starsza i tania, tylko Wi-Fi. Opisy D0–D8 to nie numery GPIO.','Älter und günstig, nur WLAN. D0–D8 sind keine GPIO-Nummern.','Older and cheap, Wi-Fi only. Labels D0–D8 are not GPIO numbers.')},
 {id:'d1mini',chip:'e8',name:'D1 Mini',sub:'ESP8266, 16 pin',size:'26 × 34 mm',flash:'4 MB',psram:'',usb:'CH340',i2c:[4,5],spi:[14,12,13],reg:500,led:2,
  l:P('RST=x A0=A0 D0=16 D5=14 D6=12 D7=13 D8=15 P3'),r:P('TX=1 RX=3 D1=5 D2=4 D3=0 D4=2 G P5'),
- d:T('Mała płytka do prostych czujników Wi-Fi. Najpewniejsze piny to D1, D2, D5, D6 i D7.','Klein, für einfache WLAN-Sensoren. Am sichersten sind D1, D2, D5, D6 und D7.','Small, for simple Wi-Fi sensors. The safest pins are D1, D2, D5, D6 and D7.')}];
+ d:T('Mała płytka do prostych czujników Wi-Fi. Najpewniejsze piny to D1, D2, D5, D6 i D7.','Klein, für einfache WLAN-Sensoren. Am sichersten sind D1, D2, D5, D6 und D7.','Small, for simple Wi-Fi sensors. The safest pins are D1, D2, D5, D6 and D7.')},
+/* ---- Waveshare. conn:1 = piny na złączach podane według numerów, bo dokumentacja nie opisuje ich kolejności. ob = moduły I2C wlutowane na płytce ---- */
+{id:'ws_s3zero',brand:'ws',chip:'s3',name:'Waveshare ESP32-S3-Zero',sub:'18 pin',size:'18 × 23,5 mm',flash:'4 MB',psram:'2 MB',usb:'USB-C',i2c:[1,2],spi:[12,13,11],reg:500,led:21,rgb:1,usbTop:1,link:'ESP32-S3-Zero',
+ l:P('P5 G P3 1 2 3 4 5 6'),r:P('TX=43 RX=44 13 12 11 10 9 8 7'),
+ d:T('Miniaturowa płytka z mocnym układem S3 i kolorową diodą.','Winzige Platine mit starkem S3 und RGB-LED.','Tiny board with the powerful S3 and an RGB LED.')},
+{id:'ws_c3zero',brand:'ws',chip:'c3',name:'Waveshare ESP32-C3-Zero',sub:'18 pin',size:'18 × 23,5 mm',flash:'4 MB',psram:'',usb:'USB-C',i2c:[0,1],spi:[4,5,6],reg:500,led:10,rgb:1,usbTop:1,link:'ESP32-C3-Zero',
+ l:P('P5 G P3 0 1 2 3 4 5'),r:P('TX=21 RX=20 19 18 10 9 8 7 6'),
+ d:T('Najmniejsza i tania, do prostych czujników.','Klein und günstig für einfache Sensoren.','Smallest and cheap, for simple sensors.')},
+{id:'ws_c6zero',brand:'ws',chip:'c6',name:'Waveshare ESP32-C6-Zero',sub:'18 pin',size:'18 × 23,5 mm',flash:'4 MB',psram:'',usb:'USB-C',i2c:[14,15],spi:[21,20,19],reg:500,led:8,rgb:1,usbTop:1,link:'ESP32-C6-Zero',
+ l:P('P5 G P3 0 1 2 3 4 5'),r:P('TX=16 RX=17 14 15 18 19 20 21 22'),
+ d:T('Miniaturowa płytka z Wi-Fi 6, Zigbee i Thread.','Winzige Platine mit Wi-Fi 6, Zigbee und Thread.','Tiny board with Wi-Fi 6, Zigbee and Thread.')},
+{id:'ws_c5zero',brand:'ws',chip:'c5',name:'Waveshare ESP32-C5-Zero',sub:'18 pin',size:'',flash:'4 MB',psram:'',usb:'USB-C',i2c:[0,1],spi:[10,9,8],reg:500,led:27,rgb:1,conn:1,usbTop:1,link:'ESP32-C5-Zero',
+ l:P('P5 G P3 0 1 2 3 4 5'),r:P('6 7 8 9 10 TX=11 RX=12 13 14'),
+ d:T('Pierwsza seria ESP z Wi-Fi 5 GHz.','Die erste ESP-Serie mit 5-GHz-WLAN.','The first ESP series with 5 GHz Wi-Fi.')},
+{id:'ws_s3r128',brand:'ws',chip:'s3',name:'Waveshare S3-Touch-LCD-1.28',sub:'okrągły 240 × 240',scr:['lcd','o',240,240],size:'',flash:'16 MB',psram:'2 MB',usb:'USB-C',i2c:[17,18],spi:[15,16,21],reg:500,conn:1,link:'ESP32-S3-Touch-LCD-1.28',
+ l:P('P5=VSYS G P3 15 16'),r:P('17 18 21 33'),
+ d:T('Okrągły ekran dotykowy z czujnikiem ruchu, jak zegarek. Na złączu jest 6 wolnych pinów.','Runder Touchscreen mit Bewegungssensor, wie eine Uhr. Am Stecker sind 6 Pins frei.','Round touch screen with a motion sensor, like a watch. The connector has 6 free pins.')},
+{id:'ws_s3r146',brand:'ws',chip:'s3',name:'Waveshare S3-Touch-LCD-1.46',sub:'okrągły 412 × 412',scr:['lcd','o',412,412],size:'',flash:'16 MB',psram:'8 MB',usb:'USB-C',i2c:[11,10],spi:[],reg:500,conn:1,link:'ESP32-S3-Touch-LCD-1.46',ob:[[0x6B,'QMI8658'],[0x51,'PCF85063'],[0x53,'SPD2010'],[0x20,'TCA9554']],
+ l:P('P5 G P3 SCL=10 SDA=11'),r:P('G P3 TX=43 RX=44'),
+ d:T('Okrągły ekran z mikrofonem, głośnikiem i zegarem. Moduły dołączasz przez I2C.','Rundes Display mit Mikrofon, Lautsprecher und Uhr. Module kommen an I2C.','Round screen with microphone, speaker and clock. Modules connect over I2C.')},
+{id:'ws_s3am143',brand:'ws',chip:'s3',name:'Waveshare S3-Touch-AMOLED-1.43',sub:'okrągły 466 × 466',scr:['amoled','o',466,466],size:'',flash:'16 MB',psram:'8 MB',usb:'USB-C',i2c:[47,48],spi:[5,6,7],reg:500,conn:1,link:'ESP32-S3-Touch-AMOLED-1.43',ob:[[0x6B,'QMI8658'],[0x51,'PCF85063'],[0x38,'FT3168']],
+ l:P('P5 G P3 1 2 3 5 6 7 16'),r:P('17 18 45 46 SDA=47 SCL=48 TX=43 RX=44 G'),
+ d:T('Okrągły AMOLED o głębokiej czerni, dotyk i czujnik ruchu. Dużo wolnych pinów.','Rundes AMOLED mit tiefem Schwarz, Touch und Bewegungssensor. Viele freie Pins.','Round AMOLED with deep black, touch and motion sensor. Plenty of free pins.')},
+{id:'ws_s3rlcd',brand:'ws',chip:'s3',name:'Waveshare S3-RLCD-4.2',sub:'odblaskowy 400 × 300',scr:['rlcd','',400,300],size:'',flash:'16 MB',psram:'8 MB',usb:'USB-C',i2c:[13,14],spi:[],reg:500,conn:1,link:'ESP32-S3-RLCD-4.2',ob:[[0x51,'PCF85063'],[0x70,'SHTC3'],[0x18,'ES8311'],[0x40,'ES7210']],
+ l:P('P5 G P3 SDA=13 SCL=14'),r:P('17 TX=43 RX=44 G'),
+ d:T('Ekran RLCD bez podświetlenia, czytelny w słońcu. Ma czujnik temperatury, mikrofony i głośnik.','RLCD ohne Beleuchtung, in der Sonne lesbar. Mit Temperatursensor, Mikrofonen und Lautsprecher.','RLCD without backlight, readable in sunlight. Has a temperature sensor, microphones and speaker.')},
+{id:'ws_s3epd',brand:'ws',chip:'s3',name:'Waveshare S3-ePaper-1.54',sub:'e-ink 200 × 200',scr:['epd','',200,200],size:'',flash:'4 / 8 MB',psram:'2 / 8 MB',usb:'USB-C',i2c:[47,48],spi:[],reg:500,conn:1,link:'ESP32-S3-ePaper-1.54',ob:[[0x51,'PCF85063'],[0x70,'SHTC3'],[0x18,'ES8311']],
+ l:P('P5 G P3 1 2 3'),r:P('19 20 TX=43 RX=44 SDA=47 SCL=48'),
+ d:T('E-papier z czujnikiem temperatury i dźwiękiem. Obraz zostaje bez prądu.','E-Paper mit Temperatursensor und Audio. Das Bild bleibt ohne Strom.','E-paper with a temperature sensor and audio. The picture stays without power.')},
+{id:'ws_c6epd',brand:'ws',chip:'c6',name:'Waveshare C6-ePaper-1.54',sub:'e-ink 200 × 200',scr:['epd','',200,200],size:'',flash:'',psram:'',usb:'USB-C',i2c:[18,8],spi:[],reg:500,conn:1,link:'ESP32-C6-ePaper-1.54',ob:[[0x51,'PCF85063'],[0x20,'IO'],[0x18,'ES8311']],used:{15:'disp'},cond:{3:'sd',4:'sd'},
+ l:P('P5 G P3 3 4 SCL=8 9'),r:P('12 13 15 TX=16 RX=17 SDA=18 G'),
+ d:T('E-papier z Wi-Fi 6 i Zigbee do urządzeń na baterię.','E-Paper mit Wi-Fi 6 und Zigbee für Akkugeräte.','E-paper with Wi-Fi 6 and Zigbee for battery devices.')},
+{id:'ws_s3l43',brand:'ws',chip:'s3',name:'Waveshare S3-Touch-LCD-4.3',sub:'800 × 480',scr:['lcd','',800,480],size:'106 × 68 mm',flash:'16 MB',psram:'8 MB',usb:'USB-C',i2c:[8,9],spi:[],reg:500,conn:1,link:'ESP32-S3-Touch-LCD-4.3',ob:[[0x23,'CH422G'],[0x24,'CH422G'],[0x26,'CH422G'],[0x38,'CH422G'],[0x5D,'GT911']],
+ l:P('P5 G P3'),r:P('SDA=8 SCL=9 G'),
+ d:T('Duży panel dotykowy z RS485, CAN i kartą SD. Moduły dołączasz tylko przez I2C.','Großes Touchpanel mit RS485, CAN und SD-Karte. Module nur über I2C.','Large touch panel with RS485, CAN and SD card. Modules connect only over I2C.')},
+/* ---- LoRa ---- */
+{id:'heltec3',brand:'lora',chip:'s3',name:'Heltec WiFi LoRa 32 V3',sub:'SX1262 + OLED',scr:['oled','',128,64],lora:1,size:'25 × 50 mm',flash:'8 MB',psram:'',usb:'USB-C, CP2102',i2c:[41,42],spi:[4,5,6],reg:500,led:35,used:{},cond:{1:'bat',36:'vext',37:'bat',21:'oled'},never2:[26],
+ l:P('G P3 P3 37 46 45 42 41 40 39 38 1 2 3 4 5 6 7'),r:P('G P5 Ve=x Ve=x RX=44 TX=43 RST=x 0 36 35 34 33 47 48 26 21 20 19'),
+ d:T('Gotowa płytka do Meshtastic i LoRa. Radio używa wewnętrznie pinów 8–14, a ekran 17, 18 i 21.','Fertige Platine für Meshtastic und LoRa. Das Funkmodul nutzt intern 8–14, das Display 17, 18 und 21.','Ready board for Meshtastic and LoRa. The radio uses pins 8–14 inside, the screen 17, 18 and 21.')},
+{id:'t3s3',brand:'lora',chip:'s3',name:'LilyGO T3-S3 LoRa',sub:'SX1262 + OLED',scr:['oled','',128,64],lora:1,size:'',flash:'4 MB',psram:'2 MB',usb:'USB-C',i2c:[10,21],spi:[15,16,48],reg:500,led:37,conn:1,used:{34:'lora',33:'lora',8:'lora'},
+ l:P('P3 G 46 45 41 40 39 TX=43 RX=44 38 SDA=10 SCL=21'),r:P('P5 G 37 36 0 35 34 33 47 48 12 8 15 16'),
+ d:T('LoRa z ekranem, kartą SD i ładowaniem akumulatora. Jest też wersja LR1121 i 2,4 GHz.','LoRa mit Display, SD-Karte und Akkuladung. Auch als LR1121 und 2,4 GHz.','LoRa with screen, SD card and battery charging. Also as LR1121 and 2.4 GHz.')},
+/* ---- Elegoo ---- */
+{id:'eg_uno',brand:'eg',chip:'m328',name:'ELEGOO UNO R3',sub:'5 V',size:'69 × 53 mm',flash:'32 KB',psram:'',usb:'USB-B, ATmega16U2',i2c:[18,19],spi:[13,12,11],reg:50,led:13,usbTop:1,wide:1,
+ l:P('NC=x IOREF=x RST=x P3 P5 G G VIN=x A0=14 A1=15 A2=16 A3=17 A4=18 A5=19'),r:P('SCL=19 SDA=18 AREF=x G D13=13 D12=12 D11=11 D10=10 D9=9 D8=8 D7=7 D6=6 D5=5 D4=4 D3=3 D2=2 TX=1 RX=0'),
+ d:T('Zgodna z Arduino UNO. Piny pracują na 5 V, nie ma Wi-Fi.','Kompatibel mit Arduino UNO. Pins arbeiten mit 5 V, kein WLAN.','Compatible with Arduino UNO. Pins run at 5 V, no Wi-Fi.')},
+{id:'eg_nano',brand:'eg',chip:'m328',name:'ELEGOO Nano V3',sub:'5 V, 30 pin',size:'18 × 45 mm',flash:'32 KB',psram:'',usb:'CH340',i2c:[18,19],spi:[13,12,11],reg:50,led:13,usbTop:1,
+ l:P('D13=13 P3 REF=x A0=14 A1=15 A2=16 A3=17 A4=18 A5=19 A6=20 A7=21 P5 RST=x G VIN=x'),r:P('D12=12 D11=11 D10=10 D9=9 D8=8 D7=7 D6=6 D5=5 D4=4 D3=3 D2=2 G RST=x RX=0 TX=1'),
+ d:T('To samo co UNO, ale mieści się na płytce stykowej.','Wie UNO, passt aber aufs Steckbrett.','Same as UNO but fits a breadboard.')},
+{id:'eg_mega',brand:'eg',chip:'m2560',name:'ELEGOO MEGA 2560 R3',sub:'5 V, 54 + 16 pin',size:'102 × 53 mm',flash:'256 KB',psram:'',usb:'USB-B, ATmega16U2',i2c:[20,21],spi:[52,50,51],reg:50,led:13,usbTop:1,wide:1,capL:[[24,'②']],capR:[[26,'②']],
+ l:P('NC=x IOREF=x RST=x P3 P5 G G VIN=x A0=54 A1=55 A2=56 A3=57 A4=58 A5=59 A6=60 A7=61 A8=62 A9=63 A10=64 A11=65 A12=66 A13=67 A14=68 A15=69 P5 22 24 26 28 30 32 34 36 38 40 42 44 46 48 50 52 G'),
+ r:P('SCL=21 SDA=20 AREF=x G D13=13 D12=12 D11=11 D10=10 D9=9 D8=8 D7=7 D6=6 D5=5 D4=4 D3=3 D2=2 TX0=1 RX0=0 TX3=14 RX3=15 TX2=16 RX2=17 TX1=18 RX1=19 SDA=20 SCL=21 P5 23 25 27 29 31 33 35 37 39 41 43 45 47 49 51 53 G'),
+ d:T('Dużo pinów i 8 KB RAM. Zgodna z Arduino MEGA, pracuje na 5 V.','Viele Pins und 8 KB RAM. Kompatibel mit Arduino MEGA, arbeitet mit 5 V.','Many pins and 8 KB RAM. Compatible with Arduino MEGA, runs at 5 V.')},
+{id:'eg_esp32',brand:'eg',chip:'esp32',name:'ELEGOO ESP-32',sub:'30 pin, USB-C',size:'28 × 52 mm',flash:'4 MB',psram:'',usb:'USB-C, CP2102',i2c:[21,22],spi:[18,19,23],reg:600,led:2,
+ l:P('EN=x VP=36 VN=39 D34=34 D35=35 D32=32 D33=33 D25=25 D26=26 D27=27 D14=14 D12=12 D13=13 G P5=VIN'),r:P('D23=23 D22=22 TX0=1 RX0=3 D21=21 D19=19 D18=18 D5=5 TX2=17 RX2=16 D4=4 D2=2 D15=15 G P3'),
+ d:T('Klasyczny ESP32 z Wi-Fi i Bluetooth. Układ pinów jak w ESP32 DevKit V1.','Klassischer ESP32 mit WLAN und Bluetooth. Pinbelegung wie ESP32 DevKit V1.','Classic ESP32 with Wi-Fi and Bluetooth. Pinout as on the ESP32 DevKit V1.')},
+{id:'eg_c6',brand:'eg',chip:'c6',name:'ELEGOO ESP32-C6',sub:'Wi-Fi 6, Zigbee',size:'',flash:'',psram:'',usb:'USB-C',i2c:[6,7],spi:[21,20,19],reg:500,led:8,rgb:1,conn:1,
+ l:P('P3 G 0 1 2 3 4 5 SDA=6 SCL=7'),r:P('P5 G TX=16 RX=17 18 19 20 21 8 9'),
+ d:T('Nowsza płytka Elegoo ze złączem I2C i kolorową diodą.','Neuere Elegoo-Platine mit I2C-Stecker und RGB-LED.','Newer Elegoo board with an I2C connector and RGB LED.')}];
 export const pins=b=>[...b.l.map(p=>({...p,side:'l'})),...b.r.map(p=>({...p,side:'r'}))];
 /* ocena pinu: 0 najlepszy, 9 zakazany */
-export function rate(b,g){const c=CHIP[b.chip];if(c.never.includes(g)||b.used?.[g])return 9;let s=0;if(c.strap[g])s=c.strap[g]==='v'?6:4;if(b.cond?.[g])s=Math.max(s,3);if(c.uart.includes(g))s=Math.max(s,5);if(c.usbp.includes(g))s=Math.max(s,5);if(c.no?.includes(g))s=Math.max(s,3);if(b.led===g)s=Math.max(s,2);return s}
+export function rate(b,g){const c=CHIP[b.chip];if(c.never.includes(g)||b.never2?.includes(g)||b.used?.[g])return 9;let s=0;if(c.strap[g])s=c.strap[g]==='v'?6:4;if(b.cond?.[g])s=Math.max(s,3);if(c.uart.includes(g))s=Math.max(s,5);if(c.usbp.includes(g))s=Math.max(s,5);if(c.no?.includes(g))s=Math.max(s,3);if(b.led===g)s=Math.max(s,2);return s}
 export const analog=(b,g)=>CHIP[b.chip].adc1.includes(g)?1:CHIP[b.chip].adc2.includes(g)?2:0;

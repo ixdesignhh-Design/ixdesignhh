@@ -115,9 +115,9 @@
     "en": "Plug in a board by USB, choose a program, flash it: all in the browser, with nothing to install, and from an Android phone too. The drawn board shows every step. The app recognises the chip, sets the memory addresses itself and checks at the end that everything arrived correctly. The console then shows what the board reports. You can also build your project on screen before you connect anything: the page checks that it all works together and shows a simulation."
    },
    "points": {
-    "de": "Pinouts von 14 Platinen, Katalog mit 46 Modulen und Labor mit Verträglichkeitstest|Fertige Programme zur Auswahl: Kamera, Display, LED-Licht, Smart Home, Funk|Für ESP32, ESP32-S2, S3, C3, C6 und ESP8266|Erkennt Chip, Speichergröße und passende Adressen|Sperrt Programme, die für einen anderen Chip gebaut sind|Speicherkarte zeigt, wo jede Datei landet|Konsole mit farbigen Meldungen und Neustart der Platine",
-    "pl": "Pinouty 14 płytek, katalog 46 modułów i laboratorium z testem zgodności|Gotowe programy do wyboru: kamera, ekran, światło LED, inteligentny dom, radio|Dla ESP32, ESP32-S2, S3, C3, C6 i ESP8266|Rozpoznaje układ, wielkość pamięci i właściwe adresy|Blokuje programy zbudowane dla innego układu|Mapa pamięci pokazuje, gdzie trafia każdy plik|Konsola z kolorowymi komunikatami i restartem płytki",
-    "en": "Pinouts for 14 boards, a catalogue of 46 modules and a lab with a compatibility test|Ready-made programs to choose from: camera, display, LED light, smart home, radio|For ESP32, ESP32-S2, S3, C3, C6 and ESP8266|Recognises the chip, memory size and right addresses|Blocks programs built for a different chip|Memory map shows where each file goes|Console with coloured messages and board restart"
+    "de": "168 Platinen (Waveshare, Elegoo, LoRa und mehr), davon 32 mit vollem Pinout, 135 gezeichnete Module und Labor mit Verträglichkeitstest|Fertige Programme zur Auswahl: Kamera, Display, LED-Licht, Smart Home, Funk|Für ESP32, ESP32-S2, S3, C3, C6 und ESP8266|Erkennt Chip, Speichergröße und passende Adressen|Sperrt Programme, die für einen anderen Chip gebaut sind|Speicherkarte zeigt, wo jede Datei landet|Konsole mit farbigen Meldungen und Neustart der Platine",
+    "pl": "168 płytek (Waveshare, Elegoo, LoRa i inne), z tego 32 z pełnym pinoutem, 135 rysowanych modułów i laboratorium z testem zgodności|Gotowe programy do wyboru: kamera, ekran, światło LED, inteligentny dom, radio|Dla ESP32, ESP32-S2, S3, C3, C6 i ESP8266|Rozpoznaje układ, wielkość pamięci i właściwe adresy|Blokuje programy zbudowane dla innego układu|Mapa pamięci pokazuje, gdzie trafia każdy plik|Konsola z kolorowymi komunikatami i restartem płytki",
+    "en": "168 boards (Waveshare, Elegoo, LoRa and more), 32 of them with a full pinout, 135 drawn modules and a lab with a compatibility test|Ready-made programs to choose from: camera, display, LED light, smart home, radio|For ESP32, ESP32-S2, S3, C3, C6 and ESP8266|Recognises the chip, memory size and right addresses|Blocks programs built for a different chip|Memory map shows where each file goes|Console with coloured messages and board restart"
    },
    "more": [
     {
@@ -191,6 +191,16 @@
       "de": "Pinout: antippen zeigt, was ein Pin kann",
       "pl": "Pinout: kliknięcie pokazuje, co potrafi pin",
       "en": "Pinout: tap to see what a pin can do"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/esplab-4.jpg",
+     "thumb": "media/p/esplab-4-t.jpg",
+     "cap": {
+      "de": "Module mit erkennbaren Zeichnungen",
+      "pl": "Moduły z rysunkami, po których je poznasz",
+      "en": "Modules with drawings you can recognise"
      }
     },
     {
