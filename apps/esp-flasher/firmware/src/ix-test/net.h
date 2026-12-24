@@ -8,7 +8,13 @@
 struct Dual:Stream{
 #if ARDUINO_USB_CDC_ON_BOOT
  HardwareSerial&u=Serial0;
- void begin(long b){u.begin(b);Serial.begin(b);Serial.setTxTimeoutMs(0);}
+ void begin(long b){u.begin(b);
+#if CONFIG_IDF_TARGET_ESP32S2
+  Serial.begin(b);
+#else
+  Serial.setTxBufferSize(4096);Serial.begin(b);
+#endif
+  Serial.setTxTimeoutMs(0);}
  size_t write(uint8_t c)override{Serial.write(c);return u.write(c);}
  size_t write(const uint8_t*b,size_t n)override{Serial.write(b,n);return u.write(b,n);}
  int available()override{return u.available()+Serial.available();}
@@ -44,7 +50,10 @@ inline void begin(const char*name){prefs.begin("ix",false);uint8_t m[6];esp_efus
  httpd_config_t c=HTTPD_DEFAULT_CONFIG();c.lru_purge_enable=true;c.stack_size=8192;c.max_uri_handlers=12;if(httpd_start(&srv,&c)==ESP_OK){on("/wifi",wifiPage);on("/wifi",wifiPost,HTTP_POST);}}
 inline void info(){con.println();if(ap)con.printf("Wi-Fi: %s\nPassword: %s\nhttp://%s/\nHome Wi-Fi: http://%s/wifi  |  USB: wifi NAME|PASSWORD\n",apName.c_str(),apPass.c_str(),ip.c_str(),ip.c_str());else con.printf("OK  http://%s/\n",ip.c_str());}
 // komendy z konsoli: wifi NAZWA|HASLO, info, reset
-inline void loop(){while(con.available()){char c=con.read();if(c=='\r')continue;if(c!='\n'){if(line.length()<120)line+=c;continue;}String l=line;line="";l.trim();
+inline void loop(){
+ // własna sieć czeka na pierwsze połączenie: dane powtarzane, bo konsola mogła otworzyć się po starcie
+ static uint32_t t0;static bool seen=false;if(ap&&!seen){if(WiFi.softAPgetStationNum()>0)seen=true;else if(millis()-t0>12000){t0=millis();info();}}
+ while(con.available()){char c=con.read();if(c=='\r')continue;if(c!='\n'){if(line.length()<120)line+=c;continue;}String l=line;line="";l.trim();
   if(l.startsWith("wifi ")){int b=l.indexOf('|');String s=b<0?l.substring(5):l.substring(5,b),p=b<0?String(""):l.substring(b+1);if(s.length())save(s,p);}
   else if(l=="reset"){prefs.clear();ESP.restart();}else if(l.length())info();}}
 }

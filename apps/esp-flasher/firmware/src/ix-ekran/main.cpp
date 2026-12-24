@@ -25,7 +25,7 @@ static void test(){int w=g->width(),h=g->height();if(!mono){const uint32_t c[]={
  else{g->fillScreen(TFT_WHITE);delay(700);g->fillScreen(TFT_BLACK);}
  g->fillScreen(TFT_BLACK);g->drawRect(0,0,w,h,TFT_WHITE);center("IX",h/2-(mono?10:18),mono?(const lgfx::IFont*)&fonts::FreeSansBold12pt7b:&fonts::FreeSansBold24pt7b,g->color888(255,106,43));center(String(w)+" x "+h,h/2+(mono?14:26),&fonts::Font2,TFT_WHITE);delay(1600);g->fillScreen(TFT_BLACK);}
 static esp_err_t index_(httpd_req_t*r){httpd_resp_set_type(r,"text/html");String h=net::HEAD;h+="<h1><b>IX</b> Ekran</h1><div class=r><a class=b href=/wifi>Wi-Fi</a></div>";return httpd_resp_send(r,h.c_str(),h.length());}
-void setup(){con.begin(115200);delay(400);con.println("\nIX Ekran 1.0");
+void setup(){con.begin(115200);delay(400);con.println("\nIX Ekran 1.1");
  if(lcd.init()&&lcd.getBoard()!=lgfx::board_t::board_unknown&&lcd.width()>0){g=&lcd;con.printf("Display: %d x %d, board %d\n",(int)lcd.width(),(int)lcd.height(),(int)lcd.getBoard());}else if(!findOled())con.println("Display: -");
  if(g){if(g->width()<g->height()&&!mono)g->setRotation(1);g->setBrightness(200);test();center("Wi-Fi ...",g->height()/2,&fonts::Font2,TFT_WHITE);}
  net::begin("IX-Ekran");net::on("/",index_);configTzTime("CET-1CEST,M3.5.0,M10.5.0/3","pool.ntp.org","time.cloudflare.com");if(g)g->fillScreen(TFT_BLACK);net::info();}

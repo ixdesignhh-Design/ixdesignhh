@@ -40,11 +40,22 @@ function flush(){raf=0;const l=$('log'),end=l.scrollHeight-l.scrollTop-l.clientH
  q=[];while(l.childElementCount>1500)l.firstChild.remove();if(end)l.scrollTop=l.scrollHeight}
 const term={clean(){},writeLine:s=>out(s+'\n','t'),write:s=>out(s,'t')};
 /* ---------- połączenie ---------- */
-async function pickUsb(){const d=await navigator.usb.requestDevice({filters:[0x1a86,0x303a,0x10c4].map(vendorId=>({vendorId}))});
- if(d.vendorId===0x10c4)return new CP210xPort(d);
- const cdc=d.configurations[0].interfaces.some(i=>i.alternates[0].interfaceClass===2);
- if(!cdc)return new WebUSBSerialPort(d);
+const VID=[0x1a86,0x303a,0x10c4];let viaUsb=false;
+const pickUsb=async()=>wrap(await navigator.usb.requestDevice({filters:VID.map(vendorId=>({vendorId}))}));
+function wrap(d){if(d.vendorId===0x10c4)return new CP210xPort(d);
+ if(!d.configurations[0].interfaces.some(i=>i.alternates[0].interfaceClass===2))return new WebUSBSerialPort(d);
  const p=new CdcPort(d);p.setBaudRate=b=>p.reconfigure({baudRate:b});return p}
+/* USB wbudowane w układ znika przy restarcie i wraca po chwili jako nowe urządzenie */
+async function back(id){for(let i=0;i<40;i++){await wait(200);
+  if(viaUsb){const d=(await navigator.usb.getDevices()).find(d=>d.vendorId===id.usbVendorId&&d.productId===id.usbProductId);if(d)return wrap(d)}
+  else{const p=(await navigator.serial.getPorts()).find(p=>{const n=p.getInfo();return p.connected!==false&&n.usbVendorId===id.usbVendorId&&n.usbProductId===id.usbProductId});if(p)return p}}
+ throw new Error('device lost')}
+/* Restart do programu. ESP32-S3 i C3 wprowadzone w tryb wgrywania przyciskiem BOOT wychodzą z niego tylko przez watchdog. */
+async function boot(){const id=port.getInfo(),w={'ESP32-S3':[0x60008098,0x6000809c,0x600080b0],'ESP32-C3':[0x60008090,0x60008094,0x600080a8]}[chip];
+ let held=false;if(w&&id.usbVendorId===0x303a&&id.usbProductId===0x1001)try{held=!(await loader.readReg(0x60004038)&8)}catch(e){}
+ if(!held)return loader.after('hard_reset');
+ out('Watchdog reset...\n','t');await loader.writeReg(w[2],0x50d83aa1);await loader.writeReg(w[1],2000);
+ await loader.writeReg(w[0],0xd0000102).catch(()=>{});await drop();await wait(700);port=await back(id)}
 async function drop(){mon=false;loader=null;const t=tr;tr=null;if(t)try{await Promise.race([t.disconnect(),wait(3000)])}catch(e){}}
 async function enter(){ /* płytka w tryb wgrywania */
  await drop();say('mConn');tr=new Transport(port,false);
@@ -62,11 +73,13 @@ function fail(e,key){console.error(e);out((e&&e.message||e)+'\n','e');const s=St
 async function run(fn,key){if(busy)return;busy=true;draw();let lock;try{lock=await navigator.wakeLock?.request('screen')}catch(e){}
  try{return await fn()}catch(e){fail(e,key);await drop()}finally{busy=false;lock?.release().catch(()=>{});$('pct').textContent='';$('prg').style.removeProperty('--w');draw()}}
 async function choose(usb){let p;try{p=usb?await pickUsb():await navigator.serial.requestPort()}catch(e){if(e.name!=='NotFoundError')fail(e,'eConn');return}
- await run(async()=>{await drop();port=p;await enter();if(picked){say('mGet');if(!fits(picked)){picked=null;files=[]}else{if(picked.variants&&variant>=0&&!picked.variants[variant].builds.some(b=>b.chipFamily===chip))variant=-1;await loadFw(picked)}}readdress();say('mOk')},'eConn')}
+ await run(async()=>{await drop();port=p;viaUsb=!!usb;await enter();if(picked){say('mGet');if(!fits(picked)){picked=null;files=[]}else{if(picked.variants&&variant>=0&&!picked.variants[variant].builds.some(b=>b.chipFamily===chip))variant=-1;await loadFw(picked)}}readdress();say('mOk')},'eConn')}
 $('main').onclick=()=>({conn:()=>choose(useUsb),board:()=>{tab('prog');$('var').scrollIntoView({block:'center',behavior:'smooth'});$('var').focus()},pick:()=>{tab('prog');$('files').click()},go:write})[$('main').dataset.step]();
 $('conn2').onclick=e=>{e.preventDefault();choose(!useUsb)};
 let cut=null; /* przerywa wgrywanie od razu po odłączeniu kabla */
-const gone=()=>{if(cut){cut(new Error('device lost'));return}if(!port||busy)return;drop();port=null;blank();chip='';flash=0;say('eLost',true);draw()};
+const gone=()=>{if(cut){cut(new Error('device lost'));return}if(!port||busy)return;
+ if(mon){const id=port.getInfo();run(async()=>{await drop();port=await back(id);await monitor()},'eLost').then(()=>{if(msg?.[1]){port=null;blank();chip='';flash=0;draw()}});return}
+ drop();port=null;blank();chip='';flash=0;say('eLost',true);draw()};
 navigator.serial?.addEventListener('disconnect',e=>{if(e.target===port)gone()});navigator.usb?.addEventListener('disconnect',e=>{if(port&&(port.d||port.usbDevice||port.device_)===e.device)gone()});
 /* ---------- pliki ---------- */
 function readdress(){for(const f of files)if(!f.manual)f.at=address(f,files,chip);draw()}
@@ -139,15 +152,17 @@ const write=()=>run(async()=>{done=files.map(()=>0);
  tr.setDeviceLostCallback(()=>cut?.(new Error('device lost')));
  try{await Promise.race([new Promise((_,no)=>cut=no),loader.writeFlash({fileArray:files.map(f=>({data:f.data,address:f.at})),flashMode:'keep',flashFreq:'keep',flashSize:'keep',eraseAll:er,compress:true,
   reportProgress(i,w,all){if(msg?.[0]==='mEr')say('mWr');done[i]=w/all;const p=Math.floor(files.reduce((s,f,j)=>s+f.data.length*done[j],0)/total*100)+'%';$('pct').textContent=p;$('prg').style.setProperty('--w',p);const b=$('bar').children[i];b&&b.style.setProperty('--d',done[i]*100+'%')}})])}finally{cut=null}
- await loader.after('hard_reset');say('mDone');if(picked?.after)out('\n'+tx(picked.after).replace(/`/g,'')+'\n','n');detail();
- try{await monitor()}catch(e){console.warn(e)}},'eWr');
+ await boot();say('mDone');if(picked?.after)out('\n'+tx(picked.after).replace(/`/g,'')+'\n','n');detail();
+ try{await monitor();hush()}catch(e){console.warn(e)}},'eWr');
+/* cisza po wgraniu: podpowiedź zamiast pustej konsoli */
+let heard=0;const hush=()=>{const n=heard,t=tr;setTimeout(()=>{if(tr===t&&heard===n){out('\n'+T[L].quiet+'\n','n')}},9000)};
 /* ---------- podgląd ---------- */
 async function monitor(){await drop();const t=new Transport(port,false);tr=t;await t.connect(+$('baud').value);
  if(t!==tr)return;mon=true;const dec=new TextDecoder();out('\n');
- t.rawRead(v=>out(dec.decode(v,{stream:true})),()=>!mon||tr!==t).finally(()=>{if(tr===t&&mon){mon=false;draw()}})}
+ t.rawRead(v=>{heard++;out(dec.decode(v,{stream:true}))},()=>!mon||tr!==t).finally(()=>{if(tr===t&&mon){mon=false;draw()}})}
 const pulse=async()=>{await tr.setSignals(false,true);await wait(120);await tr.setSignals(false,false)};
 $('mon').onclick=()=>run(async()=>{if(mon){await drop();return}
- if(loader)await loader.after('hard_reset').catch(()=>{});say();await monitor()},'eLost');
+ if(loader)await boot();say();await monitor()},'eLost');
 $('rst').onclick=()=>run(pulse,'eLost');
 $('baud').onchange=()=>{if(mon)run(monitor,'eLost')};
 $('clr').onclick=()=>{$('log').textContent='';q=[];line=null};

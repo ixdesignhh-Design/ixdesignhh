@@ -31,7 +31,7 @@ static esp_err_t set_(httpd_req_t*r){char q[48]="",v[8];sensor_t*s=cam?esp_camer
  return httpd_resp_sendstr(r,"ok");}
 static esp_err_t stream(httpd_req_t*r){if(!cam)return httpd_resp_send_500(r);httpd_resp_set_type(r,"multipart/x-mixed-replace;boundary=ix");char h[80];esp_err_t e=ESP_OK;
  while(e==ESP_OK){camera_fb_t*f=esp_camera_fb_get();if(!f)break;int n=snprintf(h,sizeof h,"--ix\r\nContent-Type: image/jpeg\r\nContent-Length: %u\r\n\r\n",(unsigned)f->len);e=httpd_resp_send_chunk(r,h,n);if(e==ESP_OK)e=httpd_resp_send_chunk(r,(char*)f->buf,f->len);if(e==ESP_OK)e=httpd_resp_send_chunk(r,"\r\n",2);esp_camera_fb_return(f);}return ESP_FAIL;}
-void setup(){con.begin(115200);delay(400);con.println("\nIX Kamera 1.0");Preferences q;q.begin("ixcam",false);int n=sizeof P/sizeof*P,last=q.getInt("pins",0);
+void setup(){con.begin(115200);delay(400);con.println("\nIX Kamera 1.1");Preferences q;q.begin("ixcam",false);int n=sizeof P/sizeof*P,last=q.getInt("pins",0);
  for(int i=0;i<n&&!cam;i++){int k=(last+i)%n;con.printf("%s: ",P[k].n);if(tryCam(P[k])){cam=&P[k];if(k!=last)q.putInt("pins",k);con.println("OK");}else con.println("-");}
  q.end();if(cam&&cam->led>=0){pinMode(cam->led,OUTPUT);digitalWrite(cam->led,LOW);}con.printf("PSRAM: %s\n",psramFound()?"OK":"-");
  net::begin("IX-Kamera");net::on("/",index_);net::on("/jpg",jpg);net::on("/set",set_);

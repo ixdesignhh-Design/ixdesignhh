@@ -23,7 +23,7 @@ static void scan(){rep="";out("Chip: %s rev %d, %d x %d MHz",ESP.getChipModel(),
  Wire.begin(SDA_,SCL_,100000);Wire.setTimeOut(20);int c=0;for(int a=8;a<120;a++){Wire.beginTransmission(a);if(Wire.endTransmission()==0){out("I2C: 0x%02X (SDA %d, SCL %d)",a,SDA_,SCL_);c++;}}Wire.end();if(!c)out("I2C: - (SDA %d, SCL %d)",SDA_,SCL_);
  int n=WiFi.scanNetworks();out("Wi-Fi: %d",max(n,0));for(int i=0;i<n&&i<15;i++)out("  %4d dBm  ch %2d  %s",(int)WiFi.RSSI(i),(int)WiFi.channel(i),WiFi.SSID(i).c_str());}
 static esp_err_t index_(httpd_req_t*r){httpd_resp_set_type(r,"text/html");String h=net::HEAD;h+="<h1><b>IX</b> Test</h1><pre>"+net::esc(rep)+"</pre><div class=r><a class=b href=/wifi>Wi-Fi</a></div>";return httpd_resp_send(r,h.c_str(),h.length());}
-void setup(){con.begin(115200);delay(400);con.println("\nIX Test 1.0");
+void setup(){con.begin(115200);delay(400);con.println("\nIX Test 1.1");
 #if CONFIG_IDF_TARGET_ESP32
  pinMode(LED,OUTPUT);
 #endif
