@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IX CyberDeck X07 · 3D</title>
+<meta name="description" content="IX CyberDeck X07 in 3D: open, close, explode, move every mechanism, watch drop simulations and download the STL files.">
+<link rel="icon" href="../../ix-logo.png">
+<link rel="stylesheet" href="../../ix-ui.css">
+<!-- Model: Cyberdeck-X07-R06.blend. model.bin = siatki (gzip), drop.json = klatki symulacji upadku ze scen 03–05. Zakresy ruchów i wektory rozsunięcia są z pliku Blendera. -->
+<script>try{const t=localStorage.getItem('ix-theme');if(t&&t!=='auto')document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+@font-face{font-family:Manrope;src:url(../../fonts/manrope-latin-ext-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Manrope;src:url(../../fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+html,body{height:100%}body{overflow:hidden}
+#app{height:100dvh;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 392px;gap:0 18px;padding:0 18px 18px}
+.top{grid-column:1/-1;padding:12px 0}.top .seg button{padding:6px 11px;min-height:36px;font-size:13.5px}
+#view{position:relative;border-radius:var(--r-l);overflow:hidden;background:radial-gradient(ellipse at 50% 38%,light-dark(#f6f7f9,#474d57),var(--stage) 78%);box-shadow:var(--in)}
+#view canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline-offset:-4px}
+#load{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;color:var(--mut);text-align:center;padding:20px}
+#mode{position:absolute;left:12px;top:12px;z-index:2}#mode button{padding:6px 13px;min-height:36px;font-size:13.5px}
+#tools{position:absolute;right:12px;top:12px;z-index:2;display:flex;flex-direction:column;gap:9px}
+#msg{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;display:flex;justify-content:center;pointer-events:none}
+#msg>div{pointer-events:auto;background:var(--bg);box-shadow:0 6px 22px #0004;border-radius:18px;padding:9px 16px;font-size:14px;font-weight:600;max-width:100%;display:flex;gap:4px 14px;align-items:center;flex-wrap:wrap}
+#msg small{font-weight:500;color:var(--mut);font-size:13px}#msg a{color:var(--ink);text-decoration-color:var(--acc);text-underline-offset:3px;font-weight:700}
+#pan{display:flex;flex-direction:column;border-radius:var(--r-l);box-shadow:var(--out);padding:16px;min-height:0}
+#act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}#act .btn{margin:0;min-height:46px;padding:8px 16px;justify-content:center}
+#tabs{flex-wrap:nowrap}#tabs button{padding:7px 6px;font-size:13.5px}
+#body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px 6px 4px;margin:0 -6px}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:5px 8px 3px;font-weight:600;font-size:14.5px}
+.r output{color:var(--acc);font-weight:800;font-variant-numeric:tabular-nums}.r input{grid-column:1/-1;touch-action:pan-y}
+#body h3{margin:12px 8px 2px}#body h3:first-child{margin-top:4px}#body p{margin:6px 8px 10px;font-size:14px;color:var(--mut)}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 8px 8px}.tg .btn{margin:0;min-height:46px;font-size:14px;padding:8px 14px;justify-content:center;text-align:center}.tg .w{grid-column:1/-1}
+.f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:8px;border-top:1px solid var(--line);font-size:14px}.f button{text-align:left;font-weight:600;padding:4px 0;min-height:32px;overflow-wrap:anywhere}.f small{grid-column:1;color:var(--mut)}.f a{grid-row:1/3;grid-column:2;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;box-shadow:var(--outs);color:var(--ink);text-decoration:none;font-weight:700;font-size:13px}
+.f.on button{color:var(--acc)}
+a.btn{text-decoration:none}
+.in-page .top{display:none}.in-page #app{grid-template-rows:minmax(0,1fr);padding:0;gap:0 10px}.in-page #pan{border-radius:18px;padding:12px;background:var(--bg);box-shadow:none}.in-page #view{border-radius:18px;box-shadow:none}
+@media(max-width:1000px){#app,.in-page #app{grid-template-columns:minmax(0,1fr) 300px;gap:0 10px}#act{gap:8px}#tabs button{padding:7px 3px;font-size:13px}#pan{padding:12px}}
+@media(max-width:820px) and (max-aspect-ratio:11/10),(max-width:599px){
+ #app,.in-page #app{grid-template:auto minmax(0,1fr) minmax(220px,46%)/minmax(0,1fr);gap:0;padding:0}.in-page #app{grid-template-rows:minmax(0,1fr) minmax(190px,46%)}
+ .top{padding:8px 14px;flex-wrap:nowrap}.top .acts{flex-wrap:nowrap;gap:8px}.top .seg{flex-wrap:nowrap}.top .seg button{padding:5px 9px}.top .brand b{white-space:nowrap}.top .brand span{display:none}.brand b{font-size:16px}.brand img{width:34px;height:34px}
+ #view,.in-page #view{border-radius:0}#pan,.in-page #pan{border-radius:22px 22px 0 0;padding:10px 12px 0;margin-top:-18px;z-index:3;background:var(--bg);box-shadow:0 -6px 20px var(--lo)}
+ #act{grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:9px}#act .btn{padding:4px;font-size:13px;min-height:42px}#msg{bottom:26px}#body{padding-bottom:16px}}
+@media(max-height:480px){#act .btn{min-height:36px}#tabs button{min-height:32px}}
+</style>
+<script type="importmap">{"imports":{"three":"../robot-x/lib/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="app">
+<header class="top"><a class="brand" href="../../index.html#projekt-cyberdeck-soft" target="_top" style="color:inherit;text-decoration:none"><img src="../../ix-logo.png" alt="IX" width="40" height="40"><div><b>IX CyberDeck X07</b><span>IX AI Software</span></div></a>
+ <div class="acts"><div class="seg" id="lang" role="group" aria-label="Language"><button data-l="de">DE</button><button data-l="pl">PL</button><button data-l="en">EN</button></div><button class="ib" data-ix-theme id="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button></div></header>
+<section id="view"><div id="load" role="status"></div><div class="seg" id="mode" role="group"></div><div id="tools"></div><div id="msg" aria-live="polite"></div></section>
+<aside id="pan"><div id="act"></div><div class="seg" id="tabs" role="group"></div><div id="body"></div></aside>
+</div>
+<script src="../../ix-ui.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import{OrbitControls}from'../robot-x/lib/OrbitControls.js';
+const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k.filter(x=>x!=null));return e},T=(de,pl,en)=>({de,pl,en});
+const Q=new URLSearchParams(location.search);let L=(()=>{let s=Q.get('lang');try{s=s||localStorage.getItem('ix-lang')}catch(e){}return['de','pl','en'].includes(s)?s:(['de','pl'].includes(navigator.language.slice(0,2))?navigator.language.slice(0,2):'en')})();
+const t=o=>o[L];if(self!==top)document.documentElement.classList.add('in-page');
+const X={load:T('Modell wird geladen…','Wczytuję model…','Loading model…'),err:T('Das Modell konnte nicht geladen werden.','Nie udało się wczytać modelu.','The model could not be loaded.'),
+ open:T('Öffnen','Otwórz','Open'),close:T('Schließen','Zamknij','Close'),boom:T('Explosion','Rozsuń','Explode'),fit:T('Zusammen','Złóż','Assemble'),reset:T('Zurück','Od nowa','Reset'),test:T('Test','Test','Test'),
+ orbit:T('Drehen','Obracaj','Rotate'),hand:T('Teile bewegen','Ruszaj częścią','Move parts'),xray:T('Durchsicht','Prześwit','See-through'),home:T('Ansicht zurücksetzen','Wróć do widoku','Reset view'),back:T('Von der anderen Seite','Druga strona','Other side'),full:T('Ganzer Bildschirm','Cały ekran','Full screen'),theme:T('Helles oder dunkles Design','Jasny lub ciemny wygląd','Light or dark look'),
+ tabs:[T('Klappe','Klapa','Lid'),T('Gehäuse','Korpus','Body'),T('Tests','Testy','Tests'),T('STL','STL','STL')],
+ handtip:T('Ziehe an einem beweglichen Teil: Klappe, Joystick, Tasten, USB-Kappen …','Pociągnij ruchomą część: klapę, joystick, przyciski, klapki USB…','Drag a moving part: lid, joystick, buttons, USB caps…'),
+ fixed:T('Dieses Teil ist fest.','Ta część jest nieruchoma.','This part is fixed.'),mock:T('Elektronik und Handy sind Nachbildungen, keine Druckteile.','Elektronika i telefon to makiety, nie części do druku.','Electronics and phone are mock-ups, not printed parts.'),
+ order:T('Reihenfolge wie am Gerät: zuerst Hülle ab, dann Bügel, dann Handy.','Kolejność jak w urządzeniu: najpierw pokrowiec, potem bramka, potem telefon.','Same order as on the device: cover off first, then the latch, then the phone.'),
+ all:T('Alle Bewegungen testen','Przetestuj wszystkie ruchy','Test all movements'),stop:T('Test beenden','Zakończ test','Stop test'),done:T('Alle Mechanismen durchlaufen.','Wszystkie mechanizmy sprawdzone w ruchu.','All mechanisms have moved.'),
+ mov:T('Bewegungstest','Test ruchu','Movement test'),movp:T('Führt nacheinander jeden Mechanismus einmal durch seinen ganzen Weg.','Po kolei przesuwa każdy mechanizm przez cały zakres.','Runs every mechanism through its full range, one after another.'),
+ drop:T('Sturz aus 1 m','Upadek z 1 m','Drop from 1 m'),dropp:T('Simulation aus Blender mit starren Körpern und geschlossener Klappe. Sie zeigt den Ablauf, nicht ob Kunststoff bricht.','Symulacja z Blendera: bryły sztywne, klapa zamknięta. Pokazuje przebieg upadku, a nie to, czy plastik wytrzyma.','Blender simulation with rigid bodies and the lid closed. It shows the motion, not whether the plastic survives.'),
+ flat:T('Flach','Na płasko','Flat'),edge:T('Auf die Kante','Na krawędź','On the edge'),corner:T('Auf die Ecke','Na narożnik','On the corner'),slow:T('Zeitlupe','Zwolnione tempo','Slow motion'),
+ zip:T('Alle 37 STL als ZIP','Wszystkie 37 STL w ZIP','All 37 STL files as ZIP'),stlp:T('Maße in Millimetern, jedes Teil liegt auf der Grundfläche. Prototyp zum Anpassen: erst kleine Probestücke drucken, Hinweise stehen in der ZIP.','Wymiary w milimetrach, każda część leży na podstawie. To prototyp do przymiarki: najpierw wydrukuj małe próbki, uwagi są w ZIP.','Dimensions in millimetres, every part sits on its base. This is a fit prototype: print small samples first, notes are in the ZIP.'),
+ show:T('Im Modell zeigen','Pokaż w modelu','Show in model'),hinge:T('Scharnier und Handy','Zawias i telefon','Hinge and phone'),btns:T('Handytasten','Przyciski telefonu','Phone buttons'),caps:T('USB-Kappen','Klapki USB','USB caps'),joyh:T('Joystick','Joystick','Joystick'),shell:T('Gehäuse','Obudowa','Housing')};
+/* ruchy: zakresy z pliku Blendera (STEROWANIE_*) ; [id, nazwa, max, krok, jednostka, grupa] */
+const C={lid:[T('Klappe','Klapa','Lid'),120,15,'°'],cover:[T('TPU-Hülle der Klappe','Pokrowiec TPU klapy','TPU cover of the lid'),55,1,' mm'],gate:[T('Haltebügel für das Handy','Bramka blokady telefonu','Phone latch'),20,.5,' mm'],phone:[T('Handy herausschieben','Wysuwanie telefonu','Slide the phone out'),130,1,' mm'],shut:[T('Kamera-Schieber','Przesłona aparatów','Camera shutter'),60,1,' mm'],
+ bp:[T('Lauter','Głośniej','Volume up'),.6,.05,' mm'],bm:[T('Leiser','Ciszej','Volume down'),.6,.05,' mm'],bo:[T('Ein/Aus','Zasilanie','Power'),.6,.05,' mm'],
+ front:[T('Vordere Schale abheben','Zdejmowanie przedniej skorupy','Lift the front shell'),45,1,' mm'],rev:[T('Serviceklappe hinten','Klapka rewizyjna z tyłu','Service hatch at the back'),40,1,' mm'],
+ joy:[T('Joystick-Modul abziehen','Odsuwanie modułu joysticka','Pull off the joystick module'),80,1,' mm'],sx:[T('Stick links / rechts','Drążek lewo / prawo','Stick left / right'),18,1,'°',-18],sy:[T('Stick vor / zurück','Drążek przód / tył','Stick forward / back'),18,1,'°',-18],
+ usba:[T('Kappe USB-A (OTG)','Klapka USB-A (OTG)','USB-A cap (OTG)'),120,1,'°'],usbc:[T('Kappe USB-C','Klapka USB-C','USB-C cap'),120,1,'°'],uart:[T('Kappe UART','Klapka UART','UART cap'),120,1,'°'],
+ boom:[T('Explosion','Rozsunięcie','Explosion'),100,1,' %']};
+const TAB=[[['hinge',['lid','boom','cover','gate','phone','shut']],['btns',['bp','bm','bo']]],[['shell',['front','rev','boom']],['joyh',['joy','sx','sy']],['caps',['usba','usbc','uart']]]];
+/* części do druku */
+const N={PETG_01_Tylna_polowa:T('Hintere Schale','Tylna połowa korpusu','Rear shell'),PETG_02_Przednia_polowa:T('Vordere Schale','Przednia połowa korpusu','Front shell'),PETG_03_Klapka_rewizyjna_4_sruby:T('Serviceklappe, 4 Schrauben','Klapka rewizyjna, 4 śruby','Service hatch, 4 screws'),PETG_04_Kamera_SF_obudowa:T('Kameragehäuse','Obudowa kamery','Camera housing'),PETG_06_Nosnik_kamery_sloty:T('Kameraträger','Nośnik kamery','Camera carrier'),PETG_07_Kosz_glosnika_D28:T('Lautsprecherkorb D28','Kosz głośnika D28','Speaker basket D28'),PETG_08_Klapa_S23_wsuwana:T('Klappe für das Handy','Klapa na telefon','Phone lid'),PETG_09_Klapka_blokady_telefonu:T('Haltebügel','Bramka blokady telefonu','Phone latch'),PETG_10_Joystick_modul_boczny:T('Joystick-Modul','Moduł joysticka','Joystick module'),PETG_11_Joystick_pokrywa:T('Deckel des Joysticks','Pokrywa joysticka','Joystick lid'),PETG_12_Zatrzask_klik:T('Rastarm','Zatrzask na klik','Snap arm'),PETG_13_Nosnik_joysticka_sloty:T('Joystick-Träger','Nośnik joysticka','Joystick carrier'),PETG_18_Zawias_detent_z_maska_L:T('Scharnier links','Zawias lewy','Hinge, left'),PETG_18_Zawias_detent_z_maska_P:T('Scharnier rechts','Zawias prawy','Hinge, right'),PETG_19_Zapadka_sprężysta_L:T('Rastfeder links','Zapadka sprężysta lewa','Detent spring, left'),PETG_19_Zapadka_sprężysta_P:T('Rastfeder rechts','Zapadka sprężysta prawa','Detent spring, right'),PETG_25_Przeslona_klik_z_uchwytem:T('Kamera-Schieber','Przesłona aparatów','Camera shutter'),PETG_26_Przycisk_MINUS:T('Taste leiser','Przycisk ciszej','Volume down button'),PETG_26_Przycisk_PLUS:T('Taste lauter','Przycisk głośniej','Volume up button'),PETG_26_Przycisk_POWER:T('Taste Ein/Aus','Przycisk zasilania','Power button'),RESIN_01_Kaseta_USB_3_porty:T('USB-Kassette, 3 Anschlüsse','Kaseta USB, 3 porty','USB cassette, 3 ports'),RESIN_03_Maskownica_zawiasu_L:T('Scharnierblende links','Maskownica zawiasu lewa','Hinge cover, left'),RESIN_03_Maskownica_zawiasu_P:T('Scharnierblende rechts','Maskownica zawiasu prawa','Hinge cover, right'),TPU_01_Tylna_oslona:T('Hintere Schutzhülle','Tylna osłona','Rear bumper'),TPU_02_Przednia_oslona:T('Vordere Schutzhülle','Przednia osłona','Front bumper'),TPU_03_Oslona_klapy:T('Hülle der Klappe','Osłona klapy','Lid cover'),TPU_Klapka_OTG_A:T('Kappe USB-A','Klapka USB-A','USB-A cap'),TPU_Klapka_UART_C:T('Kappe UART','Klapka UART','UART cap'),TPU_Klapka_USB_C:T('Kappe USB-C','Klapka USB-C','USB-C cap'),TPU_Stopka:T('Gummifuß','Stopka','Foot'),TPU_Tasma_UART_C:T('Halteband UART','Taśma klapki UART','UART cap strap'),TPU_Tasma_USB_C:T('Halteband USB-C','Taśma klapki USB-C','USB-C cap strap'),TPU_Tasma_OTG_A:T('Halteband USB-A','Taśma klapki USB-A','USB-A cap strap')};
+const STL=[["01_PETG_02_Przednia_polowa.stl","PETG_02_Przednia_polowa",[170.4,113.3,24.5]],["02_TPU_01_Tylna_oslona.stl","TPU_01_Tylna_oslona",[174.4,109.6,14.7]],["03_TPU_02_Przednia_oslona.stl","TPU_02_Przednia_oslona",[174.4,109.6,12.6]],["04_TPU_03_Oslona_klapy.stl","TPU_03_Oslona_klapy",[167.6,108.0,14.8]],["05_PETG_01_Tylna_polowa.stl","PETG_01_Tylna_polowa",[170.4,105.6,13.5]],["06_PETG_08_Klapa_S23_wsuwana.stl","PETG_08_Klapa_S23_wsuwana",[170.4,93.9,20.4]],["07_RESIN_01_Kaseta_USB_3_porty.stl","RESIN_01_Kaseta_USB_3_porty",[2.6,69.5,22.0]],["08_PETG_03_Klapka_rewizyjna_4_sruby.stl","PETG_03_Klapka_rewizyjna_4_sruby",[96.0,60.0,2.4]],["09_PETG_10_Joystick_modul_boczny.stl","PETG_10_Joystick_modul_boczny",[44.0,49.0,23.8]],["10_PETG_11_Joystick_pokrywa.stl","PETG_11_Joystick_pokrywa",[44.0,49.0,2.0]],["11_PETG_25_Przeslona_klik_z_uchwytem.stl","PETG_25_Przeslona_klik_z_uchwytem",[61.0,44.6,5.5]],["12_PETG_07_Kosz_glosnika_D28.stl","PETG_07_Kosz_glosnika_D28",[41.0,34.0,6.2]],["13_PETG_13_Nosnik_joysticka_sloty.stl","PETG_13_Nosnik_joysticka_sloty",[34.0,34.0,2.0]],["14_PETG_04_Kamera_SF_obudowa.stl","PETG_04_Kamera_SF_obudowa",[31.0,27.0,3.0]],["15_PETG_06_Nosnik_kamery_sloty.stl","PETG_06_Nosnik_kamery_sloty",[30.0,24.0,2.4]],["16_PETG_09_Klapka_blokady_telefonu.stl","PETG_09_Klapka_blokady_telefonu",[170.4,22.6,16.0]],["17_TPU_Klapka_OTG_A.stl","TPU_Klapka_OTG_A",[2.4,17.0,11.3]],["18_PETG_26_Przycisk_MINUS.stl","PETG_26_Przycisk_MINUS",[7.0,15.0,5.0]],["19_PETG_26_Przycisk_PLUS.stl","PETG_26_Przycisk_PLUS",[7.0,15.0,5.0]],["20_PETG_26_Przycisk_POWER.stl","PETG_26_Przycisk_POWER",[7.0,15.0,5.0]],["21_PETG_18_Zawias_detent_z_maska_L.stl","PETG_18_Zawias_detent_z_maska_L",[33.5,14.8,22.7]],["22_PETG_18_Zawias_detent_z_maska_P.stl","PETG_18_Zawias_detent_z_maska_P",[33.5,14.8,22.7]],["23_RESIN_03_Maskownica_zawiasu_L.stl","RESIN_03_Maskownica_zawiasu_L",[5.8,14.0,14.0]],["24_PETG_19_Zapadka_sprezysta_L.stl","PETG_19_Zapadka_sprężysta_L",[17.4,13.0,5.0]],["25_PETG_19_Zapadka_sprezysta_P.stl","PETG_19_Zapadka_sprężysta_P",[17.4,13.0,5.0]],["26_TPU_Klapka_UART_C.stl","TPU_Klapka_UART_C",[2.4,13.0,9.3]],["27_TPU_Klapka_USB_C.stl","TPU_Klapka_USB_C",[2.3,13.0,9.3]],["28_TPU_Stopka.stl","TPU_Stopka",[12.0,8.0,1.5]],["29_TPU_Stopka_1.stl","TPU_Stopka.001",[12.0,8.0,1.5]],["30_TPU_Stopka_2.stl","TPU_Stopka.002",[12.0,8.0,1.5]],["31_TPU_Stopka_3.stl","TPU_Stopka.003",[12.0,8.0,1.5]],["32_PETG_12_Zatrzask_klik.stl","PETG_12_Zatrzask_klik",[42.7,7.6,9.0]],["33_PETG_12_Zatrzask_klik_1.stl","PETG_12_Zatrzask_klik.001",[42.7,7.6,9.0]],["34_TPU_Tasma_UART_C.stl","TPU_Tasma_UART_C",[0.7,4.0,3.2]],["35_TPU_Tasma_USB_C.stl","TPU_Tasma_USB_C",[0.7,4.0,3.2]],["36_TPU_Tasma_OTG_A.stl","TPU_Tasma_OTG_A",[0.7,4.0,3.2]],["37_RESIN_03_Maskownica_zawiasu_P.stl","RESIN_03_Maskownica_zawiasu_P",[3.2,3.2,5.7]]];
+const F='../../files/',pname=s=>t(N[s[1].replace(/\.\d+$/,'')])+(/\.(\d+)$/.test(s[1])?' '+(+RegExp.$1+1):''),mat=s=>/^PETG/.test(s[1])?'PETG':/^TPU/.test(s[1])?'TPU':T('Zähes Resin','Twarda żywica','Tough resin')[L],num=x=>String(x).replace('.',L==='en'?'.':',');
+const size=s=>s[2].map(num).join(' × ')+' mm';
+/* ---------- scena; model ma oś Z w górę, jednostka = mm ---------- */
+const view=$('view'),R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.domElement.tabIndex=0;view.prepend(R.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,5,9000),ctl=new OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.dampingFactor=.09;ctl.minDistance=90;ctl.maxDistance=3200;
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a919c,2.3));for(const[x,y,z,i,c]of[[260,420,330,3.2,0xffffff],[-380,240,160,1.7,0xcfe0ff],[60,220,-420,2.1,0xffe3d2]]){const d=new THREE.DirectionalLight(c,i);d.position.set(x,y,z);scene.add(d)}
+const world=new THREE.Group();world.rotation.x=-Math.PI/2;scene.add(world);const root=new THREE.Group();world.add(root);
+const G={},mk=(n,p,x=0,y=0,z=0)=>{const a=new THREE.Group(),b=new THREE.Group();a.position.set(x,y,z);b.position.set(-x,-y,-z);a.add(b);p.add(a);G[n]={a,b,o:[x,y,z]};return b};
+const rear=mk('rear',root),front=mk('front',root),lid=mk('lid',front,0,55,30.5);mk('rev',root);const joy=mk('joy',root);mk('stick',joy,109,0,29);
+mk('cover',lid);const gate=mk('gate',lid);for(const n of['bp','bm','bo'])mk(n,gate);mk('phone',lid);mk('shut',lid);mk('usba',front,-86.3,.1,24.3);mk('usbc',front,-86.3,-18.65,24.3);mk('uart',front,-86.3,-33.92,24.3);
+/* cień pod urządzeniem */
+const sc=document.createElement('canvas');sc.width=sc.height=128;{const g=sc.getContext('2d'),r=g.createRadialGradient(64,64,6,64,64,63);r.addColorStop(0,'rgba(0,0,0,.42)');r.addColorStop(.55,'rgba(0,0,0,.18)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,128,128)}
+const shade=new THREE.Mesh(new THREE.PlaneGeometry(330,230),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));shade.position.z=-1;world.add(shade);
+const grid=new THREE.GridHelper(1600,16,0xff6a2b,0x8a909c);grid.material.transparent=true;grid.material.opacity=.4;grid.visible=false;scene.add(grid);
+/* ---------- ruch ---------- */
+const V={},W={},rad=Math.PI/180;for(const k in C)V[k]=W[k]=0;
+let xray=false,drop=null,run=null,sel=-1,dirty=2;const meshes=[],inputs={};
+const HAND={rear:null,front:'front',lid:'lid',rev:'rev',joy:'joy',stick:'sx',cover:'cover',gate:'gate',bp:'bp',bm:'bm',bo:'bo',phone:'phone',shut:'shut',usba:'usba',usbc:'usbc',uart:'uart'};
+function pose(){const g=(n)=>G[n].a;
+ g('front').position.z=V.front;g('lid').rotation.x=-V.lid*rad;g('rev').position.z=-V.rev;g('joy').position.x=V.joy;
+ const s=G.stick;s.a.rotation.set(-V.sy*rad,V.sx*rad,0);
+ g('cover').position.z=V.cover;g('gate').position.set(0,-V.gate,V.gate);g('phone').position.y=-V.phone;g('shut').position.x=V.shut;for(const b of['bp','bm','bo'])g(b).position.y=V[b];
+ for(const u of['usba','usbc','uart'])g(u).rotation.y=V[u]*rad;
+ const e=V.boom/100;for(const m of meshes){const x=m.userData.e;m.position.set(x[0]*e,x[1]*e,x[2]*e)}}
+/* kolejność: pokrowiec → bramka → telefon; rozsunięcie zamyka klapę */
+function target(k){let w=W[k];
+ if(k==='phone'&&V.gate<19.5)w=Math.min(w,0);
+ if(k==='gate'){if(W.phone>0||V.phone>.5)w=Math.max(w,20);if(V.cover<54.5)w=0}
+ if(k==='cover'&&(W.gate>0||W.phone>0||V.gate>.3))w=55;
+ if(k==='lid'){if(W.boom>0||V.boom>.5)w=0;else if((W.gate>0||W.phone>0)&&w<60)w=105}
+ if(k==='boom'&&V.lid>1)w=0;return w}
+const SPD={lid:150,cover:75,gate:36,phone:150,shut:110,bp:3,bm:3,bo:3,front:70,rev:65,joy:110,sx:130,sy:130,usba:200,usbc:200,uart:200,boom:85};
+function set(k,v){const c=C[k];W[k]=Math.min(c[1],Math.max(c[4]??0,v));if(k==='phone'&&!dr){if(v>0)aim=PH;else if(aim===PH)aim=START}if(k==='boom'&&v>0&&!run)aim=FAR;if(k==='gate'&&v<=0)W.phone=0;if(k==='cover'&&v<55){W.gate=0;W.phone=0}if(drop)endDrop();dirty=2}
+const clear=()=>{for(const k in C)W[k]=0};
+function shown(k){return k==='lid'?Math.round(V.lid):V[k]}
+function syncInputs(){for(const k in inputs)for(const[i,o]of inputs[k]){if(!i.matches(':active'))i.value=k==='lid'?W.lid:V[k];else if(k!=='lid')i.value=i.value;IX.fill(i);const d=C[k][2]<.1?2:0;o.textContent=num((+shown(k)).toFixed(d).replace(/^-0(\.0+)?$/,'0'))+C[k][3]}}
+/* ---------- upadek ---------- */
+let DROP=null;const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),p=new THREE.Vector3(),one=new THREE.Vector3(1,1,1);
+const body=(d,f,b)=>{const i=Math.min(d.f.length-1,Math.floor(f)),j=Math.min(d.f.length-1,i+1),u=f-i,A=d.f[i][b],B=d.f[j][b];p.set(A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u,A[2]+(B[2]-A[2])*u);q.set(A[3],A[4],A[5],A[6]).slerp(new THREE.Quaternion(B[3],B[4],B[5],B[6]),u);const r=d.r;return new THREE.Matrix4().compose(p,q,one).multiply(m4.set(r[0][0],r[0][1],r[0][2],0,r[1][0],r[1][1],r[1][2],0,r[2][0],r[2][1],r[2][2],0,0,0,0,1))};
+async function startDrop(k){stopRun();try{DROP=DROP||await(await fetch('drop.json')).json()}catch(e){return msg(t(X.err))}
+ for(const c in C)V[c]=W[c]=0;pose();endDrop();drop={k,d:DROP[k],f:0,hold:.7};for(const n of['root','lid','joy'])(n==='root'?root:G[n].a).matrixAutoUpdate=false;grid.visible=true;ctl.target.set(0,420,0);cam.position.set(620,560,1750);sel=-1;paint();msg(t(X.drop)+': '+t(X[{plasko:'flat',krawedz:'edge',naroznik:'corner'}[k]]));tabs()}
+function endDrop(){if(!drop)return;drop=null;for(const n of['root','lid','joy']){const g=n==='root'?root:G[n].a;g.matrixAutoUpdate=true;if(n==='root'){g.position.set(0,0,0);g.quaternion.identity();g.updateMatrix()}}
+ const y=G.lid.a;y.position.set(...G.lid.o);y.rotation.set(0,0,0);G.joy.a.position.set(0,0,0);G.joy.a.quaternion.identity();grid.visible=false;home();msg('');tabs()}
+let slow=false;
+function dropStep(dt){const d=drop;if(d.hold>0){d.hold-=dt}else d.f=Math.min(d.d.f.length-1,d.f+dt*60*(slow?.2:1));
+ const A=body(d.d,d.f,0),I=A.clone().invert();root.matrix.copy(A);const o=G.lid.o;G.lid.a.matrix.copy(I).multiply(body(d.d,d.f,1)).multiply(m4.makeTranslation(...o));G.joy.a.matrix.copy(I).multiply(body(d.d,d.f,2));
+ root.matrixWorldNeedsUpdate=true;const h=A.elements[14],z=Math.max(.3,Math.min(1,h/700));const want=new THREE.Vector3(0,h*.72+18,0),s=1-Math.exp(-dt*5);const v=cam.position.clone().sub(ctl.target);ctl.target.lerp(want,s);const l=v.length(),L2=l+(450+1450*(z-.3)/.7-l)*s;if(!d.free)cam.position.copy(ctl.target).add(v.setLength(L2));else cam.position.copy(ctl.target).add(v);
+ dirty=2}
+/* ---------- test wszystkich ruchów ---------- */
+function startRun(){endDrop();clear();sel=-1;paint();const S=[['lid',105],['shut',60],['shut',0],['cover',55],['bp',.6],['bp',0],['bm',.6],['bm',0],['bo',.6],['bo',0],['gate',20],['phone',130],['phone',0],['gate',0],['cover',0],['sx',18],['sx',-18],['sx',0],['sy',18],['sy',-18],['sy',0],['joy',80],['joy',0],['usba',120],['usba',0],['usbc',120],['usbc',0],['uart',120],['uart',0],['lid',0],['front',45],['front',0],['rev',40],['rev',0],['boom',100],['boom',0]];run={S,i:-1,w:0};tabs()}
+function stopRun(done){if(!run)return;run=null;if(!done)clear();msg(done?t(X.done):'');tabs()}
+let aim=null;
+function runStep(dt){const r=run;if(r.i>=0){const[k,v]=r.S[r.i];if(Math.abs(V[k]-v)>C[k][1]*.004)return;r.w-=dt;if(r.w>0)return}
+ if(++r.i>=r.S.length){aim=START;return stopRun(true)}const[k,v]=r.S[r.i];W[k]=v;r.w=v?.35:.12;if(k==='cover'&&v===0){W.gate=0;W.phone=0}if(v>0||k!==r.k){aim=AIM[k]||START;r.k=k;msg(`${t(C[k][0])}`,`${r.i+1} / ${r.S.length}`)}}
+/* ---------- pętla ---------- */
+const START=[250,250,430],TGT=[14,32,0],FAR=[330,150,520],PH=[330,250,600];
+const mid=a=>a===FAR?[14,60,0]:a===PH?[10,95,0]:TGT,zoom=a=>a===FAR?(cam.aspect<1?1.3/Math.max(.62,cam.aspect):1.12):cam.aspect<1?1.28/Math.max(.62,cam.aspect):1.05;
+const AIM={phone:PH,boom:FAR,rev:[-260,-330,-300],usba:[-430,170,240],usbc:[-430,170,240],uart:[-430,170,240],shut:[-160,240,-430],cover:[-160,240,-430]};
+function home(o){aim=null;const s=o||START,k=zoom(s),c=mid(s);ctl.target.set(...c);cam.position.set(c[0]+s[0]*k,c[1]+s[1]*k,c[2]+s[2]*k);dirty=2}
+let last=performance.now(),off=false;
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1e3);last=now;if(off)return;
+ if(run)runStep(dt);
+ if(drop)dropStep(dt);else{let ch=false;for(const k in C){const w=target(k),d=w-V[k];if(!d)continue;const s=SPD[k]*dt;V[k]=Math.abs(d)<=s?w:V[k]+Math.sign(d)*s;ch=true}if(ch){pose();syncInputs();dirty=2}}
+ if(aim){const k=zoom(aim),g=mid(aim),w=new THREE.Vector3(g[0]+aim[0]*k,g[1]+aim[1]*k,g[2]+aim[2]*k),c=new THREE.Vector3(...g),a=new THREE.Spherical().setFromVector3(cam.position.clone().sub(c)),b=new THREE.Spherical().setFromVector3(w.sub(c));let th=b.theta-a.theta;th=Math.atan2(Math.sin(th),Math.cos(th));const s=1-Math.exp(-dt*3.2);a.theta+=th*s;a.phi+=(b.phi-a.phi)*s;a.radius+=(b.radius-a.radius)*s;ctl.target.lerp(c,s);cam.position.setFromSpherical(a).add(ctl.target);if(Math.abs(th)<.004&&Math.abs(b.phi-a.phi)<.004&&Math.abs(b.radius-a.radius)<1)aim=null;dirty=2}
+ if(ctl.update()||dirty>0){dirty--;shade.visible=!drop&&V.boom<1&&V.rev<1&&cam.position.y>0;R.render(scene,cam)}}
+ctl.addEventListener('start',()=>{aim=null;if(drop)drop.free=true});ctl.addEventListener('change',()=>dirty=2);
+new IntersectionObserver(e=>{off=!e[0].isIntersecting;dirty=2}).observe(view);
+function resize(){const w=view.clientWidth,h=view.clientHeight;if(!w||!h)return;const a=cam.aspect;cam.aspect=w/h;const pad=getComputedStyle($('pan')).marginTop==='-18px'?18:0;cam.setViewOffset(w,h,0,pad/2,w,h);cam.updateProjectionMatrix();R.setSize(w,h,false);if(Math.abs(a-cam.aspect)>.25&&!drop)home();dirty=2}
+new ResizeObserver(resize).observe(view);
+/* ---------- dotyk: wybór i przeciąganie ---------- */
+let hand=false,dr=null,dn=null;const ray=new THREE.Raycaster(),nd=new THREE.Vector2();
+function hit(e){const r=R.domElement.getBoundingClientRect();nd.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(nd,cam);return ray.intersectObjects(meshes.filter(m=>m.isMesh&&m.visible&&!(xray&&m.userData.shell)),false)[0]}
+const scr=v=>{const r=R.domElement.getBoundingClientRect(),a=v.clone().project(cam);return[a.x*r.width/2,-a.y*r.height/2]};
+function slope(k,mesh,loc){const v=V[k],h=Math.max(.05,(C[k][1]-(C[k][4]??0))*.01),at=x=>{V[k]=x;pose();root.updateMatrixWorld(true);return scr(mesh.localToWorld(loc.clone()))};const up=v+h<=C[k][1],a=at(v),b=at(up?v+h:v-h);V[k]=v;pose();root.updateMatrixWorld(true);const s=up?h:-h;return[(b[0]-a[0])/s,(b[1]-a[1])/s]}
+R.domElement.addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY];if(!hand||drop||!e.isPrimary)return;const h=hit(e);if(!h)return;const g=h.object.userData.g,k=HAND[g];if(!k){pick(h.object.userData.s,h.object);return}
+ stopRun();ctl.enabled=false;R.domElement.setPointerCapture(e.pointerId);dr={k,g,m:h.object,loc:h.object.worldToLocal(h.point.clone()),x:e.clientX,y:e.clientY,v:V[k],raw:V[k]};msg(t(C[k][0]),'')},true);
+R.domElement.addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;dr.x=e.clientX;dr.y=e.clientY;
+ if(dr.g==='stick'){for(const k of['sx','sy']){const s=slope(k,dr.m,dr.loc),l=s[0]*s[0]+s[1]*s[1];if(l>.01)W[k]=V[k]=Math.min(18,Math.max(-18,V[k]+(dx*s[0]+dy*s[1])/l))}pose();syncInputs();dirty=2;return}
+ const s=slope(dr.k,dr.m,dr.loc),l=s[0]*s[0]+s[1]*s[1];if(l<.0004)return;const small=C[dr.k][1]<1,c=C[dr.k];const lim=c[1]/130*Math.hypot(dx,dy),dv=small?(dx*s[0]+dy*s[1])/Math.sqrt(l)*.03:(dx*s[0]+dy*s[1])/l;dr.raw=Math.min(c[1],Math.max(0,dr.raw+Math.max(-lim,Math.min(lim,dv))));set(dr.k,dr.k==='lid'?Math.round(dr.raw/15)*15:dr.raw);if(target(dr.k)===W[dr.k]&&dr.k!=='lid')V[dr.k]=W[dr.k];else if(target(dr.k)!==W[dr.k])msg(t(X.order));pose();syncInputs()});
+const up=()=>{if(dr){if(dr.g==='stick')W.sx=W.sy=0;else if(C[dr.k][1]<1)W[dr.k]=0;dr=null}ctl.enabled=true};
+R.domElement.addEventListener('pointerup',e=>{const was=dr;up();if(!was&&dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<6&&!drop){const h=hit(e);h?pick(h.object.userData.s,h.object):pick(-1)}});R.domElement.addEventListener('pointercancel',up);
+R.domElement.addEventListener('keydown',e=>{const s={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(!s)return;e.preventDefault();const a=new THREE.Spherical().setFromVector3(cam.position.clone().sub(ctl.target));a.theta+=s[0];a.phi=Math.min(3.05,Math.max(.1,a.phi+s[1]));cam.position.setFromSpherical(a).add(ctl.target);dirty=2});
+function pick(s,m){sel=s??-1;paint();if(sel>=0){const x=STL[sel];msg(pname(x),mat(x)+' · '+size(x),el('a',{href:F+'cyberdeck-x07/'+x[0],download:x[0]},'STL'))}else msg(m?t(X.mock):'');document.querySelectorAll('.f').forEach(f=>f.classList.toggle('on',+f.dataset.i===sel))}
+function paint(){for(const m of meshes){if(!m.isMesh)continue;const u=m.userData,a=m.material;a.emissive.setHex(u.s===sel&&sel>=0?0xff5a1f:0);a.emissiveIntensity=u.s===sel&&sel>=0?.4:0;const tr=xray&&u.shell&&u.s!==sel;a.transparent=tr;a.opacity=tr?.16:1;a.depthWrite=!tr;a.needsUpdate=true}dirty=2}
+function msg(a,b,c){$('msg').replaceChildren(...(a?[el('div',{},a,b?el('small',{},b):null,c)]:[]))}
+/* ---------- panel ---------- */
+let tab=0;
+const btn=(l,f,c='btn gh')=>el('button',{className:c,onclick:f},l);
+function acts(){$('act').replaceChildren(btn(t(X.open),()=>{stopRun();set('boom',0);set('lid',105);aim=START},'btn'),btn(t(X.close),()=>{stopRun();set('lid',0);W.cover=W.gate=W.phone=0}),btn(t(X.boom),()=>{stopRun();clear();set('boom',100);aim=FAR}),btn(t(X.fit),()=>{stopRun();endDrop();clear();aim=START}));
+ $('mode').replaceChildren(...[['orbit',false],['hand',true]].map(([k,v])=>{const b=btn(t(X[k]),()=>{hand=v;acts();msg(v?t(X.handtip):'')},'');b.setAttribute('aria-pressed',hand===v);return b}));R.domElement.style.cursor=hand?'grab':'';
+ const ic=(k,d,f,on)=>{const b=el('button',{className:'ib',title:t(X[k]),ariaLabel:t(X[k]),onclick:f,innerHTML:`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`});if(on!=null)b.setAttribute('aria-pressed',on);return b};
+ $('tools').replaceChildren(...[ic('home','<path d="M4 11 12 4l8 7M6 10v10h12V10"/>',()=>{if(!drop)aim=START}),ic('back','<path d="M4 9h13l-4-4M20 15H7l4 4"/>',()=>{if(drop)return;const a=cam.position.clone().sub(ctl.target);aim=a.z>0?[-230,200,-450]:START}),ic('xray','<path d="M12 3 4 7.500v9L12 21l8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>',()=>{xray=!xray;paint();acts()},xray),self!==top?ic('full','<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',()=>window.open(location.pathname+'?lang='+L,'_blank','noopener')):null].filter(Boolean))}
+function row(k){const c=C[k],o=el('output'),i=el('input',{type:'range',min:c[4]??0,max:c[1],step:c[2],value:k==='lid'?W.lid:V[k],id:'s_'+k,oninput(){stopRun();if(k==='boom'){if(+i.value>0){W.cover=W.gate=W.phone=0}}else if(V.boom>0||W.boom>0)W.boom=0;set(k,+i.value);if(['gate','phone'].includes(k)&&+i.value>0&&target(k)!==W[k])msg(t(X.order))}});(inputs[k]=inputs[k]||[]).push([i,o]);return el('div',{className:'r'},el('label',{htmlFor:'s_'+k},t(c[0])),o,i)}
+function tabs(){for(const k in inputs)delete inputs[k];$('tabs').replaceChildren(...X.tabs.map((n,i)=>{const b=btn(t(n),()=>{tab=i;tabs();$('body').scrollTop=0},'');b.setAttribute('aria-pressed',i===tab);return b}));
+ const B=$('body');if(tab<2)B.replaceChildren(...TAB[tab].flatMap(([h,l])=>[el('h3',{},t(X[h])),...l.map(row)]));
+ else if(tab===2){const s=btn(t(X.slow),()=>{slow=!slow;tabs()},'btn gh w');s.setAttribute('aria-pressed',slow);if(slow)s.style.boxShadow='var(--in)';B.replaceChildren(el('h3',{},t(X.mov)),el('p',{},t(X.movp)),el('div',{className:'tg'},btn(t(run?X.stop:X.all),()=>run?stopRun():startRun(),'btn w')),el('h3',{},t(X.drop)),el('p',{},t(X.dropp)),el('div',{className:'tg'},btn(t(X.flat),()=>startDrop('plasko')),btn(t(X.edge),()=>startDrop('krawedz')),btn(t(X.corner),()=>startDrop('naroznik')),s))}
+ else B.replaceChildren(el('a',{className:'btn',href:F+'ix-cyberdeck-x07-r06-stl.zip',download:''},t(X.zip),el('span',{},'0,9 MB')),el('p',{},t(X.stlp)),...STL.map((s,i)=>{const d=el('div',{className:'f'+(i===sel?' on':'')},el('button',{title:t(X.show),onclick(){pick(sel===i?-1:i)}},pname(s)),el('a',{href:F+'cyberdeck-x07/'+s[0],download:s[0],ariaLabel:'STL: '+pname(s)},'STL'),el('small',{},mat(s)+' · '+size(s)));d.dataset.i=i;return d}));
+ syncInputs()}
+function lang(){document.documentElement.lang=L;document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));$('theme').ariaLabel=$('theme').title=t(X.theme);R.domElement.setAttribute('aria-label','IX CyberDeck X07, 3D');$('load').textContent=t(X.load);acts();tabs();screen()}
+$('lang').onclick=e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;try{localStorage.setItem('ix-lang',L)}catch(x){}msg('');lang()};
+/* ---------- ekrany ---------- */
+const TL=new THREE.TextureLoader(),tex=u=>{const x=TL.load(u,()=>dirty=2);x.colorSpace=THREE.SRGBColorSpace;x.anisotropy=8;return x};
+let disp;function screen(){if(disp){disp.material.map=tex(`../esp-flasher/firmware/cyberdeck/menu-${L==='pl'?'pl':'de'}.png`);disp.material.needsUpdate=true}}
+function screens(){disp=new THREE.Mesh(new THREE.PlaneGeometry(154.2,85.9),new THREE.MeshBasicMaterial({toneMapped:false}));disp.position.z=28;const h=new THREE.Group();h.add(disp);h.userData={e:[0,0,24]};rear.add(h);meshes.push(h);
+ const s=new THREE.Mesh(new THREE.PlaneGeometry(26,26),new THREE.MeshBasicMaterial({map:tex('../../ix-logo.png'),toneMapped:false}));s.rotation.x=Math.PI;const b=new THREE.Box3(),f=meshes.filter(m=>m.isMesh&&m.userData.g==='phone');f.forEach(m=>{m.geometry.computeBoundingBox();b.union(m.geometry.boundingBox.clone())});s.position.set((b.min.x+b.max.x)/2,(b.min.y+b.max.y)/2,b.min.z-.08);const w=new THREE.Group();w.add(s);w.userData={e:[0,0,70]};G.phone.b.add(w);meshes.push(w)}
+/* ---------- wczytanie ---------- */
+async function load(){const r=await fetch('model.bin');if(!r.ok)throw 0;let b=await r.arrayBuffer();if(new Uint8Array(b,0,1)[0]===31)b=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ const n=new DataView(b).getUint32(0,true),J=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),o=4+n;
+ for(const m of J){const g=new THREE.BufferGeometry(),q=new Uint16Array(b.slice(o+m.o,o+m.o+m.n*12)),s8=new Int8Array(q.buffer),P=new Float32Array(m.n*3),Nn=new Int8Array(m.n*3);for(let i=0;i<m.n;i++)for(let a=0;a<3;a++){P[i*3+a]=m.mn[a]+q[i*6+a]/65535*m.sc[a];Nn[i*3+a]=s8[i*12+8+a]}
+  g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(Nn,3,true));const ib=b.slice(o+m.i,o+m.i+m.m*m.w);g.setIndex(new THREE.BufferAttribute(m.w===2?new Uint16Array(ib):new Uint32Array(ib),1));
+  const name=m.s>=0?STL[m.s][1]:'',tpu=/^TPU/.test(name),petg=/^(PETG|RESIN)/.test(name),[r_,g_,b_,ro,me]=m.c,c=new THREE.Color(r_,g_,b_);if(petg)c.multiplyScalar(2.1);if(tpu)c.multiplyScalar(1.15);if(!petg&&!tpu&&b_===.1)c.multiplyScalar(.16);
+  const x=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c,roughness:tpu?.85:petg?.5:Math.max(.35,ro),metalness:Math.min(.25,me)}));x.userData={g:m.g,s:m.s,e:m.e,shell:petg||tpu};G[m.g].b.add(x);meshes.push(x)}
+ screens()}
+lang();resize();home();requestAnimationFrame(frame);
+load().then(()=>{$('load').remove();window.X07={THREE,G,meshes,V,W,set,startDrop,startRun,get run(){return run},get drop(){return drop},home,cam,ctl};pose();screen();paint();const h=location.hash.slice(1);if(h==='explode'){clear();V.boom=W.boom=100;pose();syncInputs();home(FAR)}else if(h!=='closed')W.lid=105;dirty=3}).catch(e=>{console.error(e);$('load')&&($('load').textContent=t(X.err))});
+</script>
+</body>
+</html>

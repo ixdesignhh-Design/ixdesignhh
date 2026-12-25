@@ -955,6 +955,30 @@
       "pl": "Wersja testowa, prace trwają|Arachno Race działa na urządzeniu jeszcze bardzo wolno|Wgranie z opcją „Najpierw wyczyść całą pamięć” usuwa zapisane Wi-Fi i ustawienia",
       "en": "Test version, development continues|Arachno Race still runs very slowly on the device|Installing with “Erase the whole memory first” removes saved Wi-Fi and settings"
      }
+    },
+    {
+     "h": {
+      "de": "Gehäuse X07 in 3D",
+      "pl": "Obudowa X07 w 3D",
+      "en": "X07 housing in 3D"
+     },
+     "p": {
+      "de": "Im Browser öffnen, schließen, zerlegen und drehen|Regler für jeden Mechanismus: Klappe, Handybügel, Handytasten, Kamera-Schieber, Joystick, USB-Kappen und Serviceklappe|Teile lassen sich auch direkt im Modell ziehen|Tests: alle Bewegungen nacheinander und simulierter Sturz aus 1 m|Grundfläche ohne Joystick 174 × 110 mm, die Klappe rastet alle 15 Grad",
+      "pl": "Otwieranie, zamykanie, rozsuwanie i obracanie w przeglądarce|Suwak do każdego mechanizmu: klapa, blokada i przyciski telefonu, przesłona aparatów, joystick, klapki USB i klapka rewizyjna|Części można też ciągnąć bezpośrednio na modelu|Testy: wszystkie ruchy po kolei i symulacja upadku z 1 m|Podstawa bez joysticka 174 × 110 mm, klapa ma klik co 15 stopni",
+      "en": "Open, close, explode and rotate it in the browser|A slider for every mechanism: lid, phone latch, phone buttons, camera shutter, joystick, USB caps and service hatch|Parts can also be dragged directly on the model|Tests: all movements in sequence and a simulated 1 m drop|Footprint without joystick 174 × 110 mm, the lid clicks every 15 degrees"
+     }
+    },
+    {
+     "h": {
+      "de": "Gehäuse selbst drucken",
+      "pl": "Druk obudowy",
+      "en": "Print the housing"
+     },
+     "p": {
+      "de": "37 STL-Dateien, einzeln im 3D-Modell oder zusammen als ZIP unter Download|Material: PETG für die Struktur, TPU für die Hüllen, zähes Resin für die USB-Kassette und die Scharnierblenden|Klappe passend zum Samsung Galaxy S23 Ultra|Prototyp R06 zum Anpassen: Am Scharnier überschneiden sich noch Teile, die Hinweise stehen in der ZIP",
+      "pl": "37 plików STL, pojedynczo w modelu 3D albo razem w ZIP w „Do pobrania”|Materiał: PETG na konstrukcję, TPU na osłony, twarda żywica na kasetę USB i maskownice zawiasów|Klapa pasuje do Samsunga Galaxy S23 Ultra|Prototyp R06 do przymiarki: przy zawiasie części jeszcze na siebie nachodzą, uwagi są w ZIP",
+      "en": "37 STL files, one by one in the 3D model or together as a ZIP under Download|Material: PETG for the structure, TPU for the covers, tough resin for the USB cassette and hinge covers|Lid sized for the Samsung Galaxy S23 Ultra|Fit prototype R06: parts still overlap at the hinge, see the notes in the ZIP"
+     }
     }
    ],
    "media": [
@@ -962,6 +986,31 @@
      "type": "anim",
      "src": "apps/cyberdeck/index.html",
      "thumb": "media/p/cdsoft-1-t.jpg"
+    },
+    {
+     "type": "anim",
+     "src": "apps/cyberdeck-x07/index.html",
+     "thumb": "media/p/x07-1-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/x07-1.jpg",
+     "thumb": "media/p/x07-1-t.jpg",
+     "cap": {
+      "de": "Gehäuse X07, aufgeklappt",
+      "pl": "Obudowa X07, otwarta",
+      "en": "X07 housing, open"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/x07-2.jpg",
+     "thumb": "media/p/x07-2-t.jpg",
+     "cap": {
+      "de": "Alle Teile des Gehäuses X07",
+      "pl": "Wszystkie części obudowy X07",
+      "en": "All parts of the X07 housing"
+     }
     },
     {
      "type": "image",
@@ -1025,6 +1074,11 @@
    },
    "media": [
     {
+     "type": "anim",
+     "src": "apps/cyberdeck-x07/index.html",
+     "thumb": "media/p/x07-1-t.jpg"
+    },
+    {
      "type": "image",
      "src": "media/p/cyberdeck-gamepad.jpg",
      "thumb": "media/p/cyberdeck-gamepad-t.jpg",
@@ -1052,6 +1106,26 @@
       "de": "Touchpad: Finger bewegen, tippen, scrollen",
       "pl": "Touchpad: przesuwanie, klikanie, przewijanie",
       "en": "Touchpad: move, tap, scroll"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/x07-1.jpg",
+     "thumb": "media/p/x07-1-t.jpg",
+     "cap": {
+      "de": "Gehäuse X07, aufgeklappt",
+      "pl": "Obudowa X07, otwarta",
+      "en": "X07 housing, open"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/x07-2.jpg",
+     "thumb": "media/p/x07-2-t.jpg",
+     "cap": {
+      "de": "Alle Teile des Gehäuses X07",
+      "pl": "Wszystkie części obudowy X07",
+      "en": "All parts of the X07 housing"
      }
     },
     {
@@ -1165,8 +1239,34 @@
      }
     }
    ],
-   "app": "",
-   "site": ""
+   "app": "x07",
+   "site": "",
+   "more": [
+    {
+     "h": {
+      "de": "Gehäuse X07 in 3D",
+      "pl": "Obudowa X07 w 3D",
+      "en": "X07 housing in 3D"
+     },
+     "p": {
+      "de": "Im Browser öffnen, schließen, zerlegen und drehen|Regler für jeden Mechanismus: Klappe, Handybügel, Handytasten, Kamera-Schieber, Joystick, USB-Kappen und Serviceklappe|Teile lassen sich auch direkt im Modell ziehen|Tests: alle Bewegungen nacheinander und simulierter Sturz aus 1 m|Grundfläche ohne Joystick 174 × 110 mm, die Klappe rastet alle 15 Grad",
+      "pl": "Otwieranie, zamykanie, rozsuwanie i obracanie w przeglądarce|Suwak do każdego mechanizmu: klapa, blokada i przyciski telefonu, przesłona aparatów, joystick, klapki USB i klapka rewizyjna|Części można też ciągnąć bezpośrednio na modelu|Testy: wszystkie ruchy po kolei i symulacja upadku z 1 m|Podstawa bez joysticka 174 × 110 mm, klapa ma klik co 15 stopni",
+      "en": "Open, close, explode and rotate it in the browser|A slider for every mechanism: lid, phone latch, phone buttons, camera shutter, joystick, USB caps and service hatch|Parts can also be dragged directly on the model|Tests: all movements in sequence and a simulated 1 m drop|Footprint without joystick 174 × 110 mm, the lid clicks every 15 degrees"
+     }
+    },
+    {
+     "h": {
+      "de": "Gehäuse selbst drucken",
+      "pl": "Druk obudowy",
+      "en": "Print the housing"
+     },
+     "p": {
+      "de": "37 STL-Dateien, einzeln im 3D-Modell oder zusammen als ZIP unter Download|Material: PETG für die Struktur, TPU für die Hüllen, zähes Resin für die USB-Kassette und die Scharnierblenden|Klappe passend zum Samsung Galaxy S23 Ultra|Prototyp R06 zum Anpassen: Am Scharnier überschneiden sich noch Teile, die Hinweise stehen in der ZIP",
+      "pl": "37 plików STL, pojedynczo w modelu 3D albo razem w ZIP w „Do pobrania”|Materiał: PETG na konstrukcję, TPU na osłony, twarda żywica na kasetę USB i maskownice zawiasów|Klapa pasuje do Samsunga Galaxy S23 Ultra|Prototyp R06 do przymiarki: przy zawiasie części jeszcze na siebie nachodzą, uwagi są w ZIP",
+      "en": "37 STL files, one by one in the 3D model or together as a ZIP under Download|Material: PETG for the structure, TPU for the covers, tough resin for the USB cassette and hinge covers|Lid sized for the Samsung Galaxy S23 Ultra|Fit prototype R06: parts still overlap at the hinge, see the notes in the ZIP"
+     }
+    }
+   ]
   },
   {
    "id": "kosmos-ar",
@@ -3485,6 +3585,18 @@
    "i18n": true
   },
   {
+   "id": "x07",
+   "name": "IX CyberDeck X07 3D",
+   "url": "apps/cyberdeck-x07/index.html",
+   "img": "media/app-x07.jpg",
+   "text": {
+    "de": "Das Gehäuse in 3D: aufklappen, zerlegen, jeden Mechanismus bewegen, Sturztest ansehen und STL laden.",
+    "pl": "Obudowa w 3D: otwieranie, rozsuwanie, suwak do każdego mechanizmu, test upadku i pliki STL.",
+    "en": "The housing in 3D: open it, take it apart, move every mechanism, watch the drop test and get the STL files."
+   },
+   "i18n": true
+  },
+  {
    "id": "espflasher",
    "name": "IX ESP Flasher",
    "url": "apps/esp-flasher/index.html",
@@ -3760,6 +3872,22 @@
     "de": "Komplettes Abbild mit Anleitung für esptool.",
     "pl": "Kompletny obraz z instrukcją do esptool.",
     "en": "Complete image with instructions for esptool."
+   }
+  },
+  {
+   "id": "x07-stl",
+   "name": "IX CyberDeck X07 (STL)",
+   "os": [
+    "files"
+   ],
+   "kind": "file",
+   "version": "R06",
+   "size": "0,9 MB",
+   "url": "files/ix-cyberdeck-x07-r06-stl.zip",
+   "text": {
+    "de": "37 Druckteile für das Gehäuse, Prototyp zum Anpassen. Hinweise liegen bei.",
+    "pl": "37 części obudowy do druku, prototyp do przymiarki. Uwagi są w środku.",
+    "en": "37 printable housing parts, fit prototype. Notes included."
    }
   },
   {

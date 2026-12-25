@@ -31,6 +31,7 @@ Każdy zapis to commit na `main`. Zmiana jest widoczna po około minucie.
 | `apps/` | zbudowane aplikacje: Klipper HMI, IX Analyzer, Mercury, ESP Flasher, RLCD Soft |
 | `apps/voice-dock/` | animacja „jak działa IX Voice Dock” na stronie projektu (w `content.json` wpis `"type":"anim"`); ekrany to klatki z programu stacji i breloka |
 | `apps/rlcd-soft/` | trzy gry z IX RLCD Soft w jednym pliku (`?gra=1` platformówka, `2` IX HYPERDRIVE, `3` IX OFFROAD EXTREME, `4` rekordy, bez parametru wybór gry); powstaje z `firmware/gry/web/buduj.sh` w repozytorium stacji, nie edytować ręcznie |
+| `apps/cyberdeck-x07/` | obudowa CyberDeck X07 w 3D z pliku Blendera R06: `model.bin` (siatki, gzip), `drop.json` (klatki symulacji upadku), zakresy ruchów w tabeli `C`, kolejność ruchów w `target()`; `#explode` otwiera model rozsunięty. Bryły STL są w `files/cyberdeck-x07/` |
 | `apps/cyberdeck/` | klikane menu IX CyberDeck (`?lang=`, `?folder=games`, `?shot=1` sam ekran); kafelki, teksty i kolory są z kodu programu (`ix_menu_language.cc`), przy nowej wersji trzeba je odświeżyć |
 | `media/`, `files/` | zdjęcia i filmy, pliki do pobrania |
 
