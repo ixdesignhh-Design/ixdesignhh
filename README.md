@@ -28,8 +28,9 @@ Każdy zapis to commit na `main`. Zmiana jest widoczna po około minucie.
 | `frame.js` | ramka telefonu dla zrzutów ekranu; kilka naraz z okładką: `node tools/app-shots.js NAZWA zrzut1.png zrzut2.png` |
 | `shared.js` | wspólne funkcje strony i panelu |
 | `admin.html`, `admin.js`, `admin.css` | panel |
-| `apps/` | zbudowane aplikacje: Klipper HMI, IX Analyzer, Mercury, ESP Flasher |
+| `apps/` | zbudowane aplikacje: Klipper HMI, IX Analyzer, Mercury, ESP Flasher, RLCD Soft |
 | `apps/voice-dock/` | animacja „jak działa IX Voice Dock” na stronie projektu (w `content.json` wpis `"type":"anim"`); ekrany to klatki z programu stacji i breloka |
+| `apps/rlcd-soft/` | gra z IX RLCD Soft w jednym pliku; powstaje z `firmware/gry/web/buduj.sh` w repozytorium stacji, nie edytować ręcznie |
 | `media/`, `files/` | zdjęcia i filmy, pliki do pobrania |
 
 ## ESP Flasher: katalog gotowych programów

@@ -100,6 +100,101 @@
    "site": ""
   },
   {
+   "id": "rlcd-soft",
+   "cat": "software",
+   "status": "wip",
+   "title": "IX RLCD Soft",
+   "kind": {
+    "de": "Software mit Spielen für das RLCD-Display",
+    "pl": "Oprogramowanie z grami na ekran RLCD",
+    "en": "Software with games for the RLCD display"
+   },
+   "text": {
+    "de": "Software für ein 4,2-Zoll-RLCD-Display: ohne Hintergrundbeleuchtung, 400 × 300 Punkte, nur Schwarz und Weiß. Das erste Spiel ist ein Jump ’n’ Run mit Tiefe, Schatten und drei Welten. Es läuft schon im Browser, auch auf dem Handy. Die Version für das IX Voice Dock wird noch auf dem Gerät getestet.",
+    "pl": "Oprogramowanie na ekran RLCD 4,2 cala: bez podświetlenia, 400 × 300 punktów, tylko czerń i biel. Pierwsza gra to platformówka z głębią, cieniami i trzema światami. Działa już w przeglądarce, także w telefonie. Wersja na stację IX Voice Dock jest jeszcze testowana na urządzeniu.",
+    "en": "Software for a 4.2-inch RLCD display: no backlight, 400 × 300 dots, black and white only. The first game is a platformer with depth, shadows and three worlds. It already runs in the browser, on phones too. The version for the IX Voice Dock is still being tested on the device."
+   },
+   "points": {
+    "de": "Drei Level: Schloss, Raumschiff und Planet, jeweils mit Endgegner|Zwei Helden zur Auswahl|Sechs Waffen: Blaster, Raketenwerfer, Eiskanone, Gewehr, Bumerang und Schwert|Steuerung per Touch, Tastatur oder Gamepad|Oberfläche auf Deutsch, Polnisch und Englisch|Eigene Spiel-Engine, geschrieben für Mikrocontroller",
+    "pl": "Trzy plansze: zamek, statek kosmiczny i planeta, każda z bossem|Dwóch bohaterów do wyboru|Sześć broni: blaster, wyrzutnia rakiet, działko mrożące, karabin, bumerang i miecz|Sterowanie dotykiem, klawiaturą albo padem|Po polsku, niemiecku i angielsku|Własny silnik gry napisany dla mikrokontrolera",
+    "en": "Three levels: castle, spaceship and planet, each with a boss|Two heroes to choose from|Six weapons: blaster, rocket launcher, freeze gun, rifle, boomerang and sword|Play by touch, keyboard or gamepad|In English, German and Polish|Custom game engine written for a microcontroller"
+   },
+   "more": [
+    {
+     "h": {
+      "de": "Handy als Gamepad",
+      "pl": "Telefon jako pad",
+      "en": "Phone as a gamepad"
+     },
+     "p": {
+      "de": "iX Pad ist eine Android-App mit Stick, Sprung, Schuss und Waffenwahl|Sie verbindet sich per Bluetooth mit der Station|Noch in Arbeit",
+      "pl": "iX Pad to aplikacja na Androida z gałką, skokiem, strzałem i wyborem broni|Łączy się ze stacją przez Bluetooth|Jeszcze w przygotowaniu",
+      "en": "iX Pad is an Android app with a stick, jump, fire and weapon selection|It connects to the station over Bluetooth|Still in the works"
+     }
+    }
+   ],
+   "media": [
+    {
+     "type": "image",
+     "src": "media/p/rlcdsoft-0.jpg",
+     "thumb": "media/p/rlcdsoft-0-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/rlcdsoft-1.jpg",
+     "thumb": "media/p/rlcdsoft-1-t.jpg",
+     "cap": {
+      "de": "Held und Level auswählen",
+      "pl": "Wybór bohatera i planszy",
+      "en": "Choosing a hero and level"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/rlcdsoft-2.jpg",
+     "thumb": "media/p/rlcdsoft-2-t.jpg",
+     "cap": {
+      "de": "Level 1: Schloss",
+      "pl": "Plansza 1: zamek",
+      "en": "Level 1: castle"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/rlcdsoft-3.jpg",
+     "thumb": "media/p/rlcdsoft-3-t.jpg",
+     "cap": {
+      "de": "Level 2: Raumschiff",
+      "pl": "Plansza 2: statek kosmiczny",
+      "en": "Level 2: spaceship"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/rlcdsoft-4.jpg",
+     "thumb": "media/p/rlcdsoft-4-t.jpg",
+     "cap": {
+      "de": "Level 3: Planet",
+      "pl": "Plansza 3: planeta",
+      "en": "Level 3: planet"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/rlcdsoft-5.jpg",
+     "thumb": "media/p/rlcdsoft-5-t.jpg",
+     "cap": {
+      "de": "iX Pad, die App zum Steuern",
+      "pl": "iX Pad, aplikacja do sterowania",
+      "en": "iX Pad, the controller app"
+     }
+    }
+   ],
+   "credit": "© 2026 IX AI Software",
+   "app": "rlcdsoft",
+   "site": ""
+  },
+  {
    "id": "esp-flasher",
    "cat": "software",
    "status": "wip",
@@ -2904,6 +2999,18 @@
     "de": "Bildschirm-Menü der Dockingstation und Schlüsselanhänger zum Durchklicken.",
     "pl": "Menu ekranowe stacji dokującej i brelok do przeklikania.",
     "en": "Click through the docking station’s on-screen menu and the key fob."
+   },
+   "i18n": true
+  },
+  {
+   "id": "rlcdsoft",
+   "name": "IX RLCD Soft",
+   "url": "apps/rlcd-soft/index.html",
+   "img": "media/app-rlcdsoft.jpg",
+   "text": {
+    "de": "Jump ’n’ Run in Schwarz-Weiß, gemacht für ein Display ohne Hintergrundbeleuchtung: drei Level, zwei Helden, sechs Waffen.",
+    "pl": "Czarno-biała platformówka zrobiona na ekran bez podświetlenia: trzy plansze, dwóch bohaterów, sześć broni.",
+    "en": "Black-and-white platformer made for a display without a backlight: three levels, two heroes, six weapons."
    },
    "i18n": true
   },
