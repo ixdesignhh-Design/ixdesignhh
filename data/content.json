@@ -146,9 +146,9 @@
     "en": "Software for a 4.2-inch RLCD display: no backlight, 400 × 300 dots, black and white only. It includes three games: a platformer, the spaceship race IX HYPERDRIVE and the off-road race IX OFFROAD EXTREME. They run in the browser, on phones too, and on the IX Voice Dock. Radio, an MP3 player and weather come in the same style."
    },
    "points": {
-    "de": "Drei Spiele, direkt im Browser spielbar|Eigene Spiel-Engine, geschrieben für Mikrocontroller|Steuerung per Touch, Tastatur, Gamepad oder mit der App iX Pad|Radio mit 1540 Sendern aus Deutschland und Polen und mit Sendersuche|Animiertes Wetter mit Vorhersage und Mondphase|Spiele auf Deutsch, Polnisch und Englisch",
-    "pl": "Trzy gry, w które zagrasz od razu w przeglądarce|Własny silnik gier napisany dla mikrokontrolera|Sterowanie dotykiem, klawiaturą, padem albo aplikacją iX Pad|Radio z 1540 stacjami z Polski i Niemiec oraz wyszukiwarką|Animowana pogoda z prognozą i fazą księżyca|Gry po polsku, niemiecku i angielsku",
-    "en": "Three games you can play right in the browser|Custom game engine written for a microcontroller|Play by touch, keyboard, gamepad or with the iX Pad app|Radio with 1540 stations from Germany and Poland, plus search|Animated weather with forecast and moon phase|Games in English, German and Polish"
+    "de": "Drei Spiele, direkt im Browser spielbar|IX OFFROAD EXTREME mit Kampagne, 13 Fahrzeugen, 7 Strecken und 4 Schwierigkeitsstufen|Fahrzeuge gewinnen oder mit Punkten kaufen, dazu eine Bestenliste für alle Spiele|Eigene Spiel-Engine, geschrieben für Mikrocontroller|Steuerung per Touch, Tastatur, Gamepad oder mit der App iX Pad|Radio mit 1540 Sendern aus Deutschland und Polen und mit Sendersuche|Animiertes Wetter mit Vorhersage und Mondphase|Spiele auf Deutsch, Polnisch und Englisch",
+    "pl": "Trzy gry, w które zagrasz od razu w przeglądarce|IX OFFROAD EXTREME z kampanią, 13 pojazdami, 7 trasami i 4 poziomami trudności|Pojazdy do wygrania albo kupienia za punkty i rekordy we wszystkich grach|Własny silnik gier napisany dla mikrokontrolera|Sterowanie dotykiem, klawiaturą, padem albo aplikacją iX Pad|Radio z 1540 stacjami z Polski i Niemiec oraz wyszukiwarką|Animowana pogoda z prognozą i fazą księżyca|Gry po polsku, niemiecku i angielsku",
+    "en": "Three games you can play right in the browser|IX OFFROAD EXTREME with a campaign, 13 vehicles, 7 tracks and 4 difficulty levels|Win vehicles or buy them with points, plus high scores for every game|Custom game engine written for a microcontroller|Play by touch, keyboard, gamepad or with the iX Pad app|Radio with 1540 stations from Germany and Poland, plus search|Animated weather with forecast and moon phase|Games in English, German and Polish"
    },
    "more": [
     {
@@ -266,6 +266,56 @@
       "de": "IX OFFROAD EXTREME: Sprung von der Rampe",
       "pl": "IX OFFROAD EXTREME: skok z rampy",
       "en": "IX OFFROAD EXTREME: jumping off a ramp"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/rlcdsoft-13.jpg",
+     "thumb": "media/p/rlcdsoft-13-t.jpg",
+     "cap": {
+      "de": "IX OFFROAD EXTREME: Kampagne: eine Geschichte in zehn Etappen",
+      "pl": "IX OFFROAD EXTREME: kampania: historia w dziesięciu etapach",
+      "en": "IX OFFROAD EXTREME: campaign: a story in ten stages"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/rlcdsoft-14.jpg",
+     "thumb": "media/p/rlcdsoft-14-t.jpg",
+     "cap": {
+      "de": "IX OFFROAD EXTREME: Garage mit 13 Fahrzeugen",
+      "pl": "IX OFFROAD EXTREME: garaż z 13 pojazdami",
+      "en": "IX OFFROAD EXTREME: garage with 13 vehicles"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/rlcdsoft-15.jpg",
+     "thumb": "media/p/rlcdsoft-15-t.jpg",
+     "cap": {
+      "de": "IX OFFROAD EXTREME: Strecke Hollow Core unter der Erde",
+      "pl": "IX OFFROAD EXTREME: podziemna trasa Hollow Core",
+      "en": "IX OFFROAD EXTREME: the underground Hollow Core track"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/rlcdsoft-16.jpg",
+     "thumb": "media/p/rlcdsoft-16-t.jpg",
+     "cap": {
+      "de": "IX OFFROAD EXTREME: Strecke Xenon Prime",
+      "pl": "IX OFFROAD EXTREME: trasa Xenon Prime",
+      "en": "IX OFFROAD EXTREME: the Xenon Prime track"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/rlcdsoft-17.jpg",
+     "thumb": "media/p/rlcdsoft-17-t.jpg",
+     "cap": {
+      "de": "Bestenliste für alle drei Spiele",
+      "pl": "Rekordy we wszystkich trzech grach",
+      "en": "High scores for all three games"
      }
     },
     {
@@ -3282,9 +3332,9 @@
    "url": "apps/rlcd-soft/index.html?gra=3",
    "img": "media/app-offroad.jpg",
    "text": {
-    "de": "Geländerennen über Hügel und Rampen: vier Strecken, Kisten am Fallschirm.",
-    "pl": "Terenówki na wzgórzach i rampach: cztery trasy, skrzynki na spadochronach.",
-    "en": "Off-road racing over hills and ramps: four tracks, crates on parachutes."
+    "de": "Geländerennen mit Kampagne: 13 Fahrzeuge zum Gewinnen, sieben Strecken, vier Schwierigkeitsstufen.",
+    "pl": "Wyścigi terenowe z kampanią: 13 pojazdów do zdobycia, siedem tras, cztery poziomy trudności.",
+    "en": "Off-road racing with a campaign: 13 vehicles to win, seven tracks, four difficulty levels."
    },
    "i18n": true
   },
