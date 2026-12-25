@@ -42,7 +42,7 @@ Lista jest w `apps/esp-flasher/firmware/index.json`, własne pliki `.bin` w tym 
   {"chipFamily":"ESP32-S3","parts":[{"path":"ix/program.bin","offset":0}]}
 ]}
 ```
-- `cat`: `rlcd`, `cam`, `lcd`, `led`, `home`, `radio`, `test`. Pierwsza decyduje o ikonie, inną ustawia `icon` (`clock`, `media`, `games`, `lock`).
+- `cat`: `core`, `rlcd`, `cam`, `lcd`, `led`, `home`, `radio`, `test`. Pierwsza decyduje o ikonie, inną ustawia `icon` (`clock`, `media`, `games`, `lock`).
 - `img`: podgląd ekranu z folderu `firmware/`, może być w językach. `link` zamiast `builds`: program płatny, przycisk prowadzi do strony (IX Voice Dock).
 - Adresy: `index.html?cat=rlcd` pokazuje jeden rodzaj, `index.html?fw=ix-clock` od razu wybiera program.
 - IX Clock, IX Media i IX Games to pakiety z programu stacji: `ix-smartdesk`, gałąź `firmware`, `firmware/tools/pakiety.sh`. Podglądy `ix/ix-*-{de,pl,en}.png` rysuje test `tools/host/pakiety.c`.
@@ -51,6 +51,7 @@ Lista jest w `apps/esp-flasher/firmware/index.json`, własne pliki `.bin` w tym 
 - `psram` w `builds`: 8 albo 2 (MB), gdy ten sam układ ma osobne pliki dla różnej pamięci PSRAM.
 - `variants`: `[{"name":"Płytka","builds":[…]}]`, gdy każda płytka ma inny plik.
 - Kod programów IX nie jest publiczny. Leży w prywatnym repozytorium `ix-smartdesk`, gałąź `firmware`, folder `esp-flasher/`. Tutaj są tylko gotowe pliki `.bin` w `firmware/ix/`. Nie dodawaj tu kodu ani linków do niego. `LICENSE-LovyanGFX.txt` (IX Ekran) i `LICENSE-IX-RLCD.txt` (IX Clock, Media, Games) muszą zostać obok plików.
+- IX Core (`firmware/core/`): bazowy program do wgrywania przez Wi-Fi, jeden plik na układ. Buduje go `esp-flasher/ix-core/wydanie.sh` w `ix-smartdesk`, gałąź `firmware`. `LICENSE-IX-Core.txt` musi zostać obok plików. `smooth` w `index.json` wygładza podgląd (zrzut strony zamiast ekranu z pikselami).
 - IX CyberDeck (`firmware/cyberdeck/`): pięć plików z `build/` projektu, adresy z `flash_args`. Ten sam program jako jeden obraz jest w `files/ix-cyberdeck-WERSJA.zip`. `LICENSE-xiaozhi-esp32.txt` musi zostać obok plików.
 - Tasmota, Meshtastic, rejestrator wideo i demo LilyGO są pobierane od autorów z przypiętej wersji. Nową wersję wpisuje się w `index.json`. WLED (EUPL-1.2) leży w `firmware/wled/`.
 

@@ -3843,6 +3843,22 @@
    }
   },
   {
+   "id": "ix-core",
+   "name": "IX Core",
+   "os": [
+    "esp"
+   ],
+   "kind": "install",
+   "version": "1.0",
+   "size": "",
+   "url": "https://ixdesignhh-design.github.io/ixdesignhh/apps/esp-flasher/index.html?fw=ix-core",
+   "text": {
+    "de": "Basisprogramm für ESP32 und ESP8266: einmal per Kabel übertragen, danach eigene Programme per WLAN hochladen. Direkt aus Chrome oder Edge installierbar.",
+    "pl": "Podstawowy program na ESP32 i ESP8266: raz wgrywasz go kablem, a potem swoje programy przez Wi-Fi. Wgrasz go prosto z Chrome lub Edge.",
+    "en": "Base program for ESP32 and ESP8266: flash it once by cable, then upload your own programs over Wi-Fi. Installed straight from Chrome or Edge."
+   }
+  },
+  {
    "id": "cyberdeck-web",
    "name": "IX CyberDeck",
    "os": [
