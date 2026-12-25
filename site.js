@@ -15,6 +15,7 @@ const t=()=>T[lang],still=matchMedia('(prefers-reduced-motion:reduce)');
 const wa=m=>'https://wa.me/'+TEL().replace(/\D/g,'')+'?text='+encodeURIComponent(m);
 const small=matchMedia('(max-width:980px)');
 /* zapytanie: WhatsApp i e-mail obok siebie (e-mail, gdy adres jest wpisany w panelu) */
+const KOFI=()=>{const u=(data.contact&&data.contact.kofi||'').trim();return/^https:\/\/ko-fi\.com\/\w+$/.test(u)?u:''};
 const mailto=(s,m)=>`mailto:${MAIL()}?subject=${encodeURIComponent('IX Design: '+s)}&body=${encodeURIComponent(m)}`;
 const askRow=(label,s,m,c='')=>el('div',{class:'askrow'},
  el('a',{class:'btn'+c,href:wa(m),target:'_blank',rel:'noopener','aria-label':label+': WhatsApp','data-ix-click':true},c&&MAIL()?'WhatsApp':label,el('span',{},c&&MAIL()?'→':'WhatsApp →')),
@@ -188,7 +189,7 @@ function askPass(d){const x=t(),dlg=$('pw'),inp=el('input',{class:'in',id:'pw_in
   try{const o=await openFile(buf,inp.value),u=URL.createObjectURL(new Blob([o])),a=el('a',{href:u,download:d.file||'download.zip'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);FX.feel('done');dlg.close()}
   catch(e){err.textContent=x.pw_bad;inp.select();go.disabled=false;go.firstChild.textContent=x.pw_go}};
  dlg.setAttribute('aria-label',d.name);dlg.replaceChildren(f);dlg.showModal();inp.focus();FX.arm(dlg)}
-function downloads(){dp.set(data.downloads.filter(d=>os==='all'||(d.os||[]).includes(os)))}
+function downloads(){const k=$('dlkofi');k.hidden=!KOFI();k.href=KOFI()||'#';k.textContent=t().kofi+' · Ko-fi';dp.set(data.downloads.filter(d=>os==='all'||(d.os||[]).includes(os)))}
 
 /* ---------- galeria ---------- */
 let view=[];
@@ -309,7 +310,7 @@ function socials(){const all3=SOCIAL.every(s=>ok[s.k]),x=t(),b=$('socall');$('so
 const LL=()=>[+data.contact.lat||53.52091,+data.contact.lng||10.258532];
 let mode='driving',mapOn=false;
 function contact(){const x=t(),c=data.contact,L=(h,a,b,o)=>el('a',{href:h,'data-ix-click':true,...(o?{target:'_blank',rel:'noopener'}:{})},el('span',{},a),el('b',{},b)),[la,ln]=LL();
- $('contact').replaceChildren(L('https://wa.me/'+TEL().replace(/\D/g,''),'WhatsApp',TEL(),1),L('tel:'+TEL().replace(/[^\d+]/g,''),x.ct_call,TEL()),MAIL()?L('mailto:'+MAIL(),'E-Mail',MAIL()):'',L(gmap(),x.ct_adr,c.address||'Reinbek bei Hamburg',1));
+ $('contact').replaceChildren(L('https://wa.me/'+TEL().replace(/\D/g,''),'WhatsApp',TEL(),1),L('tel:'+TEL().replace(/[^\d+]/g,''),x.ct_call,TEL()),MAIL()?L('mailto:'+MAIL(),'E-Mail',MAIL()):'',KOFI()?L(KOFI(),x.kofi,'Ko-fi',1):'',L(gmap(),x.ct_adr,c.address||'Reinbek bei Hamburg',1));
  $('contact').lastChild.append(el('span',{},c.plus||''));
  $('rt_from').placeholder=x.rt_from;
  $('rt_mode').replaceChildren(...Object.entries(x.rt_m).map(([k,n])=>el('button',{type:'button','aria-pressed':String(k===mode),onclick(){mode=k;[...$('rt_mode').children].forEach(b=>b.setAttribute('aria-pressed',String(b===this)));apple()}},n)));

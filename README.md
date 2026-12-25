@@ -45,7 +45,7 @@ Lista jest w `apps/esp-flasher/firmware/index.json`, własne pliki `.bin` w tym 
 - `text`, `boards`, `after` (co dalej po wgraniu) i `name` mogą być w językach: `{"de":"…","pl":"…","en":"…"}`.
 - `psram` w `builds`: 8 albo 2 (MB), gdy ten sam układ ma osobne pliki dla różnej pamięci PSRAM.
 - `variants`: `[{"name":"Płytka","builds":[…]}]`, gdy każda płytka ma inny plik.
-- Kod programów IX jest w `firmware/src/` (Arduino, pakiet esp32 2.0.9, schemat pamięci `huge_app`; IX Ekran wymaga biblioteki LovyanGFX). IX Kamera Mini i Pro mają wspólny kod, Pro włącza flaga `-DIX_PRO=1`. Stronę kamery edytuje się w `src/ix-kamera-ui/`.
+- Kod programów IX nie jest publiczny. Leży w prywatnym repozytorium `ix-smartdesk`, gałąź `firmware`, folder `esp-flasher/`. Tutaj są tylko gotowe pliki `.bin` w `firmware/ix/`. Nie dodawaj tu kodu ani linków do niego. `LICENSE-LovyanGFX.txt` musi zostać obok plików, bo IX Ekran używa tej biblioteki.
 - Tasmota, Meshtastic, rejestrator wideo i demo LilyGO są pobierane od autorów z przypiętej wersji. Nową wersję wpisuje się w `index.json`. WLED (EUPL-1.2) leży w `firmware/wled/`.
 
 ## ESP Flasher: płytki, moduły i laboratorium
