@@ -189,7 +189,7 @@ function askPass(d){const x=t(),dlg=$('pw'),inp=el('input',{class:'in',id:'pw_in
   try{const o=await openFile(buf,inp.value),u=URL.createObjectURL(new Blob([o])),a=el('a',{href:u,download:d.file||'download.zip'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);FX.feel('done');dlg.close()}
   catch(e){err.textContent=x.pw_bad;inp.select();go.disabled=false;go.firstChild.textContent=x.pw_go}};
  dlg.setAttribute('aria-label',d.name);dlg.replaceChildren(f);dlg.showModal();inp.focus();FX.arm(dlg)}
-function downloads(){const k=$('dlkofi');k.hidden=!KOFI();k.href=KOFI()||'#';k.textContent=t().kofi+' · Ko-fi';dp.set(data.downloads.filter(d=>os==='all'||(d.os||[]).includes(os)))}
+function downloads(){document.querySelectorAll('[data-kofi]').forEach(a=>{a.hidden=!KOFI();a.href=KOFI()||'#'});dp.set(data.downloads.filter(d=>os==='all'||(d.os||[]).includes(os)))}
 
 /* ---------- galeria ---------- */
 let view=[];

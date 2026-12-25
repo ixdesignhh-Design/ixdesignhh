@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="ix-ui.css?v=8">
-<link rel="stylesheet" href="site.css?v=11">
+<link rel="stylesheet" href="site.css?v=12">
 <script>try{const t=JSON.parse(localStorage.getItem('ix-theme'));if(t&&t!=='auto')document.documentElement.dataset.theme=t}catch(e){}</script>
 <script src="accent.js?v=9"></script>
 </head>
@@ -60,7 +60,10 @@
   </div>
   <div class="say" id="say" aria-live="off"><p id="say_t"></p><button class="btn" id="say_go"></button></div>
   <div class="reel" id="reel"></div>
-  <button class="pill" id="to3d" data-go="robot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.500v9L12 21l-8-4.500v-9z"/><path d="m4 7.500 8 4.500 8-4.500M12 12v9"/></svg><span data-t="see3d">In 3D bewegen</span></button>
+  <div class="htop">
+   <a class="pill kf" data-kofi data-tl="kofi_l" target="_blank" rel="noopener" data-ix-click hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M16 9.500h1.500a2.500 2.500 0 0 1 0 5H16"/><path d="M4 21h12M8 2.500v2.500M12 2.500v2.500"/></svg><span data-t="kofi">Unterstützen</span></a>
+   <button class="pill" id="to3d" data-go="robot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.500v9L12 21l-8-4.500v-9z"/><path d="m4 7.500 8 4.500 8-4.500M12 12v9"/></svg><span data-t="see3d">In 3D bewegen</span></button>
+  </div>
   <button class="ib" id="tour" aria-pressed="false"></button>
  </div>
 </section>
@@ -103,8 +106,9 @@
 </section>
 
 <section class="view" id="v-downloads" hidden>
- <div class="vh"><h2 data-t="dl_h">Downloads für Ihr System</h2><a class="btn gh c" id="dlkofi" target="_blank" rel="noopener" data-ix-click hidden></a><div class="seg wide" id="osseg"></div></div>
+ <div class="vh"><h2 data-t="dl_h">Downloads für Ihr System</h2><div class="seg wide" id="osseg"></div></div>
  <div class="pager" id="dpager"></div>
+ <a class="kofi" data-kofi target="_blank" rel="noopener" data-ix-click hidden><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M16 9.500h1.500a2.500 2.500 0 0 1 0 5H16"/><path d="M4 21h12M8 2.500v2.500M12 2.500v2.500"/></svg></i><div><b data-t="kf_h">Gefällt Ihnen, was wir bauen?</b><span data-t="kf_p">Unterstützen Sie neue Projekte.</span></div><span class="btn" data-t="kofi">Unterstützen</span></a>
 </section>
 
 <section class="view" id="v-galerie" hidden>
@@ -181,10 +185,10 @@
 <div id="toast" role="status"></div>
 <script src="ix-ui.js?v=8"></script>
 <script src="fx.js?v=8"></script>
-<script src="texts.js?v=11"></script>
+<script src="texts.js?v=12"></script>
 <script src="shared.js?v=9"></script>
 <script src="hero.js?v=10"></script>
 <script src="robot.js?v=8"></script>
-<script src="site.js?v=11"></script>
+<script src="site.js?v=12"></script>
 </body>
 </html>

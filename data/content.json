@@ -1208,9 +1208,9 @@
     "en": "One tap and you are talking. iX Ai Talk places small buttons over any app: they open ChatGPT or Claude and start voice mode straight away. Another button ends the current chat and starts a new one. It works with the official apps and your own accounts."
    },
    "points": {
-    "de": "Schwebende Tasten, frei verschiebbar|Name, Farbe, Symbol, Größe und Reihenfolge wählbar|Anlernen: einmal zeigen, die App wiederholt die Schritte|Start auch über USB-Tasten (F13 bis F15)|Kein Zugriff auf Internet oder Mikrofon|Version 0.4 ab Android 10, Oberfläche auf Polnisch",
-    "pl": "Pływające przyciski, które można przesuwać|Własna nazwa, kolor, ikona, rozmiar i kolejność|„Naucz”: pokazujesz raz, aplikacja powtarza kroki|Start także klawiszami USB (F13–F15)|Bez dostępu do internetu i mikrofonu|Wersja 0.4, Android 10 lub nowszy, po polsku",
-    "en": "Floating buttons you can move anywhere|Choose name, colour, icon, size and order|Teach mode: show it once and the app repeats the steps|Also starts from USB keys (F13 to F15)|No access to the internet or microphone|Version 0.4 for Android 10 or later, interface in Polish"
+    "de": "Schwebende Tasten, frei verschiebbar|Name, Farbe, Symbol, Größe und Reihenfolge wählbar|Anlernen: einmal zeigen, die App wiederholt die Schritte|Start auch über USB-Tasten (F13 bis F15)|Sendet nichts ins Internet und nimmt nichts auf; Netzwerk- und Mikrofonrecht nur für die Verbindung mit IX Voice Dock|Version 0.8 ab Android 10, Oberfläche auf Polnisch",
+    "pl": "Pływające przyciski, które można przesuwać|Własna nazwa, kolor, ikona, rozmiar i kolejność|„Naucz”: pokazujesz raz, aplikacja powtarza kroki|Start także klawiszami USB (F13–F15)|Niczego nie wysyła do internetu i nie nagrywa; uprawnienia do sieci i mikrofonu służą tylko do połączenia z IX Voice Dock|Wersja 0.8, Android 10 lub nowszy, po polsku",
+    "en": "Floating buttons you can move anywhere|Choose name, colour, icon, size and order|Teach mode: show it once and the app repeats the steps|Also starts from USB keys (F13 to F15)|Sends nothing to the internet and records nothing; network and microphone permissions are only for the IX Voice Dock connection|Version 0.8 for Android 10 or later, interface in Polish"
    },
    "media": [
     {
@@ -3520,6 +3520,23 @@
     "de": "In Chrome oder Edge öffnen, dann „App installieren“ wählen. Braucht eine Internetverbindung.",
     "pl": "Otwórz w Chrome lub Edge, potem wybierz „Zainstaluj aplikację”. Wymaga połączenia z internetem.",
     "en": "Open in Chrome or Edge, then choose “Install app”. Needs an internet connection."
+   }
+  },
+  {
+   "id": "ai-talk-apk",
+   "name": "iX Ai Talk",
+   "os": [
+    "android"
+   ],
+   "kind": "lock",
+   "version": "0.8",
+   "size": "0,1 MB",
+   "url": "files/ai-talk-apk-47341c52.ixlock",
+   "file": "ix-ai-talk-0.8.apk",
+   "text": {
+    "de": "APK ab Android 10, Oberfläche auf Polnisch. Kostenpflichtig.",
+    "pl": "Plik APK, Android 10+, po polsku. Płatny.",
+    "en": "APK for Android 10+, interface in Polish. Paid."
    }
   },
   {
