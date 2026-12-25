@@ -36,11 +36,17 @@ html,body{height:100%}body{overflow:hidden}
 a.btn{text-decoration:none}
 .in-page .top{display:none}.in-page #app{grid-template-rows:minmax(0,1fr);padding:0;gap:0 10px}.in-page #pan{border-radius:18px;padding:12px;background:var(--bg);box-shadow:none}.in-page #view{border-radius:18px;box-shadow:none}
 @media(max-width:1000px){#app,.in-page #app{grid-template-columns:minmax(0,1fr) 300px;gap:0 10px}#act{gap:8px}#tabs button{padding:7px 3px;font-size:13px}#pan{padding:12px}}
+/* telefon i wąska ramka: model na całej powierzchni, pod nim jeden suwak naraz (stała wysokość, nic nie zasłania modelu) */
 @media(max-width:820px) and (max-aspect-ratio:11/10),(max-width:599px){
- #app,.in-page #app{grid-template:auto minmax(0,1fr) minmax(220px,46%)/minmax(0,1fr);gap:0;padding:0}.in-page #app{grid-template-rows:minmax(0,1fr) minmax(190px,46%)}
- .top{padding:8px 14px;flex-wrap:nowrap}.top .acts{flex-wrap:nowrap;gap:8px}.top .seg{flex-wrap:nowrap}.top .seg button{padding:5px 9px}.top .brand b{white-space:nowrap}.top .brand span{display:none}.brand b{font-size:16px}.brand img{width:34px;height:34px}
- #view,.in-page #view{border-radius:0}#pan,.in-page #pan{border-radius:22px 22px 0 0;padding:10px 12px 0;margin-top:-18px;z-index:3;background:var(--bg);box-shadow:0 -6px 20px var(--lo)}
- #act{grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:9px}#act .btn{padding:4px;font-size:13px;min-height:42px}#msg{bottom:26px}#body{padding-bottom:16px}}
+ #app,.in-page #app{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);gap:0;padding:0}.in-page #app{grid-template-rows:minmax(0,1fr) auto}
+ .top{padding:6px 12px;flex-wrap:nowrap}.top .acts{flex-wrap:nowrap;gap:8px}.top .seg{flex-wrap:nowrap}.top .seg button{padding:5px 9px}.top .brand b{white-space:nowrap}.top .brand span{display:none}.brand b{font-size:16px}.brand img{width:34px;height:34px}
+ #view,.in-page #view{border-radius:0;box-shadow:none}#pan,.in-page #pan{border-radius:0;padding:8px 0 8px;background:var(--bg);box-shadow:none}
+ #act,#mode{display:none}#tools{top:8px;right:8px;gap:7px}#tools .ib{width:38px;height:38px}#tools .ib svg{width:18px;height:18px}#tools .ib[aria-pressed=true]{background:var(--accg);color:#fff;box-shadow:none}
+ #msg{left:8px;right:8px;bottom:7px}#msg>div{padding:5px 13px;font-size:12.5px;flex-wrap:nowrap;white-space:nowrap;gap:9px;box-shadow:0 3px 12px #0004;overflow:hidden}#msg small{font-size:12px;overflow:hidden;text-overflow:ellipsis}
+ #tabs{border-radius:0;box-shadow:none;background:none;padding:0 10px 6px;margin-bottom:-6px;gap:6px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}#tabs::-webkit-scrollbar{display:none}#tabs button{flex:0 0 auto;padding:4px 13px;min-height:36px;font-size:13px}
+ #body{flex:none;overflow:visible;margin:0;padding:6px 14px 0;height:62px}
+ .one{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center;height:56px}.one .r{padding:0;font-size:13px}.one .r label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.one .btn{margin:0;min-height:40px;padding:4px 14px;font-size:13px;min-width:84px;justify-content:center}
+ .hs{display:flex;gap:8px;align-items:center;height:56px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px}.hs .btn{width:auto;white-space:nowrap;margin:0;flex:0 0 auto;min-height:40px;padding:4px 14px;font-size:13px}.hs select{flex:1 1 0;width:0;min-width:0;height:42px;font:600 16px Manrope,sans-serif;padding:4px 12px;border:0;border-radius:99px;background:var(--bg);color:var(--ink);box-shadow:var(--in)}}
 @media(max-height:480px){#act .btn{min-height:36px}#tabs button{min-height:32px}}
 </style>
 <script type="importmap">{"imports":{"three":"../robot-x/lib/three.module.min.js"}}</script>
@@ -60,11 +66,11 @@ const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=Object.assign(d
 const Q=new URLSearchParams(location.search);let L=(()=>{let s=Q.get('lang');try{s=s||localStorage.getItem('ix-lang')}catch(e){}return['de','pl','en'].includes(s)?s:(['de','pl'].includes(navigator.language.slice(0,2))?navigator.language.slice(0,2):'en')})();
 const t=o=>o[L];if(self!==top)document.documentElement.classList.add('in-page');
 const X={load:T('Modell wird geladen…','Wczytuję model…','Loading model…'),nogl:T('Dieser Browser zeigt keine 3D-Grafik (WebGL ist aus). Öffne die Seite in Chrome, Edge oder Safari oder schalte die Hardwarebeschleunigung ein.','Ta przeglądarka nie pokazuje grafiki 3D (WebGL jest wyłączony). Otwórz stronę w Chrome, Edge albo Safari lub włącz akcelerację sprzętową.','This browser cannot show 3D graphics (WebGL is off). Open the page in Chrome, Edge or Safari, or turn on hardware acceleration.'),err:T('Das Modell konnte nicht geladen werden.','Nie udało się wczytać modelu.','The model could not be loaded.'),
- open:T('Öffnen','Otwórz','Open'),close:T('Schließen','Zamknij','Close'),boom:T('Explosion','Rozsuń','Explode'),fit:T('Zusammen','Złóż','Assemble'),reset:T('Zurück','Od nowa','Reset'),test:T('Test','Test','Test'),
+ open:T('Öffnen','Otwórz','Open'),close:T('Schließen','Zamknij','Close'),boom:T('Explosion','Rozsuń','Explode'),fit:T('Zusammen','Złóż','Assemble'),reset:T('Zurücksetzen','Od nowa','Start again'),run:T('Bewegen','Porusz','Move'),pick:T('Teil wählen …','Wybierz część…','Choose a part…'),test:T('Test','Test','Test'),
  orbit:T('Drehen','Obracaj','Rotate'),hand:T('Teile bewegen','Ruszaj częścią','Move parts'),xray:T('Durchsicht','Prześwit','See-through'),home:T('Ansicht zurücksetzen','Wróć do widoku','Reset view'),back:T('Von der anderen Seite','Druga strona','Other side'),full:T('Ganzer Bildschirm','Cały ekran','Full screen'),theme:T('Helles oder dunkles Design','Jasny lub ciemny wygląd','Light or dark look'),
  tabs:[T('Klappe','Klapa','Lid'),T('Gehäuse','Korpus','Body'),T('Tests','Testy','Tests'),T('STL','STL','STL')],
  handtip:T('Ziehe an einem beweglichen Teil: Klappe, Joystick, Tasten, USB-Kappen …','Pociągnij ruchomą część: klapę, joystick, przyciski, klapki USB…','Drag a moving part: lid, joystick, buttons, USB caps…'),
- fixed:T('Dieses Teil ist fest.','Ta część jest nieruchoma.','This part is fixed.'),mock:T('Elektronik und Handy sind Nachbildungen, keine Druckteile.','Elektronika i telefon to makiety, nie części do druku.','Electronics and phone are mock-ups, not printed parts.'),
+ handtip2:T('Zieh direkt an einem Teil','Pociągnij część palcem','Drag a part directly'),fixed:T('Dieses Teil ist fest.','Ta część jest nieruchoma.','This part is fixed.'),mock:T('Elektronik und Handy sind Nachbildungen, keine Druckteile.','Elektronika i telefon to makiety, nie części do druku.','Electronics and phone are mock-ups, not printed parts.'),
  order:T('Reihenfolge wie am Gerät: zuerst Hülle ab, dann Bügel, dann Handy.','Kolejność jak w urządzeniu: najpierw pokrowiec, potem bramka, potem telefon.','Same order as on the device: cover off first, then the latch, then the phone.'),
  all:T('Alle Bewegungen testen','Przetestuj wszystkie ruchy','Test all movements'),stop:T('Test beenden','Zakończ test','Stop test'),done:T('Alle Mechanismen durchlaufen.','Wszystkie mechanizmy sprawdzone w ruchu.','All mechanisms have moved.'),
  mov:T('Bewegungstest','Test ruchu','Movement test'),movp:T('Führt nacheinander jeden Mechanismus einmal durch seinen ganzen Weg.','Po kolei przesuwa każdy mechanizm przez cały zakres.','Runs every mechanism through its full range, one after another.'),
@@ -75,8 +81,8 @@ const X={load:T('Modell wird geladen…','Wczytuję model…','Loading model…'
 /* ruchy: zakresy z pliku Blendera (STEROWANIE_*) ; [id, nazwa, max, krok, jednostka, grupa] */
 const C={lid:[T('Klappe','Klapa','Lid'),120,15,'°'],cover:[T('TPU-Hülle der Klappe','Pokrowiec TPU klapy','TPU cover of the lid'),55,1,' mm'],gate:[T('Haltebügel für das Handy','Bramka blokady telefonu','Phone latch'),20,.5,' mm'],phone:[T('Handy herausschieben','Wysuwanie telefonu','Slide the phone out'),130,1,' mm'],shut:[T('Kamera-Schieber','Przesłona aparatów','Camera shutter'),60,1,' mm'],
  bp:[T('Lauter','Głośniej','Volume up'),.6,.05,' mm'],bm:[T('Leiser','Ciszej','Volume down'),.6,.05,' mm'],bo:[T('Ein/Aus','Zasilanie','Power'),.6,.05,' mm'],
- front:[T('Vordere Schale abheben','Zdejmowanie przedniej skorupy','Lift the front shell'),45,1,' mm'],rev:[T('Serviceklappe hinten','Klapka rewizyjna z tyłu','Service hatch at the back'),40,1,' mm'],
- joy:[T('Joystick-Modul abziehen','Odsuwanie modułu joysticka','Pull off the joystick module'),80,1,' mm'],sx:[T('Stick links / rechts','Drążek lewo / prawo','Stick left / right'),18,1,'°',-18],sy:[T('Stick vor / zurück','Drążek przód / tył','Stick forward / back'),18,1,'°',-18],
+ front:[T('Vordere Schale abheben','Przednia skorupa','Lift the front shell'),45,1,' mm'],rev:[T('Serviceklappe hinten','Klapka rewizyjna z tyłu','Service hatch at the back'),40,1,' mm'],
+ joy:[T('Joystick-Modul abziehen','Moduł joysticka','Pull off the joystick module'),80,1,' mm'],sx:[T('Stick links / rechts','Drążek lewo / prawo','Stick left / right'),18,1,'°',-18],sy:[T('Stick vor / zurück','Drążek przód / tył','Stick forward / back'),18,1,'°',-18],
  usba:[T('Kappe USB-A (OTG)','Klapka USB-A (OTG)','USB-A cap (OTG)'),120,1,'°'],usbc:[T('Kappe USB-C','Klapka USB-C','USB-C cap'),120,1,'°'],uart:[T('Kappe UART','Klapka UART','UART cap'),120,1,'°'],
  boom:[T('Explosion','Rozsunięcie','Explosion'),100,1,' %']};
 const TAB=[[['hinge',['lid','boom','cover','gate','phone','shut']],['btns',['bp','bm','bo']]],[['shell',['front','rev','boom']],['joyh',['joy','sx','sy']],['caps',['usba','usbc','uart']]]];
@@ -120,7 +126,7 @@ const SPD={lid:150,cover:75,gate:36,phone:150,shut:110,bp:3,bm:3,bo:3,front:70,r
 function set(k,v){const c=C[k];W[k]=Math.min(c[1],Math.max(c[4]??0,v));if(k==='phone'&&!dr){if(v>0)aim=PH;else if(aim===PH)aim=START}if(k==='boom'&&v>0&&!run)aim=FAR;if(k==='gate'&&v<=0)W.phone=0;if(k==='cover'&&v<55){W.gate=0;W.phone=0}if(drop)endDrop();dirty=2}
 const clear=()=>{for(const k in C)W[k]=0};
 function shown(k){return k==='lid'?Math.round(V.lid):V[k]}
-function syncInputs(){for(const k in inputs)for(const[i,o]of inputs[k]){if(!i.matches(':active'))i.value=k==='lid'?W.lid:V[k];else if(k!=='lid')i.value=i.value;IX.fill(i);const d=C[k][2]<.1?2:0;o.textContent=num((+shown(k)).toFixed(d).replace(/^-0(\.0+)?$/,'0'))+C[k][3]}}
+function syncInputs(){for(const k in inputs)for(const[i,o]of inputs[k]){if(!i.matches(':active'))i.value=k==='lid'?W.lid:V[k];else if(k!=='lid')i.value=i.value;IX.fill(i);const d=C[k][2]<.1?2:0;o.textContent=num((+shown(k)).toFixed(d).replace(/^-0(\.0+)?$/,'0'))+C[k][3]}flip&&flip()}
 /* ---------- upadek ---------- */
 let DROP=null;const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),p=new THREE.Vector3(),one=new THREE.Vector3(1,1,1);
 const body=(d,f,b)=>{const i=Math.min(d.f.length-1,Math.floor(f)),j=Math.min(d.f.length-1,i+1),u=f-i,A=d.f[i][b],B=d.f[j][b];p.set(A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u,A[2]+(B[2]-A[2])*u);q.set(A[3],A[4],A[5],A[6]).slerp(new THREE.Quaternion(B[3],B[4],B[5],B[6]),u);const r=d.r;return new THREE.Matrix4().compose(p,q,one).multiply(m4.set(r[0][0],r[0][1],r[0][2],0,r[1][0],r[1][1],r[1][2],0,r[2][0],r[2][1],r[2][2],0,0,0,0,1))};
@@ -138,21 +144,25 @@ function startRun(){endDrop();clear();sel=-1;paint();const S=[['lid',105],['shut
 function stopRun(done){if(!run)return;run=null;if(!done)clear();msg(done?t(X.done):'');tabs()}
 let aim=null;
 function runStep(dt){const r=run;if(r.i>=0){const[k,v]=r.S[r.i];if(Math.abs(V[k]-v)>C[k][1]*.004)return;r.w-=dt;if(r.w>0)return}
- if(++r.i>=r.S.length){aim=START;return stopRun(true)}const[k,v]=r.S[r.i];W[k]=v;r.w=v?.35:.12;if(k==='cover'&&v===0){W.gate=0;W.phone=0}if(v>0||k!==r.k){aim=AIM[k]||START;r.k=k;msg(`${t(C[k][0])}`,`${r.i+1} / ${r.S.length}`)}}
+ if(++r.i>=r.S.length){aim=START;return stopRun(true)}const[k,v]=r.S[r.i];W[k]=v;r.w=v?.35:.12;if(k==='cover'&&v===0){W.gate=0;W.phone=0}if(v>0||k!==r.k){MQ.matches?look(k):aim=AIM[k]||START;r.k=k;msg(`${t(C[k][0])}`,`${r.i+1} / ${r.S.length}`)}}
 /* ---------- pętla ---------- */
-const START=[250,250,430],TGT=[14,32,0],FAR=[330,150,520],PH=[330,250,600];
-const mid=a=>a===FAR?[14,60,0]:a===PH?[10,95,0]:TGT,zoom=a=>a===FAR?(cam.aspect<1?1.3/Math.max(.62,cam.aspect):1.12):cam.aspect<1?1.28/Math.max(.62,cam.aspect):1.05;
-const AIM={phone:PH,boom:FAR,rev:[-260,-330,-300],usba:[-430,170,240],usbc:[-430,170,240],uart:[-430,170,240],shut:[-160,240,-430],cover:[-160,240,-430]};
+const MQ=matchMedia('(max-width:820px) and (max-aspect-ratio:11/10),(max-width:599px)');const START=[250,250,430],TGT=[14,32,0],FAR=[330,150,520],PH=[330,250,600];
+const mid=a=>a.c?a.c:a===FAR?[14,60,0]:a===PH?[10,95,0]:TGT,zoom=a=>a.c?1:(a===FAR?(cam.aspect<1?1.3/Math.max(.62,cam.aspect):1.12):cam.aspect<1?1.28/Math.max(.62,cam.aspect):1.05)*(MQ.matches?(a===START?.8:.88):1);
+const AIM={phone:PH,front:FAR,boom:FAR,rev:[-260,-330,-300],usba:[-430,170,240],usbc:[-430,170,240],uart:[-430,170,240],shut:[-160,240,-430],cover:[-160,240,-430]};
+/* widok z bliska: kierunek i odległość */
+const NEAR={bp:[70,240,150,210],bm:[70,240,150,210],bo:[70,240,150,210],joy:[200,230,330,400],sx:[200,220,330,230],sy:[260,150,200,230],usba:[-430,170,240,270],usbc:[-430,170,240,270],uart:[-430,170,240,270]};
 function home(o){aim=null;const s=o||START,k=zoom(s),c=mid(s);ctl.target.set(...c);cam.position.set(c[0]+s[0]*k,c[1]+s[1]*k,c[2]+s[2]*k);dirty=2}
 let last=performance.now(),off=false;
-function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1e3);last=now;if(off)return;
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1e3);last=now;if(off)return;step(dt);if(dirty>0){dirty--;draw()}}
+function draw(){shade.visible=!drop&&V.boom<1&&V.rev<1&&cam.position.y>0;R.render(scene,cam)}
+function step(dt){
  if(run)runStep(dt);
  if(drop)dropStep(dt);else{let ch=false;for(const k in C){const w=target(k),d=w-V[k];if(!d)continue;const s=SPD[k]*dt;V[k]=Math.abs(d)<=s?w:V[k]+Math.sign(d)*s;ch=true}if(ch){pose();syncInputs();dirty=2}}
  if(aim){const k=zoom(aim),g=mid(aim),w=new THREE.Vector3(g[0]+aim[0]*k,g[1]+aim[1]*k,g[2]+aim[2]*k),c=new THREE.Vector3(...g),a=new THREE.Spherical().setFromVector3(cam.position.clone().sub(c)),b=new THREE.Spherical().setFromVector3(w.sub(c));let th=b.theta-a.theta;th=Math.atan2(Math.sin(th),Math.cos(th));const s=1-Math.exp(-dt*3.2);a.theta+=th*s;a.phi+=(b.phi-a.phi)*s;a.radius+=(b.radius-a.radius)*s;ctl.target.lerp(c,s);cam.position.setFromSpherical(a).add(ctl.target);if(Math.abs(th)<.004&&Math.abs(b.phi-a.phi)<.004&&Math.abs(b.radius-a.radius)<1)aim=null;dirty=2}
- if(ctl.update()||dirty>0){dirty--;shade.visible=!drop&&V.boom<1&&V.rev<1&&cam.position.y>0;R.render(scene,cam)}}
+ if(ctl.update())dirty=2}
 ctl.addEventListener('start',()=>{aim=null;if(drop)drop.free=true});ctl.addEventListener('change',()=>dirty=2);
 new IntersectionObserver(e=>{off=!e[0].isIntersecting;dirty=2}).observe(view);
-function resize(){const w=view.clientWidth,h=view.clientHeight;if(!w||!h)return;const a=cam.aspect;cam.aspect=w/h;const pad=getComputedStyle($('pan')).marginTop==='-18px'?18:0;cam.setViewOffset(w,h,0,pad/2,w,h);cam.updateProjectionMatrix();R.setSize(w,h,false);if(Math.abs(a-cam.aspect)>.25&&!drop)home();dirty=2}
+function resize(){const w=view.clientWidth,h=view.clientHeight;if(!w||!h)return;const a=cam.aspect;cam.aspect=w/h;cam.setViewOffset(w,h,MQ.matches?18:0,0,w,h);cam.updateProjectionMatrix();R.setSize(w,h,false);if(Math.abs(a-cam.aspect)>.25&&!drop)home();dirty=2}
 new ResizeObserver(resize).observe(view);
 /* ---------- dotyk: wybór i przeciąganie ---------- */
 let hand=false,dr=null,dn=null;const ray=new THREE.Raycaster(),nd=new THREE.Vector2();
@@ -160,7 +170,7 @@ function hit(e){const r=R.domElement.getBoundingClientRect();nd.set((e.clientX-r
 const scr=v=>{const r=R.domElement.getBoundingClientRect(),a=v.clone().project(cam);return[a.x*r.width/2,-a.y*r.height/2]};
 function slope(k,mesh,loc){const v=V[k],h=Math.max(.05,(C[k][1]-(C[k][4]??0))*.01),at=x=>{V[k]=x;pose();root.updateMatrixWorld(true);return scr(mesh.localToWorld(loc.clone()))};const up=v+h<=C[k][1],a=at(v),b=at(up?v+h:v-h);V[k]=v;pose();root.updateMatrixWorld(true);const s=up?h:-h;return[(b[0]-a[0])/s,(b[1]-a[1])/s]}
 R.domElement.addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY];if(!hand||drop||!e.isPrimary)return;const h=hit(e);if(!h)return;const g=h.object.userData.g,k=HAND[g];if(!k){pick(h.object.userData.s,h.object);return}
- stopRun();ctl.enabled=false;R.domElement.setPointerCapture(e.pointerId);dr={k,g,m:h.object,loc:h.object.worldToLocal(h.point.clone()),x:e.clientX,y:e.clientY,v:V[k],raw:V[k]};msg(t(C[k][0]),'')},true);
+ stopRun();ctl.enabled=false;R.domElement.setPointerCapture(e.pointerId);dr={k,g,m:h.object,loc:h.object.worldToLocal(h.point.clone()),x:e.clientX,y:e.clientY,v:V[k],raw:V[k]};MQ.matches?choose(k,false):msg(t(C[k][0]),'')},true);
 R.domElement.addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;dr.x=e.clientX;dr.y=e.clientY;
  if(dr.g==='stick'){for(const k of['sx','sy']){const s=slope(k,dr.m,dr.loc),l=s[0]*s[0]+s[1]*s[1];if(l>.01)W[k]=V[k]=Math.min(18,Math.max(-18,V[k]+(dx*s[0]+dy*s[1])/l))}pose();syncInputs();dirty=2;return}
  const s=slope(dr.k,dr.m,dr.loc),l=s[0]*s[0]+s[1]*s[1];if(l<.0004)return;const small=C[dr.k][1]<1,c=C[dr.k];const lim=c[1]/130*Math.hypot(dx,dy),dv=small?(dx*s[0]+dy*s[1])/Math.sqrt(l)*.03:(dx*s[0]+dy*s[1])/l;dr.raw=Math.min(c[1],Math.max(0,dr.raw+Math.max(-lim,Math.min(lim,dv))));set(dr.k,dr.k==='lid'?Math.round(dr.raw/15)*15:dr.raw);if(target(dr.k)===W[dr.k]&&dr.k!=='lid')V[dr.k]=W[dr.k];else if(target(dr.k)!==W[dr.k])msg(t(X.order));pose();syncInputs()});
@@ -169,16 +179,34 @@ R.domElement.addEventListener('pointerup',e=>{const was=dr;up();if(!was&&dn&&Mat
 R.domElement.addEventListener('keydown',e=>{const s={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(!s)return;e.preventDefault();const a=new THREE.Spherical().setFromVector3(cam.position.clone().sub(ctl.target));a.theta+=s[0];a.phi=Math.min(3.05,Math.max(.1,a.phi+s[1]));cam.position.setFromSpherical(a).add(ctl.target);dirty=2});
 function pick(s,m){sel=s??-1;paint();if(sel>=0){const x=STL[sel];msg(pname(x),mat(x)+' · '+size(x),el('a',{href:F+'cyberdeck-x07/'+x[0],download:x[0]},'STL'))}else msg(m?t(X.mock):'');document.querySelectorAll('.f').forEach(f=>f.classList.toggle('on',+f.dataset.i===sel))}
 function paint(){for(const m of meshes){if(!m.isMesh)continue;const u=m.userData,a=m.material;a.emissive.setHex(u.s===sel&&sel>=0?0xff5a1f:0);a.emissiveIntensity=u.s===sel&&sel>=0?.4:0;const tr=xray&&u.shell&&u.s!==sel;a.transparent=tr;a.opacity=tr?.16:1;a.depthWrite=!tr;a.needsUpdate=true}dirty=2}
-function msg(a,b,c){$('msg').replaceChildren(...(a?[el('div',{},a,b?el('small',{},b):null,c)]:[]))}
+function msg(a,b,c){clearTimeout(mt);if(a&&MQ.matches&&!run&&!drop)mt=setTimeout(()=>msg(''),c?7000:3000);$('msg').replaceChildren(...(a?[el('div',{},a,b?el('small',{},b):null,c)]:[]))}
 /* ---------- panel ---------- */
 let tab=0;
 const btn=(l,f,c='btn gh')=>el('button',{className:c,onclick:f},l);
 function acts(){$('act').replaceChildren(btn(t(X.open),()=>{stopRun();set('boom',0);set('lid',105);aim=START},'btn'),btn(t(X.close),()=>{stopRun();set('lid',0);W.cover=W.gate=W.phone=0}),btn(t(X.boom),()=>{stopRun();clear();set('boom',100);aim=FAR}),btn(t(X.fit),()=>{stopRun();endDrop();clear();aim=START}));
  $('mode').replaceChildren(...[['orbit',false],['hand',true]].map(([k,v])=>{const b=btn(t(X[k]),()=>{hand=v;acts();msg(v?t(X.handtip):'')},'');b.setAttribute('aria-pressed',hand===v);return b}));R.domElement.style.cursor=hand?'grab':'';
  const ic=(k,d,f,on)=>{const b=el('button',{className:'ib',title:t(X[k]),ariaLabel:t(X[k]),onclick:f,innerHTML:`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`});if(on!=null)b.setAttribute('aria-pressed',on);return b};
- $('tools').replaceChildren(...[ic('home','<path d="M4 11 12 4l8 7M6 10v10h12V10"/>',()=>{if(!drop)aim=START}),ic('back','<path d="M4 9h13l-4-4M20 15H7l4 4"/>',()=>{if(drop)return;const a=cam.position.clone().sub(ctl.target);aim=a.z>0?[-230,200,-450]:START}),ic('xray','<path d="M12 3 4 7.500v9L12 21l8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>',()=>{xray=!xray;paint();acts()},xray),self!==top?ic('full','<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',()=>window.open(location.pathname+'?lang='+L,'_blank','noopener')):null].filter(Boolean))}
+ const M=MQ.matches;$('tools').replaceChildren(...[M?ic('hand','<path d="M8 12V5.500a1.500 1.500 0 0 1 3 0V11V4a1.500 1.500 0 0 1 3 0v7V5.500a1.500 1.500 0 0 1 3 0V15a6 6 0 0 1-6 6c-3 0-4.500-1.500-6-4l-1.800-3.200a1.500 1.500 0 0 1 2.600-1.500z"/>',()=>{hand=!hand;acts();msg(hand?t(X.handtip2):'')},hand):null,ic(M?'reset':'home','<path d="M4 11 12 4l8 7M6 10v10h12V10"/>',()=>{if(M){stopRun();endDrop();clear();W.lid=105;pick(-1);cur='lid';tabs();aim=START}else if(!drop)aim=START}),ic('back','<path d="M4 9h13l-4-4M20 15H7l4 4"/>',()=>{if(drop)return;const a=cam.position.clone().sub(ctl.target);aim=a.z>0?[-230,200,-450]:START}),ic('xray','<path d="M12 3 4 7.500v9L12 21l8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>',()=>{xray=!xray;paint();acts()},xray),self!==top?ic('full','<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',()=>window.open(location.pathname+'?lang='+L,'_blank','noopener')):null].filter(Boolean))}
+/* wersja telefonowa: pasek części, jeden suwak i przycisk pełnego ruchu */
+let cur='lid',mt=0;
+const SH={lid:X.tabs[0],boom:X.boom,cover:T('Hülle','Pokrowiec','Cover'),gate:T('Bügel','Bramka','Latch'),phone:T('Handy','Telefon','Phone'),shut:T('Schieber','Przesłona','Shutter'),joy:T('Joystick','Joystick','Joystick'),sx:T('Stick ↔','Drążek ↔','Stick ↔'),sy:T('Stick ↕','Drążek ↕','Stick ↕'),front:T('Vorne','Przód','Front'),rev:T('Service','Rewizja','Service'),usba:T('USB-A','USB-A','USB-A'),usbc:T('USB-C','USB-C','USB-C'),uart:T('UART','UART','UART'),bp:T('Lauter','Głośniej','Vol +'),bm:T('Leiser','Ciszej','Vol −'),bo:T('Ein/Aus','Zasilanie','Power'),test:X.tabs[2],stl:X.tabs[3]};
+const grp=k=>k==='sx'||k==='sy'?'stick':k;
+/* kamera podchodzi do wybranej części */
+function look(k){if(!MQ.matches||drop)return;if(k==='boom')return void(aim=V.boom>0?FAR:START);if(k==='phone')return void(aim=W.phone>0?PH:START);const d=NEAR[k];if(!d){aim=AIM[k]||START;return}
+ const b=new THREE.Box3();root.updateMatrixWorld(true);G[grp(k)].a.traverse(m=>m.isMesh&&b.expandByObject(m));if(b.isEmpty())return;const c=b.getCenter(new THREE.Vector3()).toArray(),n=Math.hypot(d[0],d[1],d[2]);aim=[d[0]/n*d[3],d[1]/n*d[3],d[2]/n*d[3]];aim.c=c}
+function choose(k,cam=true){if(k===cur)return cam&&look(k);cur=k;if(drop&&k!=='test')endDrop();if(k!=='stl'&&sel>=0){sel=-1;paint();msg('')}if(cam&&k!=='stl'&&!run){const ch=['cover','gate','phone'],st=['joy','sx','sy'];for(const j in C)if(j!=='lid'&&j!==k&&!(ch.includes(k)&&ch.includes(j))&&!(st.includes(k)&&st.includes(j)))W[j]=0;if(ch.includes(k)&&W.lid<60)W.lid=105} /* reszta wraca na miejsce */
+ tabs();if(cam)look(k)}
+function slim(){const T_=$('tabs'),x=T_.scrollLeft;T_.replaceChildren(...Object.keys(SH).map(k=>{const b=btn(t(SH[k]),()=>{if(k!=='test')stopRun();msg('');choose(k)},'');b.dataset.k=k;b.setAttribute('aria-pressed',k===cur);return b}));T_.scrollLeft=x;const a=T_.querySelector('[aria-pressed=true]');if(a){const l=a.offsetLeft-(T_.clientWidth-a.offsetWidth)/2;Math.abs(l-x)>4&&T_.scrollTo({left:l,behavior:'smooth'})}
+ const B=$('body');if(cur==='test'){const s=btn(t(X.slow),()=>{slow=!slow;tabs()});s.setAttribute('aria-pressed',slow);if(slow)s.style.boxShadow='var(--in)';B.replaceChildren(el('div',{className:'hs'},btn(t(run?X.stop:X.mov),()=>run?stopRun():startRun(),'btn'),btn(t(X.drop)+' · '+t(X.flat),()=>startDrop('plasko')),btn(t(X.edge),()=>startDrop('krawedz')),btn(t(X.corner),()=>startDrop('naroznik')),s))}
+ else if(cur==='stl'){const e=el('select',{ariaLabel:t(X.pick),onchange(){pick(e.value===''?-1:+e.value);tabs()}},el('option',{value:''},t(X.pick)),...STL.map((s,i)=>el('option',{value:i},pname(s)+' · '+mat(s))));e.value=sel>=0?sel:'';B.replaceChildren(el('div',{className:'hs'},e,sel>=0?el('a',{className:'btn gh',href:F+'cyberdeck-x07/'+STL[sel][0],download:STL[sel][0]},'STL'):null,el('a',{className:'btn',href:F+'ix-cyberdeck-x07-r06-stl.zip',download:'',ariaLabel:t(X.zip)+', 0,9 MB'},'ZIP')))}
+ else{const k=cur,g=btn('',()=>{stopRun();if(drop)endDrop();const on=k==='sx'||k==='sy'?W[k]>0:W[k]>C[k][1]*.5;if(!on){if(k==='boom')clear();else W.boom=0;if(k==='gate'||k==='phone'){W.cover=55;if(k==='phone')W.gate=20}}
+   if(k==='lid'){set(k,on?0:105);if(on)W.cover=W.gate=W.phone=0}else set(k,on?(C[k][4]??0):C[k][1]);if(C[k][1]<1&&!on)setTimeout(()=>{W[k]=0;dirty=2},700)},'btn');
+  B.replaceChildren(el('div',{className:'one'},row(k),g));flip=()=>{const on=W[k]>C[k][1]*.5;g.textContent=t(k==='lid'?(on?X.close:X.open):k==='boom'?(on?X.fit:X.boom):X.run)}}
+ syncInputs()}
+let flip=null;
+MQ.addEventListener('change',()=>{acts();tabs()});
 function row(k){const c=C[k],o=el('output'),i=el('input',{type:'range',min:c[4]??0,max:c[1],step:c[2],value:k==='lid'?W.lid:V[k],id:'s_'+k,oninput(){stopRun();if(k==='boom'){if(+i.value>0){W.cover=W.gate=W.phone=0}}else if(V.boom>0||W.boom>0)W.boom=0;set(k,+i.value);if(['gate','phone'].includes(k)&&+i.value>0&&target(k)!==W[k])msg(t(X.order))}});(inputs[k]=inputs[k]||[]).push([i,o]);return el('div',{className:'r'},el('label',{htmlFor:'s_'+k},t(c[0])),o,i)}
-function tabs(){for(const k in inputs)delete inputs[k];$('tabs').replaceChildren(...X.tabs.map((n,i)=>{const b=btn(t(n),()=>{tab=i;tabs();$('body').scrollTop=0},'');b.setAttribute('aria-pressed',i===tab);return b}));
+function tabs(){for(const k in inputs)delete inputs[k];flip=null;if(MQ.matches)return slim();$('tabs').replaceChildren(...X.tabs.map((n,i)=>{const b=btn(t(n),()=>{tab=i;tabs();$('body').scrollTop=0},'');b.setAttribute('aria-pressed',i===tab);return b}));
  const B=$('body');if(tab<2)B.replaceChildren(...TAB[tab].flatMap(([h,l])=>[el('h3',{},t(X[h])),...l.map(row)]));
  else if(tab===2){const s=btn(t(X.slow),()=>{slow=!slow;tabs()},'btn gh w');s.setAttribute('aria-pressed',slow);if(slow)s.style.boxShadow='var(--in)';B.replaceChildren(el('h3',{},t(X.mov)),el('p',{},t(X.movp)),el('div',{className:'tg'},btn(t(run?X.stop:X.all),()=>run?stopRun():startRun(),'btn w')),el('h3',{},t(X.drop)),el('p',{},t(X.dropp)),el('div',{className:'tg'},btn(t(X.flat),()=>startDrop('plasko')),btn(t(X.edge),()=>startDrop('krawedz')),btn(t(X.corner),()=>startDrop('naroznik')),s))}
  else B.replaceChildren(el('a',{className:'btn',href:F+'ix-cyberdeck-x07-r06-stl.zip',download:''},t(X.zip),el('span',{},'0,9 MB')),el('p',{},t(X.stlp)),...STL.map((s,i)=>{const d=el('div',{className:'f'+(i===sel?' on':'')},el('button',{title:t(X.show),onclick(){pick(sel===i?-1:i)}},pname(s)),el('a',{href:F+'cyberdeck-x07/'+s[0],download:s[0],ariaLabel:'STL: '+pname(s)},'STL'),el('small',{},mat(s)+' · '+size(s)));d.dataset.i=i;return d}));
@@ -199,7 +227,7 @@ async function load(){const r=await fetch('model.bin');if(!r.ok)throw 0;let b=aw
   const x=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c,roughness:tpu?.85:petg?.5:Math.max(.35,ro),metalness:Math.min(.25,me)}));x.userData={g:m.g,s:m.s,e:m.e,shell:petg||tpu};G[m.g].b.add(x);meshes.push(x)}
  screens()}
 lang();resize();home();requestAnimationFrame(frame);
-load().then(()=>{$('load').remove();window.X07={THREE,G,meshes,V,W,set,startDrop,startRun,get run(){return run},get drop(){return drop},home,cam,ctl};pose();screen();paint();const h=location.hash.slice(1);if(h==='explode'){clear();V.boom=W.boom=100;pose();syncInputs();home(FAR)}else if(h!=='closed')W.lid=105;dirty=3}).catch(e=>{console.error(e);$('load')&&($('load').textContent=t(X.err))});
+load().then(()=>{$('load').remove();window.X07={step,draw,stop(){off=true},look,choose,get aim(){return aim},THREE,G,meshes,V,W,set,startDrop,startRun,get run(){return run},get drop(){return drop},home,cam,ctl};pose();screen();paint();const h=location.hash.slice(1);if(h==='explode'){clear();V.boom=W.boom=100;pose();syncInputs();home(FAR)}else if(h!=='closed')W.lid=105;dirty=3}).catch(e=>{console.error(e);$('load')&&($('load').textContent=t(X.err))});
 </script>
 </body>
 </html>
