@@ -11,23 +11,23 @@
  "projects": [
   {
    "id": "voicedock",
-   "cat": "electronics",
+   "cat": "rlcd",
    "status": "wip",
    "title": "IX Voice Dock",
    "kind": {
-    "de": "Dockingstation mit Sprachassistenten",
-    "pl": "Stacja dokująca z asystentami głosowymi",
-    "en": "Docking station with voice assistants"
+    "de": "Schreibtisch-Assistent und Dockingstation fürs Smartphone",
+    "pl": "Asystent biurkowy i stacja dokująca do telefonu",
+    "en": "Desk assistant and docking station for your phone"
    },
    "text": {
-    "de": "Eine Station für den Schreibtisch, in der ein Smartphone fest auf USB-C sitzt. Auf Knopfdruck am Schlüsselanhänger hören ChatGPT oder Claude zu, die Antwort kommt aus dem Bluetooth-Lautsprecher, der mit dem Smartphone verbunden ist. Dazwischen ist sie Uhr, Wecker, Kalender und Radio. Die Bedienung lässt sich schon im Browser ausprobieren, Elektronik und Gehäuse sind in Arbeit.",
-    "pl": "Stacja na biurko, w której telefon na stałe siedzi na USB-C. Po naciśnięciu breloka słucha ChatGPT albo Claude, a odpowiedź płynie z głośnika Bluetooth połączonego z telefonem. Poza tym to zegar, budzik, kalendarz i radio. Obsługę można już wypróbować w przeglądarce, elektronika i obudowa są w przygotowaniu.",
-    "en": "A desk station that holds a phone permanently on USB-C. Press the key fob and ChatGPT or Claude listens; the answer comes from a Bluetooth speaker paired with the phone. The rest of the time it is a clock, alarm, calendar and radio. You can already try the interface in the browser; electronics and housing are in the works."
+    "de": "Eine Station für den Schreibtisch, in der ein Smartphone fest auf USB-C sitzt. Auf Knopfdruck am Schlüsselanhänger hören ChatGPT oder Claude zu, die Antwort kommt aus dem Bluetooth-Lautsprecher, der mit dem Smartphone verbunden ist. Dazwischen ist sie Uhr, Wecker, Kalender, Wetterstation und Radio. Die Bedienung lässt sich schon im Browser ausprobieren, Elektronik und Gehäuse sind in Arbeit.",
+    "pl": "Stacja na biurko, w której telefon na stałe siedzi na USB-C. Po naciśnięciu breloka słucha ChatGPT albo Claude, a odpowiedź płynie z głośnika Bluetooth połączonego z telefonem. Poza tym to zegar, budzik, kalendarz, stacja pogody i radio. Obsługę można już wypróbować w przeglądarce, elektronika i obudowa są w przygotowaniu.",
+    "en": "A desk station that holds a phone permanently on USB-C. Press the key fob and ChatGPT or Claude listens; the answer comes from a Bluetooth speaker paired with the phone. The rest of the time it is a clock, alarm, calendar, weather station and radio. You can already try the interface in the browser; electronics and housing are in the works."
    },
    "points": {
-    "de": "Schlüsselanhänger mit Mikrofon und eigenem Display|Zwei animierte Roboter zeigen, wer gerade spricht|Fünf Zifferblätter und vier Bildschirmschoner|Kalender, Wecker, Erinnerungen, Internetradio und MP3|Display ohne Hintergrundbeleuchtung, lesbar wie Papier",
-    "pl": "Brelok z mikrofonem i własnym ekranem|Dwa animowane roboty pokazują, kto właśnie mówi|Pięć tarcz zegara i cztery wygaszacze|Kalendarz, budzik, przypomnienia, radio internetowe i MP3|Ekran bez podświetlenia, czytelny jak papier",
-    "en": "Key fob with a microphone and its own display|Two animated robots show who is speaking|Five clock faces and four screensavers|Calendar, alarm, reminders, internet radio and MP3|Display without a backlight, readable like paper"
+    "de": "Schlüsselanhänger mit Mikrofon und eigenem Display|Zwei animierte Roboter zeigen, wer gerade spricht|Fünf Zifferblätter und vier Bildschirmschoner|Kalender, Wecker, Erinnerungen, Internetradio und MP3|Display ohne Hintergrundbeleuchtung, lesbar wie Papier|Animiertes Wetter für den eigenen Ort, mit Mondphase|Radio, Musik und Menü lassen sich mit der App iX Pad vom Smartphone steuern",
+    "pl": "Brelok z mikrofonem i własnym ekranem|Dwa animowane roboty pokazują, kto właśnie mówi|Pięć tarcz zegara i cztery wygaszacze|Kalendarz, budzik, przypomnienia, radio internetowe i MP3|Ekran bez podświetlenia, czytelny jak papier|Animowana pogoda dla wybranego miejsca, z fazą księżyca|Radio, muzykę i menu można obsługiwać z telefonu w aplikacji iX Pad",
+    "en": "Key fob with a microphone and its own display|Two animated robots show who is speaking|Five clock faces and four screensavers|Calendar, alarm, reminders, internet radio and MP3|Display without a backlight, readable like paper|Animated weather for your own location, with moon phase|Radio, music and menu can be controlled from a phone with the iX Pad app"
    },
    "more": [
     {
@@ -93,6 +93,36 @@
       "pl": "Radio internetowe sterowane z breloka",
       "en": "Internet radio, controlled from the key fob"
      }
+    },
+    {
+     "type": "image",
+     "src": "media/p/voicedock-6.jpg",
+     "thumb": "media/p/voicedock-6-t.jpg",
+     "cap": {
+      "de": "Wetter mit Vorhersage und Mondphase",
+      "pl": "Pogoda z prognozą i fazą księżyca",
+      "en": "Weather with forecast and moon phase"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/voicedock-7.jpg",
+     "thumb": "media/p/voicedock-7-t.jpg",
+     "cap": {
+      "de": "Senderliste nach Land und Genre",
+      "pl": "Lista stacji według kraju i rodzaju",
+      "en": "Station list by country and genre"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/voicedock-8.jpg",
+     "thumb": "media/p/voicedock-8-t.jpg",
+     "cap": {
+      "de": "MP3-Player für die Speicherkarte",
+      "pl": "Odtwarzacz MP3 z karty pamięci",
+      "en": "MP3 player for the memory card"
+     }
     }
    ],
    "credit": "© 2026 IX AI Software. ChatGPT: OpenAI. Claude: Anthropic.",
@@ -101,35 +131,71 @@
   },
   {
    "id": "rlcd-soft",
-   "cat": "software",
+   "cat": "rlcd",
    "status": "wip",
    "title": "IX RLCD Soft",
    "kind": {
-    "de": "Software mit Spielen für das RLCD-Display",
-    "pl": "Oprogramowanie z grami na ekran RLCD",
-    "en": "Software with games for the RLCD display"
+    "de": "Spiele, Radio, Musik und Wetter für das RLCD-Display",
+    "pl": "Gry, radio, muzyka i pogoda na ekran RLCD",
+    "en": "Games, radio, music and weather for the RLCD display"
    },
    "text": {
-    "de": "Software für ein 4,2-Zoll-RLCD-Display: ohne Hintergrundbeleuchtung, 400 × 300 Punkte, nur Schwarz und Weiß. Das erste Spiel ist ein Jump ’n’ Run mit Tiefe, Schatten und drei Welten. Es läuft schon im Browser, auch auf dem Handy. Die Version für das IX Voice Dock wird noch auf dem Gerät getestet.",
-    "pl": "Oprogramowanie na ekran RLCD 4,2 cala: bez podświetlenia, 400 × 300 punktów, tylko czerń i biel. Pierwsza gra to platformówka z głębią, cieniami i trzema światami. Działa już w przeglądarce, także w telefonie. Wersja na stację IX Voice Dock jest jeszcze testowana na urządzeniu.",
-    "en": "Software for a 4.2-inch RLCD display: no backlight, 400 × 300 dots, black and white only. The first game is a platformer with depth, shadows and three worlds. It already runs in the browser, on phones too. The version for the IX Voice Dock is still being tested on the device."
+    "de": "Software für ein 4,2-Zoll-RLCD-Display: ohne Hintergrundbeleuchtung, 400 × 300 Punkte, nur Schwarz und Weiß. Dazu gehören drei Spiele: ein Jump ’n’ Run, das Weltraumrennen IX HYPERDRIVE und das Geländerennen IX OFFROAD EXTREME. Sie laufen im Browser, auch auf dem Handy, und auf dem IX Voice Dock. Außerdem gibt es Radio, MP3-Player und Wetter im selben Stil.",
+    "pl": "Oprogramowanie na ekran RLCD 4,2 cala: bez podświetlenia, 400 × 300 punktów, tylko czerń i biel. Są tu trzy gry: platformówka, wyścig statków IX HYPERDRIVE i terenówki IX OFFROAD EXTREME. Działają w przeglądarce, także w telefonie, i na stacji IX Voice Dock. Do tego radio, odtwarzacz MP3 i pogoda w tym samym stylu.",
+    "en": "Software for a 4.2-inch RLCD display: no backlight, 400 × 300 dots, black and white only. It includes three games: a platformer, the spaceship race IX HYPERDRIVE and the off-road race IX OFFROAD EXTREME. They run in the browser, on phones too, and on the IX Voice Dock. Radio, an MP3 player and weather come in the same style."
    },
    "points": {
-    "de": "Drei Level: Schloss, Raumschiff und Planet, jeweils mit Endgegner|Zwei Helden zur Auswahl|Sechs Waffen: Blaster, Raketenwerfer, Eiskanone, Gewehr, Bumerang und Schwert|Steuerung per Touch, Tastatur oder Gamepad|Oberfläche auf Deutsch, Polnisch und Englisch|Eigene Spiel-Engine, geschrieben für Mikrocontroller",
-    "pl": "Trzy plansze: zamek, statek kosmiczny i planeta, każda z bossem|Dwóch bohaterów do wyboru|Sześć broni: blaster, wyrzutnia rakiet, działko mrożące, karabin, bumerang i miecz|Sterowanie dotykiem, klawiaturą albo padem|Po polsku, niemiecku i angielsku|Własny silnik gry napisany dla mikrokontrolera",
-    "en": "Three levels: castle, spaceship and planet, each with a boss|Two heroes to choose from|Six weapons: blaster, rocket launcher, freeze gun, rifle, boomerang and sword|Play by touch, keyboard or gamepad|In English, German and Polish|Custom game engine written for a microcontroller"
+    "de": "Drei Spiele, direkt im Browser spielbar|Eigene Spiel-Engine, geschrieben für Mikrocontroller|Steuerung per Touch, Tastatur, Gamepad oder mit der App iX Pad|Radio mit 1540 Sendern aus Deutschland und Polen und mit Sendersuche|Animiertes Wetter mit Vorhersage und Mondphase|Spiele auf Deutsch, Polnisch und Englisch",
+    "pl": "Trzy gry, w które zagrasz od razu w przeglądarce|Własny silnik gier napisany dla mikrokontrolera|Sterowanie dotykiem, klawiaturą, padem albo aplikacją iX Pad|Radio z 1540 stacjami z Polski i Niemiec oraz wyszukiwarką|Animowana pogoda z prognozą i fazą księżyca|Gry po polsku, niemiecku i angielsku",
+    "en": "Three games you can play right in the browser|Custom game engine written for a microcontroller|Play by touch, keyboard, gamepad or with the iX Pad app|Radio with 1540 stations from Germany and Poland, plus search|Animated weather with forecast and moon phase|Games in English, German and Polish"
    },
    "more": [
     {
      "h": {
-      "de": "Handy als Gamepad",
-      "pl": "Telefon jako pad",
-      "en": "Phone as a gamepad"
+      "de": "Jump ’n’ Run",
+      "pl": "Platformówka",
+      "en": "Platformer"
      },
      "p": {
-      "de": "iX Pad ist eine Android-App mit Stick, Sprung, Schuss und Waffenwahl|Sie verbindet sich per Bluetooth mit der Station|Noch in Arbeit",
-      "pl": "iX Pad to aplikacja na Androida z gałką, skokiem, strzałem i wyborem broni|Łączy się ze stacją przez Bluetooth|Jeszcze w przygotowaniu",
-      "en": "iX Pad is an Android app with a stick, jump, fire and weapon selection|It connects to the station over Bluetooth|Still in the works"
+      "de": "Drei Level: Schloss, Raumschiff und Planet, jeweils mit Endgegner|Zwei Helden zur Auswahl|Sechs Waffen: Blaster, Raketenwerfer, Eiskanone, Gewehr, Bumerang und Schwert",
+      "pl": "Trzy plansze: zamek, statek kosmiczny i planeta, każda z bossem|Dwóch bohaterów do wyboru|Sześć broni: blaster, wyrzutnia rakiet, działko mrożące, karabin, bumerang i miecz",
+      "en": "Three levels: castle, spaceship and planet, each with a boss|Two heroes to choose from|Six weapons: blaster, rocket launcher, freeze gun, rifle, boomerang and sword"
+     }
+    },
+    {
+     "h": {
+      "de": "IX HYPERDRIVE",
+      "pl": "IX HYPERDRIVE",
+      "en": "IX HYPERDRIVE"
+     },
+     "p": {
+      "de": "Raumschiffrennen über drei Runden gegen fünf Gegner|Vier Strecken|Kisten mit Turbo, Schild, Raketen, Minen, Impuls und Reparatur",
+      "pl": "Wyścig statków: trzy okrążenia i pięciu rywali|Cztery tory|Skrzynki z turbo, tarczą, rakietami, minami, impulsem i naprawą",
+      "en": "Spaceship race over three laps against five rivals|Four tracks|Crates with turbo, shield, rockets, mines, pulse and repair"
+     }
+    },
+    {
+     "h": {
+      "de": "IX OFFROAD EXTREME",
+      "pl": "IX OFFROAD EXTREME",
+      "en": "IX OFFROAD EXTREME"
+     },
+     "p": {
+      "de": "Geländerennen über Hügel, Rampen und Wasser gegen drei Gegner|Vier Strecken|Drohnen werfen Kisten mit Turbo, Waffen und Punkten ab",
+      "pl": "Terenówki na wzgórzach, rampach i w wodzie, trzech rywali|Cztery trasy|Drony zrzucają skrzynki z turbo, bronią i punktami",
+      "en": "Off-road racing over hills, ramps and water against three rivals|Four tracks|Drones drop crates with turbo, weapons and points"
+     }
+    },
+    {
+     "h": {
+      "de": "Radio, Musik und Wetter",
+      "pl": "Radio, muzyka i pogoda",
+      "en": "Radio, music and weather"
+     },
+     "p": {
+      "de": "Internetradio mit Favoriten, Genres und Suche|MP3-Player für die microSD-Karte, auch mit Zeigerinstrumenten|Wetter mit Stunden, Tagen und Vollbild",
+      "pl": "Radio internetowe z ulubionymi, rodzajami i szukaniem|Odtwarzacz MP3 z karty microSD, także ze wskaźnikami wychyłowymi|Pogoda: godziny, dni i cały ekran",
+      "en": "Internet radio with favourites, genres and search|MP3 player for the microSD card, with needle meters if you like|Weather by hour, by day and full screen"
      }
     }
    ],
@@ -138,6 +204,56 @@
      "type": "image",
      "src": "media/p/rlcdsoft-0.jpg",
      "thumb": "media/p/rlcdsoft-0-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/rlcdsoft-5.jpg",
+     "thumb": "media/p/rlcdsoft-5-t.jpg",
+     "cap": {
+      "de": "Drei Spiele zur Auswahl",
+      "pl": "Trzy gry do wyboru",
+      "en": "Three games to choose from"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/rlcdsoft-6.jpg",
+     "thumb": "media/p/rlcdsoft-6-t.jpg",
+     "cap": {
+      "de": "IX HYPERDRIVE: Start in der Neonstadt",
+      "pl": "IX HYPERDRIVE: start w neonowym mieście",
+      "en": "IX HYPERDRIVE: start in the neon city"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/rlcdsoft-7.jpg",
+     "thumb": "media/p/rlcdsoft-7-t.jpg",
+     "cap": {
+      "de": "IX HYPERDRIVE: Kurve bei Nacht",
+      "pl": "IX HYPERDRIVE: nocny zakręt",
+      "en": "IX HYPERDRIVE: a bend at night"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/rlcdsoft-8.jpg",
+     "thumb": "media/p/rlcdsoft-8-t.jpg",
+     "cap": {
+      "de": "IX OFFROAD EXTREME: Kiste am Fallschirm",
+      "pl": "IX OFFROAD EXTREME: skrzynka na spadochronie",
+      "en": "IX OFFROAD EXTREME: a crate on a parachute"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/rlcdsoft-9.jpg",
+     "thumb": "media/p/rlcdsoft-9-t.jpg",
+     "cap": {
+      "de": "IX OFFROAD EXTREME: Sprung von der Rampe",
+      "pl": "IX OFFROAD EXTREME: skok z rampy",
+      "en": "IX OFFROAD EXTREME: jumping off a ramp"
+     }
     },
     {
      "type": "image",
@@ -181,17 +297,138 @@
     },
     {
      "type": "image",
-     "src": "media/p/rlcdsoft-5.jpg",
-     "thumb": "media/p/rlcdsoft-5-t.jpg",
+     "src": "media/p/rlcdsoft-10.jpg",
+     "thumb": "media/p/rlcdsoft-10-t.jpg",
      "cap": {
-      "de": "iX Pad, die App zum Steuern",
-      "pl": "iX Pad, aplikacja do sterowania",
-      "en": "iX Pad, the controller app"
+      "de": "Internetradio",
+      "pl": "Radio internetowe",
+      "en": "Internet radio"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/rlcdsoft-11.jpg",
+     "thumb": "media/p/rlcdsoft-11-t.jpg",
+     "cap": {
+      "de": "MP3-Player mit Zeigerinstrumenten",
+      "pl": "Odtwarzacz MP3 ze wskaźnikami",
+      "en": "MP3 player with needle meters"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/rlcdsoft-12.jpg",
+     "thumb": "media/p/rlcdsoft-12-t.jpg",
+     "cap": {
+      "de": "Wetter als Vollbild",
+      "pl": "Pogoda na cały ekran",
+      "en": "Full-screen weather"
      }
     }
    ],
    "credit": "© 2026 IX AI Software",
    "app": "rlcdsoft",
+   "site": ""
+  },
+  {
+   "id": "ix-pad",
+   "cat": "rlcd",
+   "status": "wip",
+   "title": "iX Pad",
+   "kind": {
+    "de": "Das Smartphone als Controller und Fernbedienung",
+    "pl": "Telefon jako kontroler i pilot",
+    "en": "Your phone as a controller and remote"
+   },
+   "text": {
+    "de": "Eine Android-App, die das Smartphone zum Controller für das IX Voice Dock macht. In Spielen gibt es Stick, Lenkrad, Pedale und Tasten, in den Menüs eine Fernbedienung mit Tastatur. Sobald die Station Radio oder Musik öffnet, zeigt die App Senderliste, Suche und Player. Die Verbindung läuft über Bluetooth, ohne Internet und ohne Konto.",
+    "pl": "Aplikacja na Androida, która zamienia telefon w kontroler stacji IX Voice Dock. W grach jest gałka, kierownica, pedały i przyciski, a w menu pilot z klawiaturą. Gdy stacja otworzy radio albo muzykę, aplikacja pokazuje listę stacji, szukanie i odtwarzacz. Łączy się przez Bluetooth, bez internetu i bez konta.",
+    "en": "An Android app that turns your phone into a controller for the IX Voice Dock. Games get a stick, steering wheel, pedals and buttons; menus get a remote with a keyboard. When the station opens radio or music, the app shows the station list, search and player. It connects over Bluetooth, with no internet and no account."
+   },
+   "points": {
+    "de": "Drei Controller: Klassik, Racing und Pro|Tasten lassen sich verschieben und in der Größe ändern|Vibration und leise Klickgeräusche, beides einstellbar|Radio und MP3 mit Liste, Suche, Favoriten und Lautstärke|Kopplung mit einem Code vom Display der Station|Auf Deutsch, Polnisch und Englisch",
+    "pl": "Trzy kontrolery: Klasyczny, Wyścigowy i Pro|Przyciski można przesuwać i zmieniać ich wielkość|Wibracje i ciche kliknięcia, jedno i drugie do ustawienia|Radio i MP3 z listą, szukaniem, ulubionymi i głośnością|Parowanie kodem z ekranu stacji|Po polsku, niemiecku i angielsku",
+    "en": "Three controllers: Classic, Racing and Pro|Buttons can be moved and resized|Vibration and soft clicks, both adjustable|Radio and MP3 with list, search, favourites and volume|Pairing with a code shown on the station|In English, German and Polish"
+   },
+   "media": [
+    {
+     "type": "image",
+     "src": "media/p/ixpad-0.jpg",
+     "thumb": "media/p/ixpad-0-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/ixpad-1.jpg",
+     "thumb": "media/p/ixpad-1-t.jpg",
+     "cap": {
+      "de": "Racing-Controller mit Lenkrad und Pedalen",
+      "pl": "Kontroler Wyścigowy z kierownicą i pedałami",
+      "en": "Racing controller with wheel and pedals"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/ixpad-2.jpg",
+     "thumb": "media/p/ixpad-2-t.jpg",
+     "cap": {
+      "de": "Pro-Controller",
+      "pl": "Kontroler Pro",
+      "en": "Pro controller"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/ixpad-3.jpg",
+     "thumb": "media/p/ixpad-3-t.jpg",
+     "cap": {
+      "de": "Klassik mit eigener Farbe und Anordnung",
+      "pl": "Klasyczny z własnym kolorem i układem",
+      "en": "Classic with a custom colour and layout"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/ixpad-4.jpg",
+     "thumb": "media/p/ixpad-4-t.jpg",
+     "cap": {
+      "de": "Fernbedienung für die Menüs",
+      "pl": "Pilot do menu",
+      "en": "Remote for the menus"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/ixpad-5.jpg",
+     "thumb": "media/p/ixpad-5-t.jpg",
+     "cap": {
+      "de": "Radio mit Senderliste",
+      "pl": "Radio z listą stacji",
+      "en": "Radio with station list"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/ixpad-7.jpg",
+     "thumb": "media/p/ixpad-7-t.jpg",
+     "cap": {
+      "de": "Radio und MP3 im Hochformat",
+      "pl": "Radio i MP3 w pionie",
+      "en": "Radio and MP3 in portrait"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/ixpad-6.jpg",
+     "thumb": "media/p/ixpad-6-t.jpg",
+     "cap": {
+      "de": "Tasten verschieben und vergrößern",
+      "pl": "Przesuwanie i powiększanie przycisków",
+      "en": "Moving and resizing buttons"
+     }
+    }
+   ],
+   "credit": "© 2026 IX AI Software",
+   "app": "",
    "site": ""
   },
   {
@@ -3008,9 +3245,33 @@
    "url": "apps/rlcd-soft/index.html",
    "img": "media/app-rlcdsoft.jpg",
    "text": {
-    "de": "Jump ’n’ Run in Schwarz-Weiß, gemacht für ein Display ohne Hintergrundbeleuchtung: drei Level, zwei Helden, sechs Waffen.",
-    "pl": "Czarno-biała platformówka zrobiona na ekran bez podświetlenia: trzy plansze, dwóch bohaterów, sześć broni.",
-    "en": "Black-and-white platformer made for a display without a backlight: three levels, two heroes, six weapons."
+    "de": "Drei Spiele in Schwarz-Weiß, gemacht für ein Display ohne Hintergrundbeleuchtung: Jump ’n’ Run und zwei Rennspiele.",
+    "pl": "Trzy czarno-białe gry zrobione na ekran bez podświetlenia: platformówka i dwa wyścigi.",
+    "en": "Three black-and-white games made for a display without a backlight: a platformer and two racing games."
+   },
+   "i18n": true
+  },
+  {
+   "id": "hyperdrive",
+   "name": "IX HYPERDRIVE",
+   "url": "apps/rlcd-soft/index.html?gra=2",
+   "img": "media/app-hyperdrive.jpg",
+   "text": {
+    "de": "Raumschiffrennen gegen fünf Gegner: vier Strecken, Turbo und Waffen aus Kisten.",
+    "pl": "Wyścig statków z pięcioma rywalami: cztery tory, turbo i broń ze skrzynek.",
+    "en": "Spaceship race against five rivals: four tracks, turbo and weapons from crates."
+   },
+   "i18n": true
+  },
+  {
+   "id": "offroad",
+   "name": "IX OFFROAD EXTREME",
+   "url": "apps/rlcd-soft/index.html?gra=3",
+   "img": "media/app-offroad.jpg",
+   "text": {
+    "de": "Geländerennen über Hügel und Rampen: vier Strecken, Kisten am Fallschirm.",
+    "pl": "Terenówki na wzgórzach i rampach: cztery trasy, skrzynki na spadochronach.",
+    "en": "Off-road racing over hills and ramps: four tracks, crates on parachutes."
    },
    "i18n": true
   },

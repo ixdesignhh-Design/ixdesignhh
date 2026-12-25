@@ -3,7 +3,7 @@
 const REPO='ixdesignhh-Design/ixdesignhh',BRANCH='main',JSON_PATH='data/content.json',KEY='ix-gh-token';
 const MAXFILE=50*1024*1024; /* limit panelu; większe pliki: link do GitHub Releases */
 const $=i=>document.getElementById(i);
-const CATPL={prototype:'Prototypy',software:'Oprogramowanie',electronics:'Elektronika',print3d:'Druk 3D',laser:'Laser i drewno',web:'Strony WWW',print:'Nadruki i reklama',other:'Inne'};
+const CATPL={rlcd:'RLCD',prototype:'Prototypy',software:'Oprogramowanie',electronics:'Elektronika',print3d:'Druk 3D',laser:'Laser i drewno',web:'Strony WWW',print:'Nadruki i reklama',other:'Inne'};
 const STPL={'':'Bez oznaczenia',done:'Działa, dalej rozwijany',wip:'W toku',plan:'Plan'};
 let token='',data=null,tab='projects',keep=[],files=[],edit=null,busy=false;
 const get=s=>{try{return s.getItem(KEY)}catch(e){return null}};
