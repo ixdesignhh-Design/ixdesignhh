@@ -11,7 +11,7 @@ let L=(()=>{const q=new URLSearchParams(location.search).get('lang');if(T[q])ret
 let msg=null; /* [klucz, czy błąd] */
 const say=(k,err)=>{msg=k?[k,!!err]:null;ready()};
 /* stan ekranu: rysunek płytki, komunikat i główny przycisk */
-const IC={usb:'<path d="M12 21V4M9 6.500 12 3l3 3.500M12 17l-5-3v-3M12 14l5-3V8"/><circle cx="7" cy="10" r="1.300"/><path d="M15.700 6.500h2.600V8h-2.600z"/>',file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',go:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.500 6V3M14.500 6V3M9.500 21v-3M14.500 21v-3M6 9.500H3M6 14.500H3M21 9.500h-3M21 14.500h-3"/>',cam:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="m8 7 1.500-3h5L16 7"/><circle cx="12" cy="13.500" r="3.500"/>',lcd:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',led:'<path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0c-.6.5-.9 1.200-1 2h-5c-.1-.8-.4-1.500-1-2z"/>',home:'<path d="m3 11 9-7 9 7M6 9.500V20h12V9.500M10 20v-6h4v6"/>',radio:'<path d="M12 11v10M8 21h8"/><circle cx="12" cy="9" r="2"/><path d="M7.500 13.500a6.300 6.300 0 0 1 0-9M16.500 4.500a6.300 6.300 0 0 1 0 9M4.500 16.500a10.600 10.600 0 0 1 0-15M19.500 1.500a10.600 10.600 0 0 1 0 15"/>',test:'<path d="M9 11.500 11.500 14 21 4.500"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',add:'<path d="M6 3h8l4 4v14H6z"/><path d="M12 10v7M8.500 13.500h7"/>'};
+const IC={usb:'<path d="M12 21V4M9 6.500 12 3l3 3.500M12 17l-5-3v-3M12 14l5-3V8"/><circle cx="7" cy="10" r="1.300"/><path d="M15.700 6.500h2.600V8h-2.600z"/>',file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',go:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.500 6V3M14.500 6V3M9.500 21v-3M14.500 21v-3M6 9.500H3M6 14.500H3M21 9.500h-3M21 14.500h-3"/>',cam:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="m8 7 1.500-3h5L16 7"/><circle cx="12" cy="13.500" r="3.500"/>',lcd:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',led:'<path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0c-.6.5-.9 1.200-1 2h-5c-.1-.8-.4-1.500-1-2z"/>',home:'<path d="m3 11 9-7 9 7M6 9.500V20h12V9.500M10 20v-6h4v6"/>',radio:'<path d="M12 11v10M8 21h8"/><circle cx="12" cy="9" r="2"/><path d="M7.500 13.500a6.300 6.300 0 0 1 0-9M16.500 4.500a6.300 6.300 0 0 1 0 9M4.500 16.500a10.600 10.600 0 0 1 0-15M19.500 1.500a10.600 10.600 0 0 1 0 15"/>',test:'<path d="M9 11.500 11.500 14 21 4.500"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>',media:'<path d="M9 18V5.500L19 3.500V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>',games:'<rect x="2.500" y="7" width="19" height="11" rx="5"/><path d="M8 10.500v4M6 12.500h4M15 13.500h.01M17.500 11.500h.01"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',add:'<path d="M6 3h8l4 4v14H6z"/><path d="M12 10v7M8.500 13.500h7"/>'};
 const icon=n=>{const e=document.createElement('span');e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>';return e.firstChild};
 let stops=false,loading=0;
 function ready(){const t=T[L],k=msg?.[0],err=msg?.[1],step=!port?'conn':files.length&&!stops?'go':picked&&picked.variants&&!files.length?'board':'pick';
@@ -99,16 +99,16 @@ for(const n of['dragover','dragleave','drop'])own.addEventListener(n,e=>{e.preve
 /* ---------- gotowe programy: firmware/index.json ---------- */
 let picked=null;
 const tx=v=>v&&typeof v==='object'?v[L]||v.pl||v.en||'':v||'';
-let cat='',variant=-1;
-const fams=c=>[...new Set((c.variants||[c]).flatMap(v=>v.builds.map(b=>b.chipFamily)))],fits=c=>!chip||fams(c).includes(chip);
+const ask=new URLSearchParams(location.search);let cat=ask.get('cat')||'',variant=-1; /* ?cat=rlcd pokazuje jeden rodzaj, ?fw=ix-clock wybiera program */
+const fams=c=>[...new Set((c.variants||[c]).flatMap(v=>(v.builds||[]).map(b=>b.chipFamily)))],fits=c=>!!c.link||!chip||fams(c).includes(chip);
 function fwList(){const t=T[L];own.children[1].textContent=t.own;own.children[2].textContent=t.ownT;
- const cats=['cam','lcd','led','home','radio','test'].filter(k=>catalog.some(c=>(c.cat||[]).includes(k)));
+ const cats=['rlcd','cam','lcd','led','home','radio','test'].filter(k=>catalog.some(c=>(c.cat||[]).includes(k)));
  $('cats').hidden=!cats.length;$('cats').replaceChildren(...['',...cats].map(k=>el('button',{className:'cat',ariaPressed:String(k===cat),onclick(){cat=k;fwList();$('cats').children[['',...cats].indexOf(k)].focus()}},k?t.c[k]:t.c.all)));
  const l=catalog.filter(c=>!cat||(c.cat||[]).includes(cat)).sort((a,b)=>fits(b)-fits(a));
- $('apps').replaceChildren(own,...l.map(c=>el('button',{className:'pg',ariaPressed:String(c===picked),disabled:busy||!fits(c),onclick:()=>pick(c)},icon((c.cat||[])[0]||'chip'),el('b',{},tx(c.name)),el('span',{},fits(c)?fams(c).join(', ').replace(/ESP32-/g,''):fmt(t.notFor,chip)))));
+ $('apps').replaceChildren(own,...l.map(c=>el('button',{className:'pg',ariaPressed:String(c===picked),disabled:busy||!fits(c),onclick:()=>pick(c)},icon(IC[c.icon]?c.icon:(c.cat||[])[0]||'chip'),el('b',{},tx(c.name)),el('span',{},c.link?t.paid:fits(c)?fams(c).join(', ').replace(/ESP32-/g,''):fmt(t.notFor,chip)))));
  detail()}
 function detail(){const t=T[L],c=picked;$('info').hidden=!c;if(!c)return;const row=(h,v)=>v.length?[el('dt',{},h),el('dd',{},...[v].flat())]:[],code=s=>s?s.split('`').map((x,i)=>i%2?el('code',{},x):x):[];
- const kids=[el('h3',{},tx(c.name),c.version?el('small',{},' '+c.version):''),el('p',{},tx(c.text)),el('dl',{},...row(t.boards,tx(c.boards)||fams(c).join(', ')),...row(t.after,code(tx(c.after))))];
+ const kids=[el('h3',{},tx(c.name),c.version?el('small',{},' '+c.version):''),el('p',{},tx(c.text)),c.img?el('img',{className:'scr',src:'firmware/'+tx(c.img),alt:t.scr,width:400,height:300}):'',c.link?el('a',{className:'btn p',href:c.link,target:'_top'},t.getPaid):'',el('dl',{},...row(t.boards,tx(c.boards)||fams(c).join(', ')),...row(t.after,code(tx(c.after))))];
  if(c.variants){const s=el('select',{className:'in',id:'var',disabled:busy,onchange(e){variant=+e.target.value;get(c)}},el('option',{value:-1},t.boardB+'…'),...c.variants.map((v,i)=>!chip||v.builds.some(b=>b.chipFamily===chip)?el('option',{value:i},tx(v.name)):''));s.value=variant;kids.splice(2,0,el('label',{className:'fl',htmlFor:'var'},t.board),s)}
  if(c.src&&/^https:/.test(c.src))kids.push(el('p',{className:'note'},[c.by,c.license].filter(Boolean).join(' · ')+' · ',el('a',{href:c.src,target:'_blank',rel:'noopener'},t.src)));
  $('info').replaceChildren(...kids);$('info').classList.toggle('hot',msg?.[0]==='mDone')}
@@ -120,7 +120,7 @@ async function loadFw(c){fwMiss=false;files=[];const v=variant,bs=(c.variants?c.
  if(picked!==c||variant!==v)return;
  /* układ podaje katalog; obraz ESP8266 nie ma go w nagłówku */
  files=got.map(f=>{const i=identify(f.name,f.data);return{...f,kind:f.at===0?'merged':i.kind,chip:b.chipFamily}})}
-fetch('firmware/index.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{catalog=Array.isArray(d)?d:[];draw()}).catch(()=>{});
+fetch('firmware/index.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{catalog=Array.isArray(d)?d:[];if(cat&&!catalog.some(c=>(c.cat||[]).includes(cat)))cat='';draw();const c=catalog.find(c=>c.id===ask.get('fw'));if(c)pick(c)}).catch(()=>{});
 /* ---------- widok ---------- */
 let done=null; /* postęp na plik 0–1 */
 function check(){const t=T[L],stop=[],soft=[],bad=new Set();

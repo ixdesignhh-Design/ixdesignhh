@@ -153,6 +153,18 @@
    "more": [
     {
      "h": {
+      "de": "Pakete zum Installieren",
+      "pl": "Pakiety do zainstalowania",
+      "en": "Packages to install"
+     },
+     "p": {
+      "de": "IX Clock: Uhr, Kalender, Wecker, Erinnerungen, Timer, Stoppuhr und Notizen|IX Media: Wetter, Radio, Musik und Spiele|IX Games: nur die drei Spiele, ohne WLAN|Alle drei kostenlos im IX ESP Flasher, Kategorie RLCD",
+      "pl": "IX Clock: zegar, kalendarz, budzik, przypomnienia, minutnik, stoper i notatki|IX Media: pogoda, radio, muzyka i gry|IX Games: same trzy gry, bez Wi-Fi|Wszystkie bezpłatnie w IX ESP Flasher, kategoria RLCD",
+      "en": "IX Clock: clock, calendar, alarm, reminders, timer, stopwatch and notes|IX Media: weather, radio, music and games|IX Games: just the three games, no Wi-Fi|All three free in IX ESP Flasher, category RLCD"
+     }
+    },
+    {
+     "h": {
       "de": "Jump ’n’ Run",
       "pl": "Platformówka",
       "en": "Platformer"
@@ -3520,6 +3532,39 @@
     "de": "In Chrome oder Edge öffnen, dann „App installieren“ wählen. Braucht eine Internetverbindung.",
     "pl": "Otwórz w Chrome lub Edge, potem wybierz „Zainstaluj aplikację”. Wymaga połączenia z internetem.",
     "en": "Open in Chrome or Edge, then choose “Install app”. Needs an internet connection."
+   }
+  },
+  {
+   "id": "rlcd-pakiete",
+   "name": "IX Clock, IX Media, IX Games",
+   "os": [
+    "esp"
+   ],
+   "kind": "install",
+   "version": "0.13",
+   "size": "",
+   "url": "https://ixdesignhh-design.github.io/ixdesignhh/apps/esp-flasher/index.html?cat=rlcd",
+   "text": {
+    "de": "Drei kostenlose Programme für die Platine ESP32-S3-RLCD-4.2, direkt aus Chrome oder Edge installierbar.",
+    "pl": "Trzy bezpłatne programy na płytkę ESP32-S3-RLCD-4.2. Wgrasz je prosto z Chrome lub Edge.",
+    "en": "Three free programs for the ESP32-S3-RLCD-4.2 board, installed straight from Chrome or Edge."
+   }
+  },
+  {
+   "id": "voicedock-fw",
+   "name": "IX Voice Dock",
+   "os": [
+    "esp"
+   ],
+   "kind": "lock",
+   "version": "0.13",
+   "size": "4,2 MB",
+   "url": "files/voicedock-fw-992dcbf8.ixlock",
+   "file": "ix-voice-dock-0.13.bin",
+   "text": {
+    "de": "Vollversion für ESP32-S3-RLCD-4.2, mit ChatGPT und Claude. Passwort nach Zahlung oder Spende.",
+    "pl": "Pełna wersja na ESP32-S3-RLCD-4.2, z ChatGPT i Claude. Hasło po wpłacie albo donacie.",
+    "en": "Full version for ESP32-S3-RLCD-4.2, with ChatGPT and Claude. Password after payment or donation."
    }
   },
   {
