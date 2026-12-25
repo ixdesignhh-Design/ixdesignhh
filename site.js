@@ -310,19 +310,29 @@ function socials(){const all3=SOCIAL.every(s=>ok[s.k]),x=t(),b=$('socall');$('so
 const LL=()=>[+data.contact.lat||53.52091,+data.contact.lng||10.258532];
 let mode='driving',mapOn=false;
 function contact(){const x=t(),c=data.contact,L=(h,a,b,o)=>el('a',{href:h,'data-ix-click':true,...(o?{target:'_blank',rel:'noopener'}:{})},el('span',{},a),el('b',{},b)),[la,ln]=LL();
- $('contact').replaceChildren(L('https://wa.me/'+TEL().replace(/\D/g,''),'WhatsApp',TEL(),1),L('tel:'+TEL().replace(/[^\d+]/g,''),x.ct_call,TEL()),MAIL()?L('mailto:'+MAIL(),'E-Mail',MAIL()):'',KOFI()?L(KOFI(),x.kofi,'Ko-fi',1):'',L(gmap(),x.ct_adr,c.address||'Reinbek bei Hamburg',1));
- $('contact').lastChild.append(el('span',{},c.plus||''));
+ $('contact').replaceChildren(L('https://wa.me/'+TEL().replace(/\D/g,''),'WhatsApp',TEL(),1),L('tel:'+TEL().replace(/[^\d+]/g,''),x.ct_call,TEL()),MAIL()?L('mailto:'+MAIL(),'E-Mail',MAIL()):'',KOFI()?L(KOFI(),x.kofi,'Ko-fi',1):'',L(omap(),x.ct_adr,c.address||'Reinbek bei Hamburg',1));
+ if(!street()&&c.plus)$('contact').lastChild.append(el('span',{},c.plus));$('rt_copy').textContent=x.rt_cp;
  $('rt_from').placeholder=x.rt_from;
- $('rt_mode').replaceChildren(...Object.entries(x.rt_m).map(([k,n])=>el('button',{type:'button','aria-pressed':String(k===mode),onclick(){mode=k;[...$('rt_mode').children].forEach(b=>b.setAttribute('aria-pressed',String(b===this)));apple()}},n)));
- $('rt_apple').hidden=!/iPhone|iPad|Macintosh/.test(navigator.userAgent);apple();
+ $('rt_mode').replaceChildren(...Object.entries(x.rt_m).map(([k,n])=>el('button',{type:'button','aria-pressed':String(k===mode),onclick(){mode=k;[...$('rt_mode').children].forEach(b=>b.setAttribute('aria-pressed',String(b===this)));mapLinks()}},n)));
+ $('rt_apple').hidden=!/iPhone|iPad|Macintosh/.test(navigator.userAgent);mapLinks();
  if(mapOn&&$('map').querySelector('iframe'))return;
  $('map').replaceChildren(el('div',{class:'sketch',role:'img','aria-label':`${x.map_l}: ${c.address||''}, Goetheallee, Schönningstedter Straße`,html:SKETCH}),
   el('div',{class:'over b'},el('div',{class:'mapbar'},el('span',{},x.consent('OpenStreetMap')),el('button',{class:'btn gh c',onclick(){mapOn=true;const f=el('iframe',{title:x.map_l,src:`https://www.openstreetmap.org/export/embed.html?bbox=${ln-.008}%2C${la-.0035}%2C${ln+.008}%2C${la+.0035}&layer=mapnik&marker=${la}%2C${ln}`,referrerpolicy:'strict-origin-when-cross-origin'});$('map').replaceChildren(f)}},x.map_go))))}
-const gmap=()=>'https://www.google.com/maps/search/?api=1&query='+LL().join('%2C');
+/* mapa bez konta: OpenStreetMap. Google i Apple tylko jako dodatkowe linki. Ulica z numerem w adresie zastępuje współrzędne. */
+const ADR=()=>(data.contact.address||'').trim(),street=()=>/\d/.test(ADR()),dest=()=>street()?ADR():LL().join(',');
+const omap=()=>{const[a,o]=LL();return`https://www.openstreetmap.org/?mlat=${a}&mlon=${o}#map=18/${a}/${o}`};
+const oroute=f=>`https://www.openstreetmap.org/directions?engine=${{driving:'fossgis_osrm_car',bicycling:'fossgis_osrm_bike',walking:'fossgis_osrm_foot'}[mode]}&from=${encodeURIComponent(f)}&to=${encodeURIComponent(LL().join(', '))}`;
 const from=()=>$('rt_from').value.trim();
-function apple(){$('rt_apple').href=`https://maps.apple.com/?daddr=${LL().join(',')}${from()?'&saddr='+encodeURIComponent(from()):''}&dirflg=${{driving:'d',transit:'r',bicycling:'b',walking:'w'}[mode]}`}
-$('rt_from').addEventListener('input',apple);
-$('route').addEventListener('submit',e=>{e.preventDefault();open(`https://www.google.com/maps/dir/?api=1&destination=${LL().join('%2C')}${from()?'&origin='+encodeURIComponent(from()):''}&travelmode=${mode}`,'_blank','noopener')});
+const groute=()=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest())}${from()?'&origin='+encodeURIComponent(from()):''}&travelmode=${mode}`;
+function mapLinks(){$('rt_google').href=groute();$('rt_google').hidden=mode==='transit';$('rt_via').textContent=(mode==='transit'?'Google Maps':'OpenStreetMap')+' →';
+ $('rt_apple').href=`https://maps.apple.com/?daddr=${encodeURIComponent(dest())}${from()?'&saddr='+encodeURIComponent(from()):''}&dirflg=${{driving:'d',transit:'r',bicycling:'b',walking:'w'}[mode]}`}
+$('rt_from').addEventListener('input',mapLinks);
+$('rt_copy').onclick=async()=>{const b=$('rt_copy'),x=street()?ADR():`${ADR()} (${LL().join(', ')})`;try{await navigator.clipboard.writeText(x);b.textContent=t().rt_ok;setTimeout(()=>{b.textContent=t().rt_cp},1800)}catch(e){prompt(t().rt_cp,x)}};
+$('route').addEventListener('submit',e=>{e.preventDefault();if(mode==='transit'){open(groute(),'_blank','noopener');return}
+ if(from()||!navigator.geolocation){open(oroute(from()),'_blank','noopener');return}
+ /* puste pole: karta otwiera się od razu (inaczej blokuje ją przeglądarka), start wpisuje się po zgodzie na lokalizację */
+ const w=open('','_blank');if(w)w.opener=null;const go=f=>{const u=oroute(f);w?w.location.replace(u):location.assign(u)};
+ navigator.geolocation.getCurrentPosition(p=>go(p.coords.latitude.toFixed(5)+', '+p.coords.longitude.toFixed(5)),()=>go(''),{timeout:9000,maximumAge:300000})});
 /* własny szkic okolicy, działa bez wysyłania danych */
 const SKETCH=`<svg viewBox="60 215 940 880"><path class="g" d="M600 285 985 315 900 510 850 700 805 975 360 895 395 780 545 800 520 640 560 460z"/>
 <g class="r"><path d="M570-700 395 0 330 260 185 600 110 850 60 1040-60 1500"/><path d="M-900 0 320 250 620 280 1090 320 1900 390"/><path d="M-900 620 130 850 450 920 830 995 1900 1200"/><path d="M1400-500 985 320 900 510 850 700 740 1500"/><path d="M845 872 1900 960"/><path d="M-900 240 190 600"/></g>

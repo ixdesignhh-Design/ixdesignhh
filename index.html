@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="ix-ui.css?v=8">
-<link rel="stylesheet" href="site.css?v=12">
+<link rel="stylesheet" href="site.css?v=13">
 <script>try{const t=JSON.parse(localStorage.getItem('ix-theme'));if(t&&t!=='auto')document.documentElement.dataset.theme=t}catch(e){}</script>
 <script src="accent.js?v=9"></script>
 </head>
@@ -161,8 +161,8 @@
    <form id="route">
     <input class="in" id="rt_from" autocomplete="street-address" data-tl="rt_from">
     <div class="seg" id="rt_mode"></div>
-    <button class="btn"><b data-t="rt_go">Route starten</b><span>Google Maps →</span></button>
-    <a class="btn gh" id="rt_apple" target="_blank" rel="noopener" data-ix-click hidden><b data-t="rt_go">Route starten</b><span>Apple Karten →</span></a>
+    <button class="btn"><b data-t="rt_go">Route starten</b><span id="rt_via">OpenStreetMap →</span></button>
+    <div class="rtm"><a class="pill" id="rt_google" target="_blank" rel="noopener" data-ix-click>Google Maps</a><a class="pill" id="rt_apple" target="_blank" rel="noopener" data-ix-click hidden>Apple Maps</a><button type="button" class="pill" id="rt_copy" data-ix-click></button></div>
    </form>
    <footer><p>© <span id="yr"></span> IX Design Hamburg</p><a href="admin.html" data-t="admin">Verwaltung</a></footer>
   </div>
@@ -185,10 +185,10 @@
 <div id="toast" role="status"></div>
 <script src="ix-ui.js?v=8"></script>
 <script src="fx.js?v=8"></script>
-<script src="texts.js?v=12"></script>
+<script src="texts.js?v=13"></script>
 <script src="shared.js?v=9"></script>
 <script src="hero.js?v=10"></script>
 <script src="robot.js?v=8"></script>
-<script src="site.js?v=12"></script>
+<script src="site.js?v=13"></script>
 </body>
 </html>
