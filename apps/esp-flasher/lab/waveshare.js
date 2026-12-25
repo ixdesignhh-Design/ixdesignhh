@@ -143,7 +143,7 @@ export const WS=[
 {n:"ESP32-P4-WIFI6-Touch-LCD-4.3",c:"p4",k:"lcd",r:"480×800"},
 {n:"ESP32-P4-WIFI6-Touch-LCD-4B",c:"p4",k:"lcd",r:"720×720"},
 {n:"ESP32-P4-WIFI6-Touch-LCD-5",c:"p4",k:"lcd",r:"720×1280"},
-{n:"ESP32-P4-WIFI6-Touch-LCD-7B",c:"p4",k:"lcd",r:"1024×600"},
+{n:"ESP32-P4-WIFI6-Touch-LCD-7B",c:"p4",k:"lcd",r:"1024×600",u:{disp:[32,33],i2c:[7,8],audio:[9,10,11,12,13,53],btn:[35]},fw:"ix-cyberdeck"},
 {n:"ESP32-P4-WIFI6-Touch-LCD-X",c:"p4",k:"lcd",r:"800×1280"},
 {n:"ESP32-P4-WIFI6-Touch-LCD-XC",c:"p4",k:"lcd",r:"800×800",f:"o"},
 {n:"ESP32-Touch-LCD-3.5",c:"esp32",k:"lcd",r:"320×480",u:{audio:[2,3,4,12,21,22,34],btn:[0,36],disp:[5,18,19,23,25,27]}},

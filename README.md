@@ -31,6 +31,7 @@ Każdy zapis to commit na `main`. Zmiana jest widoczna po około minucie.
 | `apps/` | zbudowane aplikacje: Klipper HMI, IX Analyzer, Mercury, ESP Flasher, RLCD Soft |
 | `apps/voice-dock/` | animacja „jak działa IX Voice Dock” na stronie projektu (w `content.json` wpis `"type":"anim"`); ekrany to klatki z programu stacji i breloka |
 | `apps/rlcd-soft/` | trzy gry z IX RLCD Soft w jednym pliku (`?gra=1` platformówka, `2` IX HYPERDRIVE, `3` IX OFFROAD EXTREME, `4` rekordy, bez parametru wybór gry); powstaje z `firmware/gry/web/buduj.sh` w repozytorium stacji, nie edytować ręcznie |
+| `apps/cyberdeck/` | klikane menu IX CyberDeck (`?lang=`, `?folder=games`, `?shot=1` sam ekran); kafelki, teksty i kolory są z kodu programu (`ix_menu_language.cc`), przy nowej wersji trzeba je odświeżyć |
 | `media/`, `files/` | zdjęcia i filmy, pliki do pobrania |
 
 ## ESP Flasher: katalog gotowych programów
@@ -49,6 +50,7 @@ Lista jest w `apps/esp-flasher/firmware/index.json`, własne pliki `.bin` w tym 
 - `psram` w `builds`: 8 albo 2 (MB), gdy ten sam układ ma osobne pliki dla różnej pamięci PSRAM.
 - `variants`: `[{"name":"Płytka","builds":[…]}]`, gdy każda płytka ma inny plik.
 - Kod programów IX nie jest publiczny. Leży w prywatnym repozytorium `ix-smartdesk`, gałąź `firmware`, folder `esp-flasher/`. Tutaj są tylko gotowe pliki `.bin` w `firmware/ix/`. Nie dodawaj tu kodu ani linków do niego. `LICENSE-LovyanGFX.txt` (IX Ekran) i `LICENSE-IX-RLCD.txt` (IX Clock, Media, Games) muszą zostać obok plików.
+- IX CyberDeck (`firmware/cyberdeck/`): pięć plików z `build/` projektu, adresy z `flash_args`. Ten sam program jako jeden obraz jest w `files/ix-cyberdeck-WERSJA.zip`. `LICENSE-xiaozhi-esp32.txt` musi zostać obok plików.
 - Tasmota, Meshtastic, rejestrator wideo i demo LilyGO są pobierane od autorów z przypiętej wersji. Nową wersję wpisuje się w `index.json`. WLED (EUPL-1.2) leży w `firmware/wled/`.
 
 ## ESP Flasher: płytki, moduły i laboratorium

@@ -510,9 +510,9 @@
     "en": "Plug in a board by USB, choose a program, flash it: all in the browser, with nothing to install, and from an Android phone too. The drawn board shows every step. The app recognises the chip, sets the memory addresses itself and checks at the end that everything arrived correctly. The console then shows what the board reports. You can also build your project on screen before you connect anything: the page checks that it all works together and shows a simulation."
    },
    "points": {
-    "de": "168 Platinen (Waveshare, Elegoo, LoRa und mehr), davon 32 mit vollem Pinout, 135 gezeichnete Module und Labor mit Verträglichkeitstest|Fertige Programme zur Auswahl: Kamera, Display, LED-Licht, Smart Home, Funk|Für ESP32, ESP32-S2, S3, C3, C6 und ESP8266|Erkennt Chip, Speichergröße und passende Adressen|Sperrt Programme, die für einen anderen Chip gebaut sind|Speicherkarte zeigt, wo jede Datei landet|Konsole mit farbigen Meldungen und Neustart der Platine",
-    "pl": "168 płytek (Waveshare, Elegoo, LoRa i inne), z tego 32 z pełnym pinoutem, 135 rysowanych modułów i laboratorium z testem zgodności|Gotowe programy do wyboru: kamera, ekran, światło LED, inteligentny dom, radio|Dla ESP32, ESP32-S2, S3, C3, C6 i ESP8266|Rozpoznaje układ, wielkość pamięci i właściwe adresy|Blokuje programy zbudowane dla innego układu|Mapa pamięci pokazuje, gdzie trafia każdy plik|Konsola z kolorowymi komunikatami i restartem płytki",
-    "en": "168 boards (Waveshare, Elegoo, LoRa and more), 32 of them with a full pinout, 135 drawn modules and a lab with a compatibility test|Ready-made programs to choose from: camera, display, LED light, smart home, radio|For ESP32, ESP32-S2, S3, C3, C6 and ESP8266|Recognises the chip, memory size and right addresses|Blocks programs built for a different chip|Memory map shows where each file goes|Console with coloured messages and board restart"
+    "de": "168 Platinen (Waveshare, Elegoo, LoRa und mehr), davon 32 mit vollem Pinout, 135 gezeichnete Module und Labor mit Verträglichkeitstest|Fertige Programme zur Auswahl: Kamera, Display, LED-Licht, Smart Home, Funk|Für ESP32, ESP32-S2, S3, C3, C6, P4 und ESP8266|Erkennt Chip, Speichergröße und passende Adressen|Sperrt Programme, die für einen anderen Chip gebaut sind|Speicherkarte zeigt, wo jede Datei landet|Konsole mit farbigen Meldungen und Neustart der Platine",
+    "pl": "168 płytek (Waveshare, Elegoo, LoRa i inne), z tego 32 z pełnym pinoutem, 135 rysowanych modułów i laboratorium z testem zgodności|Gotowe programy do wyboru: kamera, ekran, światło LED, inteligentny dom, radio|Dla ESP32, ESP32-S2, S3, C3, C6, P4 i ESP8266|Rozpoznaje układ, wielkość pamięci i właściwe adresy|Blokuje programy zbudowane dla innego układu|Mapa pamięci pokazuje, gdzie trafia każdy plik|Konsola z kolorowymi komunikatami i restartem płytki",
+    "en": "168 boards (Waveshare, Elegoo, LoRa and more), 32 of them with a full pinout, 135 drawn modules and a lab with a compatibility test|Ready-made programs to choose from: camera, display, LED light, smart home, radio|For ESP32, ESP32-S2, S3, C3, C6, P4 and ESP8266|Recognises the chip, memory size and right addresses|Blocks programs built for a different chip|Memory map shows where each file goes|Console with coloured messages and board restart"
    },
    "more": [
     {
@@ -868,6 +868,98 @@
    "app": "robot",
    "site": "",
    "live": "robot"
+  },
+  {
+   "id": "cyberdeck-soft",
+   "cat": "software",
+   "status": "wip",
+   "title": "IX CyberDeck Soft",
+   "kind": {
+    "de": "Tablet-Software für ein 7-Zoll-Display mit ESP32-P4",
+    "pl": "Oprogramowanie tabletu na ekran 7 cali z ESP32-P4",
+    "en": "Tablet software for a 7-inch display with ESP32-P4"
+   },
+   "text": {
+    "de": "Das Programm des IX CyberDeck, jetzt zum Herunterladen. Es macht aus der Platine Waveshare ESP32-P4-WIFI6-Touch-LCD-7B ein Tablet: 37 Apps in neun Ordnern, dazu IX AI und Widgets. Das Menü kannst du hier im Browser ausprobieren. Installiert wird es per USB-Kabel mit IX ESP Flasher.",
+    "pl": "Program z IX CyberDeck, teraz do pobrania. Zamienia płytkę Waveshare ESP32-P4-WIFI6-Touch-LCD-7B w tablet: 37 aplikacji w dziewięciu folderach, do tego IX AI i widgety. Menu wypróbujesz tutaj, w przeglądarce. Program wgrasz kablem USB przez IX ESP Flasher.",
+    "en": "The program of the IX CyberDeck, now available to download. It turns the Waveshare ESP32-P4-WIFI6-Touch-LCD-7B board into a tablet: 37 apps in nine folders, plus IX AI and widgets. You can try the menu here in the browser. You install it over a USB cable with IX ESP Flasher."
+   },
+   "points": {
+    "de": "Menü mit Ordnern: Multimedia, Spiele, Telefon, Computer, Werkstatt, Netz und Funk, Wetter und Reisen, Organizer, Einstellungen|Tastatur, Touchpad und Gamepad für PC und Handy, per USB oder Bluetooth|Internetradio, Musik von der Speicherkarte, Diktiergerät und Kamera|Wetter, Abfahrten und Flugradar|WLAN-, Bluetooth- und LAN-Scanner, SSTV-Decoder und QR|Spiele: Bomber, Pinball, Snake, Tetris und das 3D-Rennen Arachno Race|Oberfläche auf Deutsch und Polnisch, Quer- und Hochformat",
+    "pl": "Menu z folderami: Multimedia, Gry, Telefon, Komputer, Warsztat, Sieć i radio, Pogoda i podróże, Organizer, Ustawienia|Klawiatura, touchpad i pad do komputera i telefonu, przez USB albo Bluetooth|Radio internetowe, muzyka z karty pamięci, dyktafon i kamera|Pogoda, odjazdy i radar lotów|Skaner Wi-Fi, Bluetooth i LAN, dekoder SSTV i QR|Gry: Bomber, Pinball, Snake, Tetris i wyścig 3D Arachno Race|Po polsku i niemiecku, w poziomie i w pionie",
+    "en": "Menu with folders: multimedia, games, phone, computer, workshop, network and radio, weather and travel, organizer, settings|Keyboard, touchpad and gamepad for PC and phone, over USB or Bluetooth|Internet radio, music from the memory card, voice recorder and camera|Weather, departures and flight radar|Wi-Fi, Bluetooth and LAN scanner, SSTV decoder and QR|Games: Bomber, Pinball, Snake, Tetris and the 3D race Arachno Race|Interface in German and Polish, landscape and portrait"
+   },
+   "more": [
+    {
+     "h": {
+      "de": "Das passende Display",
+      "pl": "Pasujący ekran",
+      "en": "The right display"
+     },
+     "p": {
+      "de": "Waveshare ESP32-P4-WIFI6-Touch-LCD-7B: 7 Zoll, 1024 × 600, Touch|ESP32-P4 mit 32 MB Flash und 32 MB PSRAM, WLAN und Bluetooth über ESP32-C6|Chip-Revision 1.x nötig, für Revision 3.x (P4X) ist diese Datei nicht geeignet|Kamera OV5647 wird unterstützt",
+      "pl": "Waveshare ESP32-P4-WIFI6-Touch-LCD-7B: 7 cali, 1024 × 600, dotyk|ESP32-P4 z 32 MB pamięci flash i 32 MB PSRAM, Wi-Fi i Bluetooth przez ESP32-C6|Potrzebny układ w rewizji 1.x, na rewizję 3.x (P4X) ten plik się nie nadaje|Obsługuje kamerę OV5647",
+      "en": "Waveshare ESP32-P4-WIFI6-Touch-LCD-7B: 7 inches, 1024 × 600, touch|ESP32-P4 with 32 MB flash and 32 MB PSRAM, Wi-Fi and Bluetooth through an ESP32-C6|Needs chip revision 1.x, this file is not suitable for revision 3.x (P4X)|Supports the OV5647 camera"
+     }
+    },
+    {
+     "h": {
+      "de": "Stand der Version 2.66-r3",
+      "pl": "Stan wersji 2.66-r3",
+      "en": "State of version 2.66-r3"
+     },
+     "p": {
+      "de": "Testversion, die Entwicklung läuft weiter|Arachno Race läuft auf dem Gerät noch sehr langsam|Beim Installieren mit „Vorher gesamten Speicher löschen“ gehen WLAN-Daten und Einstellungen verloren",
+      "pl": "Wersja testowa, prace trwają|Arachno Race działa na urządzeniu jeszcze bardzo wolno|Wgranie z opcją „Najpierw wyczyść całą pamięć” usuwa zapisane Wi-Fi i ustawienia",
+      "en": "Test version, development continues|Arachno Race still runs very slowly on the device|Installing with “Erase the whole memory first” removes saved Wi-Fi and settings"
+     }
+    }
+   ],
+   "media": [
+    {
+     "type": "anim",
+     "src": "apps/cyberdeck/index.html",
+     "thumb": "media/p/cdsoft-1-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/cdsoft-0.jpg",
+     "thumb": "media/p/cdsoft-0-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/cdsoft-1.jpg",
+     "thumb": "media/p/cdsoft-1-t.jpg",
+     "cap": {
+      "de": "Startbildschirm mit Ordnern",
+      "pl": "Ekran główny z folderami",
+      "en": "Home screen with folders"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cdsoft-2.jpg",
+     "thumb": "media/p/cdsoft-2-t.jpg",
+     "cap": {
+      "de": "Ordner Netz und Funk",
+      "pl": "Folder Sieć i radio",
+      "en": "Folder: network and radio"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/cdsoft-3.jpg",
+     "thumb": "media/p/cdsoft-3-t.jpg",
+     "cap": {
+      "de": "Arachno Race, Bild aus der Spiel-Engine",
+      "pl": "Arachno Race, obraz z silnika gry",
+      "en": "Arachno Race, frame from the game engine"
+     }
+    }
+   ],
+   "credit": "© 2026 IX AI Software. Basis: xiaozhi-esp32 (MIT), github.com/78/xiaozhi-esp32.",
+   "app": "cyberdeck",
+   "site": "https://github.com/ixdesignhh-Design/ixdesignhh/tree/main/apps/esp-flasher/firmware/cyberdeck"
   },
   {
    "id": "cyberdeck",
@@ -3339,6 +3431,18 @@
    "i18n": true
   },
   {
+   "id": "cyberdeck",
+   "name": "IX CyberDeck Soft",
+   "url": "apps/cyberdeck/index.html",
+   "img": "media/app-cyberdeck.jpg",
+   "text": {
+    "de": "Das Menü des 7-Zoll-Tablets zum Durchklicken: neun Ordner, 37 Apps.",
+    "pl": "Menu tabletu 7 cali do przeklikania: dziewięć folderów, 37 aplikacji.",
+    "en": "Click through the menu of the 7-inch tablet: nine folders, 37 apps."
+   },
+   "i18n": true
+  },
+  {
    "id": "espflasher",
    "name": "IX ESP Flasher",
    "url": "apps/esp-flasher/index.html",
@@ -3582,6 +3686,38 @@
     "de": "In Chrome oder Edge öffnen, dann „App installieren“ wählen. Braucht eine Internetverbindung.",
     "pl": "Otwórz w Chrome lub Edge, potem wybierz „Zainstaluj aplikację”. Wymaga połączenia z internetem.",
     "en": "Open in Chrome or Edge, then choose “Install app”. Needs an internet connection."
+   }
+  },
+  {
+   "id": "cyberdeck-web",
+   "name": "IX CyberDeck",
+   "os": [
+    "esp"
+   ],
+   "kind": "install",
+   "version": "2.66-r3",
+   "size": "8,7 MB",
+   "url": "https://ixdesignhh-design.github.io/ixdesignhh/apps/esp-flasher/index.html?fw=ix-cyberdeck",
+   "text": {
+    "de": "Für Waveshare ESP32-P4-WIFI6-Touch-LCD-7B (Revision 1.x), direkt aus Chrome oder Edge installierbar.",
+    "pl": "Na Waveshare ESP32-P4-WIFI6-Touch-LCD-7B (rewizja 1.x). Wgrasz prosto z Chrome lub Edge.",
+    "en": "For Waveshare ESP32-P4-WIFI6-Touch-LCD-7B (revision 1.x), installed straight from Chrome or Edge."
+   }
+  },
+  {
+   "id": "cyberdeck-zip",
+   "name": "IX CyberDeck (ZIP)",
+   "os": [
+    "esp"
+   ],
+   "kind": "file",
+   "version": "2.66-r3",
+   "size": "4,7 MB",
+   "url": "files/ix-cyberdeck-2.66-r3.zip",
+   "text": {
+    "de": "Komplettes Abbild mit Anleitung für esptool.",
+    "pl": "Kompletny obraz z instrukcją do esptool.",
+    "en": "Complete image with instructions for esptool."
    }
   },
   {
