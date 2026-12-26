@@ -188,9 +188,9 @@
     "en": "App for the MacBook Touch Bar"
    },
    "text": {
-    "de": "Die Touch Bar im MacBook Pro wird wieder nützlich: Systemwerte, Musik, Wetter, Abfahrten, App-Kurzbefehle, Spiele und 21 Animationen auf dem schmalen Display. Alles reagiert auf den Finger. Probier die Leiste hier im Browser aus oder lade das Programm für macOS herunter.",
-    "pl": "Touch Bar w MacBooku Pro znów się przydaje: stan systemu, muzyka, pogoda, odjazdy, skróty aplikacji, gry i 21 animacji na wąskim ekranie. Wszystko reaguje na palec. Wypróbuj pasek tutaj, w przeglądarce, albo pobierz program na macOS.",
-    "en": "The Touch Bar in the MacBook Pro becomes useful again: system status, music, weather, departures, app shortcuts, games and 21 animations on the narrow display. Everything reacts to your finger. Try the bar here in the browser or download the app for macOS."
+    "de": "Die Touch Bar im MacBook Pro wird wieder nützlich: Systemwerte, Musik, Wetter, Abfahrten, App-Kurzbefehle, Spiele und 21 Animationen auf dem schmalen Display. Alles reagiert auf den Finger. Probier Programmfenster und Leiste hier im Browser aus oder lade das Programm für macOS herunter.",
+    "pl": "Touch Bar w MacBooku Pro znów się przydaje: stan systemu, muzyka, pogoda, odjazdy, skróty aplikacji, gry i 21 animacji na wąskim ekranie. Wszystko reaguje na palec. Wypróbuj okno programu i pasek tutaj, w przeglądarce, albo pobierz program na macOS.",
+    "en": "The Touch Bar in the MacBook Pro becomes useful again: system status, music, weather, departures, app shortcuts, games and 21 animations on the narrow display. Everything reacts to your finger. Try the app window and the bar here in the browser or download the app for macOS."
    },
    "points": {
     "de": "Prozessor, Speicher, Temperatur, Lüfter, Akku, Festplatte und Netz live|Leiste teilbar in bis zu drei Bereiche, mit Profilen, die je nach aktiver App von selbst wechseln|Eigene App-Kurzbefehle, Fenstersteuerung und die letzten 10 Einträge der Zwischenablage|Musik und Spotify, Wetter, Abfahrten, Flugradar und Schiffe auf der Elbe|21 Animationen, viele reagieren auf Musik oder Stimme|Sechs Spiele, darunter Pong für zwei und ein Klavier|Für Bastler: ESP32 kompilieren, hochladen und Meldungen lesen|Zwei Stile: IX CyberDeck und Liquid Glass|Deutsch, Polnisch und Englisch",
@@ -204,9 +204,29 @@
      "thumb": "media/p/touchbar-0-t.jpg"
     },
     {
+     "type": "video",
+     "src": "media/touchbar-start.mp4",
+     "thumb": "media/p/touchbar-start-t.jpg",
+     "cap": {
+      "de": "Start auf der Touch Bar, danach Roboter, Laufschrift und Männchen",
+      "pl": "Start programu na Touch Barze, potem robocik, napis LED i ludzik",
+      "en": "Startup on the Touch Bar, then robot, LED text and stick figure"
+     }
+    },
+    {
      "type": "anim",
      "src": "apps/touchbar/schemat.html",
      "thumb": "media/p/touchbar-schema-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/touchbar-5.jpg",
+     "thumb": "media/p/touchbar-5-t.jpg",
+     "cap": {
+      "de": "Das Programmfenster auf dem Mac",
+      "pl": "Okno programu na Macu",
+      "en": "The app window on the Mac"
+     }
     },
     {
      "type": "image",
@@ -3715,9 +3735,9 @@
    "url": "apps/touchbar/index.html",
    "img": "media/app-touchbar.jpg",
    "text": {
-    "de": "Die Touch Bar des MacBook zum Ausprobieren: Animationen, Widgets, Klavier und Pong.",
-    "pl": "Touch Bar z MacBooka do wypróbowania: animacje, widżety, pianino i Pong.",
-    "en": "Try the MacBook Touch Bar: animations, widgets, piano and Pong."
+    "de": "Programmfenster und Touch Bar zum Ausprobieren: 21 Animationen, eigene Layouts, Klavier und Pong.",
+    "pl": "Okno programu i Touch Bar do wypróbowania: 21 animacji, własne układy, pianino i Pong.",
+    "en": "Try the app window and the Touch Bar: 21 animations, your own layouts, piano and Pong."
    },
    "i18n": true
   },

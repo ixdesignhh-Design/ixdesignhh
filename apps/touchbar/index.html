@@ -4,69 +4,111 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IX Touchbar Studio · IX AI Software</title>
-<meta name="description" content="Try the Touch Bar app IX Touchbar Studio in the browser: animations, widgets, games and profiles.">
+<meta name="description" content="Try the Touch Bar app IX Touchbar Studio in the browser: the real app window, 21 animations, widgets, games and profiles.">
 <link rel="icon" href="../../ix-logo.png">
-<!-- Pokaz IX Touchbar Studio 0.9.3. Rysowanie w bar.js odtwarza kod programu (main.m), dane są przykładowe.
-     ?lang=de|pl|en, ?view=fire (nazwa z listy V albo A w bar.js), ?style=1 = Liquid Glass, ?shot=1 = bez oprowadzania. -->
+<!-- Pokaz IX Touchbar Studio 0.9.3: okno ustawień (window.js) i Touch Bar (bar.js) odtworzone z kodu programu (main.m), dane są przykładowe.
+     Teksty okna są w window.js, tłumaczenia z IXLang.h programu w lang.js.
+     ?lang=de|pl|en, ?view=fire (nazwa z listy V, A albo G2 w bar.js, liczba = profil), ?style=0|1|2 (CyberDeck, Liquid Glass przezroczysty, przyciemniony), ?tab=2 zakładka, ?shot=1 bez oprowadzania. -->
 <style>
 @font-face{font-family:Manrope;src:url(../../fonts/manrope-latin-ext-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
 @font-face{font-family:Manrope;src:url(../../fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{display:flex;flex-direction:column;background:#1c1f20;color:#eef0ec;font:500 15px/1.4 Manrope,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit;cursor:pointer}
-#screen{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;gap:10px;padding:16px 18px 14px;background:#23282b;overflow:hidden}
-#desk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#top{display:flex;gap:14px;align-items:flex-start}
-#top div{flex:1;min-width:0}
-h1{font-size:21px;line-height:1.2;font-weight:800;margin:0 0 4px}
-#hint{margin:0;color:#c3cac6;max-width:62ch;min-height:4.2em}
-#play{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#f46c3f;color:#1b1e1f;display:grid;place-items:center;padding:0}
-#play svg{width:22px;height:22px;fill:currentColor}
-.row{display:flex;flex-wrap:wrap;gap:6px}
-.row button{min-height:40px;padding:0 13px;border:0;border-radius:11px;background:#343a3e;font-weight:600;font-size:14px;white-space:nowrap}
-.row button:hover{background:#40474c}
-.row button[aria-pressed=true]{background:#f46c3f;color:#1b1e1f}
-#sub button{background:none;box-shadow:inset 0 0 0 1.5px #4b5358}
-#sub button[aria-pressed=true]{background:#eef0ec;color:#1b1e1f;box-shadow:none}
-:focus-visible{outline:3px solid #fff;outline-offset:2px}
-#foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;color:#a5ada9;font-size:13px}
-#foot button{min-height:40px;padding:0 13px;border:0;border-radius:11px;background:#343a3e;color:#eef0ec;font-weight:600}
-#hinge{flex:none;height:12px;background:#0c0d0e}
-#deck{flex:none;background:#7b7f84;padding:12px 14px 0;overflow:hidden}
-#barrow{display:flex;gap:6px;background:#0a0b0c;border-radius:9px;padding:4px}
-#barrow .k{flex:none;width:58px;border-radius:6px;background:#17191b;display:grid;place-items:center;font-size:12px;color:#d7dbd9}
-#wrap{flex:1;min-width:0;height:44px}
+body{display:flex;flex-direction:column;background:#14161c;color:#fff;font:500 13px/1.35 -apple-system,"SF Pro Text",Manrope,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;--blue:#0a84ff;--btn:#6d6d6f}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+#screen{flex:1;min-height:0;position:relative;display:flex;padding:12px 14px 10px;background:linear-gradient(120deg,#8e8c9c 0,#5b5a68 26%,#191b26 52%,#0e1017 74%,#4d4b5a 100%)}
+#desk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#win{flex:1;min-width:0;display:flex;flex-direction:column;max-width:1040px;margin:0 auto;background:rgba(72,72,74,.92);border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.28) inset,0 14px 40px rgba(0,0,0,.5);overflow:hidden;padding:0 18px 8px}
+.cyber #win{background:#323234}
+#tit{flex:none;display:flex;align-items:center;gap:8px;height:30px;font-weight:700;font-size:13px;color:#e8e8ea}
+#tit i{width:12px;height:12px;border-radius:50%;background:#ff5f57}#tit i+i{background:#febc2e}#tit i+i+i{background:#28c840}#tit span{margin-left:6px}
+#head{flex:none;display:flex;align-items:flex-start;gap:12px}
+#head div{flex:1;min-width:0}
+h1{font-size:25px;line-height:1.1;font-weight:800;margin:0 0 3px;letter-spacing:-.01em}
+#by{margin:0;color:#5fb0ff;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cyber #by{color:#61e6d5}
+#prev{flex:none;display:block;width:100%;height:36px;margin:8px 0 10px;background:#000;touch-action:none;cursor:pointer}
+#body{flex:1;min-height:0;display:flex;gap:14px}
+#side{flex:none;width:164px;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:3px}
+#side::-webkit-scrollbar,#show::-webkit-scrollbar{display:none}
+#side h2{font-size:10.5px;font-weight:700;color:#d0d0d4;margin:7px 0 1px}#side h2:first-child{margin-top:0}
+#side button{flex:none;display:flex;align-items:center;gap:7px;height:25px;padding:0 9px;border:0;border-radius:6px;background:var(--btn);font-weight:600;text-align:left}
+#side button svg{width:15px;height:15px;fill:currentColor;flex:none}
+#side button[aria-pressed=true]{background:var(--blue)}
+#pane{flex:1;min-width:0;overflow:auto;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:12px 14px;scrollbar-width:thin;scrollbar-color:#8a8a8e transparent}
+.r{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 9px}
+.r>b,.lb{flex:none;width:112px;font-weight:600}
+#pane p{margin:0 0 10px;color:#e3e3e6;text-wrap:pretty}#pane p.n{color:#c9c9ce;font-size:12px}
+#pane h3{font-size:13px;margin:0 0 8px;color:#6fd6e8}
+.b,select,input[type=text]{height:26px;border:0;border-radius:6px;background:var(--btn);padding:0 10px;font-weight:600;min-width:0}
+.b{white-space:nowrap}.b:active{background:#8a8a8e}
+select{appearance:none;padding-right:24px;background:var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='14' fill='none' stroke='white' stroke-width='1.6'%3E%3Cpath d='M2 5l3-3 3 3M2 9l3 3 3-3'/%3E%3C/svg%3E") no-repeat right 8px center;max-width:100%;text-overflow:ellipsis;cursor:pointer}
+option{background:#3a3a3c;color:#fff}
+input[type=text]{background:#3c3c3e;box-shadow:0 0 0 1px rgba(255,255,255,.14) inset;font-weight:500}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+input[type=color]{width:52px;height:26px;padding:0;border:2px solid #d8d8dc;border-radius:13px;background:none;overflow:hidden;cursor:pointer}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:0}
+label.c{display:flex;align-items:flex-start;gap:7px;margin:0 0 7px;font-weight:600;cursor:pointer}
+label.c input{flex:none;width:15px;height:15px;margin:1px 0 0;accent-color:var(--blue)}
+.g2{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 12px;margin-bottom:4px}
+.dk{list-style:none;margin:0 0 10px;padding:0;border:1px solid rgba(255,255,255,.18);border-radius:6px;background:#3a3a3c}
+.dk li{display:flex;align-items:center;gap:9px;padding:5px 8px;font-weight:600}.dk li+li{border-top:1px solid rgba(255,255,255,.1)}.dk span{flex:1}.dk svg{width:19px;height:19px}
+.lv{height:10px;width:200px;border-radius:5px;background:#3a3a3c;overflow:hidden}.lv i{display:block;height:100%;background:#30d158;transform-origin:0 0}
+#showl{flex:none;margin:8px 0 4px;font-size:11px;font-weight:700;color:#d0d0d4}
+#show{flex:none;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#show button{flex:1 0 auto;height:26px;padding:0 8px;border:0;border-radius:7px;background:var(--btn);font-weight:600;white-space:nowrap}
+#show button:active{background:#8a8a8e}
+#info{flex:none;margin:5px 0 0;font-size:12px;color:#d8d8dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#play{flex:none;display:flex;align-items:center;gap:6px;height:26px;padding:0 11px 0 7px;border:0;border-radius:13px;background:#f46c3f;color:#1b1e1f;font-weight:700}
+#play svg{width:16px;height:16px;fill:currentColor}
+:focus-visible{outline:3px solid #7cc0ff;outline-offset:1px}
+#hinge{flex:none;height:9px;background:#08090a}
+#deck{flex:none;background:#77787c;padding:9px 12px 0;overflow:hidden}
+#barrow{display:flex;gap:5px;background:#0a0b0c;border-radius:8px;padding:4px}
+#barrow .k{flex:none;width:50px;border-radius:6px;background:#17191b;display:grid;place-items:center;font-size:11px;color:#d7dbd9}
+#wrap{flex:1;min-width:0;height:38px}
 #bar{display:block;width:100%;height:100%;touch-action:none;cursor:pointer;border-radius:3px;background:#000}
-#keys{display:grid;gap:6px;margin-top:6px}
-#keys div{display:flex;gap:6px}
-#keys span{flex:1;height:44px;border-radius:7px;background:#17191b;display:grid;place-items:center;color:#d7dbd9;font-size:14px;font-weight:500}
+#keys{display:grid;gap:5px;margin-top:5px}
+#keys div{display:flex;gap:5px}
+#keys span{flex:1;height:34px;border-radius:6px;background:#17191b;display:grid;place-items:center;color:#d7dbd9;font-size:13px}
 #keys span.w{flex:1.5}
-@media (max-width:640px){
- body{font-size:14px}#screen{padding:12px 12px 10px;gap:8px}h1{font-size:18px}#hint{min-height:4.2em}
- .row{flex-wrap:nowrap;overflow-x:auto;margin:0 -12px;padding:2px 12px;scrollbar-width:none;flex:none}.row::-webkit-scrollbar{display:none}
- .row button{min-height:44px}
- #deck{padding:9px 8px 0}#barrow .k{display:none}#keys span{height:34px;font-size:13px}#keys,#keys div{gap:4px}#keys div{gap:4px}#keys span.w{display:none}
- #demo{display:none}#foot button{min-height:44px}
+#keys div:nth-child(n+2){display:none}
+@media (min-width:900px) and (min-height:760px){#wrap{height:46px}#keys div:nth-child(2){display:flex}#keys span{height:46px}body{font-size:14px}#side{width:180px}#side button{height:28px}#prev{height:42px}h1{font-size:29px}}
+@media (max-height:620px){h1{font-size:21px}#prev{height:30px;margin:6px 0 8px}#side h2{margin-top:4px}#side button{height:23px}}
+@media (max-width:679px){
+ body{font-size:14px}#screen{padding:0}#win{border-radius:0;padding:0 12px 8px;box-shadow:none}
+ #tit{display:none}#head{padding-top:10px;align-items:center}h1{font-size:19px;margin:0}#by{display:none}#prev{display:none}
+ #body{flex-direction:column;gap:8px;margin-top:8px}
+ #side{width:auto;flex-direction:row;gap:6px;margin:0 -12px;padding:2px 12px;overflow-x:auto}#side h2{display:none}#side button{height:40px;padding:0 12px;border-radius:9px}
+ #pane{padding:11px 12px}.r>b,.lb{width:100%;margin-bottom:-3px}
+ .b,select,input[type=text]{height:40px;font-size:16px;border-radius:9px}select,input[type=text]{flex:1 1 130px}label.c{padding:5px 0;margin:0}label.c input{width:20px;height:20px}input[type=range]{width:auto;flex:1 1 180px;height:32px}input[type=color]{width:64px;height:36px}
+ #showl,#info{display:none}#show{margin:8px -12px 0;padding:0 12px}#show button{height:40px;padding:0 13px;border-radius:9px}
+ #play{height:40px;width:40px;padding:0;justify-content:center;border-radius:50%}#play span{display:none}
+ #deck{padding:8px 8px 7px}#barrow .k{display:none}#keys{display:none}#wrap{height:44px}
 }
-@media (max-height:560px){#keys div:nth-child(n+2){display:none}#hint{min-height:2.8em}}
-@media (max-height:400px){#keys{display:none}#deck{padding-bottom:9px}#sub{display:none}}
-@media (min-width:1000px) and (min-height:760px){#wrap{height:52px}#keys span{height:58px;font-size:17px}h1{font-size:26px}body{font-size:16px}}
 </style>
 </head>
 <body>
 <section id="screen">
  <canvas id="desk"></canvas>
- <div id="top"><div><h1 id="name"></h1><p id="hint" aria-live="polite"></p></div><button id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="pi"/></svg></button></div>
- <div class="row" id="apps" role="group"></div>
- <div class="row" id="sub" role="group"></div>
- <div id="foot"><button id="style"></button><span id="demo"></span></div>
+ <div id="win">
+  <div id="tit" aria-hidden="true"><i></i><i></i><i></i><span>IX AI Software · IX Design</span></div>
+  <div id="head"><div><h1>IX AI Software</h1><p id="by"></p></div><button id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="pi"/></svg><span id="pl"></span></button></div>
+  <canvas id="prev"></canvas>
+  <div id="body"><nav id="side"></nav><div id="pane"></div></div>
+  <p id="showl"></p>
+  <div id="show"></div>
+  <p id="info" aria-live="polite"></p>
+ </div>
 </section>
 <div id="hinge"></div>
 <section id="deck">
  <div id="barrow"><div class="k" aria-hidden="true">esc</div><div id="wrap"><canvas id="bar" tabindex="0" role="application"></canvas></div><div class="k" aria-hidden="true"></div></div>
  <div id="keys" aria-hidden="true"></div>
 </section>
+<script src="lang.js"></script>
 <script src="bar.js"></script>
+<script src="window.js"></script>
 </body>
 </html>
