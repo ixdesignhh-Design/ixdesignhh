@@ -65,4 +65,6 @@ Strona `apps/esp-flasher/lab.html`, dane i kod w `apps/esp-flasher/lab/`.
 - Pole `ob` w `boards.js` to układy I2C wlutowane na płytce, `conn:1` oznacza piny ułożone według numerów, bo producent nie podaje kolejności.
 - Nowy moduł to jeden wpis w `modules.js`. Rysunek dodaje się w `art.js` pod tym samym `id`. Pole `c` zawiera fragmenty kodu, które trafiają do szkicu Arduino.
 
+Serwer każe przeglądarkom trzymać pliki `.js` i `.css` przez 4 godziny. Po każdej zmianie takiego pliku podnieś numer `?v=` tam, gdzie jest wczytywany (`index.html`, `apps/touchbar/index.html`), inaczej stali goście zobaczą nową stronę ze starym skryptem.
+
 Podgląd lokalny: `python3 -m http.server`, potem `http://localhost:8000`.
