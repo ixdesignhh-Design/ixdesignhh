@@ -1,7 +1,7 @@
 import{ESPLoader,Transport,WebUSBSerialPort}from'./lib/esptool-js.js';
 import{SerialPort as CdcPort}from'./lib/web-serial-polyfill.js';
 import{CP210xPort}from'./lib/cp210x.js';
-import{T}from'./texts.js';
+import{T}from'./texts.js?v=2';
 import{identify,address,family}from'./image.js';
 const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e},wait=ms=>new Promise(r=>setTimeout(r,ms));
 const fmt=(s,...a)=>s.replace(/\{(\d)\}/g,(_,i)=>a[i]),hex=n=>'0x'+n.toString(16),placed=f=>Number.isInteger(f.at);
@@ -56,11 +56,17 @@ async function boot(){const id=port.getInfo(),w={'ESP32-S3':[0x60008098,0x600080
  if(!held)return loader.after('hard_reset');
  out('Watchdog reset...\n','t');await loader.writeReg(w[2],0x50d83aa1);await loader.writeReg(w[1],2000);
  await loader.writeReg(w[0],0xd0000102).catch(()=>{});await drop();await wait(700);port=await back(id)}
+/* USB w układzie: po resecie strażnicy RTC i SWD zostają włączeni i potrafią zrestartować płytkę w trakcie zapisu.
+   esptool ich wyłącza, esptool-js dla S3 i C3 nie. Rejestry: WDTCONFIG0, WDTWPROTECT, SWD_CONF, SWD_WPROTECT */
+async function calm(l){const id=port.getInfo(),r={'ESP32-S3':[0x60008098,0x600080b0,0x600080b4,0x600080b8],'ESP32-C3':[0x60008090,0x600080a8,0x600080ac,0x600080b0]}[chip];
+ if(!r||id.usbVendorId!==0x303a||id.usbProductId!==0x1001)return;
+ await l.writeReg(r[1],0x50d83aa1);await l.writeReg(r[0],0);await l.writeReg(r[1],0);
+ await l.writeReg(r[3],0x8f1d312a);await l.writeReg(r[2],((await l.readReg(r[2]))|0x80000000)>>>0);await l.writeReg(r[3],0)}
 async function drop(){mon=false;loader=null;const t=tr;tr=null;if(t)try{await Promise.race([t.disconnect(),wait(3000)])}catch(e){}}
 async function enter(){ /* płytka w tryb wgrywania */
  await drop();say('mConn');tr=new Transport(port,false);
  const l=new ESPLoader({transport:tr,baudrate:+$('speed').value,romBaudrate:115200,terminal:term});
- const name=await l.main();chip=family(name);$('h_chip').textContent=name.replace(/ \(rev.*/,'');$('b_chip').textContent=chip;
+ const name=await l.main();chip=family(name);await calm(l);$('h_chip').textContent=name.replace(/ \(rev.*/,'');$('b_chip').textContent=chip;
  try{$('h_mac').textContent=(await l.chip.readMac(l)).toUpperCase()}catch(e){}
  usb=port.getInfo().usbVendorId;
  /* pamięć PSRAM w układzie: 8 MB i 2 MB wymagają innego programu */
@@ -147,13 +153,20 @@ function draw(){const t=T[L],c=check();stops=c.stop.length>0;fwList();
  $('alt').hidden=!(android&&canUsb&&canSer);for(const i of['files','erase','speed','baud'])$(i).disabled=busy;
  $('mon').textContent=mon?t.moff:t.mon;$('mon').setAttribute('aria-pressed',mon);$('mon').disabled=busy||!port;$('rst').disabled=busy||!mon;ready()}
 /* ---------- wgrywanie ---------- */
-const write=()=>run(async()=>{done=files.map(()=>0);
- if(!loader||loader.ixSpeed!==$('speed').value)await enter();
+/* Zapis po 256 KB. Gdy się przerwie, łączymy się sami jeszcze raz i idziemy dalej od ostatniej sprawdzonej części. */
+const PART=262144;
+const write=()=>run(async()=>{done=files.map(()=>0);if(!loader||loader.ixSpeed!==$('speed').value)await enter();
  if(check().stop.length){draw();say();return} /* po ponownym połączeniu mogła się okazać inna płytka */
- const total=files.reduce((s,f)=>s+f.data.length,0),er=$('erase').checked;say(er?'mEr':'mWr');
- tr.setDeviceLostCallback(()=>cut?.(new Error('device lost')));
- try{await Promise.race([new Promise((_,no)=>cut=no),loader.writeFlash({fileArray:files.map(f=>({data:f.data,address:f.at})),flashMode:'keep',flashFreq:'keep',flashSize:'keep',eraseAll:er,compress:true,
-  reportProgress(i,w,all){if(msg?.[0]==='mEr')say('mWr');done[i]=w/all;const p=Math.floor(files.reduce((s,f,j)=>s+f.data.length*done[j],0)/total*100)+'%';$('pct').textContent=p;$('prg').style.setProperty('--w',p);const b=$('bar').children[i];b&&b.style.setProperty('--d',done[i]*100+'%')}})])}finally{cut=null}
+ const list=files.flatMap((f,k)=>Array.from({length:Math.ceil(f.data.length/PART)},(_,n)=>({k,at:f.at+n*PART,off:n*PART,data:f.data.subarray(n*PART,(n+1)*PART)}))),total=files.reduce((s,f)=>s+f.data.length,0);
+ let n=0,er=$('erase').checked,tries=3;
+ const show=(p,part)=>{done[p.k]=(p.off+p.data.length*part)/files[p.k].data.length;const v=Math.floor(files.reduce((s,f,j)=>s+f.data.length*done[j],0)/total*100)+'%';$('pct').textContent=v;$('prg').style.setProperty('--w',v);$('bar').children[p.k]?.style.setProperty('--d',done[p.k]*100+'%')};
+ const race=w=>Promise.race([new Promise((_,no)=>cut=no),w]);
+ while(n<list.length)try{
+  if(!loader)await enter();tr.setDeviceLostCallback(()=>cut?.(new Error('device lost')));say(er?'mEr':'mWr');
+  if(er){await race(loader.eraseFlash());er=false;say('mWr')}
+  for(;n<list.length;n++){const p=list[n];await race(loader.writeFlash({fileArray:[{data:p.data,address:p.at}],flashMode:'keep',flashFreq:'keep',flashSize:'keep',eraseAll:false,compress:true,reportProgress:(_,w,all)=>show(p,w/all)}));tries=3}
+ }catch(e){if(!tries--)throw e;cut=null;out((e&&e.message||e)+'\n'+T[L].retry+'\n','e');say('mConn');
+  const id=port.getInfo();await drop();await wait(1000);if(id.usbVendorId===0x303a)port=await back(id)}finally{cut=null}
  await boot();say('mDone');if(picked?.after)out('\n'+tx(picked.after).replace(/`/g,'')+'\n','n');detail();
  try{await monitor();hush()}catch(e){console.warn(e)}},'eWr');
 /* cisza po wgraniu: podpowiedź zamiast pustej konsoli */
