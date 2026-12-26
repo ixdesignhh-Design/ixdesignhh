@@ -159,6 +159,7 @@ function project(){const p=proj;let l=plist();if(!l.includes(p))l=data.projects;
  $('pinfo').replaceChildren(el('div',{class:'ptop'},el('button',{class:'pill','data-go':'projekte'},svg('<path d="m15 5-7 7 7 7"/>'),t().list),ar(-1,'prev'),ar(1,'next')),
   el('div',{class:'pbody'},el('h2',{},el('small',{},pickText(p.kind,lang)),name),chip(p.status),el('p',{},pickText(p.text,lang)),buildSteps(p),el('ul',{class:'dots'},(pickText(p.points,lang)||'').split('|').filter(Boolean).map(x=>el('li',{},x))),(p.more||[]).map(s=>el('details',{class:'more'},el('summary',{},pickText(s.h,lang)),el('ul',{class:'dots'},pickText(s.p,lang).split('|').map(x=>el('li',{},x))))),p.credit?el('p',{class:'credit'},p.credit):null),
   el('div',{class:'pact'},p.live?el('button',{class:'btn','data-go':p.live},t().see3d,el('span',{},'3D →')):null,a>=0&&!p.live?dlOf(data.apps[a])?dlBtn(dlOf(data.apps[a])):[arBtn(data.apps[a]),el('button',{class:'btn'+(arBtn(data.apps[a])?' gh':''),onclick(){app=a;running=!small.matches;press('applist',a);location.hash='apps';stage()}},data.apps[a].ar?t().pre3d:t().run,el('span',{},'→'))]:null,
+   p.dl&&data.downloads.some(d=>d.id===p.dl)?dlBtn(data.downloads.find(d=>d.id===p.dl)):null, /* pole „dl”: plik z „Do pobrania” wprost na stronie projektu */
    safeUrl(p.site||'')&&p.site?el('a',{class:'btn',href:p.site,target:'_blank',rel:'noopener','data-ix-click':true},/^https:\/\/github\.com\//.test(p.site)?'GitHub':t().site,el('span',{},'→')):null,
    askRow(t().ask2,name,t().askmsg(name),' gh')));
  $('pinfo').scrollTop=0;

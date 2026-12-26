@@ -34,6 +34,7 @@ Każdy zapis to commit na `main`. Zmiana jest widoczna po około minucie.
 | `apps/rlcd-soft/` | cztery gry z IX RLCD Soft w jednym pliku (`?gra=1` platformówka, `2` IX HYPERDRIVE, `3` IX OFFROAD EXTREME, `4` rekordy, IX CITY SHIFT 3D z listy, bez parametru wybór gry); powstaje z `firmware/gry/web/buduj.sh` w repozytorium stacji, nie edytować ręcznie |
 | `apps/cyberdeck-x07/` | obudowa CyberDeck X07 w 3D z pliku Blendera R06: `model.bin` (siatki, gzip), `drop.json` (klatki symulacji upadku), zakresy ruchów w tabeli `C`, kolejność ruchów w `target()`; `#explode` otwiera model rozsunięty. Bryły STL są w `files/cyberdeck-x07/` |
 | `apps/cyberdeck/` | klikane menu IX CyberDeck (`?lang=`, `?folder=games`, `?shot=1` sam ekran); kafelki, teksty i kolory są z kodu programu (`ix_menu_language.cc`), przy nowej wersji trzeba je odświeżyć |
+| `apps/touchbar/` | IX Touchbar Studio: `index.html` + `bar.js` to klikany Touch Bar (`?view=fire`, `?style=1` Liquid Glass; rysowanie przeniesione z `main.m` 0.9.3, dane przykładowe), `schemat.html` to cztery animowane schematy (`?s=1`…`4`). Program jest w `files/ix-touchbar-studio-WERSJA.zip`, kodu źródłowego tu nie ma |
 | `media/`, `files/` | zdjęcia i filmy, pliki do pobrania |
 
 ## ESP Flasher: katalog gotowych programów

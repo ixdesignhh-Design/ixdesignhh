@@ -178,6 +178,155 @@
    "site": ""
   },
   {
+   "id": "touchbar",
+   "cat": "software",
+   "status": "done",
+   "title": "IX Touchbar Studio",
+   "kind": {
+    "de": "App für die MacBook Touch Bar",
+    "pl": "Aplikacja do Touch Bara w MacBooku",
+    "en": "App for the MacBook Touch Bar"
+   },
+   "text": {
+    "de": "Die Touch Bar im MacBook Pro wird wieder nützlich: Systemwerte, Musik, Wetter, Abfahrten, App-Kurzbefehle, Spiele und 21 Animationen auf dem schmalen Display. Alles reagiert auf den Finger. Probier die Leiste hier im Browser aus oder lade das Programm für macOS herunter.",
+    "pl": "Touch Bar w MacBooku Pro znów się przydaje: stan systemu, muzyka, pogoda, odjazdy, skróty aplikacji, gry i 21 animacji na wąskim ekranie. Wszystko reaguje na palec. Wypróbuj pasek tutaj, w przeglądarce, albo pobierz program na macOS.",
+    "en": "The Touch Bar in the MacBook Pro becomes useful again: system status, music, weather, departures, app shortcuts, games and 21 animations on the narrow display. Everything reacts to your finger. Try the bar here in the browser or download the app for macOS."
+   },
+   "points": {
+    "de": "Prozessor, Speicher, Temperatur, Lüfter, Akku, Festplatte und Netz live|Leiste teilbar in bis zu drei Bereiche, mit Profilen, die je nach aktiver App von selbst wechseln|Eigene App-Kurzbefehle, Fenstersteuerung und die letzten 10 Einträge der Zwischenablage|Musik und Spotify, Wetter, Abfahrten, Flugradar und Schiffe auf der Elbe|21 Animationen, viele reagieren auf Musik oder Stimme|Sechs Spiele, darunter Pong für zwei und ein Klavier|Für Bastler: ESP32 kompilieren, hochladen und Meldungen lesen|Zwei Stile: IX CyberDeck und Liquid Glass|Deutsch, Polnisch und Englisch",
+    "pl": "Procesor, pamięć, temperatura, wentylator, bateria, dysk i sieć na żywo|Pasek dzielony nawet na trzy części, z profilami, które zmieniają się same zależnie od używanej aplikacji|Własne skróty aplikacji, sterowanie oknami i 10 ostatnich wpisów schowka|Muzyka i Spotify, pogoda, odjazdy, radar lotów i statki na Łabie|21 animacji, wiele reaguje na muzykę albo głos|Sześć gier, w tym Pong dla dwojga i pianino|Dla konstruktorów: kompilacja ESP32, wgrywanie i podgląd komunikatów|Dwa style: IX CyberDeck i Liquid Glass|Po polsku, niemiecku i angielsku",
+    "en": "Processor, memory, temperature, fan, battery, disk and network live|Bar divides into up to three parts, with profiles that switch by themselves depending on the active app|Your own app shortcuts, window control and the last 10 clipboard entries|Music and Spotify, weather, departures, flight radar and ships on the Elbe|21 animations, many react to music or voice|Six games, including Pong for two and a piano|For makers: compile for ESP32, upload and read messages|Two styles: IX CyberDeck and Liquid Glass|German, Polish and English"
+   },
+   "media": [
+    {
+     "type": "anim",
+     "src": "apps/touchbar/index.html",
+     "thumb": "media/p/touchbar-0-t.jpg"
+    },
+    {
+     "type": "anim",
+     "src": "apps/touchbar/schemat.html",
+     "thumb": "media/p/touchbar-schema-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/touchbar-1.jpg",
+     "thumb": "media/p/touchbar-1-t.jpg",
+     "cap": {
+      "de": "Animation Feuer auf der Touch Bar",
+      "pl": "Animacja ognia na Touch Barze",
+      "en": "Fire animation on the Touch Bar"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/touchbar-2.jpg",
+     "thumb": "media/p/touchbar-2-t.jpg",
+     "cap": {
+      "de": "LED-Uhr und Neon-Auto, nebeneinander",
+      "pl": "Zegar LED i neonowy samochód obok siebie",
+      "en": "LED clock and neon car side by side"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/touchbar-3.jpg",
+     "thumb": "media/p/touchbar-3-t.jpg",
+     "cap": {
+      "de": "LED-Uhr über die ganze Leiste",
+      "pl": "Zegar LED na całym pasku",
+      "en": "LED clock across the whole bar"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/touchbar-4.jpg",
+     "thumb": "media/p/touchbar-4-t.jpg",
+     "cap": {
+      "de": "Wetter mit Regen und Vorhersage",
+      "pl": "Pogoda z deszczem i prognozą",
+      "en": "Weather with rain and forecast"
+     }
+    },
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/DgAK8hBo9Av/",
+     "date": "2026-11-21"
+    },
+    {
+     "type": "instagram",
+     "url": "https://www.instagram.com/reel/Df6nNAbMoRs/",
+     "date": "2026-11-19"
+    }
+   ],
+   "app": "touchbar",
+   "site": "",
+   "more": [
+    {
+     "h": {
+      "de": "So wird installiert",
+      "pl": "Jak zainstalować",
+      "en": "How to install"
+     },
+     "p": {
+      "de": "ZIP öffnen und „IX AI Software“ in den Ordner „Programme“ ziehen. So heißt das Programm auf dem Mac|Öffnen. macOS blockiert den ersten Start, weil das Programm nicht bei Apple beglaubigt ist|Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“|Danach erscheint „IX“ in der Menüleiste und auf der Touch Bar",
+      "pl": "Otwórz ZIP i przeciągnij „IX AI Software” do folderu „Aplikacje”. Tak program nazywa się na Macu|Otwórz go. macOS zablokuje pierwsze uruchomienie, bo program nie jest poświadczony przez Apple|Ustawienia systemowe → Prywatność i ochrona → „Otwórz mimo to”|Potem „IX” pojawi się na pasku menu i na Touch Barze",
+      "en": "Open the ZIP and drag “IX AI Software” to the Applications folder. That is the app’s name on the Mac|Open it. macOS blocks the first launch because the app is not notarised by Apple|System Settings → Privacy & Security → “Open Anyway”|“IX” then appears in the menu bar and on the Touch Bar"
+     }
+    },
+    {
+     "h": {
+      "de": "Welches MacBook passt",
+      "pl": "Jaki MacBook pasuje",
+      "en": "Which MacBook works"
+     },
+     "p": {
+      "de": "MacBook Pro mit Touch Bar und macOS 13 oder neuer|Gebaut für Intel, entwickelt und benutzt auf einem MacBook Pro 16 Zoll von 2019|MacBook Pro 13 Zoll mit M1 oder M2: braucht Rosetta, dort nicht getestet",
+      "pl": "MacBook Pro z Touch Barem i macOS 13 lub nowszym|Zbudowany dla procesorów Intel, tworzony i używany na MacBooku Pro 16 cali z 2019 roku|MacBook Pro 13 cali z M1 lub M2: potrzebna Rosetta, tam nietestowany",
+      "en": "MacBook Pro with Touch Bar and macOS 13 or later|Built for Intel, developed and used on a 16-inch MacBook Pro from 2019|13-inch MacBook Pro with M1 or M2: needs Rosetta, not tested there"
+     }
+    },
+    {
+     "h": {
+      "de": "Welche Erlaubnis wofür",
+      "pl": "Która zgoda do czego",
+      "en": "Which permission for what"
+     },
+     "p": {
+      "de": "Bedienungshilfen: Fenster steuern, einfügen, Tastenkürzel und Spiele|Bildschirmaufnahme: Animationen reagieren auf den Ton des Mac|Mikrofon: Animationen reagieren auf deine Stimme|Standort: Wetter und Abfahrten in deiner Nähe|Automation: Musik, Spotify und der Roboter auf dem Schreibtisch|Ohne Erlaubnis fehlt nur die jeweilige Funktion",
+      "pl": "Dostępność: sterowanie oknami, wklejanie, skróty klawiszowe i gry|Nagrywanie ekranu: animacje reagują na dźwięk Maca|Mikrofon: animacje reagują na Twój głos|Lokalizacja: pogoda i odjazdy w okolicy|Automatyzacja: Muzyka, Spotify i robocik na pulpicie|Bez zgody nie działa tylko dana funkcja",
+      "en": "Accessibility: window control, pasting, shortcuts and games|Screen recording: animations react to the Mac’s sound|Microphone: animations react to your voice|Location: weather and departures near you|Automation: Music, Spotify and the robot on the desktop|Without a permission, only that feature is missing"
+     }
+    },
+    {
+     "h": {
+      "de": "Bedienung",
+      "pl": "Sterowanie",
+      "en": "Controls"
+     },
+     "p": {
+      "de": "IX-Taste auf der Leiste: Menü mit allen Apps|Control + Option + ← oder →: vorherige oder nächste App|Control + Option + ↑: IX-Menü|Control + Option + ↓: zurück zur normalen Apple-Leiste|Im Spiel steuert die Tastatur, Esc führt zur Spieleauswahl",
+      "pl": "Przycisk IX na pasku: menu ze wszystkimi aplikacjami|Control + Option + ← albo →: poprzednia albo następna aplikacja|Control + Option + ↑: menu IX|Control + Option + ↓: powrót do zwykłego paska Apple|W grach sterujesz klawiaturą, Esc wraca do wyboru gier",
+      "en": "IX button on the bar: menu with all apps|Control + Option + ← or →: previous or next app|Control + Option + ↑: IX menu|Control + Option + ↓: back to the regular Apple bar|Games are controlled with the keyboard, Esc returns to the game menu"
+     }
+    },
+    {
+     "h": {
+      "de": "Stand der Version 0.9.3",
+      "pl": "Stan wersji 0.9.3",
+      "en": "State of version 0.9.3"
+     },
+     "p": {
+      "de": "Testversion, die Entwicklung läuft weiter|Neu in 0.9.3: Schiffe nach Art und Größe filtern|Für echte Schiffsdaten brauchst du einen kostenlosen Schlüssel von aisstream.io, sonst läuft eine Demo|Die Touch Bar wird über nicht öffentliche Apple-Schnittstellen gesteuert. Ein macOS-Update kann Funktionen stören",
+      "pl": "Wersja testowa, prace trwają|Nowość w 0.9.3: filtr statków według rodzaju i wielkości|Prawdziwe dane statków wymagają darmowego klucza z aisstream.io, bez niego działa demo|Touch Bar jest sterowany przez niepubliczne interfejsy Apple. Aktualizacja macOS może zakłócić niektóre funkcje",
+      "en": "Test version, development continues|New in 0.9.3: filter ships by type and size|Real ship data needs a free key from aisstream.io, otherwise a demo runs|The Touch Bar is driven through non-public Apple interfaces. A macOS update may break some features"
+     }
+    }
+   ],
+   "credit": "© 2026 IX AI Software. Daten: Open-Meteo (CC BY 4.0), Transitous, adsb.lol (ODbL), airplanes.live, adsbdb, aisstream.io. Touch Bar, MacBook Pro und macOS sind Marken von Apple Inc.; kein Produkt von Apple.",
+   "dl": "touchbar-mac"
+  },
+  {
    "id": "rlcd-soft",
    "cat": "rlcd",
    "status": "wip",
@@ -3257,41 +3406,6 @@
    "site": ""
   },
   {
-   "id": "touchbar",
-   "cat": "software",
-   "status": "done",
-   "title": "IX Touchbar Studio",
-   "kind": {
-    "de": "App für die MacBook Touch Bar",
-    "pl": "Aplikacja do Touch Bara w MacBooku",
-    "en": "App for the MacBook Touch Bar"
-   },
-   "text": {
-    "de": "Die Touch Bar des MacBook wird wieder nützlich: Das Programm macht aus dem schmalen Display eine eigene Bedienleiste. Es läuft und wird weiter ausgebaut.",
-    "pl": "Touch Bar w MacBooku znów się przydaje: program zamienia wąski ekran we własny panel sterowania. Działa i jest dalej rozwijany.",
-    "en": "The MacBook Touch Bar becomes useful again: the program turns the narrow display into your own control strip. It works and keeps growing."
-   },
-   "points": {
-    "de": "Für macOS|Wird weiterentwickelt",
-    "pl": "Na macOS|Dalej rozwijany",
-    "en": "For macOS|In active development"
-   },
-   "media": [
-    {
-     "type": "instagram",
-     "url": "https://www.instagram.com/reel/DgAK8hBo9Av/",
-     "date": "2026-11-21"
-    },
-    {
-     "type": "instagram",
-     "url": "https://www.instagram.com/reel/Df6nNAbMoRs/",
-     "date": "2026-11-19"
-    }
-   ],
-   "app": "",
-   "site": ""
-  },
-  {
    "id": "rolex",
    "cat": "print3d",
    "status": "",
@@ -3596,6 +3710,18 @@
    "i18n": true
   },
   {
+   "id": "touchbar",
+   "name": "IX Touchbar Studio",
+   "url": "apps/touchbar/index.html",
+   "img": "media/app-touchbar.jpg",
+   "text": {
+    "de": "Die Touch Bar des MacBook zum Ausprobieren: Animationen, Widgets, Klavier und Pong.",
+    "pl": "Touch Bar z MacBooka do wypróbowania: animacje, widżety, pianino i Pong.",
+    "en": "Try the MacBook Touch Bar: animations, widgets, piano and Pong."
+   },
+   "i18n": true
+  },
+  {
    "id": "rlcdsoft",
    "name": "IX RLCD Soft",
    "url": "apps/rlcd-soft/index.html",
@@ -3843,6 +3969,22 @@
     "de": "Testversion ab Android 8. Beim Installieren diese Quelle erlauben.",
     "pl": "Wersja testowa, Android 8+. Przy instalacji zezwól na to źródło.",
     "en": "Test version, Android 8+. Allow this source when installing."
+   }
+  },
+  {
+   "id": "touchbar-mac",
+   "name": "IX Touchbar Studio",
+   "os": [
+    "macos"
+   ],
+   "kind": "file",
+   "version": "0.9.3",
+   "size": "0,4 MB",
+   "url": "files/ix-touchbar-studio-0.9.3.zip",
+   "text": {
+    "de": "MacBook Pro mit Touch Bar, ab macOS 13. Anleitung liegt in der ZIP.",
+    "pl": "MacBook Pro z Touch Barem, macOS 13+. Instrukcja jest w ZIP.",
+    "en": "MacBook Pro with Touch Bar, macOS 13+. Instructions are in the ZIP."
    }
   },
   {

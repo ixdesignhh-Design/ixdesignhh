@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IX Touchbar Studio · IX AI Software</title>
+<meta name="description" content="Animated diagrams: where IX Touchbar Studio gets its data, how the bar is divided and how you control it.">
+<link rel="icon" href="../../ix-logo.png">
+<!-- Cztery animowane schematy. Fakty z kodu programu 0.9.3. ?lang=de|pl|en, ?s=1…4 wybiera schemat i zatrzymuje pokaz. -->
+<style>
+@font-face{font-family:Manrope;src:url(../../fonts/manrope-latin-ext-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Manrope;src:url(../../fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:#1c1f20;color:#eef0ec;font:500 16px/1.4 Manrope,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#tabs{flex:none;display:flex;gap:6px;padding:12px 14px 10px;overflow-x:auto;scrollbar-width:none}#tabs::-webkit-scrollbar{display:none}
+#tabs button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:11px;background:#343a3e;color:#eef0ec;font:600 14px Manrope,sans-serif;cursor:pointer}
+#tabs button[aria-pressed=true]{background:#f46c3f;color:#1b1e1f}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#scene{flex:1;min-height:0;width:100%;display:block;background:#23282b}
+#scene text{font-family:Manrope,system-ui,sans-serif;fill:#eef0ec}
+.panel{flex:none;display:flex;gap:14px;align-items:center;padding:12px 16px 14px;min-height:92px}
+#cap{margin:0;text-wrap:pretty}
+#play{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:#f46c3f;color:#1b1e1f;display:grid;place-items:center;cursor:pointer;padding:0}
+#play svg{width:23px;height:23px;fill:currentColor}
+@media (min-width:900px){body{font-size:18px}}
+@media (max-width:640px){body{font-size:14.5px}.panel{min-height:104px;padding:10px 12px}}
+@media (max-height:400px){.panel{min-height:0;padding:8px 12px}#tabs{padding:8px 12px 6px}}
+</style>
+</head>
+<body>
+<div id="tabs" role="group"></div>
+<svg id="scene" role="img"></svg>
+<div class="panel"><button id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="pi"/></svg></button><p id="cap" aria-live="polite"></p></div>
+<script>
+(()=>{
+const $=i=>document.getElementById(i),Q=new URLSearchParams(location.search),LG=['pl','de','en'],q=Q.get('lang'),L=LG.includes(q)?q:(navigator.languages||[]).map(l=>l.slice(0,2)).find(l=>LG.includes(l))||'de',li=LG.indexOf(L),X=a=>Array.isArray(a)?a[li]:a;
+document.documentElement.lang=L;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,CY='#61e6d5',AM='#ffca7a',VI='#c6a1ff',MI='#8adeb0',BL='#85b6ff',RE='#ff5d5d',OR='#f46c3f',INK='#eef0ec',MU='#a5ada9',DK='#15181a',PA='#343a3e';
+const el=(n,a={},...c)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);e.append(...c);return e};
+const tx=(s,x,y,z=22,a={})=>el('text',{x,y,'font-size':z,'font-weight':600,'dominant-baseline':'central',...a},X(s));
+const box=(x,y,w,h,f=PA,r=12,a={})=>el('rect',{x,y,width:w,height:h,rx:r,fill:f,...a});
+/* Touch Bar na schemacie */
+const bar=(x,y,w,h)=>el('g',{},box(x-8,y-8,w+16,h+16,'#7b7f84',12),box(x,y,w,h,'#000',6));
+let tall=false;
+/* ---------- 1: skąd biorą się dane ---------- */
+const SRC=[
+ {n:['Czujniki Maca','Sensoren des Mac','Mac sensors'],d:['procesor, pamięć, temperatura','Prozessor, Speicher, Temperatur','processor, memory, temperature'],c:CY,t:['Czujniki Maca: obciążenie, temperatura, wentylator, bateria i sieć. Wszystko zostaje na Twoim komputerze.','Sensoren des Mac: Auslastung, Temperatur, Lüfter, Akku und Netz. Alles bleibt auf deinem Computer.','Mac sensors: load, temperature, fan, battery and network. Everything stays on your computer.']},
+ {n:['Dźwięk','Ton','Sound'],d:['system albo mikrofon','System oder Mikrofon','system or microphone'],c:VI,t:['Dźwięk systemu albo mikrofonu porusza animacjami. macOS najpierw pyta o zgodę.','Ton vom System oder Mikrofon bewegt die Animationen. macOS fragt vorher um Erlaubnis.','Sound from the system or microphone drives the animations. macOS asks for permission first.']},
+ {n:['Spotify i Muzyka','Spotify und Musik','Spotify and Music'],d:['tytuł i sterowanie','Titel und Steuerung','track and controls'],c:MI,t:['Spotify i Muzyka podają tytuł, a przyciski na pasku nimi sterują.','Spotify und Musik liefern den Titel, die Tasten der Leiste steuern sie.','Spotify and Music provide the track, and the buttons on the bar control them.']},
+ {n:['Port USB','USB-Anschluss','USB port'],d:['płytka ESP32','ESP32-Platine','ESP32 board'],c:AM,t:['Podłączona płytka ESP32: kompilacja, wgrywanie i komunikaty z portu trafiają na pasek.','Angeschlossene ESP32-Platine: Kompilieren, Hochladen und Meldungen vom Port landen in der Leiste.','A connected ESP32 board: compiling, uploading and port messages go to the bar.']},
+ {n:['Internet','Internet','Internet'],d:['pogoda, odjazdy, loty, statki','Wetter, Abfahrten, Flüge, Schiffe','weather, departures, flights, ships'],c:BL,t:['Z internetu przychodzą pogoda (Open-Meteo), odjazdy (Transitous), samoloty (adsb.lol) i statki (aisstream.io). Do statków potrzebny jest darmowy klucz.','Aus dem Internet kommen Wetter (Open-Meteo), Abfahrten (Transitous), Flugzeuge (adsb.lol) und Schiffe (aisstream.io). Für Schiffe brauchst du einen kostenlosen Schlüssel.','The internet provides weather (Open-Meteo), departures (Transitous), aircraft (adsb.lol) and ships (aisstream.io). Ships need a free key.']}];
+const app=(x,y,w,h)=>el('g',{},box(x,y,w,h,OR,26),tx('IX',x+w/2,y+h/2-12,58,{'text-anchor':'middle',style:'fill:#1b1e1f','font-weight':800}),tx('Touchbar Studio',x+w/2,y+h/2+36,tall?16:19,{'text-anchor':'middle',style:'fill:#1b1e1f','font-weight':700}));
+const S1={n:['Skąd są dane','Woher die Daten kommen','Where the data comes from'],caps:SRC.map(s=>s.t),dur:5,size:()=>tall?[480,500]:[1200,560],
+ make(g){const r={rows:[],wires:[],dots:[]};SRC.forEach((s,i)=>{const x=tall?12:30,y=tall?14+i*72:22+i*105,w=tall?232:370,h=tall?60:86,cy=y+h/2,ax=560;const d=tall?`M${x+w} ${cy}H272${cy===188?'':`Q286 ${cy} 286 ${cy<188?cy+14:cy-14}V188`}H326`:`M${x+w} ${cy}C${x+w+90} ${cy} ${ax-90} 280 ${ax} 280`;
+   const base=el('path',{d,fill:'none',stroke:'#4b5358','stroke-width':3}),fl=el('path',{d,fill:'none',stroke:s.c,'stroke-width':8,'stroke-linecap':'round','stroke-dasharray':'.1 24'});const b=box(x,y,w,h,PA,14,{'stroke-width':3});g.append(base,fl,el('g',{},b,el('circle',{cx:x+28,cy,r:8,fill:s.c}),tx(s.n,x+52,cy-(tall?0:15),tall?18:24,{'font-weight':700}),tall?'':tx(s.d,x+52,cy+17,18,{style:'fill:'+MU})));r.rows.push(b);r.wires.push(fl)});
+  if(tall){const d='M398 262V404';r.out=el('path',{d,fill:'none',stroke:CY,'stroke-width':8,'stroke-linecap':'round','stroke-dasharray':'.1 24'});g.append(el('path',{d,fill:'none',stroke:'#4b5358','stroke-width':3}),r.out,app(328,112,140,152),bar(20,412,440,48),tx('Touch Bar',240,484,19,{'text-anchor':'middle','font-weight':700}));r.bx=[20,412,440,48]}
+  else{const d='M760 280H835';r.out=el('path',{d,fill:'none',stroke:CY,'stroke-width':8,'stroke-linecap':'round','stroke-dasharray':'.1 24'});g.append(el('path',{d,fill:'none',stroke:'#4b5358','stroke-width':3}),r.out,app(560,190,200,180),bar(848,254,324,52),tx('Touch Bar',1010,345,24,{'text-anchor':'middle','font-weight':700}));r.bx=[848,254,324,52]}
+  const[bx,by,bw,bh]=r.bx;r.v=Array.from({length:26},(_,i)=>el('rect',{x:bx+10+i*(bw-20)/26,width:(bw-20)/26-4,rx:2}));g.append(...r.v);r.by=by;r.bh=bh;return r},
+ draw(r,i,t,G){r.rows.forEach((b,k)=>b.setAttribute('stroke',k===i?SRC[k].c:'none'));r.wires.forEach((w,k)=>{w.style.opacity=k===i?1:.18;w.setAttribute('stroke-dashoffset',k===i?-G*70%24:0)});r.out.setAttribute('stroke',SRC[i].c);r.out.setAttribute('stroke-dashoffset',-G*70%24);r.v.forEach((e,k)=>{const h=6+(r.bh-18)*Math.abs(Math.sin(k*.5+G*2.2)*Math.sin(k*.17-G));e.setAttribute('height',h);e.setAttribute('y',r.by+r.bh-7-h);e.setAttribute('fill',SRC[i].c)})}};
+/* ---------- 2: podział paska ---------- */
+const SP=[[1],[1/2,1/2],[1/3,2/3],[2/3,1/3],[1/3,1/3,1/3]],COL=[CY,VI,AM];
+const NM=[[['System','System','System']],[['Muzyka','Musik','Music'],['Equalizer','Equalizer','Equalizer']],[['Zegar','Uhr','Clock'],['Odjazdy','Abfahrten','Departures']],[['Skróty aplikacji','App-Kurzbefehle','App shortcuts'],['System','System','System']],[['Skróty','Apps','Apps'],['Muzyka','Musik','Music'],['Pogoda','Wetter','Weather']]];
+const S2={n:['Podział i wymiary','Aufteilung und Maße','Layout and sizes'],dur:4.5,size:()=>tall?[480,500]:[1200,560],
+ caps:[['Jeden widok na całej szerokości, na przykład stan systemu.','Eine Ansicht über die ganze Breite, zum Beispiel der Systemstatus.','One view across the full width, for example the system status.'],['Pół na pół: po lewej muzyka, po prawej equalizer.','Halb und halb: links Musik, rechts der Equalizer.','Half and half: music on the left, equalizer on the right.'],['Jedna trzecia i dwie trzecie: mały zegar obok szerokiej tablicy odjazdów.','Ein Drittel und zwei Drittel: kleine Uhr neben breiter Abfahrtstafel.','One third and two thirds: a small clock next to a wide departures board.'],['Odwrotnie: dużo miejsca na skróty, mniej na system.','Umgekehrt: viel Platz für Kurzbefehle, weniger fürs System.','The other way round: plenty of room for shortcuts, less for the system.'],['Trzy równe części. Każdy podział zapisujesz jako profil i przełączasz przyciskiem IX po prawej.','Drei gleiche Teile. Jede Aufteilung speicherst du als Profil und wechselst mit der IX-Taste rechts.','Three equal parts. Save each layout as a profile and switch with the IX button on the right.']],
+ make(g){const r={p:[]};const W=tall?480:1200,x=20,w=W-40,y=tall?26:80,h=tall?60:84,bw=tall?50:84;r.x=x+bw+8;r.w=w-2*bw-16;r.y=y;r.h=h;g.append(bar(x,y,w,h));for(const q of[x+3,x+w-bw-3])g.append(box(q,y+4,bw,h-8,'#203749',3,{stroke:CY,'stroke-width':2}),tx('IX',q+bw/2,y+h/2,tall?22:28,{'text-anchor':'middle',style:'fill:'+CY,'font-weight':800}));for(let i=0;i<3;i++){const b=box(0,y+4,10,h-8,'#0c1826',3,{stroke:COL[i],'stroke-width':2}),t=tx('',0,y+h/2,tall?18:25,{'text-anchor':'middle'});g.append(b,t);r.p.push([b,t])}r.cur=[1,0,0];
+  /* wymiary w skali: 1 mm = z jednostek */
+  const z=tall?13:17,Y=tall?170:270,it=[[10,CY,['Przycisk','Taste','Button']],[12,VI,['Przycisk okna','Fenstertaste','Window button']],[5,AM,['Klawisz pianina','Klaviertaste','Piano key']]];let X0=tall?20:60;g.append(tx(['Domyślne wymiary, do zmiany w ustawieniach','Standardmaße, in den Einstellungen änderbar','Default sizes, adjustable in settings'],X0,Y-30,tall?19:24,{'font-weight':700}));
+  it.forEach(([m,c,n],i)=>{const b=m*z,hh=7*z;let x,y;if(tall){x=20;y=Y+i*106}else{x=X0;y=Y+20}g.append(box(x,y,b,hh,'#0c1826',4,{stroke:c,'stroke-width':3}));const lx=tall?x+190:x,ly=tall?y+hh/2-14:y+hh+50;g.append(tx(m+' mm',lx,ly,26,{'font-weight':800,style:'fill:'+c}),tx(n,lx,ly+30,20));if(!tall){const u=y+hh+18;g.append(el('path',{d:`M${x+1} ${u-7}v14M${x+b-1} ${u-7}v14M${x} ${u}h${b}`,stroke:MU,'stroke-width':2,fill:'none'}))}X0+=Math.max(b,190)+70});
+  if(!tall)g.append(tx(['Wysokość paska: 60 pikseli','Höhe der Leiste: 60 Pixel','Bar height: 60 pixels'],800,Y+60,20,{style:'fill:'+MU}),tx(['Szerokość program mierzy sam','Die Breite misst das Programm selbst','The app measures the width itself'],800,Y+92,20,{style:'fill:'+MU}),tx(['Kalibracja linijką na pasku','Kalibrieren per Lineal in der Leiste','Calibrate with a ruler on the bar'],800,Y+124,20,{style:'fill:'+MU}));
+  return r},
+ draw(r,i,t,G,snap){const T=SP[i];for(let k=0;k<3;k++)r.cur[k]+=((T[k]||0)-r.cur[k])*(snap?1:.14);let x=r.x;r.p.forEach(([b,l],k)=>{const w=r.w*r.cur[k];b.setAttribute('x',x+3);b.setAttribute('width',Math.max(0,w-6));b.style.opacity=w>14?1:0;l.setAttribute('x',x+w/2);l.textContent=NM[i][k]?X(NM[i][k]):'';l.style.opacity=NM[i][k]&&w>60?Math.min(1,t*2.5):0;x+=w})}};
+/* ---------- 3: sterowanie ---------- */
+const VW=[['Skróty','Kurzbefehle','Shortcuts'],['Układ','Layout','Layout'],['Animacje','Animationen','Animations'],['System','System','System']],VC=[BL,MI,VI,CY];
+const S3={n:['Sterowanie z klawiatury','Steuerung per Tastatur','Keyboard control'],dur:4.5,size:()=>tall?[480,500]:[1200,560],
+ caps:[['Control + Option + strzałka w prawo: następna aplikacja paska.','Control + Option + Pfeil rechts: nächste App der Leiste.','Control + Option + right arrow: next bar app.'],['Control + Option + strzałka w lewo: poprzednia aplikacja.','Control + Option + Pfeil links: vorherige App.','Control + Option + left arrow: previous app.'],['Control + Option + strzałka w górę: menu IX ze wszystkimi aplikacjami. To samo robi przycisk IX na pasku.','Control + Option + Pfeil hoch: das IX-Menü mit allen Apps. Dasselbe macht die IX-Taste in der Leiste.','Control + Option + up arrow: the IX menu with all apps. The IX button on the bar does the same.'],['Control + Option + strzałka w dół: wraca zwykły pasek Apple. Program działa dalej w tle.','Control + Option + Pfeil runter: die normale Apple-Leiste ist zurück. Das Programm läuft im Hintergrund weiter.','Control + Option + down arrow: the regular Apple bar returns. The app keeps running in the background.']],
+ make(g){const r={},W=tall?480:1200,x=20,w=W-40,y=tall?40:70,h=tall?60:84;g.append(bar(x,y,w,h));const cid='clipbar';g.append(el('clipPath',{id:cid},box(x+2,y+2,w-4,h-4,'#000',4)));r.in=el('g',{'clip-path':`url(#${cid})`});g.append(r.in);Object.assign(r,{x,w,y,h});
+  const K=tall?70:104,gp=tall?8:12,kx=tall?14:240,ky=tall?190:250;const key=(l,x,y,w,s)=>{const f=box(x,y,w,K,'#15181a',14,{'stroke-width':3}),gg=el('g',{},f,tx(l,x+w/2,y+K/2,s||38,{'text-anchor':'middle'}));g.append(gg);return[gg,f]};
+  r.mod=[key('⌃',kx,ky+K+gp,K*1.1),key('⌥',kx+K*1.1+gp,ky+K+gp,K*1.1)];g.append(tx('Control',kx+K*.55,ky+2*K+gp+28,20,{'text-anchor':'middle',style:'fill:'+MU}),tx('Option',kx+K*1.65+gp,ky+2*K+gp+28,20,{'text-anchor':'middle',style:'fill:'+MU}),tx('+',kx+K*2.2+gp+(tall?20:50),ky+K*1.5+gp,40,{'text-anchor':'middle'}));
+  const ax=kx+K*2.2+gp+(tall?38:100);r.k={up:key('↑',ax+K+gp,ky,K),left:key('←',ax,ky+K+gp,K),down:key('↓',ax+K+gp,ky+K+gp,K),right:key('→',ax+2*(K+gp),ky+K+gp,K)};return r},
+ draw(r,i,t,G){const act=['right','left','up','down'][i],dn=t>.7&&t<1.6;const lit=([gg,f],on)=>{f.setAttribute('stroke',on?OR:'#4b5358');f.setAttribute('fill',on&&dn?'#5b2f1f':'#15181a');gg.style.transform=on&&dn?'translateY(5px)':''};r.mod.forEach(m=>lit(m,true));for(const k in r.k)lit(r.k[k],k===act);
+  const st=t<1.1?0:1,sg=i+'-'+st;if(r.sg===sg)return;r.sg=sg;const a=[0,1,1,2][i],b=[1,0,'menu','apple'][i],v=st?b:a,{x,y,w,h}=r,c=[];
+  if(v==='menu')VW.concat([['Radar','Radar','Radar'],['Gry','Spiele','Games']]).slice(0,tall?3:6).forEach((n,k,l)=>{const q=w/l.length;c.push(box(x+k*q+5,y+6,q-10,h-12,'#0c1826',3,{stroke:VC[k%4],'stroke-width':2}),tx(n,x+k*q+q/2,y+h/2,tall?17:22,{'text-anchor':'middle'}))});
+  else if(v==='apple')for(let k=0;k<(tall?6:10);k++){const q=w/(tall?6:10);c.push(box(x+k*q+5,y+8,q-10,h-16,'#3a3a3c',9),el('circle',{cx:x+k*q+q/2,cy:y+h/2,r:7,fill:'#d1d1d6'}))}
+  else c.push(box(x+5,y+6,h,h-12,'#203749',3,{stroke:CY,'stroke-width':2}),tx('IX',x+5+h/2,y+h/2,tall?22:28,{'text-anchor':'middle',style:'fill:'+CY,'font-weight':800}),box(x+h+13,y+6,w-h-18,h-12,'#0c1826',3,{stroke:VC[v],'stroke-width':2}),tx(VW[v],x+h+13+(w-h-18)/2,y+h/2,tall?24:30,{'text-anchor':'middle','font-weight':700}));
+  r.in.replaceChildren(...c)}};
+/* ---------- 4: wycieczka robocika ---------- */
+const bot=()=>{const g=el('g'),s='#e0e0e0';g.append(el('rect',{x:-2.6,y:-5.6,width:2.2,height:5.6,rx:.8,fill:s}),el('rect',{x:.4,y:-5.6,width:2.2,height:5.6,rx:.8,fill:'#929292'}),el('path',{d:'M-4.600-12.500L-5.500-8M4.600-12.500L5.500-8',stroke:'#b4b4b4','stroke-width':1.6,'stroke-linecap':'round'}),el('rect',{x:-4.8,y:-14,width:9.6,height:9,rx:2.2,fill:s,stroke:CY,'stroke-width':.9}),el('circle',{cx:0,cy:-9.4,r:1.2,fill:CY}),el('rect',{x:-5.6,y:-22.8,width:11.2,height:8.2,rx:3,fill:s,stroke:CY,'stroke-width':.9}),el('rect',{x:-4.4,y:-20.9,width:8.8,height:4.2,rx:2,fill:'#1f1f1f'}),el('circle',{cx:-1.5,cy:-18.8,r:1,fill:CY}),el('circle',{cx:2.2,cy:-18.8,r:1,fill:CY}),el('path',{d:'M0-22.800L.6-25.400',stroke:s,'stroke-width':.8}),el('circle',{cx:.6,cy:-26.2,r:1.1,fill:'#ff404d'}));return g};
+const S4={n:['Wycieczka robocika','Ausflug des Roboters','The robot’s trip'],dur:4.2,size:()=>tall?[480,500]:[1200,560],
+ caps:[['Robocik spaceruje po pasku. Zagradzasz mu drogę palcem.','Der Roboter spaziert über die Leiste. Du versperrst ihm mit dem Finger den Weg.','The robot walks along the bar. You block its path with your finger.'],['Wyskakuje z paska prosto na pulpit Maca.','Er springt aus der Leiste direkt auf den Schreibtisch des Mac.','It jumps out of the bar straight onto the Mac desktop.'],['Tam skacze po ikonach i je podrzuca. Potem mogą wrócić dokładnie na swoje miejsce. Wymaga to zgody na sterowanie Finderem.','Dort hüpft er über die Symbole und wirft sie hoch. Danach können sie genau an ihren Platz zurück. Dafür muss er den Finder steuern dürfen.','There it hops across the icons and tosses them. Afterwards they can return exactly to their place. This needs permission to control Finder.'],['Na koniec przebija ekran i spada z powrotem na pasek.','Zum Schluss bricht er durch den Bildschirm und landet wieder in der Leiste.','Finally it crashes through the screen and lands back in the bar.']],
+ make(g){const W=tall?480:1200,dx=tall?14:200,dw=W-2*dx,dy=12,dh=tall?340:370,by=dy+dh+40,bh=tall?52:62,r={dx,dw,floor:dy+dh-16,by:by+bh-4,s:tall?1.8:2.2,S:tall?3.4:4};g.append(box(dx,dy,dw,dh,'#0b0c0d',18),box(dx+10,dy+10,dw-20,dh-20,'#2f4a63',10));
+  r.ic=[.34,.56,.78].map((f,i)=>{const e=el('g',{},el('path',{d:'M-34-52h26l9 10h33v52h-68z',fill:[BL,AM,MI][i]}),el('rect',{x:-26,y:18,width:52,height:7,rx:3,fill:'#dfe7ee'}));g.append(e);return[dx+dw*f,dy+dh*.72,e]});
+  r.crack=el('path',{d:'M0-34L8-12 30-20 14 2 34 16 10 14 4 38-8 14-34 20-14 0-30-18-8-12z',fill:'#0b0c0d',stroke:'#dfe7ee','stroke-width':3});g.append(r.crack,bar(tall?14:140,by,tall?452:920,bh));r.fing=el('path',{d:'M-15 60V4a15 15 0 0 1 30 0v56z',fill:'#e8b79a'});r.b=bot();g.append(r.fing,r.b);r.W=W;return r},
+ draw(r,i,t,G){const u=t/4.2,x0=r.W*.3,fx=r.W*.5,xj=fx-(tall?34:44);let x,y,s=r.s,rot=0,dir=1;const e=v=>Math.max(0,Math.min(1,v)),dk=r.floor;r.fing.style.opacity=i===0?e((u-.25)*6):i===1?1-e(u*5):0;r.fing.setAttribute('transform',`translate(${fx} ${r.by-20+40*(1-(i===0?e((u-.25)*4):1))})`);
+  if(i===0){x=x0+(xj-x0)*e(u/.75);y=r.by-(u<.75?Math.abs(Math.sin(G*9))*2:0)}
+  else if(i===1){const v=e(u/.65),a0=r.dx+r.dw*.18;x=xj+(a0-xj)*v;y=r.by+(dk-r.by)*v-Math.sin(v*Math.PI)*(tall?230:210);s=r.s+(r.S-r.s)*v}
+  else if(i===2){s=r.S;const v=e(u/.92)*3,k=Math.min(2,Math.floor(v)),f=v-k,top=r.ic[0][1]-52,P=[[r.dx+r.dw*.18,dk],...r.ic.map(q=>[q[0],top])],a=P[k],b=P[k+1];x=a[0]+(b[0]-a[0])*f;y=a[1]+(b[1]-a[1])*f-Math.sin(f*Math.PI)*(tall?44:56);if(v>=3){x=P[3][0];y=top}}
+  else{const v=e(u/.5);s=r.S+(r.s-r.S)*v;x=r.ic[2][0]+(r.W*.6-r.ic[2][0])*v;y=(r.ic[2][1]-52)+(r.by-r.ic[2][1]+52)*v*v-Math.sin(v*Math.PI)*60;rot=v<1?v*360:0}
+  r.b.setAttribute('transform',`translate(${x} ${y}) rotate(${rot} 0 0) scale(${dir*s} ${s})`);
+  r.ic.forEach((q,k)=>{let o=0,ro=0;if(i===2){const w=e(u/.92)*3-(k+1);if(w>0&&w<.9){o=Math.sin(w/.9*Math.PI)*46;ro=w/.9*360}}q[2].setAttribute('transform',`translate(${q[0]} ${q[1]-o}) rotate(${ro})`)});
+  const c=i===3?e((u-.2)*8):0;r.crack.setAttribute('transform',`translate(${(r.ic[2][0]+r.W*.6)/2} ${dk-26}) scale(${c})`)}};
+/* ---------- odtwarzanie ---------- */
+const ALL=[S1,S2,S3,S4];let sc=0,st=0,t=0,G=0,ref,on=!still,vis=true,prev=0;if(Q.has('s'))sc=Math.max(0,Math.min(3,+Q.get('s')-1||0));
+const UI=X([['Odtwórz','Zatrzymaj'],['Abspielen','Anhalten'],['Play','Pause']]);
+const tabs=ALL.map((s,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+X(s.n);b.onclick=()=>{sc=i;st=0;t=0;build()};$('tabs').append(b);return b});
+function build(){const r=$('scene').getBoundingClientRect();tall=r.width<r.height*1.25;const S=ALL[sc],[w,h]=S.size();$('scene').setAttribute('viewBox',`0 0 ${w} ${h}`);$('scene').setAttribute('aria-label',X(S.n));const g=el('g');$('scene').replaceChildren(g);ref=S.make(g);tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===sc)));const c=tabs[sc];$('tabs').scrollTo({left:c.offsetLeft-20,behavior:still?'auto':'smooth'});say();paint(true)}
+const say=()=>$('cap').textContent=X(ALL[sc].caps[st]);
+const paint=s=>ALL[sc].draw(ref,st,still||!on&&t===0?ALL[sc].dur*.55:t,G,s);
+function mark(){$('pi').setAttribute('d',on?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z');$('play').setAttribute('aria-label',on?UI[1]:UI[0])}
+function next(){t=0;if(++st>=ALL[sc].caps.length){st=0;if(!Q.has('s')){sc=(sc+1)%4;build();return}}say()}
+$('play').onclick=()=>{if(still){next();paint(true);return}on=!on;mark()};
+function tick(n){const d=Math.min(.1,(n-prev)/1000);prev=n;if(on&&vis){t+=d;G+=d;if(t>=ALL[sc].dur+(sc===0&&st===4?2.500:0))next();paint()}requestAnimationFrame(tick)}
+addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=ALL[sc].caps.length;st=(st+d+n)%n;t=0;say();paint(still)}});
+new IntersectionObserver(e=>vis=e.at(-1).isIntersecting).observe($('scene'));let tm;new ResizeObserver(()=>{clearTimeout(tm);tm=setTimeout(build,80)}).observe($('scene'));
+if(Q.has('k')){st=+Q.get('k');t=+Q.get('t')||0;G=t+3;on=false}
+build();mark();requestAnimationFrame(n=>{prev=n;tick(n)});
+})();
+</script>
+</body>
+</html>

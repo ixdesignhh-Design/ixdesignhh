@@ -3,7 +3,7 @@
 window.HERO=(()=>{
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)'),small=matchMedia('(max-width:980px)');
 const box=$('hero'),bot=$('bot'),head=$('bothead'),cv=$('eyes'),g=cv.getContext('2d'),W=520,H=312;
-const FEAT=['voicedock','rlcd-soft','ix-pad','esp-flasher','cyberdeck-soft','cyberdeck','kosmos-ar','jupiter','smart-camera','drill-level','touchdesk','marydex','robot-x'];
+const FEAT=['voicedock','touchbar','rlcd-soft','ix-pad','esp-flasher','cyberdeck-soft','cyberdeck','kosmos-ar','jupiter','smart-camera','drill-level','touchdesk','marydex','robot-x'];
 let lang='de',items=[],cur=-1,on=false,visible=true,tour=!still.matches,timer=0,typing=0;
 const t=()=>T[lang];
 
