@@ -59,6 +59,11 @@
    "media": [
     {
      "type": "anim",
+     "src": "apps/voice-dock-3d/index.html",
+     "thumb": "media/p/voicedock-9-t.jpg"
+    },
+    {
+     "type": "anim",
      "src": "apps/voice-dock/index.html",
      "thumb": "media/p/voicedock-anim-t.jpg"
     },
@@ -3575,6 +3580,18 @@
     "de": "Bildschirm-Menü der Dockingstation und Schlüsselanhänger zum Durchklicken.",
     "pl": "Menu ekranowe stacji dokującej i brelok do przeklikania.",
     "en": "Click through the docking station’s on-screen menu and the key fob."
+   },
+   "i18n": true
+  },
+  {
+   "id": "voicedock3d",
+   "name": "IX Voice Dock 3D",
+   "url": "apps/voice-dock-3d/index.html",
+   "img": "media/app-voicedock3d.jpg",
+   "text": {
+    "de": "Das Gehäuse in 3D: zerlegen, aufschneiden, Smartphone aufstecken, Licht und Ton testen. STL-Dateien mit Passwort.",
+    "pl": "Obudowa w 3D: rozstrzel, przekrój, wkładanie telefonu, test światła i dźwięku. Pliki STL na hasło.",
+    "en": "The housing in 3D: explode it, cut it open, dock a phone, test light and sound. STL files with a password."
    },
    "i18n": true
   },
