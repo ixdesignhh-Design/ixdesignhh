@@ -3569,7 +3569,7 @@
   {
    "id": "voicedock",
    "name": "IX Voice Dock",
-   "url": "https://ix-smartdesk.pages.dev/",
+   "url": "https://voicedock.ix-studio.de/",
    "img": "media/app-voicedock.jpg",
    "text": {
     "de": "Bildschirm-Menü der Dockingstation und Schlüsselanhänger zum Durchklicken.",
@@ -3653,7 +3653,7 @@
   {
    "id": "kosmos",
    "name": "Kosmos w pokoju",
-   "url": "https://ix-kosmos.pages.dev/",
+   "url": "https://kosmos.ix-studio.de/",
    "ar": true,
    "img": "media/app-kosmos.jpg",
    "text": {
@@ -3671,7 +3671,7 @@
   {
    "id": "wall",
    "name": "IX Wall Studio Pro",
-   "url": "https://ix-wall-studio.pages.dev/",
+   "url": "https://wall.ix-studio.de/",
    "img": "media/app-wall.jpg",
    "text": {
     "de": "3D-Wandpaneele entwerfen und für CNC-Fräse oder Laser vorbereiten.",
@@ -3741,7 +3741,7 @@
   {
    "id": "projektor",
    "name": "iX Projektor",
-   "url": "https://ixprojektor.pages.dev/",
+   "url": "https://projektor.ix-studio.de/",
    "img": "media/app-projektor.jpg",
    "text": {
     "de": "Gesimse, Rosetten und Spiegel in echter Größe an die Wand projizieren.",
@@ -3753,7 +3753,7 @@
   {
    "id": "doorview",
    "name": "IX DoorView",
-   "url": "https://ix-doorview.pages.dev/",
+   "url": "https://doorview.ix-studio.de/",
    "img": "media/app-doorview.jpg",
    "text": {
     "de": "Interaktive Türansicht mit Live-Kamera und Demo-Modus.",
@@ -3777,7 +3777,7 @@
   {
    "id": "shaper",
    "name": "Klipper Shaper Pro Suite",
-   "url": "https://ix-klipper-shaper.pages.dev/",
+   "url": "https://klipper.ix-studio.de/",
    "img": "media/p/shaper-1.jpg",
    "text": {
     "de": "Schwingungen am 3D-Drucker messen und filtern.",
@@ -3789,7 +3789,7 @@
   {
    "id": "analyzer",
    "name": "OmniLab Pro Station",
-   "url": "https://ix-ai-analyzer.pages.dev/",
+   "url": "https://analyzer.ix-studio.de/",
    "img": "media/app-analyzer.jpg",
    "text": {
     "de": "Messstation im Browser: Kamera, Kompass, Lautstärke, Vibration.",
@@ -3840,7 +3840,7 @@
    "kind": "install",
    "version": "",
    "size": "",
-   "url": "https://ix-wall-studio.pages.dev/",
+   "url": "https://wall.ix-studio.de/",
    "text": {
     "de": "Öffnen, dann „Zum Home-Bildschirm“ oder „App installieren“ wählen. Läuft danach auch offline.",
     "pl": "Otwórz, potem wybierz „Do ekranu początkowego” lub „Zainstaluj aplikację”. Później działa też bez internetu.",
@@ -3877,7 +3877,7 @@
    "kind": "install",
    "version": "",
    "size": "",
-   "url": "https://ixdesignhh-design.github.io/ixdesignhh/apps/esp-flasher/index.html",
+   "url": "https://ix-studio.de/apps/esp-flasher/index.html",
    "text": {
     "de": "In Chrome oder Edge öffnen, dann „App installieren“ wählen. Braucht eine Internetverbindung.",
     "pl": "Otwórz w Chrome lub Edge, potem wybierz „Zainstaluj aplikację”. Wymaga połączenia z internetem.",
@@ -3893,7 +3893,7 @@
    "kind": "install",
    "version": "1.0",
    "size": "",
-   "url": "https://ixdesignhh-design.github.io/ixdesignhh/apps/esp-flasher/index.html?fw=ix-core",
+   "url": "https://ix-studio.de/apps/esp-flasher/index.html?fw=ix-core",
    "text": {
     "de": "Basisprogramm für ESP32 und ESP8266: einmal per Kabel übertragen, danach eigene Programme per WLAN hochladen. Direkt aus Chrome oder Edge installierbar.",
     "pl": "Podstawowy program na ESP32 i ESP8266: raz wgrywasz go kablem, a potem swoje programy przez Wi-Fi. Wgrasz go prosto z Chrome lub Edge.",
@@ -3909,7 +3909,7 @@
    "kind": "install",
    "version": "2.66-r3",
    "size": "8,7 MB",
-   "url": "https://ixdesignhh-design.github.io/ixdesignhh/apps/esp-flasher/index.html?fw=ix-cyberdeck",
+   "url": "https://ix-studio.de/apps/esp-flasher/index.html?fw=ix-cyberdeck",
    "text": {
     "de": "Für Waveshare ESP32-P4-WIFI6-Touch-LCD-7B (Revision 1.x), direkt aus Chrome oder Edge installierbar.",
     "pl": "Na Waveshare ESP32-P4-WIFI6-Touch-LCD-7B (rewizja 1.x). Wgrasz prosto z Chrome lub Edge.",
@@ -3957,7 +3957,7 @@
    "kind": "install",
    "version": "0.14–0.15",
    "size": "",
-   "url": "https://ixdesignhh-design.github.io/ixdesignhh/apps/esp-flasher/index.html?cat=rlcd",
+   "url": "https://ix-studio.de/apps/esp-flasher/index.html?cat=rlcd",
    "text": {
     "de": "Drei kostenlose Programme für die Platine ESP32-S3-RLCD-4.2, direkt aus Chrome oder Edge installierbar.",
     "pl": "Trzy bezpłatne programy na płytkę ESP32-S3-RLCD-4.2. Wgrasz je prosto z Chrome lub Edge.",
