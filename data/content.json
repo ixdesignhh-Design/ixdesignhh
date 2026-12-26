@@ -21,9 +21,9 @@
     "en": "Desk assistant and docking station for your phone"
    },
    "text": {
-    "de": "Eine Station für den Schreibtisch, in der ein Smartphone fest auf USB-C sitzt. Auf Knopfdruck am Schlüsselanhänger hören ChatGPT oder Claude zu, die Antwort kommt aus dem Bluetooth-Lautsprecher, der mit dem Smartphone verbunden ist. Dazwischen ist sie Uhr, Wecker, Kalender, Wetterstation und Radio. Die Bedienung lässt sich schon im Browser ausprobieren, Elektronik und Gehäuse sind in Arbeit.",
-    "pl": "Stacja na biurko, w której telefon na stałe siedzi na USB-C. Po naciśnięciu breloka słucha ChatGPT albo Claude, a odpowiedź płynie z głośnika Bluetooth połączonego z telefonem. Poza tym to zegar, budzik, kalendarz, stacja pogody i radio. Obsługę można już wypróbować w przeglądarce, elektronika i obudowa są w przygotowaniu.",
-    "en": "A desk station that holds a phone permanently on USB-C. Press the key fob and ChatGPT or Claude listens; the answer comes from a Bluetooth speaker paired with the phone. The rest of the time it is a clock, alarm, calendar, weather station and radio. You can already try the interface in the browser; electronics and housing are in the works."
+    "de": "Eine Station für den Schreibtisch, in der ein Smartphone fest auf USB-C sitzt. Auf Knopfdruck am Schlüsselanhänger hören ChatGPT oder Claude zu, die Antwort kommt aus dem Bluetooth-Lautsprecher, der mit dem Smartphone verbunden ist. Dazwischen ist sie Uhr, Wecker, Kalender, Wetterstation und Radio. Die Bedienung lässt sich schon im Browser ausprobieren, die Elektronik ist in Arbeit. Das Gehäuse mit eigenem Lautsprecher ist fertig konstruiert, der erste Druck steht noch aus.",
+    "pl": "Stacja na biurko, w której telefon na stałe siedzi na USB-C. Po naciśnięciu breloka słucha ChatGPT albo Claude, a odpowiedź płynie z głośnika Bluetooth połączonego z telefonem. Poza tym to zegar, budzik, kalendarz, stacja pogody i radio. Obsługę można już wypróbować w przeglądarce, elektronika jest w przygotowaniu. Obudowa z własnym głośnikiem jest już zaprojektowana, przed nami pierwszy wydruk.",
+    "en": "A desk station that holds a phone permanently on USB-C. Press the key fob and ChatGPT or Claude listens; the answer comes from a Bluetooth speaker paired with the phone. The rest of the time it is a clock, alarm, calendar, weather station and radio. You can already try the interface in the browser; the electronics are in the works. The housing with its own speaker is designed, and the first print is still to come."
    },
    "points": {
     "de": "Schlüsselanhänger mit Mikrofon und eigenem Display|Zwei animierte Roboter zeigen, wer gerade spricht|Fünf Zifferblätter und vier Bildschirmschoner|Kalender, Wecker, Erinnerungen, Internetradio und MP3|Display ohne Hintergrundbeleuchtung, lesbar wie Papier|Animiertes Wetter für den eigenen Ort, mit Mondphase|Radio, Musik und Menü lassen sich mit der App iX Pad vom Smartphone steuern",
@@ -42,6 +42,18 @@
       "pl": "Telefon siedzi na USB-C i jest podłączony do huba|Z huba dźwięk idzie do wbudowanego głośnika|Dodatkowe wyjście audio zasila głośniki zewnętrzne|Dwie płytki ESP32: jedna do ekranu 4,2 cala, druga w breloku",
       "en": "The phone sits on USB-C and connects to a hub|The hub feeds sound to the built-in speaker|An extra audio output serves external speakers|Two ESP32 boards: one for the 4.2-inch display, one in the key fob"
      }
+    },
+    {
+     "h": {
+      "de": "Das Gehäuse aus dem 3D-Drucker",
+      "pl": "Obudowa z drukarki 3D",
+      "en": "The 3D-printed housing"
+     },
+     "p": {
+      "de": "Platz für Smartphones bis etwa 88 mm Breite mit Hülle, der USB-C-Stecker ist verstellbar|3-Zoll-Tieftöner hinter den vorderen Lufteinlässen, sichtbare Passivmembran links|LED-Leiste über dem Display für die Nacht, leuchtende Einsätze aus transparentem PETG|30 Druckteile aus PETG und TPU, jedes passt auf 180 × 180 × 180 mm|289 × 111 mm Grundfläche, etwa 400 g PETG",
+      "pl": "Miejsce na telefon do ok. 88 mm szerokości z etui, wtyczka USB-C jest regulowana|Głośnik basowy 3 cale za przednimi wlotami, widoczna membrana pasywna po lewej|Listwa LED nad ekranem na noc, świecące wstawki z przezroczystego PETG|30 części do druku z PETG i TPU, każda mieści się na 180 × 180 × 180 mm|Podstawa 289 × 111 mm, ok. 400 g PETG",
+      "en": "Room for phones up to about 88 mm wide with a case; the USB-C plug is adjustable|3-inch woofer behind the front vents, visible passive radiator on the left|LED bar above the display for the night, glowing inserts in clear PETG|30 printed parts in PETG and TPU, each fits 180 × 180 × 180 mm|289 × 111 mm footprint, about 400 g of PETG"
+     }
     }
    ],
    "media": [
@@ -49,6 +61,36 @@
      "type": "anim",
      "src": "apps/voice-dock/index.html",
      "thumb": "media/p/voicedock-anim-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/voicedock-9.jpg",
+     "thumb": "media/p/voicedock-9-t.jpg",
+     "cap": {
+      "de": "Das Gehäuse, Rendering des Entwurfs",
+      "pl": "Obudowa, render projektu",
+      "en": "The housing, design rendering"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/voicedock-10.jpg",
+     "thumb": "media/p/voicedock-10-t.jpg",
+     "cap": {
+      "de": "Membran, Display und Smartphone von vorn, Rendering",
+      "pl": "Membrana, ekran i telefon z przodu, render",
+      "en": "Radiator, display and phone from the front, rendering"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/voicedock-11.jpg",
+     "thumb": "media/p/voicedock-11-t.jpg",
+     "cap": {
+      "de": "Rückseite mit Kabelauslass, Rendering",
+      "pl": "Tył z wyjściem na kabel, render",
+      "en": "Back with cable outlet, rendering"
+     }
     },
     {
      "type": "image",
