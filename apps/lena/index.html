@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06131c"><title>Lena · iX Face</title><meta name="description" content="Lena, 3D avatar by IX DESIGN: listens, nods, answers and gets bored. Runs entirely in the browser.">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=1">
+</head><body>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 10v1m3-3v5m4-6v7m3-4v1"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4m-3 0h6"/></symbol>
+<symbol id="i-fs" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+<symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4L20 12 7 20Z"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></symbol></defs></svg>
+<main id="stage"><canvas id="face" aria-label="Animowana twarz Leny"></canvas></main>
+<header class="hud"><div class="brand"><svg viewBox="0 0 72 46" class="mark"><defs><linearGradient id="steel" x2="0.22" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#a1b5c3"/><stop offset=".6" stop-color="#f8fcff"/><stop offset="1" stop-color="#96b9c9"/></linearGradient></defs><path fill="url(#steel)" stroke="none" d="M6 6l9-4v40l-9 3z M19 4h11l35 37H54z M51 4h12L47 20l-5-6z M33 26l5 6-9 10H17z"/></svg><span>FACE</span></div>
+<div class="tools"><button id="options" aria-label="Ustawienia" title="Ustawienia"><svg><use href="#i-tune"/></svg></button><button id="full" aria-label="Pełny ekran" title="Pełny ekran (F)"><svg><use href="#i-fs"/></svg></button></div></header>
+<footer class="hud">
+ <div class="identity"><div><strong>Lena</strong><span id="meter" aria-hidden="true"></span></div><span id="status" role="status">Gotowa</span></div>
+ <div class="dock">
+ <button id="system" class="primary"><svg><use href="#i-screen"/></svg><span>Dźwięk komputera</span></button>
+ <button id="mic"><svg><use href="#i-mic"/></svg><span>Słuchaj mnie</span></button>
+<button id="talk"><svg><use href="#i-play"/></svg><span>Pokaz rozmowy</span></button><button id="ask" hidden><svg><use href="#i-mic"/></svg>Zapytaj</button>
+ <i></i><button id="demo"><svg><use href="#i-play"/></svg><span>Test głosu</span></button>
+ <button id="stop" hidden><svg><use href="#i-stop"/></svg>Stop</button>
+ </div>
+ <button id="hide" title="Ukryj panel (H)">Ukryj panel</button>
+</footer>
+<div id="toast" hidden role="status"></div>
+<div id="answer" hidden role="status"></div>
+<dialog id="settings">
+<div class="line"><h2>Ustawienia</h2><button id="close" aria-label="Zamknij"><svg><use href="#i-close"/></svg></button></div>
+<label for="source">Źródło dźwięku</label>
+<select id="source"><option value="system">Dźwięk komputera</option><option value="ear">Słuchaj mnie (mikrofon)</option><option value="mic">Usta z mikrofonu (AI na telefonie)</option><option value="file">Plik audio</option></select>
+<select id="devices" aria-label="Wybór mikrofonu" hidden><option value="">Domyślny mikrofon</option></select>
+<select hidden id="models" aria-label="Model Ollama"></select>
+<p id="hint"></p>
+<button id="start" class="primary wide">Połącz</button><input id="file" type="file" accept="audio/*" hidden>
+<hr>
+<label for="sensitivity">Czułość <output id="sens"></output></label><input id="sensitivity" type="range" min="0" max="100" value="55">
+<label for="mood">Mimika</label>
+<select id="mood"><option value="auto">Automatyczna</option><option value="calm">Spokój</option><option value="warm">Uśmiech</option><option value="focus">Skupienie</option><option value="wonder">Zaciekawienie</option><option value="worry">Troska</option></select>
+<label for="strength">Ekspresja <output id="exp"></output></label><input id="strength" type="range" min="0" max="130" value="83">
+<label for="zoom">Zbliżenie <output id="zoomVal"></output></label><input type="range" id="zoom" min="100" max="125" value="100">
+<label for="testline">Tekst do testu głosu</label><textarea rows="2" id="testline" maxlength="250">Cześć, tu Lena. Słyszysz mnie? Możemy już zacząć rozmowę.</textarea>
+<select aria-label="Głos testowy" id="voices"><option value="">Głos systemowy · PL</option></select>
+<button id="say" class="wide"><svg><use href="#i-play"/></svg>Odtwórz test</button>
+<button id="install" class="wide" hidden>Zainstaluj iX Face</button>
+<p id="engine">Analiza dźwięku działa na urządzeniu.</p>
+<p>F · pełny ekran &nbsp; H · ukryj panel &nbsp; S · stop<br>Dotknij twarzy, aby przywrócić panel.</p>
+</dialog>
+<script src="lang.js?v=1"></script><script src="rig3d.js?v=1"></script><script src="mind.js?v=1"></script><script src="main.js?v=1"></script><script src="talk.js?v=1"></script></body></html>

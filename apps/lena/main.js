@@ -1,0 +1,306 @@
+'use strict';
+const $=id=>document.getElementById(id), E=$('settings'), statusText=$('status');
+let rig, mode='', generation=0, ctx,stream,audioNode,worklet,an,player,fileURL,lock,seq=0,test,noticeTimer,hideTimer;
+const levels=Array.from({length:11},()=> $('meter').appendChild(document.createElement('b')));
+const localApp=['127.0.0.1','localhost'].includes(location.hostname);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let localSpeech=false,recognition=null,aborter=null,chatHistory=[],modelName='';
+if(localApp&&SR)$('source').add(new Option('Rozmowa z AI · Ollama','chat'));
+const prefs=['zoom','mood','strength','sensitivity','source','testline','voices'];
+function pref(k){try{return localStorage.getItem('ixlena.'+k)}catch{}}
+function save(k){try{localStorage.setItem('ixlena.'+k,$(k).value)}catch{}}
+for(const k of prefs){let el=$(k);if(k!=='voices'&&pref(k)!==null)el.value=pref(k);el.onchange=()=>save(k)}
+function showMessage(s,delay=6000){clearTimeout(noticeTimer);$('toast').hidden=!s;$('toast').textContent=s;noticeTimer=setTimeout(()=>$('toast').hidden=true,delay)}
+function labels(){for(let [k,d] of [['strength','exp'],['sensitivity','sens'],['zoom','zoomVal']])$(d).textContent=$(k).value+'%'}
+for(const k of ['strength','sensitivity','zoom'])$(k).oninput=labels;
+labels();
+function updateUI(s){
+ statusText.textContent=s;
+ $('stop').hidden=!mode; $('demo').hidden=mode==='chat';
+ for(let k of ['system','mic','demo']){
+  const on=mode===k||(k==='mic'&&mode==='ear');$(k).classList.toggle('on',on);$(k).setAttribute('aria-pressed',on);
+  $(k).classList.toggle('primary',!mode&&k===($('source').value==='ear'?'mic':'system'));
+ }
+}
+function controls(show){document.body.classList.toggle('quiet',!show);clearTimeout(hideTimer);
+ if(show&&document.fullscreenElement&&!E.open&&mode!=='chat')hideTimer=setTimeout(()=>controls(false),4000)}
+$('hide').onclick=()=>controls(false);
+$('stage').onclick=()=>controls(document.body.classList.contains('quiet'));
+document.onmousemove=ev=>{if(document.fullscreenElement&&ev.movementX**2+ev.movementY**2>6)controls(true)};
+async function wake(){if(!lock&&document.visibilityState==='visible'&&(mode||document.fullscreenElement)){try{lock=await navigator.wakeLock.request('screen');lock.onrelease=()=>lock=null}catch{}}}
+function release(){if(!mode&&!document.fullscreenElement&&lock){lock.release();lock=null}}
+document.onvisibilitychange=()=>{wake();if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{})};
+document.onfullscreenchange=()=>{controls(true);wake();release()};
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else document.documentElement.webkitRequestFullscreen()}catch{controls(false);showMessage('Przeglądarka zablokowała pełny ekran. Otwórz aplikację w osobnym oknie. Na Macu możesz użyć ⌃⌘F.')}};
+$('options').onclick=()=>{E.showModal();clearTimeout(hideTimer);listMics();sourceInfo()};
+E.onclose=()=>controls(true);$('close').onclick=()=>E.close();E.onclick=ev=>{if(ev.target===E&&ev.clientX<E.getBoundingClientRect().left)E.close()};
+document.onkeydown=e=>{if(E.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;let k=e.key.toLowerCase();if(k==='f')$('full').click();if(k==='s')stop();if(k===' '&&!$('ask').hidden){e.preventDefault();ask()}if(k==='h')$('stage').click();if(k==='escape')controls(true)};
+async function listMics(){
+ try{const a=await navigator.mediaDevices.enumerateDevices(),el=$('devices'),old=el.value;
+ el.replaceChildren(new Option('Domyślny mikrofon',''));
+ for(let d of a)if(d.kind==='audioinput'&&d.deviceId&&d.deviceId!=='default')el.add(new Option(d.label||'Mikrofon '+el.length,d.deviceId));
+ if([...el.options].some(o=>o.value===old))el.value=old;
+ }catch{}
+}
+function sourceInfo(){
+ const s=$('source').value;$('models').hidden=s!=='chat';if(s==='chat'&&E.open)loadModels();$('devices').hidden=s!=='mic'&&s!=='ear';
+ $('hint').textContent={chat:'Wymaga uruchomionej Ollamy z pobranym modelem. Po kliknięciu zadaj jedno pytanie po polsku do domyślnego mikrofonu. Rozpoznawanie mowy i synteza mogą używać usług online przeglądarki. Pytanie trafi do wybranego modelu.',ear:'Lena słucha Ciebie i reaguje w trakcie zdania. Ustami nie rusza, bo to Ty mówisz.',mic:'Lena porusza ustami do głosu z mikrofonu. Użyj, gdy AI mówi z innego urządzenia.',system:'Wybierz kartę z rozmową AI i zaznacz udostępnianie dźwięku. Dla innych aplikacji wybierz cały ekran z dźwiękiem, jeśli ta opcja jest dostępna.',file:'Wybierz nagranie głosu z urządzenia. Lena odtworzy je i poruszy ustami.'}[s];
+ $('start').textContent=s==='file'?'Wybierz plik':s==='chat'?'Zadaj pytanie':'Połącz';
+}
+$('source').onchange=()=>{save('source');sourceInfo();if(!mode)updateUI('Gotowa')};
+if(!$('source').value)$('source').value='system';
+if(!navigator.mediaDevices?.getDisplayMedia||self!==top){$('system').hidden=true;$('source').options[0].disabled=true;if($('source').value==='system')$('source').value='ear'}
+sourceInfo();updateUI('Gotowa');
+function stop(keepChat=false){
+ if(recognition){recognition.onend=recognition.onerror=recognition.onresult=null;recognition.abort();recognition=null}if(aborter)aborter.abort();aborter=null;
+ if(keepChat!==true){chatHistory=[];modelName='';$('answer').hidden=true;$('ask').hidden=true;document.body.classList.remove('chat')}
+ generation++;mode='';test=null;phase='';closeEar();
+ if(window.speechSynthesis?.speaking||window.speechSynthesis?.pending)window.speechSynthesis.cancel();
+ if(stream){for(let t of stream.getTracks())t.stop();stream=null}
+ if(player){player.pause();player.removeAttribute('src');player.load();player=null}
+ if(fileURL){URL.revokeObjectURL(fileURL);fileURL=null}
+ if(worklet){worklet.stop();worklet.disconnect();worklet.port.onmessage=null;worklet=null}
+ if(audioNode){audioNode.disconnect();audioNode=null}an=null;
+ if(ctx){ctx.close().catch(()=>{});ctx=null}
+ updateUI('Gotowa');release();controls(true);showMessage('');
+}
+window.onpagehide=stop;
+document.addEventListener('webkitfullscreenchange',()=>{if(document.webkitFullscreenElement)controls(false);else controls(true)});
+function fail(msg){stop();showMessage(msg,9000)}
+async function connect(type,file){
+ stop();let id=generation;mode=type;updateUI('Łączenie…');wake();
+ $('source').value=type;save('source');sourceInfo();
+ try{
+ if(!isSecureContext)throw Error('Otwórz aplikację przez HTTPS lub localhost.');
+ if(type==='ear'){if(await openEar(id)){mind.reset(performance.now());updateUI('Słucham Cię')}return}
+ let ac=ctx=new AudioContext({latencyHint:'interactive'});ac.resume().catch(()=>{});
+ if(type!=='file'){
+ const device=$('devices').value;
+ const media=type==='system'?await navigator.mediaDevices.getDisplayMedia({video:{frameRate:1},audio:{suppressLocalAudioPlayback:false},systemAudio:'include',selfBrowserSurface:'exclude'}):
+ await navigator.mediaDevices.getUserMedia({video:false,audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,...(device?{deviceId:{exact:device}}:{})}});
+ if(id!==generation){media.getTracks().forEach(t=>t.stop());return}
+ stream=media;
+ if(!media.getAudioTracks().length)throw Error('Brak ścieżki audio. W Chrome wybierz kartę z rozmową i zaznacz „Udostępnij dźwięk karty”.');
+ media.getTracks().forEach(t=>t.onended=()=>{if(id===generation)stop()});
+ if(type==='mic')listMics();
+ audioNode=ac.createMediaStreamSource(new MediaStream(media.getAudioTracks()));
+ }else{
+ fileURL=URL.createObjectURL(file);player=new Audio(fileURL);player.onended=()=>{if(id===generation)stop()};
+ player.onerror=()=>{if(id===generation)fail('Nie można odtworzyć tego pliku.')};
+ audioNode=ac.createMediaElementSource(player);
+ const delay=ac.createDelay(1);delay.delayTime.value=.075;audioNode.connect(delay).connect(ac.destination);
+ }
+ an=ac.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.32;audioNode.connect(an);
+ try{
+ const [module]=await Promise.all([import('./headaudio.min.mjs'),ac.audioWorklet.addModule('./headworklet.min.mjs')]);
+ if(id!==generation)return;
+ let node=new module.HeadAudio(ac,{visemeMinMs:38,visemeRampMs:52,parameterData:{vadGateActiveDb:-49,vadGateInactiveDb:-63}});
+ await node.loadModel('./model-en-mixed.bin');
+ if(id!==generation){node.stop();return}
+ worklet=node;audioNode.connect(node);$('engine').textContent='HeadAudio · 15 układów ust · analiza lokalna';
+ }catch(err){if(id!==generation)return;$('engine').textContent='Tryb uproszczony · analiza pasm dźwięku';showMessage('Działa uproszczona analiza dźwięku. Pełny model wymaga HTTPS lub localhost.')}
+ if(id!==generation)return;
+ await ac.resume();if(id!==generation)return;
+ if(player)await player.play();
+ if(id===generation)updateUI({system:'Dźwięk komputera',mic:'Mikrofon',file:'Nagranie'}[type]);
+ if(type==='system')openEar(id).then(ok=>{if(ok)updateUI('Rozmowa na żywo')}).catch(()=>{if(id===generation)showMessage('Lena mówi głosem AI, ale nie słyszy Ciebie. Zezwól na mikrofon, aby reagowała także na Twoje słowa.',9000)});
+ }catch(e){if(id!==generation)return;fail(({NotAllowedError:'Nie udostępniono dźwięku. Sprawdź uprawnienia przeglądarki i systemu.',NotFoundError:'Brak dostępnego wejścia audio.',NotReadableError:'Nie można odczytać źródła. Sprawdź uprawnienia w ustawieniach systemu.',OverconstrainedError:'Mikrofon jest niedostępny. Wybierz wejście domyślne.',AbortError:'Anulowano połączenie.'})[e.name]||e.message)}
+}
+$('system').onclick=()=>connect('system');$('mic').onclick=()=>connect('ear');$('stop').onclick=stop;
+$('start').onclick=()=>{E.close();let s=$('source').value;if(s==='file')$('file').click();else if(s==='chat')ask();else connect(s)};
+$('file').onchange=e=>{let f=e.target.files[0];if(f)connect('file',f);e.target.value=''};
+const synth=window.speechSynthesis;
+function voices(){let v=$('voices'),old=pref('voices')||v.value;
+ v.replaceChildren(new Option('Głos systemowy · PL',''));
+ for(let a of (synth?.getVoices()||[]).sort((a,b)=>Number(b.lang.startsWith(LANG))-Number(a.lang.startsWith(LANG))))v.add(new Option(a.name+' · '+a.lang,a.voiceURI));
+ if([...v.options].some(o=>o.value===old))v.value=old
+}
+if(synth){voices();synth.onvoiceschanged=voices}
+function demo(reply){
+ const answer=typeof reply==='string';stop(answer);let id=generation;if(answer){openEar(id).catch(()=>{});bargeFrom=performance.now();barge=0}mode=answer?'chat':'demo';wake();updateUI(answer?'Odpowiadam…':'Test głosu');
+ let finished=false;const finish=()=>{if(id!==generation||finished)return;finished=true;if(answer){test=null;ask()}else stop()};
+ let text=answer?reply:$('testline').value.trim()||'Cześć, tu Lena. Jak się masz?';
+ const line=speechTimeline(text);
+ const begin=()=>{if(id===generation)test={line,time:performance.now(),index:0,cursor:0}};
+ function silent(){if(id!==generation)return;begin();showMessage('Brak dostępnego głosu systemowego. Pokazuję samą mimikę.');setTimeout(finish,line[line.length-1].at+450)}
+ if(!synth)return silent();
+ const u=new SpeechSynthesisUtterance(text),vs=synth.getVoices();
+ u.voice=vs.find(v=>v.voiceURI===$('voices').value)||vs.find(v=>v.lang.startsWith(LANG)&&/zofia|ewa|paulina|agnieszka|female|krystyna/i.test(v.name))||vs.find(v=>v.lang.startsWith(LANG))||null;
+ u.lang=u.voice?.lang||LANG;u.rate=.96;u.onstart=begin;u.onboundary=e=>{if(id===generation&&test&&e.name==='word'){test.time=performance.now();test.index=e.charIndex}};
+ u.onend=finish;u.onerror=silent;synth.speak(u);
+ setTimeout(()=>{if(id===generation&&!test&&!finished){u.onerror=u.onend=null;synth.cancel();silent()}},2800);
+}
+$('demo').onclick=demo;$('say').onclick=()=>{E.close();demo()};
+let installEvent;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;$('install').hidden=false});
+$('install').onclick=async()=>{if(installEvent){await installEvent.prompt();installEvent=null;$('install').hidden=true}};
+
+const wave=new Float32Array(2048);
+// open, round, wide, teeth, tuck (lips pressed or lower lip under the teeth)
+const poses=[[1,.04,.1,.2,0],[.56,.02,.66,.5,0],[.3,.01,.96,.72,0],[.72,.8,0,0,0],[.36,1,0,0,0],[0,0,0,0,.6],[.14,0,.5,1,0],[.26,.04,.22,.52,0],[.28,0,.23,.47,0],[.1,0,.22,1,1],[.42,.05,.1,.31,0],[.24,.02,.18,.39,0],[.31,.3,.06,.33,0],[.2,.62,.05,.8,0],[0,0,0,0,0]];
+// Mean spectral envelope of Polish vowels and sibilants in five bands (150–450–800–1250–1800–3200 Hz)
+const vowelBands=[[[2,10,20,17,6],0],[[1,13,1,4,11],1],[[12,-3,-13,-14,15],2],[[7,19,19,-3,4],3],[[19,18,11,-11,3],4],[[-16,-15,-11,-8,1],6],[[-22,-21,-19,-13,11],13]]
+ .map(([b,i])=>{const m=b.reduce((a,x)=>a+x)/5;return [b.map(x=>x-m),i]});
+const bandEdges=[150,450,800,1250,1800,3200];
+function spectralPose(w,sr){ // linear prediction gives the envelope of the vocal tract, independent of language
+ const D=Math.max(1,Math.round(sr/11000)),r=sr/D,n=Math.min(Math.floor(w.length/D),Math.round(r*.034)),from=w.length-n*D,x=new Float32Array(n),P=12;
+ let prev=0,zero=0;
+ for(let i=0;i<n;i++){let s=0;for(let j=0;j<D;j++)s+=w[from+i*D+j];s/=D;if(i&&s*prev<0)zero++;x[i]=(s-.94*prev)*(.54-.46*Math.cos(2*Math.PI*i/(n-1)));prev=s}
+ const R=[];for(let k=0;k<=P;k++){let s=0;for(let i=k;i<n;i++)s+=x[i]*x[i-k];R.push(s)}
+ if(R[0]<1e-9)return poses[14];
+ let a=[1],e=R[0]*=1.0005;
+ for(let i=1;i<=P;i++){let s=0;for(let j=0;j<i;j++)s+=a[j]*R[i-j];const k=-s/e,b=[...a,0];for(let j=1;j<=i;j++)b[j]+=k*a[i-j];a=b;e*=1-k*k}
+ const bands=[0,0,0,0,0],count=[0,0,0,0,0];
+ for(let f=150,q=0;f<3200;f+=50){if(f>=bandEdges[q+1])q++;let c=0,d=0;for(let j=0;j<=P;j++){const t=2*Math.PI*f*j/r;c+=a[j]*Math.cos(t);d-=a[j]*Math.sin(t)}bands[q]+=1/(c*c+d*d+1e-9);count[q]++}
+ const db=bands.map((v,i)=>10*Math.log10(v/count[i])),mean=db.reduce((a,v)=>a+v)/5,noisy=zero/n>.3;
+ const out=[0,0,0,0,0];let sum=0;
+ for(const [ref,i] of vowelBands){
+ let d=0;for(let k=0;k<5;k++)d+=(db[k]-mean-ref[k])**2;
+ if((i===6||i===13)!==noisy)d+=500;
+ const g=Math.exp(-d/75)+1e-9;sum+=g;for(let k=0;k<5;k++)out[k]+=poses[i][k]*g;
+ }
+ return out.map(v=>v/sum)
+}
+let barge=0,bargeFrom=0;
+const mix=(a,b,u)=>a.map((v,i)=>lerp(v,b[i],u));
+let peakDb=-40;
+// The ear: a second audio path that only listens to the person and never moves the lips.
+const mind=new Mind(),earWave=new Float32Array(2048);
+let earStream,earCtx,earAn,earNode,phase='';
+function closeEar(){if(earStream)for(const t of earStream.getTracks())t.stop();earStream=null;if(earCtx)earCtx.close().catch(()=>{});earCtx=earAn=earNode=null}
+async function openEar(id){
+ const device=$('devices').value;
+ const s=await navigator.mediaDevices.getUserMedia({video:false,audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false,...(device?{deviceId:{exact:device}}:{})}});
+ if(id!==generation){s.getTracks().forEach(t=>t.stop());return false}
+ earStream=s;earCtx=new AudioContext({latencyHint:'interactive'});earCtx.resume().catch(()=>{});
+ earAn=earCtx.createAnalyser();earAn.fftSize=2048;earNode=earCtx.createMediaStreamSource(s);earNode.connect(earAn);mind.ear.reset();listMics();return true
+}
+function speechTimeline(text){ // approximate Polish letter durations, digraphs count as one sound
+ const s=text.toLowerCase(),out=[];let time=0;
+ for(let i=0;i<s.length;i++){
+ const c=s[i],two=s.slice(i,i+2);let n=1,pose=14,ms=60;
+ if(/^(sz|cz|rz|dż|dź)$/.test(two)){n=2;pose=13;ms=95}
+ else if(two==='ch'){n=2;pose=10;ms=65}
+ else if(two==='dz'){n=2;pose=6;ms=80}
+ else if(c==='i'&&/[aąeęoóu]/.test(s[i+1]||'')){pose=2;ms=28}
+ else if(/[aą]/.test(c)){pose=0;ms=100}
+ else if(/[eę]/.test(c)){pose=1;ms=92}
+ else if(/[iyj]/.test(c)){pose=2;ms=78}
+ else if(c==='o'){pose=3;ms=95}
+ else if(/[uó]/.test(c)){pose=4;ms=85}
+ else if(/[łw]/.test(c)){pose=c==='ł'?4:9;ms=62}
+ else if(/[bmp]/.test(c)){pose=5;ms=72}
+ else if(/[fv]/.test(c)){pose=9;ms=75}
+ else if(/[szcx]/.test(c)){pose=6;ms=75}
+ else if(/[śćźż]/.test(c)){pose=13;ms=80}
+ else if(/[dt]/.test(c)){pose=8;ms=55}
+ else if(/[kgqh]/.test(c)){pose=10;ms=58}
+ else if(/[nlń]/.test(c)){pose=11;ms=58}
+ else if(c==='r'){pose=12;ms=52}
+ else if(/\d/.test(c)){pose=1;ms=330}
+ else if(/[.!?…]/.test(c))ms=340;
+ else if(/[,;:–]/.test(c))ms=190;
+ else ms=26;
+ for(let j=0;j<n;j++){out.push({at:time,pose});time+=ms/n}
+ }
+ out.push({at:time,pose:14});return out
+}
+function audioSample(now,dt){
+ let level=0,pose=poses[14];
+ if(test){
+ const L=test.line,at=L[Math.min(test.index,L.length-1)].at+now-test.time;
+ let i=test.cursor;while(i>0&&L[i].at>at)i--;while(i<L.length-1&&L[i+1].at<=at)i++;test.cursor=i;
+ pose=poses[L[i].pose];level=L[i].pose===14?0:.8+.14*Math.cos(L[i].at*.0061);
+ }else if(an){
+ an.getFloatTimeDomainData(wave);let e=0;for(let i=1024;i<2048;i++)e+=wave[i]*wave[i];
+ const db=10*Math.log10(e/1024+1e-10),gate=-22-Number($('sensitivity').value)*.52;
+ // Loudness is judged against the recent peak, so syllables stay visible at any volume.
+ peakDb=Math.max(db,gate+14,peakDb-dt*.0035);
+ level=clamp((db-gate)/9)*(.12+.88*clamp((db-peakDb+16)/14)**1.25);
+ if(db<=gate)level=0;
+ if(worklet)worklet.update(dt);
+ if(level>0){
+ pose=spectralPose(wave,ctx.sampleRate);
+ const v=worklet?worklet.visemeActive:-1;
+ if(v>=0&&v!==14)pose=mix(pose,poses[v],v===5||v===9?.7:.2);
+ }}
+ return [level,pose]
+}
+let nextLabel=0,last=0,avg=0,nextMeter=0,energy=0,voice=0;
+const p={open:0,round:0,wide:0,teeth:0,tuck:0,inner:0,smile:0,brow:0,frown:0,squint:0,skew:0,blink:0,yaw:0,pitch:0,roll:0,shift:0,nod:0,breathe:0,look:0,glance:0,zoom:1};
+// Chosen expression is a tint over the behaviour: smile, brow, squint, frown, inner brow, tilt
+const tints={auto:[0,0,0,0,0,0],calm:[-.04,0,.05,0,0,0],warm:[.8,2,.2,0,1,.012],focus:[-.3,-7,.2,1,-2,0],wonder:[.2,11,-.14,0,3,-.03],worry:[-.85,0,.05,.45,11,.02]};
+function frame(now){
+ requestAnimationFrame(frame);
+ if(now-last<(rig.gl?(mode?14:24):49))return;
+ const dt=Math.min(80,now-last);last=now;
+ const approach=(k,v,tau)=>p[k]=lerp(p[k],v,1-Math.exp(-dt/tau));
+ const [level,shape]=audioSample(now,dt);
+ energy=lerp(energy,level,1-Math.exp(-dt/47));avg=lerp(avg,level,1-Math.exp(-dt/490));voice=lerp(voice,level,1-Math.exp(-dt/60));
+ let heard=null;
+ if(earAn){earAn.getFloatTimeDomainData(earWave);heard=mind.ear.hear(earWave,earCtx.sampleRate,dt,voice>.05||now-mind.voiceOn<350?9:0)}
+ const m=mind.update(now,dt,heard,voice,phase);
+ if(mode==='chat'&&test&&mind.ear.on&&heard&&now-bargeFrom>900){barge+=dt;if(barge>320){barge=0;ask();return}}else barge=Math.max(0,barge-dt);
+ if(now>nextLabel&&(earAn||mode==='system')){nextLabel=now+160;const S=mind.state,t=mind.bored>.45?'Nudzi się':{listening:mind.anticipated?'Czuję, że kończysz':'Słucham',interrupted:'Przerywam, słucham',thinking:'Myślę…',speaking:'Mówię',waiting:'Czekam',idle:'Jestem tu'}[S];if(statusText.textContent!==t)statusText.textContent=t}
+ const shown=Math.max(energy,mind.ear.loud*(heard?.8:0));
+ if(now>nextMeter){levels.forEach((v,i)=>v.style.height=(3+(shown*25)*(.5+.5*Math.sin(i*1.56+now*.001*(shown>.015?17:2.5))))+'px');nextMeter=now+85}
+ const gain=clamp(level*2.7),v=clamp(.2+level*.62)*gain;
+ approach('open',Math.max(shape[0]*v,m.part),level>0?54:66);approach('round',shape[1]*gain*.9,52);
+ approach('wide',shape[2]*gain*.8,50);approach('teeth',shape[3]*gain*.7,48);approach('tuck',Math.max(shape[4]*gain,level>.03?0:m.press),level>0?32:180);
+ const a=Number($('strength').value)/83,c=tints[$('mood').value]||tints.auto;
+ approach('smile',(m.smile+c[0])*a,240);approach('brow',(m.brow+c[1])*a,95);approach('squint',(m.squint+c[2])*Math.min(a,1.2),130);
+ approach('frown',(m.frown+c[3])*a,230);approach('inner',(m.inner+c[4])*a,170);approach('skew',m.skew*a,420);
+ approach('look',m.look,38);approach('glance',m.glance,40);
+ const q=(now-m.blinkAt)/m.blinkLen;p.blink=q<0||q>1?0:q<.36?smooth(q/.36):q<.46?1:1-smooth((q-.46)/.54);
+ p.yaw=clamp(m.yaw*a*1.25,-.2,.2);p.free=1-.65*mind.bored;p.pitch=clamp(m.pitch*a,-.055,.16);p.roll=clamp((m.roll+c[5])*a,-.1,.1);
+ p.shift=m.shift*a*.8;p.nod=0;p.breathe=-3.4*m.breath*a;
+ p.zoom=Number($('zoom').value)/100*(1+m.lean*a);rig.draw(p)
+}
+async function loadHead(){
+ const image=async n=>{const i=new Image();i.src='./head/'+n+'?v=1';await i.decode();return i};
+ const names=['skin','bg','hair','bun','body','side','smile','open','lids'],[bin,eyes,ears,teeth,mouth,...pics]=await Promise.all([fetch('./head/lena3d.bin?v=1').then(r=>{if(!r.ok)throw Error('head');return r.arrayBuffer()}),image('eyes.png'),image('ears.png'),image('teeth.png'),image('mouth.png'),...names.map(n=>image(n+'.webp'))]);
+ rig=new Portrait($('face'),bin,{eyes,ears,teeth,mouth,...Object.fromEntries(names.map((n,i)=>[n,pics[i]]))});
+ window.addEventListener('resize',()=>rig.resize());requestAnimationFrame(frame)
+}
+loadHead().catch(e=>{$('face').hidden=true;showMessage('Nie udało się uruchomić głowy 3D. Włącz akcelerację graficzną w przeglądarce.',9000);console.error(e)});
+
+async function loadModels(){
+ const el=$('models'),previous=el.value;
+ el.replaceChildren(new Option('Szukam modeli…',''));
+ try{
+ const r=await fetch('http://127.0.0.1:11434/api/tags',{signal:AbortSignal.timeout(4200)});
+ const {models}=await r.json();el.replaceChildren();
+ for(const model of models)if(model.name&&!model.name.includes('cloud')&&!model.remote_host)el.add(new Option(model.name,model.name));
+ if(!el.length)throw Error('empty');
+ if([...el.options].some(o=>o.value===previous))el.value=previous;
+ }catch{el.replaceChildren(new Option('Brak lokalnego modelu',''))}
+}
+$('ask').onclick=ask;
+function ask(){
+ const model=$('models').value;
+ if(!localApp||!SR||!model){showMessage('Uruchom Ollamę z lokalnym modelem i otwórz ponownie ustawienia.');return}
+ if(model!==modelName)chatHistory=[];modelName=model;
+ stop(true);const id=generation;mode='chat';wake();controls(true);$('ask').hidden=false;
+ document.body.classList.add('chat');$('answer').hidden=true;updateUI('Słucham…');
+ const r=recognition=new SR();r.lang='pl-PL';r.interimResults=true;
+ openEar(id).catch(()=>{});SR.available?.({langs:['pl-PL'],processLocally:true}).then(a=>{if(a==='available')localSpeech=true}).catch(()=>{});if(localSpeech)r.processLocally=true;r.continuous=false;
+ let heard=false;
+ r.onerror=e=>{if(e.error==='no-speech')return;if(generation===id&&!heard)fail('Rozpoznawanie mowy nie powiodło się ('+e.error+'). Sprawdź mikrofon, internet i zgodę w Chrome.')};
+ r.onend=()=>{if(id===generation&&!heard)setTimeout(()=>{if(id===generation&&!heard)try{r.start()}catch{}},250)};
+ r.onresult=async e=>{
+ if(id!==generation||heard)return;
+ const last=e.results[e.results.length-1],q=last[0].transcript.trim();if(!q)return;
+ mind.words(q,performance.now());$('answer').hidden=false;$('answer').textContent=q;if(!last.isFinal)return;heard=true;phase='thinking';
+ updateUI('Myślę…');$('answer').hidden=false;$('answer').textContent=q;
+ try{
+ const ctrl=aborter=new AbortController();let timeout=setTimeout(()=>ctrl.abort(),90000);
+ const question={role:'user',content:q},system={role:'system',content:'Jesteś Lena, asystentka iX. Odpowiadaj naturalnie po polsku w maksymalnie trzech krótkich zdaniach, bez formatowania i bez emoji.'};
+ const response=await fetch('http://127.0.0.1:11434/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model,stream:false,messages:[system,...chatHistory,question],options:{num_predict:200}}),signal:ctrl.signal});
+ const data=await response.json();clearTimeout(timeout);
+ if(id!==generation)return;
+ const content=data.message?.content?.trim();if(!content)throw Error('empty');
+ chatHistory=[...chatHistory,question,{role:'assistant',content}].slice(-8);
+ phase='';$('answer').textContent=content;demo(content)
+ }catch{if(id===generation)fail('Nie udało się uzyskać odpowiedzi. Sprawdź lokalny model Ollama i spróbuj ponownie.')}
+ };
+ try{r.start()}catch{fail('Nie można włączyć rozpoznawania mowy.')}
+}

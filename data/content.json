@@ -11,6 +11,42 @@
  },
  "projects": [
   {
+   "id": "lena",
+   "cat": "software",
+   "status": "wip",
+   "title": "Lena · iX Face",
+   "kind": {
+    "de": "3D-Avatar für Gespräche mit KI",
+    "pl": "Awatar 3D do rozmów z AI",
+    "en": "3D avatar for talking with AI"
+   },
+   "text": {
+    "de": "Lena gibt einer KI-Stimme ein Gesicht. Sie hört zu, während du noch sprichst, nickt, hebt die Brauen und merkt, wann du fertig bist. Wird es still, langweilt sie sich. Kopf und Verhalten laufen im Browser, ohne Cloud-Dienst für das Gesicht.",
+    "pl": "Lena daje twarz głosowi AI. Słucha, gdy jeszcze mówisz, kiwa głową, unosi brwi i wyczuwa, kiedy kończysz. W ciszy zaczyna się nudzić. Głowa i zachowanie działają w przeglądarce, bez usługi w chmurze do twarzy.",
+    "en": "Lena gives an AI voice a face. She listens while you are still speaking, nods, raises her eyebrows and senses when you are about to finish. In silence she gets bored. Head and behaviour run in the browser, with no cloud service for the face."
+   },
+   "points": {
+    "de": "Hört mitten im Satz zu und reagiert auf Lautstärke, Tonhöhe und Pausen|Lässt sich unterbrechen|3D-Kopf mit eigenen Augen, Zähnen und beweglichem Kiefer|Lippen folgen einer Audiodatei, dem Mikrofon oder dem Ton eines Browser-Tabs|Eigener Verhaltens-Algorithmus, der Ton bleibt auf dem Gerät|Deutsch, Polnisch und Englisch",
+    "pl": "Słucha w trakcie zdania i reaguje na głośność, wysokość głosu i pauzy|Daje sobie przerwać|Głowa 3D z osobnymi oczami, zębami i ruchomą żuchwą|Usta podążają za plikiem audio, mikrofonem albo dźwiękiem karty przeglądarki|Własny algorytm zachowania, dźwięk zostaje na urządzeniu|Po polsku, niemiecku i angielsku",
+    "en": "Listens in mid-sentence and reacts to loudness, pitch and pauses|Can be interrupted|3D head with separate eyes, teeth and a moving jaw|Lips follow an audio file, the microphone or the sound of a browser tab|Our own behaviour algorithm, sound stays on the device|German, Polish and English"
+   },
+   "media": [
+    {
+     "type": "image",
+     "src": "media/app-lena.jpg",
+     "thumb": "media/p/lena-0-t.jpg",
+     "cap": {
+      "de": "Lena wartet auf das Gespräch",
+      "pl": "Lena czeka na rozmowę",
+      "en": "Lena waiting to talk"
+     }
+    }
+   ],
+   "app": "lena",
+   "site": "",
+   "credit": "© 2026 IX DESIGN. Lena ist eine fiktive Person, die Vorlagenbilder wurden mit KI erzeugt. Kopfform nach MakeHuman (CC0), Lippenerkennung mit HeadAudio von Mika Suominen (MIT)."
+  },
+  {
    "id": "voicedock",
    "cat": "rlcd",
    "status": "wip",
@@ -3820,6 +3856,18 @@
  ],
  "gallery": [],
  "apps": [
+  {
+   "id": "lena",
+   "name": "Lena · iX Face",
+   "url": "apps/lena/index.html",
+   "img": "media/app-lena.jpg",
+   "text": {
+    "de": "3D-Avatar, der zuhört, nickt, antwortet und sich langweilt. Tippe auf „Gespräch zeigen“ oder sprich selbst mit Mikrofon.",
+    "pl": "Awatar 3D, który słucha, kiwa głową, odpowiada i potrafi się nudzić. Włącz „Pokaz rozmowy” albo mów do mikrofonu.",
+    "en": "A 3D avatar that listens, nods, answers and can get bored. Tap “Show a talk” or speak into the microphone yourself."
+   },
+   "i18n": true
+  },
   {
    "id": "voicedock",
    "name": "IX Voice Dock",
