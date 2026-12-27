@@ -31,7 +31,7 @@ Każdy zapis to commit na `main`. Zmiana jest widoczna po około minucie.
 | `shared.js` | wspólne funkcje strony i panelu |
 | `admin.html`, `admin.js`, `admin.css` | panel |
 | `apps/` | zbudowane aplikacje: Klipper HMI, IX Analyzer, Mercury, ESP Flasher, RLCD Soft |
-| `apps/lena/` | awatar Lena (iX Face): `rig3d.js` rysuje głowę z `head/`, `mind.js` to zachowanie (słuchanie, kiwanie, nuda), `main.js` dźwięk i panel, `talk.js` nagrany pokaz z `voice/`, `lang.js` tłumaczenia (kluczem jest tekst polski). Po zmianie plików podnieś `?v=` w `index.html` |
+| `apps/lena/` | awatar Lena (iX Face): `rig3d.js` rysuje głowę z `head/`, `mind.js` to zachowanie (słuchanie, kiwanie, spokojne czekanie), `main.js` dźwięk i panel, `talk.js` nagrany pokaz z `voice/`, `lang.js` tłumaczenia (kluczem jest tekst polski). Po zmianie plików podnieś `?v=` w `index.html` |
 | `apps/voice-dock/` | animacja „jak działa IX Voice Dock” na stronie projektu (w `content.json` wpis `"type":"anim"`); ekrany to klatki z programu stacji i breloka |
 | `apps/voice-dock-3d/` | obudowa IX Voice Dock w 3D: rozstrzel (`E`), przekrój, telefon, światła, dźwięk, testy. `model.bin` to uproszczone siatki do podglądu, nie do druku. Pliki STL bierze z wpisu „Do pobrania” na hasło, gdy wgrany plik nazywa się jak `IX-Voice-Dock-STL.zip`: po wpisaniu hasła każdą część (`STL` w `app.js`, po numerze na początku nazwy) można pobrać osobno |
 | `apps/rlcd-soft/` | cztery gry z IX RLCD Soft w jednym pliku (`?gra=1` platformówka, `2` IX HYPERDRIVE, `3` IX OFFROAD EXTREME, `4` rekordy, IX CITY SHIFT 3D z listy, bez parametru wybór gry); powstaje z `firmware/gry/web/buduj.sh` w repozytorium stacji, nie edytować ręcznie |

@@ -21,9 +21,9 @@
     "en": "3D avatar for talking with AI"
    },
    "text": {
-    "de": "Lena gibt einer KI-Stimme ein Gesicht. Sie hört zu, während du noch sprichst, nickt, hebt die Brauen und merkt, wann du fertig bist. Wird es still, langweilt sie sich. Kopf und Verhalten laufen im Browser, ohne Cloud-Dienst für das Gesicht.",
-    "pl": "Lena daje twarz głosowi AI. Słucha, gdy jeszcze mówisz, kiwa głową, unosi brwi i wyczuwa, kiedy kończysz. W ciszy zaczyna się nudzić. Głowa i zachowanie działają w przeglądarce, bez usługi w chmurze do twarzy.",
-    "en": "Lena gives an AI voice a face. She listens while you are still speaking, nods, raises her eyebrows and senses when you are about to finish. In silence she gets bored. Head and behaviour run in the browser, with no cloud service for the face."
+    "de": "Lena gibt einer KI-Stimme ein Gesicht. Sie hört zu, während du noch sprichst, nickt, hebt die Brauen und merkt, wann du fertig bist. Wird es still, wartet sie freundlich und aufmerksam. Kopf und Verhalten laufen im Browser, ohne Cloud-Dienst für das Gesicht.",
+    "pl": "Lena daje twarz głosowi AI. Słucha, gdy jeszcze mówisz, kiwa głową, unosi brwi i wyczuwa, kiedy kończysz. W ciszy czeka życzliwie i uważnie. Głowa i zachowanie działają w przeglądarce, bez usługi w chmurze do twarzy.",
+    "en": "Lena gives an AI voice a face. She listens while you are still speaking, nods, raises her eyebrows and senses when you are about to finish. In silence she waits, friendly and attentive. Head and behaviour run in the browser, with no cloud service for the face."
    },
    "points": {
     "de": "Hört mitten im Satz zu und reagiert auf Lautstärke, Tonhöhe und Pausen|Lässt sich unterbrechen|3D-Kopf mit eigenen Augen, Zähnen und beweglichem Kiefer|Lippen folgen einer Audiodatei, dem Mikrofon oder dem Ton eines Browser-Tabs|Eigener Verhaltens-Algorithmus, der Ton bleibt auf dem Gerät|Deutsch, Polnisch und Englisch",
@@ -3862,9 +3862,9 @@
    "url": "apps/lena/index.html",
    "img": "media/app-lena.jpg",
    "text": {
-    "de": "3D-Avatar, der zuhört, nickt, antwortet und sich langweilt. Tippe auf „Gespräch zeigen“ oder sprich selbst mit Mikrofon.",
-    "pl": "Awatar 3D, który słucha, kiwa głową, odpowiada i potrafi się nudzić. Włącz „Pokaz rozmowy” albo mów do mikrofonu.",
-    "en": "A 3D avatar that listens, nods, answers and can get bored. Tap “Show a talk” or speak into the microphone yourself."
+    "de": "3D-Avatar, der zuhört, nickt und antwortet. Tippe auf „Gespräch zeigen“ oder sprich selbst mit Mikrofon.",
+    "pl": "Awatar 3D, który słucha, kiwa głową i odpowiada. Włącz „Pokaz rozmowy” albo mów do mikrofonu.",
+    "en": "A 3D avatar that listens, nods and answers. Tap “Show a talk” or speak into the microphone yourself."
    },
    "i18n": true
   },

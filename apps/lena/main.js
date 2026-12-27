@@ -228,7 +228,7 @@ function audioSample(now,dt){
 let nextLabel=0,last=0,avg=0,nextMeter=0,energy=0,voice=0;
 const p={open:0,round:0,wide:0,teeth:0,tuck:0,inner:0,smile:0,brow:0,frown:0,squint:0,skew:0,blink:0,yaw:0,pitch:0,roll:0,shift:0,nod:0,breathe:0,look:0,glance:0,zoom:1};
 // Chosen expression is a tint over the behaviour: smile, brow, squint, frown, inner brow, tilt
-const tints={auto:[0,0,0,0,0,0],calm:[-.04,0,.05,0,0,0],warm:[.8,2,.2,0,1,.012],focus:[-.3,-7,.2,1,-2,0],wonder:[.2,11,-.14,0,3,-.03],worry:[-.85,0,.05,.45,11,.02]};
+const tints={auto:[0,0,0,0,0,0],calm:[-.04,0,0,0,0,0],warm:[.8,2,.06,0,1,.012],focus:[-.3,-5,.08,.8,-2,0],wonder:[.2,11,-.14,0,3,-.03],worry:[-.85,0,.05,.45,11,.02]};
 function frame(now){
  requestAnimationFrame(frame);
  if(now-last<(rig.gl?(mode?14:24):49))return;
@@ -240,24 +240,24 @@ function frame(now){
  if(earAn){earAn.getFloatTimeDomainData(earWave);heard=mind.ear.hear(earWave,earCtx.sampleRate,dt,voice>.05||now-mind.voiceOn<350?9:0)}
  const m=mind.update(now,dt,heard,voice,phase);
  if(mode==='chat'&&test&&mind.ear.on&&heard&&now-bargeFrom>900){barge+=dt;if(barge>320){barge=0;ask();return}}else barge=Math.max(0,barge-dt);
- if(now>nextLabel&&(earAn||mode==='system')){nextLabel=now+160;const S=mind.state,t=mind.bored>.45?'Nudzi się':{listening:mind.anticipated?'Czuję, że kończysz':'Słucham',interrupted:'Przerywam, słucham',thinking:'Myślę…',speaking:'Mówię',waiting:'Czekam',idle:'Jestem tu'}[S];if(statusText.textContent!==t)statusText.textContent=t}
+ if(now>nextLabel&&(earAn||mode==='system')){nextLabel=now+160;const S=mind.state,t={listening:mind.anticipated?'Czuję, że kończysz':'Słucham',interrupted:'Przerywam, słucham',thinking:'Myślę…',speaking:'Mówię',waiting:'Czekam',idle:'Jestem tu'}[S];if(statusText.textContent!==t)statusText.textContent=t}
  const shown=Math.max(energy,mind.ear.loud*(heard?.8:0));
  if(now>nextMeter){levels.forEach((v,i)=>v.style.height=(3+(shown*25)*(.5+.5*Math.sin(i*1.56+now*.001*(shown>.015?17:2.5))))+'px');nextMeter=now+85}
  const gain=clamp(level*2.7),v=clamp(.2+level*.62)*gain;
  approach('open',Math.max(shape[0]*v,m.part),level>0?54:66);approach('round',shape[1]*gain*.9,52);
  approach('wide',shape[2]*gain*.8,50);approach('teeth',shape[3]*gain*.7,48);approach('tuck',Math.max(shape[4]*gain,level>.03?0:m.press),level>0?32:180);
  const a=Number($('strength').value)/83,c=tints[$('mood').value]||tints.auto;
- approach('smile',(m.smile+c[0])*a,240);approach('brow',(m.brow+c[1])*a,95);approach('squint',(m.squint+c[2])*Math.min(a,1.2),130);
+ approach('smile',(m.smile+c[0])*a,240);approach('brow',(m.brow+c[1])*a,95);approach('squint',Math.min(.1,(m.squint+c[2])*a),130);
  approach('frown',(m.frown+c[3])*a,230);approach('inner',(m.inner+c[4])*a,170);approach('skew',m.skew*a,420);
  approach('look',m.look,38);approach('glance',m.glance,40);
  const q=(now-m.blinkAt)/m.blinkLen;p.blink=q<0||q>1?0:q<.36?smooth(q/.36):q<.46?1:1-smooth((q-.46)/.54);
- p.yaw=clamp(m.yaw*a*1.25,-.2,.2);p.free=1-.65*mind.bored;p.pitch=clamp(m.pitch*a,-.055,.16);p.roll=clamp((m.roll+c[5])*a,-.1,.1);
+ p.yaw=.11*Math.tanh(m.yaw*a*1.25/.11);p.free=1;p.pitch=clamp(m.pitch*a,-.055,.16);p.roll=clamp((m.roll+c[5])*a,-.1,.1);
  p.shift=m.shift*a*.8;p.nod=0;p.breathe=-3.4*m.breath*a;
  p.zoom=Number($('zoom').value)/100*(1+m.lean*a);rig.draw(p)
 }
 async function loadHead(){
- const image=async n=>{const i=new Image();i.src='./head/'+n+'?v=1';await i.decode();return i};
- const names=['skin','bg','hair','bun','body','side','smile','open','lids'],[bin,eyes,ears,teeth,mouth,...pics]=await Promise.all([fetch('./head/lena3d.bin?v=1').then(r=>{if(!r.ok)throw Error('head');return r.arrayBuffer()}),image('eyes.png'),image('ears.png'),image('teeth.png'),image('mouth.png'),...names.map(n=>image(n+'.webp'))]);
+ const image=async n=>{const i=new Image();i.src='./head/'+n+'?v=2';await i.decode();return i};
+ const names=['skin','bg','hair','bun','body','side','smile','open','lids'],[bin,eyes,ears,teeth,mouth,...pics]=await Promise.all([fetch('./head/lena3d.bin?v=2').then(r=>{if(!r.ok)throw Error('head');return r.arrayBuffer()}),image('eyes.png'),image('ears.png'),image('teeth.png'),image('mouth.png'),...names.map(n=>image(n+'.webp'))]);
  rig=new Portrait($('face'),bin,{eyes,ears,teeth,mouth,...Object.fromEntries(names.map((n,i)=>[n,pics[i]]))});
  window.addEventListener('resize',()=>rig.resize());requestAnimationFrame(frame)
 }

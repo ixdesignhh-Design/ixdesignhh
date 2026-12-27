@@ -107,7 +107,7 @@ class Portrait{
  const k=lerp(.18,.74,gap)*(1-.4*smooth((Math.abs(X-846)-40)/62))*(1-.45*p.round);put(d,r*23+c,place(...W3(X,Yy-tuckUp,z),1),(X-736)/220,(Yy-500)/120,k,0,0,smooth(gap*3.2))}}
  {const d=this.mouth.data,A=.6*.42,Ac=Math.cos(A),As=Math.sin(A);for(let r=0;r<9;r++)for(let c=0;c<15;c++){const X=730+c*230/14,Yy=530+r*190/8,z=lz-46-(720-Yy)*.55-Math.abs(X-846)*.25,v=W3(X,Yy,z);
  // undo the jaw angle of the photo, then apply the current one
- const b=v[1]-hy,e=v[2]-hz,b0=b*Ac-e*As,e0=e*Ac+b*As,h=hinge(hy+b0,hz+e0);put(d,r*15+c,place(v[0],h[0],h[1],1),(X-730)/230,(Yy-530)/190,lerp(.30,.9,clamp(J*1.9))*(1-.35*p.round),0,0,1)}}
+ const b=v[1]-hy,e=v[2]-hz,b0=b*Ac-e*As,e0=e*Ac+b*As,h=hinge(hy+b0,hz+e0);put(d,r*15+c,place(v[0],h[0],h[1],1),(X-730)/230,(Yy-530)/190,lerp(.30,.9,clamp(J*1.9))*(1-.35*p.round),0,0,smooth(J*7))}}
  {const d=this.cave.data;[[-108,-30],[108,-30],[-84,80],[84,80]].forEach(([a,b],i)=>{const q=i>1?hinge(ly+b,-22):[ly+b,-22];put(d,i,place(mx+a,q[0],q[1],1),0,0,lerp(.34,.10,clamp(J*4)),lerp(.14,.035,clamp(J*4)),lerp(.13,.04,clamp(J*4)),1)})}
  // eyes
  const lid=this.info.eyes.map((e,k)=>{const r=this.rims[k],m=r[Math.floor(r.length*.5)]*3;return (x[m+1]-e.c[1])/this.eyeR(k)});
