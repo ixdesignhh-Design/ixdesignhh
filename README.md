@@ -1,9 +1,11 @@
 # IX Design Hamburg – strona
 
+**Copyright © IX DESIGN Hamburg.** Autorskie materiały nie są udostępniane na licencji open source. Zobacz [LICENSE.md](LICENSE.md); biblioteki i materiały innych autorów zachowują własne licencje.
+
 Strona statyczna na GitHub Pages, w stylu IX Design System (`ix-ui.css` i `ix-ui.js` bez zmian).
 
 ## Dodawanie zdjęć, filmów, aplikacji i plików
-Otwórz `admin.html` na stronie (link „Panel” na dole). Przy pierwszym użyciu wklej klucz GitHub z dostępem **tylko** do tego repozytorium (Contents: Read and write). Panel pokazuje, jak go zrobić.
+Otwórz `admin.html` na stronie (link „Panel” na dole). Przy każdym otwarciu lub odświeżeniu panelu wklej krótkoterminowy klucz GitHub z dostępem **tylko** do tego repozytorium (Contents: Read and write). Klucz nie jest zapisywany w pamięci trwałej; panel usuwa zapisane klucze starszych wersji. Po zakończeniu pracy wyloguj się.
 
 - **Projekty**: nazwa, opis, cechy, status, zdjęcia, filmy i linki. Każdy projekt ma własną stronę, a jego zdjęcia trafiają też do galerii.
 - **Galeria**: pojedyncze zdjęcia i filmy bez projektu, z telefonu albo link z YouTube, Instagrama lub TikToka. Zdjęcia są zmniejszane, a dane o miejscu zrobienia usuwane.

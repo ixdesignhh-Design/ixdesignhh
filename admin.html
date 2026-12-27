@@ -24,18 +24,17 @@
 <main class="adm">
 <section id="login" class="panel" hidden>
  <h2>Połącz z GitHubem</h2>
- <p>Robisz to raz na każdym urządzeniu. Klucz pozwala panelowi zapisywać zdjęcia i pliki w repozytorium strony.</p>
+ <p>Klucz pozwala panelowi zapisywać zdjęcia i pliki w repozytorium strony. Pozostaje tylko w pamięci tej otwartej karty; po odświeżeniu trzeba zalogować się ponownie.</p>
  <ol>
   <li>Otwórz <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">tworzenie klucza na GitHubie</a>.</li>
-  <li>Token name: <b>IX Panel</b>. Expiration: na przykład rok.</li>
+  <li>Token name: <b>IX Panel</b>. Expiration: maksymalnie 30 dni (zalecane).</li>
   <li>Repository access: <b>Only select repositories</b> i wybierz tylko <b>ixdesignhh</b>.</li>
   <li>Permissions, Repository permissions: <b>Contents</b> ustaw na <b>Read and write</b>.</li>
   <li>Kliknij Generate token, skopiuj klucz i wklej go tutaj.</li>
  </ol>
  <div class="f"><label class="fl" for="tok">Klucz GitHub</label><input class="in" type="password" id="tok" autocomplete="off" placeholder="github_pat_…"></div>
- <label class="ck" style="padding:4px">Zapamiętaj na tym urządzeniu<input type="checkbox" id="keep" checked></label>
  <button class="btn" id="dologin">Połącz<span>→</span></button>
- <p class="note">Nie wklejaj klucza nigdzie indziej i nie włączaj zapamiętywania na cudzym urządzeniu.</p>
+ <p class="note">Nie udostępniaj klucza innym osobom. Po zakończeniu pracy wyloguj się. Klucze wcześniej zapisane przez panel zostaną usunięte z pamięci przeglądarki po otwarciu zaktualizowanego panelu.</p>
 </section>
 
 <div id="work" hidden>
@@ -51,6 +50,6 @@
 <script src="fx.js?v=8"></script>
 <script src="shared.js?v=10"></script>
 <script src="frame.js?v=8"></script>
-<script src="admin.js?v=11"></script>
+<script src="admin.js?v=12"></script>
 </body>
 </html>

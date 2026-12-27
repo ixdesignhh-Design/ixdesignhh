@@ -6,8 +6,8 @@ const $=i=>document.getElementById(i);
 const CATPL={rlcd:'RLCD',prototype:'Prototypy',software:'Oprogramowanie',electronics:'Elektronika',print3d:'Druk 3D',laser:'Laser i drewno',web:'Strony WWW',print:'Nadruki i reklama',other:'Inne'};
 const STPL={'':'Bez oznaczenia',done:'Działa, dalej rozwijany',wip:'W toku',plan:'Plan'};
 let token='',data=null,tab='projects',keep=[],files=[],edit=null,busy=false;
-const get=s=>{try{return s.getItem(KEY)}catch(e){return null}};
-token=get(sessionStorage)||get(localStorage)||'';
+/* Wyczyść klucze zapisane przez starsze wersje panelu; token pozostaje tylko w pamięci. */
+for(const s of[()=>localStorage,()=>sessionStorage])try{s().removeItem(KEY)}catch(e){}
 
 /* ---------- GitHub ---------- */
 class ApiError extends Error{constructor(s,m){super(m);this.status=s}}
@@ -168,7 +168,7 @@ async function start(){
  try{data=(await head()).d;$('work').hidden=false;form();list()}
  catch(e){$('login').hidden=false;IX.toast(e.message);if(e.status===401){forget();$('logout').hidden=true}}}
 function forget(){token='';for(const s of[()=>localStorage,()=>sessionStorage])try{s().removeItem(KEY)}catch(e){}}
-$('dologin').onclick=async()=>{const v=$('tok').value.trim();if(!v){IX.toast('Wklej klucz.');return}token=v;$('tok').value='';try{($('keep').checked?localStorage:sessionStorage).setItem(KEY,v)}catch(e){}await start()};
+$('dologin').onclick=async()=>{const v=$('tok').value.trim();if(!v){IX.toast('Wklej klucz.');return}token=v;$('tok').value='';await start()};
 $('tok').addEventListener('keydown',e=>{if(e.key==='Enter')$('dologin').click()});
 $('logout').onclick=()=>{forget();data=null;start()};
 /* ostrzeżenie przy zamknięciu w trakcie zapisu */
