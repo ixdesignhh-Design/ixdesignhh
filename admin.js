@@ -135,7 +135,7 @@ async function build(){
  need(name,'Wpisz nazwę.');need(os.length,'Zaznacz co najmniej jeden system.');const x={id:old||uid(),name,os,kind,version:val('d_ver'),text},up=[];
  if(pass){need(files[0],'Hasło działa tylko z plikiem. Wybierz plik jeszcze raz.');need(passNorm(pass).length>=10,'Hasło musi mieć co najmniej 10 znaków. Najlepiej je wylosuj.');need(kind!=='install','Aplikacji z przeglądarki nie można zamknąć na hasło.')}
  else if(edit&&edit.kind==='lock'&&(files[0]||url!==edit.url))need(0,'Ten wpis jest na hasło. Wpisz hasło dla nowego pliku.');
- if(edit&&edit.kind==='lock'){x.file=edit.file;x.size=edit.size}
+ if(edit&&edit.kind==='lock'){x.file=edit.file;x.size=edit.size;if(edit.hint)x.hint=edit.hint}
  if(files[0]&&pass){const f=files[0];big(f);url=`files/${slug(name+' '+x.version)}-${uid()}.ixlock`;up.push({path:url,blob:await lockFile(await f.arrayBuffer(),pass)});x.size=mb(f.size);x.kind='lock';x.file=f.name}
  else if(files[0]){const f=files[0];big(f);const e=(f.name.match(/\.[a-z0-9]{1,8}$/i)||[''])[0].toLowerCase();url=`files/${slug(name+' '+x.version)}-${uid()}${e}`;up.push({path:url,blob:f});x.size=mb(f.size)}
  else{need(url,'Wybierz plik albo wklej link.');if(!/^files\//.test(url))web(url,'Link musi zaczynać się od https://');if(edit&&url!==edit.url)x.size=''}

@@ -347,6 +347,89 @@
    "dl": "touchbar-mac"
   },
   {
+   "id": "ix-call",
+   "cat": "software",
+   "status": "wip",
+   "title": "iX Call",
+   "kind": {
+    "de": "Sprachassistenten per Telefon anrufen",
+    "pl": "Asystenci głosowi przez telefon",
+    "en": "Call voice assistants by phone"
+   },
+   "text": {
+    "de": "Ruf deinen Mac vom Android-Smartphone aus an. Wechsle im Gespräch per Tastendruck zwischen Dot X, Claude und ChatGPT Voice.",
+    "pl": "Zadzwoń z Androida na swój Mac. W trakcie rozmowy przełączaj się klawiaturą telefonu między Dotem X, Claude’em i ChatGPT Voice.",
+    "en": "Call your Mac from an Android phone. Use the keypad to switch between Dot X, Claude and ChatGPT Voice during the call."
+   },
+   "points": {
+    "de": "Android-App ab Android 8, Empfänger für Macs mit Intel-Prozessor|Assistent per Tastendruck wählen und im Gespräch wechseln|Einmalcode und Prüfung der Anrufernummer|TLS und SRTP zwischen Mac und SIP-Anbieter|Anrufe kommen über einen SIP-Anschluss, zum Beispiel dus.net|Gespräche bis 15 Minuten|Dateien mit Passwort",
+    "pl": "Aplikacja na Androida 8+, odbiornik na Maca z procesorem Intel|Wybór asystenta klawiszem i zmiana w trakcie rozmowy|Jednorazowy kod i sprawdzanie numeru dzwoniącego|TLS i SRTP między Makiem a operatorem SIP|Połączenia przez linię SIP, na przykład dus.net|Rozmowy do 15 minut|Pliki na hasło",
+    "en": "App for Android 8+, receiver for Intel Macs|Pick an assistant by key and switch during the call|One-time code and caller number check|TLS and SRTP between the Mac and the SIP provider|Calls arrive over a SIP line, for example dus.net|Calls up to 15 minutes|Files with a password"
+   },
+   "media": [
+    {
+     "type": "video",
+     "src": "apps/ix-call/media/call.mp4",
+     "thumb": "media/p/ixcall-0-t.jpg",
+     "cap": {
+      "de": "Anruf vom Smartphone zum Mac",
+      "pl": "Połączenie z telefonu na Maca",
+      "en": "Call from the phone to the Mac"
+     }
+    },
+    {
+     "type": "video",
+     "src": "apps/ix-call/media/keys.mp4",
+     "thumb": "media/p/ixcall-1-t.jpg",
+     "cap": {
+      "de": "Assistent per Taste wechseln",
+      "pl": "Zmiana asystenta klawiszem",
+      "en": "Switch the assistant by key"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/ixcall-2.jpg",
+     "thumb": "media/p/ixcall-2-t.jpg",
+     "cap": {
+      "de": "Die Android-App auf Polnisch und Deutsch",
+      "pl": "Aplikacja na Androida po polsku i niemiecku",
+      "en": "The Android app in Polish and German"
+     }
+    }
+   ],
+   "app": "ixcall",
+   "site": "",
+   "more": [
+    {
+     "h": {
+      "de": "So funktioniert der Anruf",
+      "pl": "Jak działa połączenie",
+      "en": "How the call works"
+     },
+     "p": {
+      "de": "Das Telefon wählt die öffentliche Nummer des Mac. Die Android-App sendet nach einer Pause einen Einmalcode und die Ziffer des Assistenten.|Der Anbieter leitet den Anruf per SIP an den Mac. iX Call prüft zuerst die Anrufernummer und nach dem Abheben den Code.|Modus 6 verbindet genau einen vorbereiteten Sprachchat. Drücke 0 für das Menü oder * zum Auflegen.",
+      "pl": "Telefon wybiera publiczny numer linii Maca. Po pauzie aplikacja wysyła jednorazowy kod i cyfrę agenta jako tony klawiatury.|Operator kieruje rozmowę przez SIP na Maca. Odbiornik sprawdza numer dzwoniącego, a po odebraniu weryfikuje kod.|W trybie 6 Mac łączy z jednym przygotowanym czatem głosowym. Naciśnij 0, by wrócić do menu, lub gwiazdkę, by zakończyć.",
+      "en": "The phone dials the public number assigned to the Mac. After a pause, the app sends a one-time code and an assistant digit as keypad tones.|The provider routes the call over SIP to the Mac. The receiver checks the caller number, answers and verifies the code.|Mode 6 connects one prepared voice chat. Press 0 for the menu or * to hang up."
+     }
+    },
+    {
+     "h": {
+      "de": "Stand der Version 0.6 (Beta)",
+      "pl": "Stan wersji 0.6 (beta)",
+      "en": "State of version 0.6 (beta)"
+     },
+     "p": {
+      "de": "Lokale Tests unter Linux mit simulierten Diensten.|Ein echter Anruf über dus.net, macOS und die Sprachdienste steht noch aus.|Keine automatischen Rückrufe.|Gespräche bis 15 Minuten.|Anbietergebühren können anfallen.",
+      "pl": "Testy lokalne na Linuksie z symulowanymi usługami.|Rozmowa przez dus.net, macOS i prawdziwe czaty głosowe wymaga sprawdzenia.|Brak automatycznego oddzwaniania.|Limit 15 minut na rozmowę.|Mogą obowiązywać opłaty operatora.",
+      "en": "Local tests on Linux with simulated services.|Live calls via dus.net, macOS and real voice chats remain unverified.|No automatic callbacks.|Calls last up to 15 minutes.|Carrier charges may apply."
+     }
+    }
+   ],
+   "credit": "© 2026 IX AI Software. ChatGPT: OpenAI. Claude: Anthropic. Android: Google. Mac und macOS: Apple Inc.",
+   "dl": "ixcall-set"
+  },
+  {
    "id": "rlcd-soft",
    "cat": "rlcd",
    "status": "wip",
@@ -3742,6 +3825,18 @@
    "i18n": true
   },
   {
+   "id": "ixcall",
+   "name": "iX Call",
+   "url": "apps/ix-call/index.html",
+   "img": "media/app-ixcall.jpg",
+   "text": {
+    "de": "Animation des Anrufs, Schaltpläne und Tasten zum Ausprobieren. Es wird nicht wirklich telefoniert.",
+    "pl": "Animacja połączenia, schematy i klawisze do wypróbowania. Bez prawdziwego dzwonienia.",
+    "en": "Call animation, diagrams and keys to try out. No real call is placed."
+   },
+   "i18n": true
+  },
+  {
    "id": "rlcdsoft",
    "name": "IX RLCD Soft",
    "url": "apps/rlcd-soft/index.html",
@@ -4005,6 +4100,73 @@
     "de": "MacBook Pro mit Touch Bar, ab macOS 13. Anleitung liegt in der ZIP.",
     "pl": "MacBook Pro z Touch Barem, macOS 13+. Instrukcja jest w ZIP.",
     "en": "MacBook Pro with Touch Bar, macOS 13+. Instructions are in the ZIP."
+   }
+  },
+  {
+   "id": "ixcall-apk",
+   "name": "iX Call",
+   "os": [
+    "android"
+   ],
+   "kind": "lock",
+   "version": "0.6",
+   "size": "101 KB",
+   "url": "files/ix-call-apk-b998a821.ixlock",
+   "file": "IX-Call-Android-0.6.apk",
+   "text": {
+    "de": "APK ab Android 8, Beta. Mit Passwort.",
+    "pl": "Plik APK, Android 8+, beta. Na hasło.",
+    "en": "APK for Android 8+, beta. With a password."
+   },
+   "hint": {
+    "de": "Diese Datei ist mit einem Passwort geschützt. Du bekommst es von IX Design.",
+    "pl": "Ten plik jest chroniony hasłem. Dostaniesz je od IX Design.",
+    "en": "This file is protected by a password. You get it from IX Design."
+   }
+  },
+  {
+   "id": "ixcall-mac",
+   "name": "iX Call Mac",
+   "os": [
+    "macos"
+   ],
+   "kind": "lock",
+   "version": "0.6",
+   "size": "34 KB",
+   "url": "files/ix-call-mac-b67fc054.ixlock",
+   "file": "IX-Call-Mac-Intel-0.6.zip",
+   "text": {
+    "de": "Empfänger für Macs mit Intel-Prozessor, läuft im Terminal. Mit Passwort.",
+    "pl": "Odbiornik na Maca z procesorem Intel, działa w Terminalu. Na hasło.",
+    "en": "Receiver for Intel Macs, runs in the Terminal. With a password."
+   },
+   "hint": {
+    "de": "Diese Datei ist mit einem Passwort geschützt. Du bekommst es von IX Design.",
+    "pl": "Ten plik jest chroniony hasłem. Dostaniesz je od IX Design.",
+    "en": "This file is protected by a password. You get it from IX Design."
+   }
+  },
+  {
+   "id": "ixcall-set",
+   "name": "iX Call Set",
+   "os": [
+    "android",
+    "macos"
+   ],
+   "kind": "lock",
+   "version": "0.6",
+   "size": "129 KB",
+   "url": "files/ix-call-set-919d4d14.ixlock",
+   "file": "IX-Call-0.6-Android-Mac.zip",
+   "text": {
+    "de": "APK, Mac-Empfänger und Anleitungen in einer ZIP. Mit Passwort.",
+    "pl": "APK, odbiornik na Maca i instrukcje w jednym ZIP. Na hasło.",
+    "en": "APK, Mac receiver and guides in one ZIP. With a password."
+   },
+   "hint": {
+    "de": "Diese Datei ist mit einem Passwort geschützt. Du bekommst es von IX Design.",
+    "pl": "Ten plik jest chroniony hasłem. Dostaniesz je od IX Design.",
+    "en": "This file is protected by a password. You get it from IX Design."
    }
   },
   {

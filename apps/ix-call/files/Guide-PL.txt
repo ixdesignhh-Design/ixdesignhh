@@ -1,0 +1,27 @@
+iX CALL   /   0.6   ·   IX Design Hamburg
+
+Zadzwoń z Androida na swój Mac. W trakcie rozmowy przełączaj się klawiaturą telefonu między Dotem X, Claude’em i ChatGPT Voice.
+
+1   Przygotuj Maca
+Rozpakuj ZIP dla Maca. Potrzebujesz Homebrew, Xcode Command Line Tools i Pythona 3.9+. W folderze IX-Call-Mac otwórz Start.command i wybierz 2, aby uruchomić test lokalny.
+
+2   Wybierz linię SIP i Echo
+Otwórz ponownie Start.command. Wybierz 1 → 3 dla dus.net. Podaj login Benutzer z zerami na początku oraz swoją komórkę z +49. Wybierz 1 Echo, wpisz hasło SIP i wybierz 1 dla aplikacji. Hasło SIP wpisujesz wyłącznie na Macu.
+
+3   Sparuj telefon
+Zainstaluj APK 0.6. Jeśli nie masz numeru, włącz „Numer dodam później”. Przepisz prywatny klucz z Maca (32 znaki), zapisz go na telefonie i naciśnij Enter na Macu. Przy istniejącym parowaniu wybierz Enter. Poczekaj na „Linia gotowa”.
+
+4   Numer testowy i próba dźwięku
+Dopiero teraz aktywuj numer testowy dus.net, jeśli jest dostępny. W aplikacji podaj publiczny numer Maca z prefiksem kraju oraz rzeczywisty lokalny termin wygaśnięcia. W trybie Echo dotknij „Test echa”. Po sygnale powiedz kilka słów i poczekaj na powtórzenie. Jeśli kod nie dociera, zwiększ pauzę do 4 lub 6 sekund.
+
+5   Podłącz agentów głosowych
+Zatrzymaj odbiornik przez Ctrl+C. Użyj linii dopuszczającej taką usługę. Zainstaluj Chrome i Python 3.10+. Uruchom Auto-Setup.command, zrestartuj Maca i ustaw oba urządzenia BlackHole na 48 kHz. Uruchom Test-Auto.command. Potem Start.command → 1 → 3 → dane → 6 → hasło SIP → 1. Zachowaj parowanie Enterem. Wybierz klawisze, zaloguj się w Chrome i pozostaw Maca włączonego z internetem.
+
+6   Po wygaśnięciu numeru
+Blokada nowych połączeń dotyczy aplikacji i zależy od wpisanej daty oraz zegara telefonu. Nie oddzwaniaj z historii połączeń. Dla nowego numeru wybierz NOWY na Macu i zapisz nowy klucz w aplikacji.
+
+Domyślnie działają 1 i 2. Aby włączyć 3, wpisz 123 na Macu i włącz ChatGPT Voice w aplikacji. Historia rozmowy zostaje u poprzedniego agenta.
+
+Testy lokalne na Linuksie z symulowanymi usługami. Rozmowa przez dus.net, macOS i prawdziwe czaty głosowe wymaga sprawdzenia. Brak automatycznego oddzwaniania. Limit 15 minut na rozmowę. Mogą obowiązywać opłaty operatora.
+
+Mac korzysta z Twoich czatów w Chrome. Wybrana usługa przetwarza głos. Automatyzacja zależy od jej interfejsu. Nie udostępniaj hasła SIP ani klucza parowania. Niezależny projekt IX Design.

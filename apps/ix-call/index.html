@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>iX Call 0.6 · IX Design Hamburg</title>
+<meta name="description" content="Per Telefon am Mac mit einem Sprachassistenten sprechen. Android-App, SIP-Empfänger für Intel-Macs und interaktive 3D-Demo.">
+<meta property="og:title" content="iX Call · IX Design Hamburg"><meta property="og:type" content="website"><meta property="og:image" content="https://ix-studio.de/apps/ix-call/media/call.jpg">
+<link rel="icon" href="assets/ix-logo.png"><link rel="stylesheet" href="assets/ix-ui.css"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/project.css"><script src="assets/accent.js"></script>
+</head>
+<body class="site-body">
+<header class="top">
+<a class="brand" href="#start"><img id="logo" src="assets/ix-logo.png" alt="IX"><div><b>IX Design</b><span>Hamburg</span></div></a>
+<div class="acts">
+<div class="seg lang" role="group" aria-label="DE / PL / EN"><button data-lang="de">DE</button><button data-lang="pl">PL</button><button data-lang="en">EN</button></div>
+<button class="ib" data-ix-sound data-icon="sound"></button><button class="ib" hidden data-fx-haptic data-icon="vibrate"></button>
+<label class="ib" id="swatch"><input type="color" id="accent" value="#ff6a2b"></label>
+<button class="ib" data-ix-theme data-icon="theme"></button>
+</div></header>
+<div class="site"><nav class="rail" id="nav"></nav>
+<main>
+<section id="start" class="view">
+<div class="showroom" id="hero">
+<div class="intro">
+<div class="micro">iX Call <span>0.6</span> <b>BETA</b></div>
+<h1 data-i="title"></h1><p data-i="intro"></p>
+<div class="actions"><button type="button" data-lock="apk" class="btn c" data-ix-click><i data-icon="down"></i><strong data-i="apk"></strong></button><a href="#files" data-i="mac" class="btn gh c" data-ix-click></a></div>
+</div>
+<div class="models">
+<canvas id="render" width="1200" height="720" role="img"></canvas><img id="fallback" hidden src="media/call.jpg" alt="iX Call">
+</div>
+<div class="controls"><div id="scenes"><button data-mode="0" aria-pressed="true" data-i="scene0"></button><button data-mode="1" aria-pressed="false" data-i="scene1"></button></div>
+<div class="switches"><button id="pause"></button><a id="film" href="media/call.mp4" download>MP4 <i data-icon="down"></i></a></div></div>
+</div>
+<div class="legend"><span>Android 8+ &nbsp; / &nbsp; macOS Intel</span><span data-i="beta"></span></div>
+</section>
+<section class="view page" id="flow" hidden><div class="over">iX Call &nbsp; / &nbsp; SIP</div>
+<h2 data-i="flow"></h2>
+<div class="layout"><div class="bodycopy"><div class="seg" id="routes"><button data-graph="0" data-i="callpath"></button><button data-graph="1" data-i="audiopath"></button></div>
+<div id="nodes"></div><a id="svgfile" download class="btn gh"><b data-i="downloadgraph"></b><i data-icon="down"></i></a></div>
+<div class="board"><img id="map" src="media/route-de.svg" alt=""></div></div></section>
+<section class="view page" id="demo" hidden><div class="over">iX Call &nbsp; / &nbsp; DTMF</div><h2 data-i="demo"></h2>
+<div class="layout"><div class="bodycopy"><p data-i="simulate"></p>
+<div id="keyset"></div><p data-i="switching" class="note"></p></div>
+<div class="board" id="sim"><div id="pulse"></div><strong id="active" aria-live="polite"></strong><p id="action"></p></div></div></section>
+<section class="view page" id="guide" hidden><div class="over">iX Call &nbsp; / &nbsp; 0.6</div><h2 data-i="guide"></h2>
+<div class="layout"><div id="steps"></div><div class="board" id="screens"><img id="phone" src="media/Dark.png" alt="iX Call"><img id="second" src="media/Start.png" alt="iX Call"></div></div></section>
+<section class="view page" id="files" hidden><div class="over">IX AI SOFTWARE &nbsp; / &nbsp; BETA</div><h2 data-i="files"></h2>
+<div class="layout"><div id="list"></div>
+<div id="privacy"><h3 data-i="req"></h3><p data-i="requirements"></p><h3 data-i="lab"></h3><p data-i="tests"></p><h3 data-i="privacy"></h3><p data-i="data"></p></div></div></section>
+</main></div>
+<dialog id="pw" aria-labelledby="pw_t"></dialog>
+<noscript>iX Call · JavaScript</noscript>
+<script src="assets/ix-ui.js"></script><script src="assets/fx.js"></script><script src="assets/studio.js"></script><script src="assets/copy.js"></script><script src="assets/lock.js"></script><script src="assets/project.js"></script>
+</body></html>

@@ -1,0 +1,152 @@
+/* =========================================================
+   IX Design System · ix-ui.css  (v1.0, z IX Wall Studio Pro)
+   Neumorficzny „Liquid” interfejs IX Design.
+   Podłącz: <link rel="stylesheet" href="ix-ui.css">
+   ========================================================= */
+
+/* ---------- 1. TOKENY (zmienne) ---------- */
+:root{
+ color-scheme:light dark;
+ /* tło i powierzchnie */
+ --bg:light-dark(#e4e6eb,#1f2127);        /* główne tło = kolor wszystkich elementów */
+ --bg2:light-dark(#eceef2,#24262d);       /* jaśniejsza powierzchnia (gałka przełącznika) */
+ --stage:light-dark(#dfe1e6,#1b1d22);     /* tło obszaru roboczego / podglądu */
+ /* światło i cień neumorfizmu */
+ --hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.055));  /* blask z lewej-góry */
+ --lo:light-dark(rgba(150,157,174,.55),rgba(0,0,0,.6));          /* cień z prawej-dołu */
+ /* tekst */
+ --ink:light-dark(#1b1e25,#eef0f4);
+ --mut:light-dark(#646b7a,#8d929e);
+ /* akcent IX (pomarańcz) */
+ --acc:#ff6a2b;--acc2:#ff9466;
+ --accg:linear-gradient(135deg,#ff9466,#ff5a1f);
+ --accglow:0 6px 18px rgba(255,106,43,.35);
+ --warn:light-dark(#c81e1e,#ff8a7a);
+ --line:light-dark(rgba(0,0,0,.07),rgba(255,255,255,.06));
+ /* zaokrąglenia */
+ --r-xs:12px;--r-s:16px;--r-m:20px;--r:22px;--r-l:30px;--r-xl:32px;--r-pill:999px;
+ /* cienie – 3 podstawowe stany */
+ --out:-6px -6px 14px var(--hi),8px 10px 22px var(--lo);    /* wypukły duży (panele, karty główne) */
+ --outs:-3px -3px 8px var(--hi),4px 5px 12px var(--lo);     /* wypukły mały (przyciski, kafelki) */
+ --in:inset 4px 4px 10px var(--lo),inset -4px -4px 10px var(--hi); /* wklęsły (pola, wciśnięte) */
+ /* typografia */
+ --font:Manrope,Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+ --mono:ui-monospace,Menlo,Consolas,monospace;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+/* ---------- 2. BAZA ---------- */
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--font);-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1{font-weight:800;font-size:34px;line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
+h2{font-weight:800;font-size:28px;line-height:1.05;margin:4px 0 14px;letter-spacing:-.02em}
+h2 small{display:block;font-size:13px;font-weight:600;color:var(--acc);letter-spacing:0;margin-bottom:4px}
+h3{font-size:13px;font-weight:700;margin:20px 4px 6px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin:8px 4px}
+.hid{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- 3. NAGŁÓWEK I MARKA ---------- */
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px max(16px,env(safe-area-inset-left,0px))}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand img{width:40px;height:40px;border-radius:10px;box-shadow:var(--outs);display:block}
+.brand b{display:block;font-weight:800;font-size:19px;letter-spacing:-.01em;line-height:1.1}
+.brand span{font-size:13px;color:var(--mut);font-weight:500}
+.acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* ---------- 4. PRZYCISKI ---------- */
+/* okrągła ikona */
+.ib{width:44px;height:44px;border-radius:50%;box-shadow:var(--outs);display:grid;place-items:center;background:var(--bg);transition:box-shadow .15s}
+.ib:active,.ib[aria-pressed=true]{box-shadow:var(--in)}
+.ib:disabled{opacity:.35;cursor:default}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* główny (pomarańczowy) i drugorzędny (.gh) */
+.btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border-radius:var(--r-pill);padding:12px 20px;min-height:50px;font-weight:700;background:var(--accg);color:#fff;box-shadow:var(--accglow);margin:10px 0;text-align:left}
+.btn span{font-weight:500;font-size:13px;opacity:.9}
+.btn.gh{background:var(--bg);color:var(--ink);box-shadow:var(--outs)}
+.btn.gh span{color:var(--mut)}
+.btn.c{justify-content:center;width:auto;display:inline-flex}
+.btn:active{transform:scale(.985)}
+/* przełącznik segmentowy (zakładki) */
+.seg{display:flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:var(--r-pill);box-shadow:var(--in);background:var(--bg)}
+.seg button{flex:1 1 auto;border-radius:var(--r-pill);padding:8px 14px;min-height:38px;font-size:14px;font-weight:600;color:var(--mut);transition:background .15s,color .15s,box-shadow .15s}
+.seg button[aria-pressed=true]{background:var(--accg);color:#fff;box-shadow:0 4px 14px rgba(255,106,43,.35)}
+/* pigułka (etykieta / mała kontrolka) */
+.pill{background:var(--bg);box-shadow:var(--outs);border-radius:var(--r-pill);padding:8px 14px;font-size:13px;font-weight:600;min-height:40px;display:inline-flex;align-items:center;gap:8px}
+
+/* ---------- 5. UKŁAD ---------- */
+.app{display:grid;grid-template-columns:96px 360px minmax(0,1fr);gap:0 18px;padding:0 18px 18px}
+/* pionowe menu kroków */
+.rail{display:flex;flex-direction:column;gap:12px;padding:10px 4px;align-items:center}
+.rail button{width:76px;border-radius:var(--r-m);padding:10px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;font-weight:600;color:var(--mut);box-shadow:var(--outs);background:var(--bg);min-height:64px;position:relative}
+.rail button i{font-style:normal;position:absolute;top:6px;left:9px;font-size:11px;opacity:.7}
+.rail button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.rail button[aria-pressed=true]{color:var(--acc);box-shadow:var(--in)}
+/* panel ustawień i scena */
+.panel{padding:16px 18px 30px;border-radius:var(--r-l);box-shadow:var(--out);background:var(--bg)}
+.stage{position:relative;border-radius:var(--r-xl);box-shadow:var(--out);background:var(--stage);overflow:hidden;min-height:300px}
+@media (max-width:980px){
+ .app{grid-template-columns:minmax(0,1fr);gap:16px;padding:0 14px 20px}
+ .stage{order:-1;height:56vh;min-height:330px}
+ .rail{flex-direction:row;overflow-x:auto;padding:8px 6px 12px;position:sticky;top:0;z-index:3;background:var(--bg)}
+ .rail button{flex:none}
+}
+
+/* ---------- 6. POLA FORMULARZY ---------- */
+.f{padding:10px 4px}
+.fl{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:14px;font-weight:600}
+.nv{display:flex;align-items:center;gap:4px}
+.nv input{width:80px;font-size:16px;font-weight:700;padding:6px 10px;border:0;border-radius:var(--r-xs);background:var(--bg);box-shadow:var(--in);text-align:right;color:var(--acc)}
+.nv i{font-style:normal;color:var(--mut);font-size:12px;min-width:20px}
+/* suwak – wypełnienie ustawia JS przez --p */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:10px;background:linear-gradient(90deg,var(--acc) 0,var(--acc2) var(--p),transparent var(--p));box-shadow:var(--in)}
+input[type=range]::-moz-range-track{height:10px;border-radius:10px;background:var(--bg);box-shadow:var(--in)}
+input[type=range]::-moz-range-progress{height:10px;border-radius:10px;background:var(--accg)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffb08a,#ff5a1f 70%);box-shadow:0 0 0 5px var(--bg),0 3px 10px rgba(0,0,0,.35),0 0 14px rgba(255,106,43,.45)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffb08a,#ff5a1f 70%);box-shadow:0 0 0 5px var(--bg),0 3px 10px rgba(0,0,0,.35)}
+/* przełącznik */
+.ck{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:14px;font-weight:600;cursor:pointer}
+.ck input{-webkit-appearance:none;appearance:none;flex:none;width:58px;height:32px;border-radius:var(--r-pill);background:var(--bg);box-shadow:var(--in);position:relative;cursor:pointer;transition:background .2s;margin:0}
+.ck input::before{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--bg2);box-shadow:var(--outs);transition:transform .2s}
+.ck input:checked{background:var(--accg)}
+.ck input:checked::before{transform:translateX(26px);background:#26282f}
+/* lista rozwijana, pole tekstowe */
+select.in,input.in{width:100%;font-size:16px;font-weight:600;padding:12px 14px;border:0;border-radius:var(--r-s);background:var(--bg);box-shadow:var(--in)}
+select.in{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+select.in option{background:var(--bg);color:var(--ink)}
+textarea{width:100%;min-height:92px;border:0;border-radius:var(--r-s);background:var(--bg);box-shadow:var(--in);padding:12px;font:13px/1.4 var(--mono);resize:vertical}
+.drop{border-radius:var(--r-m);box-shadow:var(--in);padding:18px;text-align:center;color:var(--mut);font-size:14px;margin:8px 0}
+.drop label{color:var(--acc);font-weight:700;cursor:pointer;text-decoration:underline}
+/* próbki kolorów */
+.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:9px;padding:4px 2px}
+.sws button{aspect-ratio:1;border-radius:50%;background:var(--c);box-shadow:var(--outs);border:2px solid rgba(255,255,255,.35)}
+.sws button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}
+
+/* ---------- 7. KARTY I INFORMACJE ---------- */
+.card{background:var(--bg);border-radius:var(--r);box-shadow:var(--outs);padding:12px;text-align:left;color:inherit;transition:transform .15s,box-shadow .2s}
+.card[aria-pressed=true]{box-shadow:var(--in);outline:2px solid var(--acc);outline-offset:-2px}
+.card:active{transform:scale(.98)}
+.card .img{width:100%;aspect-ratio:4/3;border-radius:var(--r-xs);box-shadow:var(--in);display:block;object-fit:cover;background:var(--stage)}
+.card b{display:block;font-size:13.5px;line-height:1.25;margin-top:8px}
+.card span{font-size:11.5px;color:var(--mut);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin:14px 0}
+/* kafelek statystyki */
+.wg{background:var(--bg);border-radius:var(--r-m);box-shadow:var(--outs);padding:10px 14px;min-width:110px}
+.wg b{display:block;font-size:24px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.wg span{font-size:12px;color:var(--mut);font-weight:600}
+.wg.ring{display:flex;align-items:center;gap:10px}
+.wg.ring svg{width:48px;height:48px}
+.info{font-size:13px;margin:8px 4px;padding:10px 14px;border-radius:14px;box-shadow:var(--in)}
+.info b{color:var(--acc)}
+.info:empty{display:none}
+.warns{margin:0;padding:0;list-style:none}
+.warns li{color:var(--warn);font-size:13px;font-weight:600;margin:6px 4px}
+/* komunikat (toast) */
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--bg);color:var(--ink);box-shadow:var(--out);padding:12px 20px;border-radius:var(--r-pill);font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:calc(100% - 32px)}
+#toast.on{opacity:1}

@@ -1,0 +1,27 @@
+iX CALL   /   0.6   ·   IX Design Hamburg
+
+Call your Mac from an Android phone. Use the keypad to switch between Dot X, Claude and ChatGPT Voice during the call.
+
+1   Prepare your Mac
+Extract the Mac ZIP. Install Homebrew, Xcode Command Line Tools and Python 3.9+. Run Start.command in IX-Call-Mac and select 2 for the local test. Terminal prompts and the voice menu are in Polish.
+
+2   Select SIP and Echo
+Open Start.command again. Choose 1 → 3 for dus.net. Enter the SIP username including leading zeros and your own mobile number with its country code. Choose 1 Echo, enter the SIP password and choose 1 for the app. Keep the SIP password on your Mac.
+
+3   Pair your phone
+Install APK 0.6. If you have no number yet, select “Nummer später eintragen” in the German interface. Save the private 32-character key from the Mac once in the app and press Enter on the Mac. Use Enter to keep existing pairing. Wait for “Linia gotowa”.
+
+4   Test number and audio check
+Now activate a dus.net test number if available. Enter the public Mac number with its country code and the actual local expiry time in the app. In Echo mode tap “Echotest”. Speak after the tone and wait for the echo. If the code fails, increase the pause to 4 or 6 seconds.
+
+5   Connect voice assistants
+Stop with Ctrl+C. Use a line that allows this use. Install Chrome and Python 3.10+. Run Auto-Setup.command, restart, set both BlackHole devices to 48 kHz and run Test-Auto.command. Use Start.command → 1 → 3 → credentials → 6 → SIP password → 1. Press Enter to retain pairing. Select keys, sign into Chrome and keep the Mac awake and online.
+
+6   When the number expires
+Expiry blocks new calls in the app based on the time you entered and your phone clock. Avoid redialing from call history. For a new number, select NOWY on the Mac and save a new key in the app.
+
+Keys 1 and 2 are enabled by default. To add 3, enter 123 on the Mac and enable ChatGPT Voice in the app. Conversation history stays with each assistant.
+
+Local tests on Linux with simulated services. Live calls via dus.net, macOS and real voice chats remain unverified. No automatic callbacks. Calls last up to 15 minutes. Carrier charges may apply.
+
+Chrome uses your own chats. The selected service processes voice data. Automation depends on its interface. Keep your SIP password and pairing key private. Independent project by IX Design.

@@ -125,7 +125,7 @@ function apps(){
 function go(i,run){const n=data.apps.length;if(!n)return;app=(i+n)%n;running=!!run;press('applist',app);const c=$('applist').children[app];if(small.matches&&!full())$('applist').scrollTo({left:c.offsetLeft-20,behavior:'smooth'});stage()}
 /* aplikacja na telefon lub komputer: zamiast uruchamiania w ramce jest pobieranie */
 const dlOf=a=>a&&a.dl?data.downloads.find(d=>d.id===a.dl):null;
-const dlBtn=(d,c='')=>el('a',{class:'btn '+c,href:safeUrl(d.url)||'#',download:!/^https?:/.test(d.url),rel:'noopener','data-ix-click':true},t().get,el('span',{},[(d.os||[]).map(k=>OS[k]).join(', '),d.size].filter(Boolean).join(' · ')));
+const dlBtn=(d,c='')=>d.kind==='lock'?el('button',{class:'btn gh '+c,onclick(){askPass(d)}},t().unlock,el('span',{},[(d.os||[]).map(k=>OS[k]).join(', '),d.size].filter(Boolean).join(' · '))):el('a',{class:'btn '+c,href:safeUrl(d.url)||'#',download:!/^https?:/.test(d.url),rel:'noopener','data-ix-click':true},t().get,el('span',{},[(d.os||[]).map(k=>OS[k]).join(', '),d.size].filter(Boolean).join(' · ')));
 /* AR działa tylko poza ramką: na telefonie i tablecie główny przycisk otwiera aplikację osobno */
 const arBtn=(a,c='')=>a.ar&&navigator.maxTouchPoints>0?el('a',{class:'btn '+c,href:appUrl(a)||'#',target:'_blank',rel:'noopener','data-ix-click':true},t().run_ar,el('span',{},'→')):null;
 let shown='';
@@ -184,7 +184,7 @@ const dp=pager('dpager',{minW:small.matches?300:430,minH:small.matches?118:112,m
  empty:()=>failed?el('div',{class:'empty'},t().err):el('div',{class:'empty'},el('p',{},t().dl_none(os==='all'?'':osName(os))),el('a',{class:'btn gh c',href:wa(t().askmsg('App '+(os==='all'?'':osName(os)))),target:'_blank',rel:'noopener','data-ix-click':true},t().dl_ask))});
 /* plik na hasło */
 function askPass(d){const x=t(),dlg=$('pw'),inp=el('input',{class:'in',id:'pw_in',type:'text',autocomplete:'off',autocapitalize:'characters',spellcheck:'false','aria-describedby':'pw_err'}),err=el('p',{class:'err',id:'pw_err',role:'alert'}),go=el('button',{class:'btn',type:'submit'},x.pw_go,el('span',{},d.size||''));
- const f=el('form',{method:'dialog'},el('h2',{},el('small',{},x.unlock),d.name),el('p',{},x.pw_p),el('label',{class:'fl',for:'pw_in'},x.pw_l),inp,err,go,askRow(x.pw_ask,d.name,x.srcmsg+d.name,' gh'),el('button',{class:'btn gh c',type:'button',onclick(){dlg.close()}},x.pw_x));
+ const f=el('form',{method:'dialog'},el('h2',{},el('small',{},x.unlock),d.name),el('p',{},pickText(d.hint,lang)||x.pw_p),el('label',{class:'fl',for:'pw_in'},x.pw_l),inp,err,go,askRow(x.pw_ask,d.name,x.srcmsg+d.name,' gh'),el('button',{class:'btn gh c',type:'button',onclick(){dlg.close()}},x.pw_x));
  f.onsubmit=async e=>{e.preventDefault();if(go.disabled||!inp.value.trim()){inp.focus();return}err.textContent='';go.disabled=true;go.firstChild.textContent=x.pw_w;let buf;
   try{const q=await fetch(d.url);if(!q.ok)throw 0;buf=await q.arrayBuffer()}catch(e){err.textContent=x.err;go.disabled=false;go.firstChild.textContent=x.pw_go;return}
   try{const o=await openFile(buf,inp.value),u=URL.createObjectURL(new Blob([o])),a=el('a',{href:u,download:d.file||'download.zip'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);FX.feel('done');dlg.close()}
