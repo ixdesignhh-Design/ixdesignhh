@@ -35,7 +35,7 @@ Każdy zapis to commit na `main`. Zmiana jest widoczna po około minucie.
 | `apps/cyberdeck-x07/` | obudowa CyberDeck X07 w 3D z pliku Blendera R06: `model.bin` (siatki, gzip), `drop.json` (klatki symulacji upadku), zakresy ruchów w tabeli `C`, kolejność ruchów w `target()`; `#explode` otwiera model rozsunięty. Bryły STL są w `files/cyberdeck-x07/` |
 | `apps/cyberdeck/` | klikane menu IX CyberDeck (`?lang=`, `?folder=games`, `?shot=1` sam ekran); kafelki, teksty i kolory są z kodu programu (`ix_menu_language.cc`), przy nowej wersji trzeba je odświeżyć |
 | `apps/touchbar/` | IX Touchbar Studio: `index.html` to okno programu (`window.js`, tłumaczenia `lang.js`) i Touch Bar (`bar.js`) przeniesione z `main.m` 0.9.3, dane przykładowe (`?view=fire`, `?tab=2`, `?style=0` CyberDeck, `1`/`2` Liquid Glass), `schemat.html` to cztery animowane schematy (`?s=1`…`4`). Program jest w `files/ix-touchbar-studio-WERSJA.zip`, kodu źródłowego tu nie ma |
-| `apps/ix-call/` | strona iX Call 0.6: animacja, schematy, symulator klawiszy, instrukcja. Trzy paczki są tylko jako `files/ix-call-*.ixlock` na hasło, ich adresy są w `assets/lock.js` i w `content.json` (pole `hint` to własny tekst w oknie hasła). Nie dodawać tu niezaszyfrowanych plików APK i ZIP ani kodu źródłowego |
+| `apps/ix-call/` | strona iX Call 0.7.5: animacja, ekrany aplikacji na Maca, schematy, symulator klawiszy, instrukcja. Trzy paczki są tylko jako `files/ix-call-*.ixlock` na hasło, ich adresy są w `assets/lock.js` i w `content.json` (pole `hint` to własny tekst w oknie hasła). Nie dodawać tu niezaszyfrowanych plików APK i ZIP ani kodu źródłowego |
 | `media/`, `files/` | zdjęcia i filmy, pliki do pobrania |
 
 ## ESP Flasher: katalog gotowych programów

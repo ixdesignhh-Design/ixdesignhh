@@ -25,14 +25,14 @@ const copy={
   "Downloads"
  ],
  "title": [
-  "Ein Anruf.\nDrei Assistenten.",
-  "Jeden telefon.\nTrzech agentów.",
-  "One call.\nThree assistants."
+  "Ein Anruf.\nDein Mac arbeitet.",
+  "Dzwonisz.\nMac robi resztę.",
+  "One call.\nYour Mac gets to work."
  ],
  "intro": [
-  "Ruf deinen Mac vom Android-Smartphone aus an. Wechsle im Gespräch per Tastendruck zwischen Dot X, Claude und ChatGPT Voice.",
-  "Zadzwoń z Androida na swój Mac. W trakcie rozmowy przełączaj się klawiaturą telefonu między Dotem X, Claude’em i ChatGPT Voice.",
-  "Call your Mac from an Android phone. Use the keypad to switch between Dot X, Claude and ChatGPT Voice during the call."
+  "Ruf deinen Mac an und sprich mit Claude oder ChatGPT. Claude kann auf dem Mac E-Mails zusammenfassen, Angebote vorbereiten und mit deinen Dateien arbeiten.",
+  "Zadzwoń na swojego Maca i porozmawiaj z Claude albo ChatGPT. Claude może na komputerze streścić pocztę, przygotować ofertę i pracować na Twoich plikach.",
+  "Call your Mac and talk to Claude or ChatGPT. On the Mac, Claude can summarise your email, prepare quotes and work with your files."
  ],
  "apk": [
   "APK laden",
@@ -40,9 +40,9 @@ const copy={
   "Get APK"
  ],
  "mac": [
-  "Mac & Dateien",
-  "Mac i pliki",
-  "Mac & files"
+  "Kaufen & laden",
+  "Kup i pobierz",
+  "Buy & download"
  ],
  "scene0": [
   "Anruf",
@@ -55,7 +55,7 @@ const copy={
   "Switch"
  ],
  "beta": [
-  "Vorschau · SIP-Anschluss und aktive Sprachkonten erforderlich.",
+  "Vorschau · SIP-Anschluss und Konten mit Sprachmodus erforderlich.",
   "Wizualizacja · Wymaga linii SIP i kont z trybem głosowym.",
   "Preview · Requires a SIP line and accounts with voice access."
  ],
@@ -115,14 +115,14 @@ const copy={
   "The provider routes the call over SIP to the Mac. The receiver checks the caller number, answers and verifies the code."
  ],
  "flow2": [
-  "Modus 6 verbindet genau einen vorbereiteten Sprachchat. Drücke 0 für das Menü oder * zum Auflegen.",
-  "W trybie 6 Mac łączy z jednym przygotowanym czatem głosowym. Naciśnij 0, by wrócić do menu, lub gwiazdkę, by zakończyć.",
-  "Mode 6 connects one prepared voice chat. Press 0 for the menu or * to hang up."
+  "Der Mac startet das Gespräch in der installierten App. Drücke 0 für das Menü oder * zum Auflegen.",
+  "Mac zaczyna rozmowę w zainstalowanej aplikacji. Naciśnij 0, by wrócić do menu, lub gwiazdkę, by zakończyć.",
+  "The Mac starts the conversation in the installed app. Press 0 for the menu or * to hang up."
  ],
  "flow3": [
-  "BlackHole 2ch leitet deine Stimme vom Mac zum virtuellen Mikrofon im ausgewählten Chrome-Tab.",
-  "BlackHole 2ch przekazuje Twój głos z odbiornika do wirtualnego mikrofonu wybranej karty Chrome.",
-  "BlackHole 2ch carries your voice from the receiver to the virtual microphone in the selected Chrome tab."
+  "BlackHole 2ch leitet deine Stimme vom Telefon als Mikrofon an Claude oder ChatGPT weiter.",
+  "BlackHole 2ch przekazuje Twój głos z telefonu do Claude lub ChatGPT jako mikrofon.",
+  "BlackHole 2ch passes your voice from the phone to Claude or ChatGPT as the microphone."
  ],
  "flow4": [
   "Die Antwort kommt über BlackHole 16ch zum Mac und von dort über die Telefonleitung zurück.",
@@ -130,9 +130,9 @@ const copy={
   "The response returns through BlackHole 16ch to the receiver and then over the phone line."
  ],
  "flow5": [
-  "TLS und SRTP schützen den Abschnitt zwischen Mac und SIP-Anbieter. Beim Wechsel wird die bisherige Audioverbindung getrennt. Teste beide Richtungen mit unverfänglichen Sätzen.",
-  "TLS i SRTP obejmują odcinek Mac–operator SIP. Przy zmianie agenta Mac odłącza poprzednią ścieżkę audio. Oba kierunki sprawdź na neutralnych zdaniach.",
-  "TLS and SRTP cover the Mac-to-SIP-provider leg. Switching disconnects the previous audio path. Use non-sensitive phrases to check both directions."
+  "TLS und SRTP schützen den Abschnitt zwischen Mac und SIP-Anbieter. Während des Gesprächs geht der ganze Mac-Ton zum Telefon. Danach sind deine Lautsprecher und dein Mikrofon wieder aktiv.",
+  "TLS i SRTP chronią odcinek między Makiem a operatorem SIP. W trakcie rozmowy cały dźwięk Maca idzie do telefonu. Po niej wracają Twoje głośniki i mikrofon.",
+  "TLS and SRTP protect the leg between the Mac and the SIP provider. During the call all Mac audio goes to the phone. Afterwards your speakers and microphone return."
  ],
  "simulate": [
   "Probiere die Tasten aus. Die Simulation läuft lokal, ohne Mikrofon und ohne Anruf.",
@@ -140,9 +140,9 @@ const copy={
   "Try the keys. This simulation runs locally without using the microphone or placing a call."
  ],
  "switching": [
-  "Standardmäßig sind 1 und 2 aktiv. Für 3 am Mac 123 eingeben und ChatGPT Voice in der App aktivieren. Der Gesprächsverlauf wechselt nicht mit.",
-  "Domyślnie działają 1 i 2. Aby włączyć 3, wpisz 123 na Macu i włącz ChatGPT Voice w aplikacji. Historia rozmowy zostaje u poprzedniego agenta.",
-  "Keys 1 and 2 are enabled by default. To add 3, enter 123 on the Mac and enable ChatGPT Voice in the app. Conversation history stays with each assistant."
+  "Welche Tasten aktiv sind, stellst du in der Mac-App unter Agenten ein. Der Gesprächsverlauf wechselt nicht mit.",
+  "Aktywne klawisze ustawiasz w aplikacji na Maca, w zakładce Agenci. Historia rozmowy zostaje u poprzedniego agenta.",
+  "Choose the active keys in the Mac app under Assistants. Conversation history stays with each assistant."
  ],
  "end": [
   "Auflegen",
@@ -170,24 +170,24 @@ const copy={
   "Simulation · Active voice channel"
  ],
  "g1": [
-  "Mac vorbereiten",
-  "Przygotuj Maca",
-  "Prepare your Mac"
+  "Mac-App installieren",
+  "Zainstaluj aplikację na Macu",
+  "Install the Mac app"
  ],
  "p1": [
-  "Mac-ZIP entpacken. Homebrew, Xcode Command Line Tools und Python 3.9+ werden benötigt. Im Ordner IX-Call-Mac Start.command starten. Mit 2 den lokalen Test durchführen. Die Skripte und das Sprachmenü sind auf Polnisch.",
-  "Rozpakuj ZIP dla Maca. Potrzebujesz Homebrew, Xcode Command Line Tools i Pythona 3.9+. W folderze IX-Call-Mac otwórz Start.command i wybierz 2, aby uruchomić test lokalny.",
-  "Extract the Mac ZIP. Install Homebrew, Xcode Command Line Tools and Python 3.9+. Run Start.command in IX-Call-Mac and select 2 for the local test. Terminal prompts and the voice menu are in Polish."
+  "ZIP entpacken. Terminal öffnen, bash und ein Leerzeichen eintippen, die Datei „Zainstaluj iX Call.command“ ins Fenster ziehen und Enter drücken. Der Installer ist auf Polnisch, lädt alles Nötige und baut das Telefonmodul auf deinem Mac. Homebrew ist nicht nötig. Die Frage nach BlackHole mit t bestätigen. Danach den Mac neu starten und beide BlackHole-Geräte im Audio-MIDI-Setup auf 48 kHz stellen.",
+  "Rozpakuj ZIP. Otwórz Terminal, wpisz bash i spację, przeciągnij do okna plik „Zainstaluj iX Call.command” i naciśnij Enter. Instalator sam pobiera potrzebne składniki i buduje moduł telefoniczny na Twoim Macu. Homebrew nie jest potrzebny. Pytanie o BlackHole potwierdź literą t. Potem uruchom Maca ponownie i w Konfiguratorze MIDI Audio ustaw oba urządzenia BlackHole na 48 kHz.",
+  "Unzip the file. Open Terminal, type bash and a space, drag “Zainstaluj iX Call.command” into the window and press Enter. The installer is in Polish, downloads what it needs and builds the phone engine on your Mac. Homebrew is not needed. Answer the BlackHole question with t for yes. Then restart the Mac and set both BlackHole devices to 48 kHz in Audio MIDI Setup."
  ],
  "g2": [
-  "SIP und Echo wählen",
-  "Wybierz linię SIP i Echo",
-  "Select SIP and Echo"
+  "Telefonleitung eintragen",
+  "Wpisz dane linii",
+  "Enter your phone line"
  ],
  "p2": [
-  "Start.command erneut öffnen. 1 → 3 für dus.net wählen. Benutzer mit führenden Nullen und eigene Handynummer mit +49 eingeben. 1 für Echo wählen, SIP-Passwort eingeben, dann 1 für die App. Das SIP-Passwort bleibt am Mac.",
-  "Otwórz ponownie Start.command. Wybierz 1 → 3 dla dus.net. Podaj login Benutzer z zerami na początku oraz swoją komórkę z +49. Wybierz 1 Echo, wpisz hasło SIP i wybierz 1 dla aplikacji. Hasło SIP wpisujesz wyłącznie na Macu.",
-  "Open Start.command again. Choose 1 → 3 for dus.net. Enter the SIP username including leading zeros and your own mobile number with its country code. Choose 1 Echo, enter the SIP password and choose 1 for the app. Keep the SIP password on your Mac."
+  "iX Call im Programme-Ordner öffnen. In den Einstellungen den SIP-Anbieter wählen, zum Beispiel dus.net, dann SIP-Benutzer, SIP-Passwort und deine eigene Handynummer mit +49 eintragen. Das Passwort wird im macOS-Schlüsselbund gespeichert.",
+  "Otwórz iX Call z folderu Aplikacje. W Ustawieniach wybierz operatora, na przykład dus.net, a potem wpisz login SIP, hasło SIP i numer swojej komórki z prefiksem kraju. Hasło zapisuje się w Pęku kluczy macOS.",
+  "Open iX Call from Applications. In Settings choose the SIP provider, for example dus.net, then enter the SIP user, SIP password and your own mobile number with its country code. The password is saved in the macOS keychain."
  ],
  "g3": [
   "Telefon koppeln",
@@ -195,39 +195,39 @@ const copy={
   "Pair your phone"
  ],
  "p3": [
-  "APK 0.6 installieren. Ohne Rufnummer „Nummer später eintragen“ wählen. Den privaten 32-stelligen Schlüssel vom Mac einmal in der App speichern und am Mac Enter drücken. Bei vorhandener Kopplung Enter wählen. Auf „Linia gotowa“ warten.",
-  "Zainstaluj APK 0.6. Jeśli nie masz numeru, włącz „Numer dodam później”. Przepisz prywatny klucz z Maca (32 znaki), zapisz go na telefonie i naciśnij Enter na Macu. Przy istniejącym parowaniu wybierz Enter. Poczekaj na „Linia gotowa”.",
-  "Install APK 0.6. If you have no number yet, select “Nummer später eintragen” in the German interface. Save the private 32-character key from the Mac once in the app and press Enter on the Mac. Use Enter to keep existing pairing. Wait for “Linia gotowa”."
+  "APK auf dem Android-Telefon installieren. In der Mac-App unter Telefon die Kopplung starten und den privaten 32-stelligen Schlüssel einmal in der Android-App speichern. Dort auch die öffentliche Nummer deiner SIP-Leitung eintragen.",
+  "Zainstaluj APK na telefonie z Androidem. W aplikacji na Macu otwórz Telefon, zacznij parowanie i raz zapisz prywatny klucz (32 znaki) w aplikacji na Androidzie. Wpisz tam też publiczny numer swojej linii SIP.",
+  "Install the APK on your Android phone. In the Mac app open Phone, start pairing and save the private 32-character key once in the Android app. Enter the public number of your SIP line there too."
  ],
  "g4": [
-  "Testnummer und Rückhörtest",
-  "Numer testowy i próba dźwięku",
-  "Test number and audio check"
+  "Ton prüfen",
+  "Sprawdź dźwięk",
+  "Check the audio"
  ],
  "p4": [
-  "Erst jetzt die Testnummer bei dus.net aktivieren, sofern verfügbar. Öffentliche Nummer des Mac mit Landesvorwahl und tatsächliche lokale Ablaufzeit in der App eintragen. Im Modus Echo „Echotest“ antippen. Nach dem Ton sprechen und auf das Echo warten. Bei fehlendem Code die Pause auf 4 oder 6 Sekunden erhöhen.",
-  "Dopiero teraz aktywuj numer testowy dus.net, jeśli jest dostępny. W aplikacji podaj publiczny numer Maca z prefiksem kraju oraz rzeczywisty lokalny termin wygaśnięcia. W trybie Echo dotknij „Test echa”. Po sygnale powiedz kilka słów i poczekaj na powtórzenie. Jeśli kod nie dociera, zwiększ pauzę do 4 lub 6 sekund.",
-  "Now activate a dus.net test number if available. Enter the public Mac number with its country code and the actual local expiry time in the app. In Echo mode tap “Echotest”. Speak after the tone and wait for the echo. If the code fails, increase the pause to 4 or 6 seconds."
+  "In den Einstellungen den Echotest wählen, die Leitung einschalten und anrufen. Nach dem Ton sprechen und auf das Echo warten. Kommt der Code nicht an, die Pause in der Android-App auf 4 oder 6 Sekunden erhöhen.",
+  "W Ustawieniach wybierz Test echa, włącz linię i zadzwoń. Po sygnale powiedz kilka słów i poczekaj na powtórzenie. Jeśli kod nie dociera, zwiększ pauzę w aplikacji na Androidzie do 4 lub 6 sekund.",
+  "In Settings choose the Echo test, turn the line on and call. Speak after the tone and wait for the echo. If the code does not arrive, raise the pause in the Android app to 4 or 6 seconds."
  ],
  "g5": [
-  "Sprachassistenten verbinden",
-  "Podłącz agentów głosowych",
-  "Connect voice assistants"
+  "Claude und ChatGPT verbinden",
+  "Podłącz Claude i ChatGPT",
+  "Connect Claude and ChatGPT"
  ],
  "p5": [
-  "Mit Ctrl+C stoppen. Für einen Anschluss, der diese Nutzung erlaubt, Chrome und Python 3.10+ einrichten. Auto-Setup.command ausführen, neu starten, beide BlackHole-Geräte auf 48 kHz stellen. Test-Auto.command ausführen. Start.command → 1 → 3 → Zugangsdaten → 6 → SIP-Passwort → 1. Kopplung mit Enter behalten. Kontakte auswählen und in Chrome anmelden. Mac online und wach lassen.",
-  "Zatrzymaj odbiornik przez Ctrl+C. Użyj linii dopuszczającej taką usługę. Zainstaluj Chrome i Python 3.10+. Uruchom Auto-Setup.command, zrestartuj Maca i ustaw oba urządzenia BlackHole na 48 kHz. Uruchom Test-Auto.command. Potem Start.command → 1 → 3 → dane → 6 → hasło SIP → 1. Zachowaj parowanie Enterem. Wybierz klawisze, zaloguj się w Chrome i pozostaw Maca włączonego z internetem.",
-  "Stop with Ctrl+C. Use a line that allows this use. Install Chrome and Python 3.10+. Run Auto-Setup.command, restart, set both BlackHole devices to 48 kHz and run Test-Auto.command. Use Start.command → 1 → 3 → credentials → 6 → SIP password → 1. Press Enter to retain pairing. Select keys, sign into Chrome and keep the Mac awake and online."
+  "iX Call unter Datenschutz & Sicherheit → Bedienungshilfen erlauben. In der Mac-App unter Agenten bei Claude „Neue Sitzung“ lassen und den Assistentenordner anlegen. Den Ordner in Claude bestätigen und Local wählen, nicht Cloud. Mit + → Connectors dein E-Mail-Konto verbinden. Dann „Ohne Telefon testen“ und anrufen.",
+  "Zezwól iX Call w Prywatność i ochrona → Dostępność. W aplikacji na Macu otwórz Agenci, przy Claude zostaw „Nowa sesja” i przygotuj folder asystenta. Potwierdź folder w Claude i wybierz Local, nie Cloud. Przez + → Connectors podłącz pocztę. Kliknij „Wypróbuj bez telefonu”, a potem zadzwoń.",
+  "Allow iX Call under Privacy & Security → Accessibility. In the Mac app open Assistants, keep “New session” for Claude and set up the assistant folder. Confirm the folder in Claude and choose Local, not Cloud. Connect your email with + → Connectors. Run the trial without a phone, then call."
  ],
  "g6": [
-  "Wenn die Nummer abläuft",
-  "Po wygaśnięciu numeru",
-  "When the number expires"
+  "Unterwegs nutzen",
+  "Używaj na co dzień",
+  "Everyday use"
  ],
  "p6": [
-  "Die Sperre basiert auf deiner Zeitangabe und der Geräteuhr. Nur die App sperrt neue Anrufe. Aus der Anrufliste nicht erneut wählen. Für die neue Nummer am Mac NOWY wählen und einen neuen Schlüssel in der App speichern.",
-  "Blokada nowych połączeń dotyczy aplikacji i zależy od wpisanej daty oraz zegara telefonu. Nie oddzwaniaj z historii połączeń. Dla nowego numeru wybierz NOWY na Macu i zapisz nowy klucz w aplikacji.",
-  "Expiry blocks new calls in the app based on the time you entered and your phone clock. Avoid redialing from call history. For a new number, select NOWY on the Mac and save a new key in the app."
+  "Der Mac muss eingeschaltet, wach und online sein. Rückfragen zu Berechtigungen erscheinen in Claude auf dem Bildschirm und lassen sich am Telefon nicht bestätigen. Kläre sie vorher in einer Sitzung am Mac. Läuft eine Testnummer ab, koppelst du die neue Nummer neu.",
+  "Mac musi być włączony, wybudzony i podłączony do internetu. Pytania o uprawnienia Claude pokazuje na ekranie, a przez telefon ich nie zatwierdzisz. Załatw je wcześniej w sesji na Macu. Gdy numer testowy wygaśnie, sparuj telefon z nowym numerem.",
+  "Keep the Mac on, awake and online. Claude shows permission prompts on the screen, and you cannot approve them by phone. Settle them beforehand in a session on the Mac. When a test number expires, pair the phone again for the new number."
  ],
  "req": [
   "Was du brauchst",
@@ -235,19 +235,19 @@ const copy={
   "What you need"
  ],
  "requirements": [
-  "Android 8+ mit Telefonfunktion, Intel-Mac und SIP-Leitung. Die App hat eine polnische und deutsche Oberfläche. Das Mac-Paket enthält Quellcode und Startskripte zur lokalen Kompilierung.",
-  "Telefon z Androidem 8+, Mac z procesorem Intel oraz linia SIP. Aplikacja działa po polsku i niemiecku. Pakiet na Maca zawiera źródła i skrypty kompilujące odbiornik przy uruchomieniu.",
-  "An Android 8+ phone, an Intel Mac and a SIP line. The Android app supports Polish and German. The Mac download includes source and scripts for a local build."
+  "Android 8+ mit Telefonfunktion, ein Mac mit Intel-Prozessor, eine SIP-Leitung und die Apps Claude oder ChatGPT mit Sprachmodus. Die Sprachanrufe in Claude Code sind eine öffentliche Beta für Pro, Max, Ultra und Team.",
+  "Telefon z Androidem 8+, Mac z procesorem Intel, linia SIP oraz aplikacja Claude lub ChatGPT z trybem głosowym. Rozmowy głosowe w Claude Code to publiczna beta w planach Pro, Max, Ultra i Team.",
+  "An Android 8+ phone, an Intel Mac, a SIP line and the Claude or ChatGPT app with voice mode. Voice calls in Claude Code are a public beta on Pro, Max, Ultra and Team."
  ],
  "lab": [
   "Stand der Beta",
-  "Stan wersji testowej",
+  "Stan wersji beta",
   "Beta status"
  ],
  "tests": [
-  "Lokale Tests unter Linux mit simulierten Diensten. Ein echter Anruf über dus.net, macOS und die Sprachdienste steht noch aus. Keine automatischen Rückrufe. Gespräche bis 15 Minuten. Anbietergebühren können anfallen.",
-  "Testy lokalne na Linuksie z symulowanymi usługami. Rozmowa przez dus.net, macOS i prawdziwe czaty głosowe wymaga sprawdzenia. Brak automatycznego oddzwaniania. Limit 15 minut na rozmowę. Mogą obowiązywać opłaty operatora.",
-  "Local tests on Linux with simulated services. Live calls via dus.net, macOS and real voice chats remain unverified. No automatic callbacks. Calls last up to 15 minutes. Carrier charges may apply."
+  "Telefongespräche mit Claude laufen auf einem Intel-Mac. ChatGPT hängt davon ab, ob die installierte Mac-App den Sprachmodus anbietet. Gespräche dauern standardmäßig bis 15 Minuten, einstellbar bis 60. Anbietergebühren können anfallen.",
+  "Rozmowy telefoniczne z Claude działają na Macu z procesorem Intel. ChatGPT zależy od tego, czy zainstalowana aplikacja na Maca ma tryb głosowy. Rozmowa trwa domyślnie do 15 minut, limit można podnieść do 60. Mogą obowiązywać opłaty operatora.",
+  "Phone calls with Claude work on an Intel Mac. ChatGPT depends on whether the installed Mac app offers voice mode. Calls last up to 15 minutes by default, adjustable up to 60. Carrier charges may apply."
  ],
  "privacy": [
   "Privatsphäre",
@@ -255,9 +255,9 @@ const copy={
   "Privacy"
  ],
  "data": [
-  "Der Browser öffnet deine eigenen Chats. Sprachdaten werden durch den jeweiligen Dienst verarbeitet. Die Steuerung hängt von dessen Oberfläche ab. Teile weder SIP-Passwort noch Kopplungsschlüssel. Unabhängiges Projekt von IX Design.",
-  "Mac korzysta z Twoich czatów w Chrome. Wybrana usługa przetwarza głos. Automatyzacja zależy od jej interfejsu. Nie udostępniaj hasła SIP ani klucza parowania. Niezależny projekt IX Design.",
-  "Chrome uses your own chats. The selected service processes voice data. Automation depends on its interface. Keep your SIP password and pairing key private. Independent project by IX Design."
+  "iX Call nutzt deine eigenen Konten in Claude und ChatGPT. Der gewählte Dienst verarbeitet Sprache und Inhalte. Teile weder SIP-Passwort noch Kopplungsschlüssel. Unabhängiges Projekt von IX Design.",
+  "iX Call korzysta z Twoich kont w Claude i ChatGPT. Wybrana usługa przetwarza głos i treści. Nie udostępniaj hasła SIP ani klucza parowania. Niezależny projekt IX Design.",
+  "iX Call uses your own Claude and ChatGPT accounts. The selected service processes voice and content. Keep your SIP password and pairing key private. Independent project by IX Design."
  ],
  "src": [
   "Komplettpaket",
@@ -265,14 +265,14 @@ const copy={
   "Install bundle"
  ],
  "locked": [
-  "mit Passwort",
-  "na hasło",
-  "password"
+  "kostenpflichtig, mit Passwort",
+  "płatne, na hasło",
+  "paid, with password"
  ],
  "pw_p": [
-  "Diese Datei ist mit einem Passwort geschützt. Du bekommst es von IX Design.",
-  "Ten plik jest chroniony hasłem. Dostaniesz je od IX Design.",
-  "This file is protected by a password. You get it from IX Design."
+  "Diese Datei ist kostenpflichtig. Nach dem Kauf bekommst du das Passwort von IX Design.",
+  "Ten plik jest płatny. Hasło dostaniesz od IX Design po zakupie.",
+  "This file is paid. You get the password from IX Design after purchase."
  ],
  "pw_l": [
   "Passwort",
@@ -300,18 +300,48 @@ const copy={
   "The file could not be loaded."
  ],
  "pw_ask": [
-  "Passwort anfragen",
-  "Poproś o hasło",
-  "Ask for the password"
+  "Kaufen und Passwort anfragen",
+  "Kup i poproś o hasło",
+  "Buy and ask for the password"
  ],
  "pw_msg": [
-  "Hallo IX Design, ich möchte das Passwort für: ",
-  "Dzień dobry, proszę o hasło do: ",
-  "Hello IX Design, please send me the password for: "
+  "Hallo IX Design, ich möchte kaufen: ",
+  "Dzień dobry, chcę kupić: ",
+  "Hello IX Design, I would like to buy: "
  ],
  "pw_x": [
   "Schließen",
   "Zamknij",
   "Close"
+ ],
+ "app": [
+  "Mac-App",
+  "Aplikacja",
+  "Mac app"
+ ],
+ "app_h": [
+  "Alles in einem Fenster",
+  "Wszystko w jednym oknie",
+  "Everything in one window"
+ ],
+ "app_p": [
+  "Die neue Mac-App zeigt, wer bereit ist, mit wem du sprichst und wie lange der Anruf noch läuft.",
+  "Nowa aplikacja na Maca pokazuje, kto jest gotowy, z kim rozmawiasz i ile czasu zostało.",
+  "The new Mac app shows who is ready, who you are talking to and how much time is left."
+ ],
+ "app_l": [
+  "Nutzt die installierten Apps Claude und ChatGPT|Neue Claude-Code-Sitzung bei jedem Anruf, auf Wunsch im offenen Chat|Assistentenordner mit Regeln für E-Mails und Angebote|SIP-Passwort im macOS-Schlüsselbund|Probelauf ohne Telefon, Diagnose und Protokoll|Deutsch, Polnisch, Englisch, helles und dunkles Design",
+  "Korzysta z zainstalowanych aplikacji Claude i ChatGPT|Nowa sesja Claude Code przy każdym telefonie albo rozmowa w otwartym czacie|Folder asystenta z zasadami dla poczty i ofert|Hasło SIP w Pęku kluczy macOS|Próba bez telefonu, diagnostyka i dziennik|Polski, niemiecki i angielski, jasny i ciemny motyw",
+  "Uses the installed Claude and ChatGPT apps|A new Claude Code session for every call, or the chat you have open|Assistant folder with rules for email and quotes|SIP password in the macOS keychain|Trial without a phone, diagnostics and log|English, German and Polish, light and dark theme"
+ ],
+ "app_s0": [
+  "Gespräch",
+  "Rozmowa",
+  "Call"
+ ],
+ "app_s1": [
+  "Assistenten",
+  "Agenci",
+  "Assistants"
  ]
 };

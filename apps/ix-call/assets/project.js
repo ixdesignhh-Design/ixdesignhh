@@ -1,9 +1,10 @@
 'use strict';
-const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],langs=['de','pl','en'],views=['start','flow','demo','guide','files'];
-let lang=0,mode=0,graph=0,view='start',selected='0',phase=.08,angle=0,drawer,last=0;
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],langs=['de','pl','en'],views=['start','app','flow','demo','guide','files'];
+let lang=0,mode=0,graph=0,shot=0,view='start',selected='0',phase=.08,angle=0,drawer,last=0;
 try{lang=Math.max(0,langs.indexOf(new URLSearchParams(location.search).get('lang')||localStorage.getItem('ix-call-lang')||navigator.language.slice(0,2)))}catch{}
 const tr=k=>copy[k][lang],icons={
  start:'M3 10L12 3 21 10V21H15V14H9V21H3Z',flow:'M9 3H15V8H9ZM2 16H8V21H2ZM16 16H22V21H16ZM12 8V12M5 16V12H19V16',
+ app:'M3 4H21V17H3ZM3 8H21M8 21H16M12 17V21',
  demo:[5,12,19].flatMap(x=>[5,12,19].map(y=>'M'+x+' '+y+'a1 1 0 1 0 .1 0')).join(' '),
  guide:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',
  down:'M12 3V15M7 10L12 15 17 10M3 15V20H21V15',
@@ -43,6 +44,11 @@ function chart(){
  $('#map').src=$('#svgfile').href='media/'+(graph?'audio':'route')+'-'+langs[lang]+'.svg';
  $('#map').alt=tr(graph?'audiopath':'callpath');
 }
+function shots(){
+ all('[data-shot]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.shot===shot));
+ $('#shot').src='media/mac-'+(shot?'agents':'call')+'-'+langs[lang]+'.jpg';$('#shot').alt='iX Call · '+tr('app_s'+shot);
+ $('#feats').innerHTML=tr('app_l').split('|').map(x=>'<li>'+x+'</li>').join('')
+}
 function simulate(){
  const names={'1':'Dot X','2':'Claude','3':'ChatGPT Voice','0':tr('menu'),'*':tr('end')};
  $('#keyset').innerHTML=['1','2','3','0','*'].map(k=>'<button data-key="'+k+'" class="btn '+(selected===k?'':'gh')+'" aria-pressed="'+(selected===k)+'"><span>'+k+'</span><b>'+names[k]+'</b></button>').join('');
@@ -68,9 +74,9 @@ function translate(){
  $('#accent').setAttribute('aria-label',tr('accent'));
  $('#steps').innerHTML=[1,2,3,4,5,6].map((n)=>'<details '+(n===1?'open':'')+'><summary>'+n+' · '+tr('g'+n)+'</summary><p>'+tr('p'+n)+'</p></details>').join('');
  $('#phone').src='media/'+(lang===1?'PL':'Dark')+'.png';
- const files=[['Android · 0.6','APK · '+tr('locked'),'apk'],['Mac Intel · 0.6','ZIP · '+tr('locked'),'mac'],[tr('src'),'APK + Mac · ZIP · '+tr('locked'),'set'],[tr('guide'),langs[lang].toUpperCase()+' · TXT','Guide-'+langs[lang].toUpperCase()+'.txt'],[tr('scene0')+' 3D','MP4','../media/call.mp4'],[tr('scene1')+' 3D','MP4','../media/keys.mp4']];
+ const files=[['Mac Intel · 0.7.5','ZIP · '+tr('locked'),'mac'],['Android · 0.6','APK · '+tr('locked'),'apk'],[tr('src'),'APK + Mac · ZIP · '+tr('locked'),'set'],[tr('guide'),langs[lang].toUpperCase()+' · TXT','Guide-'+langs[lang].toUpperCase()+'.txt'],[tr('scene0')+' 3D','MP4','../media/call.mp4'],[tr('scene1')+' 3D','MP4','../media/keys.mp4']];
  $('#list').innerHTML=files.map(([name,ext,path],i)=>(LOCKED[path]?'<button type="button" class="btn '+(i?'gh':'')+'" data-lock="'+path+'" data-ix-click>':'<a class="btn gh" download data-ix-click href="files/'+path+'">')+'<b>'+name+'<small>'+ext+'</small></b><i>'+ico('down')+'</i>'+(LOCKED[path]?'</button>':'</a>')).join('');
- chart();simulate();selectScene();buttons();show()
+ chart();shots();simulate();selectScene();buttons();show()
 }
 addEventListener('hashchange',show);
 document.addEventListener('click',e=>{
@@ -81,6 +87,7 @@ document.addEventListener('click',e=>{
  if(d.go)location.hash=d.go;
  if(d.mode!==undefined){mode=+d.mode;angle=0;selectScene()}
  if(d.graph!==undefined){graph=+d.graph;chart()}
+ if(d.shot!==undefined){shot=+d.shot;shots()}
  if(d.key){selected=d.key;simulate();$('#keyset [aria-pressed=true]').focus({preventScroll:true})}
  if(b.id==='pause'){paused=!paused;selectScene()}
  if('ixSound' in d)requestAnimationFrame(buttons)

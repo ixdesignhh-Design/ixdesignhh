@@ -1,27 +1,29 @@
-iX CALL   /   0.6   ·   IX Design Hamburg
+iX CALL   /   0.7.5   ·   IX Design Hamburg
 
-Zadzwoń z Androida na swój Mac. W trakcie rozmowy przełączaj się klawiaturą telefonu między Dotem X, Claude’em i ChatGPT Voice.
+Zadzwoń na swojego Maca i porozmawiaj z Claude albo ChatGPT. Claude może na komputerze streścić pocztę, przygotować ofertę i pracować na Twoich plikach.
 
-1   Przygotuj Maca
-Rozpakuj ZIP dla Maca. Potrzebujesz Homebrew, Xcode Command Line Tools i Pythona 3.9+. W folderze IX-Call-Mac otwórz Start.command i wybierz 2, aby uruchomić test lokalny.
+1   Zainstaluj aplikację na Macu
+Rozpakuj ZIP. Otwórz Terminal, wpisz bash i spację, przeciągnij do okna plik „Zainstaluj iX Call.command” i naciśnij Enter. Instalator sam pobiera potrzebne składniki i buduje moduł telefoniczny na Twoim Macu. Homebrew nie jest potrzebny. Pytanie o BlackHole potwierdź literą t. Potem uruchom Maca ponownie i w Konfiguratorze MIDI Audio ustaw oba urządzenia BlackHole na 48 kHz.
 
-2   Wybierz linię SIP i Echo
-Otwórz ponownie Start.command. Wybierz 1 → 3 dla dus.net. Podaj login Benutzer z zerami na początku oraz swoją komórkę z +49. Wybierz 1 Echo, wpisz hasło SIP i wybierz 1 dla aplikacji. Hasło SIP wpisujesz wyłącznie na Macu.
+2   Wpisz dane linii
+Otwórz iX Call z folderu Aplikacje. W Ustawieniach wybierz operatora, na przykład dus.net, a potem wpisz login SIP, hasło SIP i numer swojej komórki z prefiksem kraju. Hasło zapisuje się w Pęku kluczy macOS.
 
 3   Sparuj telefon
-Zainstaluj APK 0.6. Jeśli nie masz numeru, włącz „Numer dodam później”. Przepisz prywatny klucz z Maca (32 znaki), zapisz go na telefonie i naciśnij Enter na Macu. Przy istniejącym parowaniu wybierz Enter. Poczekaj na „Linia gotowa”.
+Zainstaluj APK na telefonie z Androidem. W aplikacji na Macu otwórz Telefon, zacznij parowanie i raz zapisz prywatny klucz (32 znaki) w aplikacji na Androidzie. Wpisz tam też publiczny numer swojej linii SIP.
 
-4   Numer testowy i próba dźwięku
-Dopiero teraz aktywuj numer testowy dus.net, jeśli jest dostępny. W aplikacji podaj publiczny numer Maca z prefiksem kraju oraz rzeczywisty lokalny termin wygaśnięcia. W trybie Echo dotknij „Test echa”. Po sygnale powiedz kilka słów i poczekaj na powtórzenie. Jeśli kod nie dociera, zwiększ pauzę do 4 lub 6 sekund.
+4   Sprawdź dźwięk
+W Ustawieniach wybierz Test echa, włącz linię i zadzwoń. Po sygnale powiedz kilka słów i poczekaj na powtórzenie. Jeśli kod nie dociera, zwiększ pauzę w aplikacji na Androidzie do 4 lub 6 sekund.
 
-5   Podłącz agentów głosowych
-Zatrzymaj odbiornik przez Ctrl+C. Użyj linii dopuszczającej taką usługę. Zainstaluj Chrome i Python 3.10+. Uruchom Auto-Setup.command, zrestartuj Maca i ustaw oba urządzenia BlackHole na 48 kHz. Uruchom Test-Auto.command. Potem Start.command → 1 → 3 → dane → 6 → hasło SIP → 1. Zachowaj parowanie Enterem. Wybierz klawisze, zaloguj się w Chrome i pozostaw Maca włączonego z internetem.
+5   Podłącz Claude i ChatGPT
+Zezwól iX Call w Prywatność i ochrona → Dostępność. W aplikacji na Macu otwórz Agenci, przy Claude zostaw „Nowa sesja” i przygotuj folder asystenta. Potwierdź folder w Claude i wybierz Local, nie Cloud. Przez + → Connectors podłącz pocztę. Kliknij „Wypróbuj bez telefonu”, a potem zadzwoń.
 
-6   Po wygaśnięciu numeru
-Blokada nowych połączeń dotyczy aplikacji i zależy od wpisanej daty oraz zegara telefonu. Nie oddzwaniaj z historii połączeń. Dla nowego numeru wybierz NOWY na Macu i zapisz nowy klucz w aplikacji.
+6   Używaj na co dzień
+Mac musi być włączony, wybudzony i podłączony do internetu. Pytania o uprawnienia Claude pokazuje na ekranie, a przez telefon ich nie zatwierdzisz. Załatw je wcześniej w sesji na Macu. Gdy numer testowy wygaśnie, sparuj telefon z nowym numerem.
 
-Domyślnie działają 1 i 2. Aby włączyć 3, wpisz 123 na Macu i włącz ChatGPT Voice w aplikacji. Historia rozmowy zostaje u poprzedniego agenta.
+Aktywne klawisze ustawiasz w aplikacji na Maca, w zakładce Agenci. Historia rozmowy zostaje u poprzedniego agenta.
 
-Testy lokalne na Linuksie z symulowanymi usługami. Rozmowa przez dus.net, macOS i prawdziwe czaty głosowe wymaga sprawdzenia. Brak automatycznego oddzwaniania. Limit 15 minut na rozmowę. Mogą obowiązywać opłaty operatora.
+Telefon z Androidem 8+, Mac z procesorem Intel, linia SIP oraz aplikacja Claude lub ChatGPT z trybem głosowym. Rozmowy głosowe w Claude Code to publiczna beta w planach Pro, Max, Ultra i Team.
 
-Mac korzysta z Twoich czatów w Chrome. Wybrana usługa przetwarza głos. Automatyzacja zależy od jej interfejsu. Nie udostępniaj hasła SIP ani klucza parowania. Niezależny projekt IX Design.
+Rozmowy telefoniczne z Claude działają na Macu z procesorem Intel. ChatGPT zależy od tego, czy zainstalowana aplikacja na Maca ma tryb głosowy. Rozmowa trwa domyślnie do 15 minut, limit można podnieść do 60. Mogą obowiązywać opłaty operatora.
+
+iX Call korzysta z Twoich kont w Claude i ChatGPT. Wybrana usługa przetwarza głos i treści. Nie udostępniaj hasła SIP ani klucza parowania. Niezależny projekt IX Design.

@@ -352,21 +352,41 @@
    "status": "wip",
    "title": "iX Call",
    "kind": {
-    "de": "Sprachassistenten per Telefon anrufen",
-    "pl": "Asystenci głosowi przez telefon",
-    "en": "Call voice assistants by phone"
+    "de": "Mit Claude und ChatGPT telefonieren",
+    "pl": "Claude i ChatGPT przez telefon",
+    "en": "Claude and ChatGPT by phone"
    },
    "text": {
-    "de": "Ruf deinen Mac vom Android-Smartphone aus an. Wechsle im Gespräch per Tastendruck zwischen Dot X, Claude und ChatGPT Voice.",
-    "pl": "Zadzwoń z Androida na swój Mac. W trakcie rozmowy przełączaj się klawiaturą telefonu między Dotem X, Claude’em i ChatGPT Voice.",
-    "en": "Call your Mac from an Android phone. Use the keypad to switch between Dot X, Claude and ChatGPT Voice during the call."
+    "de": "Ruf deinen Mac an und sprich mit Claude oder ChatGPT. Claude kann auf dem Mac E-Mails zusammenfassen, Angebote vorbereiten und mit deinen Dateien arbeiten.",
+    "pl": "Zadzwoń na swojego Maca i porozmawiaj z Claude albo ChatGPT. Claude może na komputerze streścić pocztę, przygotować ofertę i pracować na Twoich plikach.",
+    "en": "Call your Mac and talk to Claude or ChatGPT. On the Mac, Claude can summarise your email, prepare quotes and work with your files."
    },
    "points": {
-    "de": "Android-App ab Android 8, Empfänger für Macs mit Intel-Prozessor|Assistent per Tastendruck wählen und im Gespräch wechseln|Einmalcode und Prüfung der Anrufernummer|TLS und SRTP zwischen Mac und SIP-Anbieter|Anrufe kommen über einen SIP-Anschluss, zum Beispiel dus.net|Gespräche bis 15 Minuten|Dateien mit Passwort",
-    "pl": "Aplikacja na Androida 8+, odbiornik na Maca z procesorem Intel|Wybór asystenta klawiszem i zmiana w trakcie rozmowy|Jednorazowy kod i sprawdzanie numeru dzwoniącego|TLS i SRTP między Makiem a operatorem SIP|Połączenia przez linię SIP, na przykład dus.net|Rozmowy do 15 minut|Pliki na hasło",
-    "en": "App for Android 8+, receiver for Intel Macs|Pick an assistant by key and switch during the call|One-time code and caller number check|TLS and SRTP between the Mac and the SIP provider|Calls arrive over a SIP line, for example dus.net|Calls up to 15 minutes|Files with a password"
+    "de": "Mac-App mit eigenem Fenster, Einstellungen und Diagnose|Nutzt die installierten Apps Claude und ChatGPT|Neue Claude-Code-Sitzung bei jedem Anruf, mit Zugriff auf deinen Arbeitsordner|E-Mails vorlesen, zusammenfassen und beantworten, wenn dein Postfach in Claude verbunden ist|Assistent per Tastendruck wechseln|Einmalcode, Prüfung der Anrufernummer, TLS und SRTP|Für Macs mit Intel-Prozessor und Android ab 8, SIP-Anschluss nötig|Kostenpflichtig, Dateien mit Passwort",
+    "pl": "Aplikacja na Maca z własnym oknem, ustawieniami i diagnostyką|Korzysta z zainstalowanych aplikacji Claude i ChatGPT|Nowa sesja Claude Code przy każdym telefonie, z dostępem do folderu roboczego|Czytanie, streszczanie i pisanie maili, gdy poczta jest podłączona w Claude|Zmiana asystenta klawiszem|Jednorazowy kod, sprawdzanie numeru dzwoniącego, TLS i SRTP|Mac z procesorem Intel i Android 8+, potrzebna linia SIP|Aplikacje płatne, pliki na hasło",
+    "en": "Mac app with its own window, settings and diagnostics|Uses the installed Claude and ChatGPT apps|A new Claude Code session for every call, with access to your working folder|Read, summarise and write email when your mailbox is connected in Claude|Switch the assistant by key|One-time code, caller number check, TLS and SRTP|For Intel Macs and Android 8+, SIP line required|Paid apps, files with a password"
    },
    "media": [
+    {
+     "type": "image",
+     "src": "media/p/ixcall-3.jpg",
+     "thumb": "media/p/ixcall-3-t.jpg",
+     "cap": {
+      "de": "Die Mac-App während eines Gesprächs mit Claude",
+      "pl": "Aplikacja na Maca w trakcie rozmowy z Claude",
+      "en": "The Mac app during a call with Claude"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/ixcall-4.jpg",
+     "thumb": "media/p/ixcall-4-t.jpg",
+     "cap": {
+      "de": "Assistenten einstellen",
+      "pl": "Ustawienia asystentów",
+      "en": "Assistant settings"
+     }
+    },
     {
      "type": "video",
      "src": "apps/ix-call/media/call.mp4",
@@ -408,21 +428,33 @@
       "en": "How the call works"
      },
      "p": {
-      "de": "Das Telefon wählt die öffentliche Nummer des Mac. Die Android-App sendet nach einer Pause einen Einmalcode und die Ziffer des Assistenten.|Der Anbieter leitet den Anruf per SIP an den Mac. iX Call prüft zuerst die Anrufernummer und nach dem Abheben den Code.|Modus 6 verbindet genau einen vorbereiteten Sprachchat. Drücke 0 für das Menü oder * zum Auflegen.",
-      "pl": "Telefon wybiera publiczny numer linii Maca. Po pauzie aplikacja wysyła jednorazowy kod i cyfrę agenta jako tony klawiatury.|Operator kieruje rozmowę przez SIP na Maca. Odbiornik sprawdza numer dzwoniącego, a po odebraniu weryfikuje kod.|W trybie 6 Mac łączy z jednym przygotowanym czatem głosowym. Naciśnij 0, by wrócić do menu, lub gwiazdkę, by zakończyć.",
-      "en": "The phone dials the public number assigned to the Mac. After a pause, the app sends a one-time code and an assistant digit as keypad tones.|The provider routes the call over SIP to the Mac. The receiver checks the caller number, answers and verifies the code.|Mode 6 connects one prepared voice chat. Press 0 for the menu or * to hang up."
+      "de": "Das Telefon wählt die öffentliche Nummer des Mac. Die Android-App sendet nach einer Pause einen Einmalcode und die Ziffer des Assistenten.|Der Anbieter leitet den Anruf per SIP an den Mac. iX Call prüft zuerst die Anrufernummer und nach dem Abheben den Code.|Der Mac startet das Gespräch in der installierten App. Drücke 0 für das Menü oder * zum Auflegen.",
+      "pl": "Telefon wybiera publiczny numer linii Maca. Po pauzie aplikacja wysyła jednorazowy kod i cyfrę agenta jako tony klawiatury.|Operator kieruje rozmowę przez SIP na Maca. Odbiornik sprawdza numer dzwoniącego, a po odebraniu weryfikuje kod.|Mac zaczyna rozmowę w zainstalowanej aplikacji. Naciśnij 0, by wrócić do menu, lub gwiazdkę, by zakończyć.",
+      "en": "The phone dials the public number assigned to the Mac. After a pause, the app sends a one-time code and an assistant digit as keypad tones.|The provider routes the call over SIP to the Mac. The receiver checks the caller number, answers and verifies the code.|The Mac starts the conversation in the installed app. Press 0 for the menu or * to hang up."
      }
     },
     {
      "h": {
-      "de": "Stand der Version 0.6 (Beta)",
-      "pl": "Stan wersji 0.6 (beta)",
-      "en": "State of version 0.6 (beta)"
+      "de": "Was du am Telefon sagen kannst",
+      "pl": "Co możesz powiedzieć przez telefon",
+      "en": "What you can say on the phone"
      },
      "p": {
-      "de": "Lokale Tests unter Linux mit simulierten Diensten.|Ein echter Anruf über dus.net, macOS und die Sprachdienste steht noch aus.|Keine automatischen Rückrufe.|Gespräche bis 15 Minuten.|Anbietergebühren können anfallen.",
-      "pl": "Testy lokalne na Linuksie z symulowanymi usługami.|Rozmowa przez dus.net, macOS i prawdziwe czaty głosowe wymaga sprawdzenia.|Brak automatycznego oddzwaniania.|Limit 15 minut na rozmowę.|Mogą obowiązywać opłaty operatora.",
-      "en": "Local tests on Linux with simulated services.|Live calls via dus.net, macOS and real voice chats remain unverified.|No automatic callbacks.|Calls last up to 15 minutes.|Carrier charges may apply."
+      "de": "„Was ist neu in meinen E-Mails?“ Claude nennt Absender und Thema und liest auf Wunsch vor.|„Bereite ein Angebot vor.“ Claude schreibt einen Entwurf und liest Empfänger, Inhalt und Beträge vor.|Im Assistentenordner steht die Regel, erst nach deinem „Ja, senden“ zu verschicken.",
+      "pl": "„Co nowego w poczcie?” Claude podaje nadawców i tematy, a na prośbę czyta całość.|„Przygotuj ofertę”. Claude pisze wersję roboczą i czyta na głos odbiorcę, treść i kwoty.|W folderze asystenta jest zasada, żeby wysyłać dopiero po Twoim „tak, wyślij”.",
+      "en": "“What is new in my email?” Claude names senders and subjects and reads messages aloud on request.|“Prepare a quote.” Claude writes a draft and reads out the recipient, content and amounts.|The assistant folder contains a rule to send only after your “yes, send it”."
+     }
+    },
+    {
+     "h": {
+      "de": "Stand der Version 0.7.5 (Beta)",
+      "pl": "Stan wersji 0.7.5 (beta)",
+      "en": "State of version 0.7.5 (beta)"
+     },
+     "p": {
+      "de": "Telefongespräche mit Claude laufen auf einem Intel-Mac.|ChatGPT hängt davon ab, ob die installierte Mac-App den Sprachmodus anbietet.|Gespräche dauern standardmäßig bis 15 Minuten, einstellbar bis 60.|Anbietergebühren können anfallen.",
+      "pl": "Rozmowy telefoniczne z Claude działają na Macu z procesorem Intel.|ChatGPT zależy od tego, czy zainstalowana aplikacja na Maca ma tryb głosowy.|Rozmowa trwa domyślnie do 15 minut, limit można podnieść do 60.|Mogą obowiązywać opłaty operatora.",
+      "en": "Phone calls with Claude work on an Intel Mac.|ChatGPT depends on whether the installed Mac app offers voice mode.|Calls last up to 15 minutes by default, adjustable up to 60.|Carrier charges may apply."
      }
     }
    ],
@@ -4114,14 +4146,14 @@
    "url": "files/ix-call-apk-b998a821.ixlock",
    "file": "IX-Call-Android-0.6.apk",
    "text": {
-    "de": "APK ab Android 8, Beta. Mit Passwort.",
-    "pl": "Plik APK, Android 8+, beta. Na hasło.",
-    "en": "APK for Android 8+, beta. With a password."
+    "de": "APK ab Android 8, Beta. Kostenpflichtig.",
+    "pl": "Plik APK, Android 8+, beta. Płatny.",
+    "en": "APK for Android 8+, beta. Paid."
    },
    "hint": {
-    "de": "Diese Datei ist mit einem Passwort geschützt. Du bekommst es von IX Design.",
-    "pl": "Ten plik jest chroniony hasłem. Dostaniesz je od IX Design.",
-    "en": "This file is protected by a password. You get it from IX Design."
+    "de": "Diese Datei ist kostenpflichtig. Nach dem Kauf bekommst du das Passwort von IX Design.",
+    "pl": "Ten plik jest płatny. Hasło dostaniesz od IX Design po zakupie.",
+    "en": "This file is paid. You get the password from IX Design after purchase."
    }
   },
   {
@@ -4131,19 +4163,19 @@
     "macos"
    ],
    "kind": "lock",
-   "version": "0.6",
-   "size": "34 KB",
-   "url": "files/ix-call-mac-b67fc054.ixlock",
-   "file": "IX-Call-Mac-Intel-0.6.zip",
+   "version": "0.7.5",
+   "size": "478 KB",
+   "url": "files/ix-call-mac-8b77344e.ixlock",
+   "file": "IX-Call-Mac-0.7.5.zip",
    "text": {
-    "de": "Empfänger für Macs mit Intel-Prozessor, läuft im Terminal. Mit Passwort.",
-    "pl": "Odbiornik na Maca z procesorem Intel, działa w Terminalu. Na hasło.",
-    "en": "Receiver for Intel Macs, runs in the Terminal. With a password."
+    "de": "App für Macs mit Intel-Prozessor, verbindet das Telefon mit Claude und ChatGPT. Beta, kostenpflichtig.",
+    "pl": "Aplikacja na Maca z procesorem Intel, łączy telefon z Claude i ChatGPT. Beta, płatna.",
+    "en": "App for Intel Macs that connects your phone with Claude and ChatGPT. Beta, paid."
    },
    "hint": {
-    "de": "Diese Datei ist mit einem Passwort geschützt. Du bekommst es von IX Design.",
-    "pl": "Ten plik jest chroniony hasłem. Dostaniesz je od IX Design.",
-    "en": "This file is protected by a password. You get it from IX Design."
+    "de": "Diese Datei ist kostenpflichtig. Nach dem Kauf bekommst du das Passwort von IX Design.",
+    "pl": "Ten plik jest płatny. Hasło dostaniesz od IX Design po zakupie.",
+    "en": "This file is paid. You get the password from IX Design after purchase."
    }
   },
   {
@@ -4154,19 +4186,19 @@
     "macos"
    ],
    "kind": "lock",
-   "version": "0.6",
-   "size": "129 KB",
-   "url": "files/ix-call-set-919d4d14.ixlock",
-   "file": "IX-Call-0.6-Android-Mac.zip",
+   "version": "0.7.5",
+   "size": "570 KB",
+   "url": "files/ix-call-set-bec925a8.ixlock",
+   "file": "IX-Call-0.7.5-Mac-Android.zip",
    "text": {
-    "de": "APK, Mac-Empfänger und Anleitungen in einer ZIP. Mit Passwort.",
-    "pl": "APK, odbiornik na Maca i instrukcje w jednym ZIP. Na hasło.",
-    "en": "APK, Mac receiver and guides in one ZIP. With a password."
+    "de": "Mac-App, Android-App und Anleitungen in einer ZIP. Kostenpflichtig.",
+    "pl": "Aplikacja na Maca, aplikacja na Androida i instrukcje w jednym ZIP. Płatny.",
+    "en": "Mac app, Android app and guides in one ZIP. Paid."
    },
    "hint": {
-    "de": "Diese Datei ist mit einem Passwort geschützt. Du bekommst es von IX Design.",
-    "pl": "Ten plik jest chroniony hasłem. Dostaniesz je od IX Design.",
-    "en": "This file is protected by a password. You get it from IX Design."
+    "de": "Diese Datei ist kostenpflichtig. Nach dem Kauf bekommst du das Passwort von IX Design.",
+    "pl": "Ten plik jest płatny. Hasło dostaniesz od IX Design po zakupie.",
+    "en": "This file is paid. You get the password from IX Design after purchase."
    }
   },
   {

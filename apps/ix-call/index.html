@@ -2,10 +2,10 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>iX Call 0.6 · IX Design Hamburg</title>
-<meta name="description" content="Per Telefon am Mac mit einem Sprachassistenten sprechen. Android-App, SIP-Empfänger für Intel-Macs und interaktive 3D-Demo.">
+<title>iX Call 0.7.5 · IX Design Hamburg</title>
+<meta name="description" content="Den eigenen Mac anrufen und mit Claude oder ChatGPT sprechen. Mac-App, Android-App und interaktive 3D-Demo.">
 <meta property="og:title" content="iX Call · IX Design Hamburg"><meta property="og:type" content="website"><meta property="og:image" content="https://ix-studio.de/apps/ix-call/media/call.jpg">
-<link rel="icon" href="assets/ix-logo.png"><link rel="stylesheet" href="assets/ix-ui.css"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/project.css"><script src="assets/accent.js"></script>
+<link rel="icon" href="assets/ix-logo.png"><link rel="stylesheet" href="assets/ix-ui.css"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/project.css?v=075"><script src="assets/accent.js"></script>
 </head>
 <body class="site-body">
 <header class="top">
@@ -21,9 +21,9 @@
 <section id="start" class="view">
 <div class="showroom" id="hero">
 <div class="intro">
-<div class="micro">iX Call <span>0.6</span> <b>BETA</b></div>
+<div class="micro">iX Call <span>0.7.5</span> <b>BETA</b></div>
 <h1 data-i="title"></h1><p data-i="intro"></p>
-<div class="actions"><button type="button" data-lock="apk" class="btn c" data-ix-click><i data-icon="down"></i><strong data-i="apk"></strong></button><a href="#files" data-i="mac" class="btn gh c" data-ix-click></a></div>
+<div class="actions"><a href="#files" class="btn c" data-ix-click><i data-icon="down"></i><strong data-i="mac"></strong></a><a href="#app" data-i="app" class="btn gh c" data-ix-click></a></div>
 </div>
 <div class="models">
 <canvas id="render" width="1200" height="720" role="img"></canvas><img id="fallback" hidden src="media/call.jpg" alt="iX Call">
@@ -33,6 +33,9 @@
 </div>
 <div class="legend"><span>Android 8+ &nbsp; / &nbsp; macOS Intel</span><span data-i="beta"></span></div>
 </section>
+<section class="view page" id="app" hidden><div class="over">iX Call &nbsp; / &nbsp; macOS</div><h2 data-i="app_h"></h2>
+<div class="layout"><div class="bodycopy"><p data-i="app_p"></p><div class="seg"><button data-shot="0" data-i="app_s0"></button><button data-shot="1" data-i="app_s1"></button></div><ul id="feats"></ul></div>
+<div class="board" id="shotbox"><img id="shot" src="media/mac-call-de.jpg" alt=""></div></div></section>
 <section class="view page" id="flow" hidden><div class="over">iX Call &nbsp; / &nbsp; SIP</div>
 <h2 data-i="flow"></h2>
 <div class="layout"><div class="bodycopy"><div class="seg" id="routes"><button data-graph="0" data-i="callpath"></button><button data-graph="1" data-i="audiopath"></button></div>
@@ -42,7 +45,7 @@
 <div class="layout"><div class="bodycopy"><p data-i="simulate"></p>
 <div id="keyset"></div><p data-i="switching" class="note"></p></div>
 <div class="board" id="sim"><div id="pulse"></div><strong id="active" aria-live="polite"></strong><p id="action"></p></div></div></section>
-<section class="view page" id="guide" hidden><div class="over">iX Call &nbsp; / &nbsp; 0.6</div><h2 data-i="guide"></h2>
+<section class="view page" id="guide" hidden><div class="over">iX Call &nbsp; / &nbsp; 0.7.5</div><h2 data-i="guide"></h2>
 <div class="layout"><div id="steps"></div><div class="board" id="screens"><img id="phone" src="media/Dark.png" alt="iX Call"><img id="second" src="media/Start.png" alt="iX Call"></div></div></section>
 <section class="view page" id="files" hidden><div class="over">IX AI SOFTWARE &nbsp; / &nbsp; BETA</div><h2 data-i="files"></h2>
 <div class="layout"><div id="list"></div>
@@ -50,5 +53,5 @@
 </main></div>
 <dialog id="pw" aria-labelledby="pw_t"></dialog>
 <noscript>iX Call · JavaScript</noscript>
-<script src="assets/ix-ui.js"></script><script src="assets/fx.js"></script><script src="assets/studio.js"></script><script src="assets/copy.js"></script><script src="assets/lock.js"></script><script src="assets/project.js"></script>
+<script src="assets/ix-ui.js"></script><script src="assets/fx.js"></script><script src="assets/studio.js"></script><script src="assets/copy.js?v=075"></script><script src="assets/lock.js?v=075"></script><script src="assets/project.js?v=075"></script>
 </body></html>

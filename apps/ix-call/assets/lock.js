@@ -5,12 +5,12 @@ const LOCKED={
   "IX-Call-Android-0.6.apk"
  ],
  "mac": [
-  "files/ix-call-mac-b67fc054.ixlock",
-  "IX-Call-Mac-Intel-0.6.zip"
+  "files/ix-call-mac-8b77344e.ixlock",
+  "IX-Call-Mac-0.7.5.zip"
  ],
  "set": [
-  "files/ix-call-set-919d4d14.ixlock",
-  "IX-Call-0.6-Android-Mac.zip"
+  "files/ix-call-set-bec925a8.ixlock",
+  "IX-Call-0.7.5-Mac-Android.zip"
  ]
 };
 async function openLocked(buf,pass){

@@ -1,27 +1,29 @@
-iX CALL   /   0.6   ·   IX Design Hamburg
+iX CALL   /   0.7.5   ·   IX Design Hamburg
 
-Call your Mac from an Android phone. Use the keypad to switch between Dot X, Claude and ChatGPT Voice during the call.
+Call your Mac and talk to Claude or ChatGPT. On the Mac, Claude can summarise your email, prepare quotes and work with your files.
 
-1   Prepare your Mac
-Extract the Mac ZIP. Install Homebrew, Xcode Command Line Tools and Python 3.9+. Run Start.command in IX-Call-Mac and select 2 for the local test. Terminal prompts and the voice menu are in Polish.
+1   Install the Mac app
+Unzip the file. Open Terminal, type bash and a space, drag “Zainstaluj iX Call.command” into the window and press Enter. The installer is in Polish, downloads what it needs and builds the phone engine on your Mac. Homebrew is not needed. Answer the BlackHole question with t for yes. Then restart the Mac and set both BlackHole devices to 48 kHz in Audio MIDI Setup.
 
-2   Select SIP and Echo
-Open Start.command again. Choose 1 → 3 for dus.net. Enter the SIP username including leading zeros and your own mobile number with its country code. Choose 1 Echo, enter the SIP password and choose 1 for the app. Keep the SIP password on your Mac.
+2   Enter your phone line
+Open iX Call from Applications. In Settings choose the SIP provider, for example dus.net, then enter the SIP user, SIP password and your own mobile number with its country code. The password is saved in the macOS keychain.
 
 3   Pair your phone
-Install APK 0.6. If you have no number yet, select “Nummer später eintragen” in the German interface. Save the private 32-character key from the Mac once in the app and press Enter on the Mac. Use Enter to keep existing pairing. Wait for “Linia gotowa”.
+Install the APK on your Android phone. In the Mac app open Phone, start pairing and save the private 32-character key once in the Android app. Enter the public number of your SIP line there too.
 
-4   Test number and audio check
-Now activate a dus.net test number if available. Enter the public Mac number with its country code and the actual local expiry time in the app. In Echo mode tap “Echotest”. Speak after the tone and wait for the echo. If the code fails, increase the pause to 4 or 6 seconds.
+4   Check the audio
+In Settings choose the Echo test, turn the line on and call. Speak after the tone and wait for the echo. If the code does not arrive, raise the pause in the Android app to 4 or 6 seconds.
 
-5   Connect voice assistants
-Stop with Ctrl+C. Use a line that allows this use. Install Chrome and Python 3.10+. Run Auto-Setup.command, restart, set both BlackHole devices to 48 kHz and run Test-Auto.command. Use Start.command → 1 → 3 → credentials → 6 → SIP password → 1. Press Enter to retain pairing. Select keys, sign into Chrome and keep the Mac awake and online.
+5   Connect Claude and ChatGPT
+Allow iX Call under Privacy & Security → Accessibility. In the Mac app open Assistants, keep “New session” for Claude and set up the assistant folder. Confirm the folder in Claude and choose Local, not Cloud. Connect your email with + → Connectors. Run the trial without a phone, then call.
 
-6   When the number expires
-Expiry blocks new calls in the app based on the time you entered and your phone clock. Avoid redialing from call history. For a new number, select NOWY on the Mac and save a new key in the app.
+6   Everyday use
+Keep the Mac on, awake and online. Claude shows permission prompts on the screen, and you cannot approve them by phone. Settle them beforehand in a session on the Mac. When a test number expires, pair the phone again for the new number.
 
-Keys 1 and 2 are enabled by default. To add 3, enter 123 on the Mac and enable ChatGPT Voice in the app. Conversation history stays with each assistant.
+Choose the active keys in the Mac app under Assistants. Conversation history stays with each assistant.
 
-Local tests on Linux with simulated services. Live calls via dus.net, macOS and real voice chats remain unverified. No automatic callbacks. Calls last up to 15 minutes. Carrier charges may apply.
+An Android 8+ phone, an Intel Mac, a SIP line and the Claude or ChatGPT app with voice mode. Voice calls in Claude Code are a public beta on Pro, Max, Ultra and Team.
 
-Chrome uses your own chats. The selected service processes voice data. Automation depends on its interface. Keep your SIP password and pairing key private. Independent project by IX Design.
+Phone calls with Claude work on an Intel Mac. ChatGPT depends on whether the installed Mac app offers voice mode. Calls last up to 15 minutes by default, adjustable up to 60. Carrier charges may apply.
+
+iX Call uses your own Claude and ChatGPT accounts. The selected service processes voice and content. Keep your SIP password and pairing key private. Independent project by IX Design.

@@ -96,3 +96,9 @@ details p{margin-bottom:4px}
 #pw input:focus-visible{outline:2px solid var(--acc)}
 #pw #pw_err{color:#d23b2a;font-weight:700;min-height:1.5em;margin:8px 0}
 #pw .btn{width:100%;box-sizing:border-box;margin:0 0 12px;justify-content:center;text-decoration:none}
+
+/* widok aplikacji na Maca */
+#shotbox{padding:clamp(12px,2vw,30px);background:radial-gradient(ellipse at 30% 10%,#434954,#101319)}
+#shotbox img{width:auto;height:auto;max-width:100%;max-height:100%;border-radius:16px;box-shadow:0 14px 40px #0008}
+#feats{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px;line-height:1.5}
+#feats li{padding-left:24px;position:relative}#feats li::before{content:"";position:absolute;left:2px;top:.5em;width:9px;height:9px;border-radius:50%;background:var(--acc)}
