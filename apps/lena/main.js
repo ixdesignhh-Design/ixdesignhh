@@ -256,8 +256,8 @@ function frame(now){
  p.zoom=Number($('zoom').value)/100*(1+m.lean*a);rig.draw(p)
 }
 async function loadHead(){
- const image=async n=>{const i=new Image();i.src='./head/'+n+'?v=2';await i.decode();return i};
- const names=['skin','bg','hair','bun','body','side','smile','open','lids'],[bin,eyes,ears,teeth,mouth,...pics]=await Promise.all([fetch('./head/lena3d.bin?v=2').then(r=>{if(!r.ok)throw Error('head');return r.arrayBuffer()}),image('eyes.png'),image('ears.png'),image('teeth.png'),image('mouth.png'),...names.map(n=>image(n+'.webp'))]);
+ const image=async n=>{const i=new Image();i.src='./head/'+n+'?v=3';await i.decode();return i};
+ const names=['skin','bg','hair','bun','body','side','smile','open','lids'],[bin,eyes,ears,teeth,mouth,...pics]=await Promise.all([fetch('./head/lena3d.bin?v=3').then(r=>{if(!r.ok)throw Error('head');return r.arrayBuffer()}),image('eyes.png'),image('ears.png'),image('teeth.png'),image('mouth.png'),...names.map(n=>image(n+'.webp'))]);
  rig=new Portrait($('face'),bin,{eyes,ears,teeth,mouth,...Object.fromEntries(names.map((n,i)=>[n,pics[i]]))});
  window.addEventListener('resize',()=>rig.resize());requestAnimationFrame(frame)
 }
@@ -304,3 +304,7 @@ function ask(){
  };
  try{r.start()}catch{fail('Nie można włączyć rozpoznawania mowy.')}
 }
+
+// opis.html shows her without controls (?show=1) and draws both channels from this state
+if(/[?&]show=1\b/.test(location.search))document.body.classList.add('show');
+window.lenaState=()=>({ready:!!rig&&!!rig.gl,mode,you:mind.ear.loud,lena:voice,state:mind.state});

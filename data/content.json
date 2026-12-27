@@ -21,9 +21,9 @@
     "en": "3D avatar for talking with AI"
    },
    "text": {
-    "de": "Lena gibt einer KI-Stimme ein Gesicht. Sie hört zu, während du noch sprichst, nickt, hebt die Brauen und merkt, wann du fertig bist. Wird es still, wartet sie freundlich und aufmerksam. Kopf und Verhalten laufen im Browser, ohne Cloud-Dienst für das Gesicht.",
-    "pl": "Lena daje twarz głosowi AI. Słucha, gdy jeszcze mówisz, kiwa głową, unosi brwi i wyczuwa, kiedy kończysz. W ciszy czeka życzliwie i uważnie. Głowa i zachowanie działają w przeglądarce, bez usługi w chmurze do twarzy.",
-    "en": "Lena gives an AI voice a face. She listens while you are still speaking, nods, raises her eyebrows and senses when you are about to finish. In silence she waits, friendly and attentive. Head and behaviour run in the browser, with no cloud service for the face."
+    "de": "Lena gibt jeder Stimme ein Gesicht. Öffne sie im Browser auf dem zweiten Monitor oder auf einem Tablet, und sie bewegt die Lippen zur Stimme deines KI-Agenten, eines Sprechers oder einer Aufnahme. Sprichst du, hört sie zu, nickt und merkt, wann du fertig bist. Alles läuft auf deinem Gerät.",
+    "pl": "Lena daje twarz każdemu głosowi. Otwórz ją w przeglądarce na drugim monitorze albo na tablecie, a poruszy ustami do głosu Twojego agenta AI, lektora lub nagrania. Gdy mówisz Ty, słucha, kiwa głową i wyczuwa, kiedy kończysz. Wszystko działa na Twoim urządzeniu.",
+    "en": "Lena gives any voice a face. Open her in the browser on a second monitor or a tablet, and she moves her lips to the voice of your AI agent, a narrator or a recording. When you speak, she listens, nods and senses when you are done. Everything runs on your device."
    },
    "points": {
     "de": "Hört mitten im Satz zu und reagiert auf Lautstärke, Tonhöhe und Pausen|Lässt sich unterbrechen|3D-Kopf mit eigenen Augen, Zähnen und beweglichem Kiefer|Lippen folgen einer Audiodatei, dem Mikrofon oder dem Ton eines Browser-Tabs|Eigener Verhaltens-Algorithmus, der Ton bleibt auf dem Gerät|Deutsch, Polnisch und Englisch",
@@ -40,11 +40,83 @@
       "pl": "Lena czeka na rozmowę",
       "en": "Lena waiting to talk"
      }
+    },
+    {
+     "type": "anim",
+     "src": "apps/lena/schemat.html",
+     "thumb": "media/p/lena-schemat-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/lena-1.jpg",
+     "thumb": "media/p/lena-1-t.jpg",
+     "cap": {
+      "de": "Vom Gitter zum Gesicht: 34 Muskelbewegungen formen die Haut",
+      "pl": "Od siatki do twarzy: skórą poruszają 34 ruchy mięśni",
+      "en": "From mesh to face: 34 muscle movements shape the skin"
+     }
     }
    ],
    "app": "lena",
-   "site": "",
-   "credit": "© 2026 IX DESIGN. Lena ist eine fiktive Person, die Vorlagenbilder wurden mit KI erzeugt. Kopfform nach MakeHuman (CC0), Lippenerkennung mit HeadAudio von Mika Suominen (MIT)."
+   "site": "apps/lena/opis.html",
+   "credit": "© 2026 IX DESIGN. Lena ist eine fiktive Person, die Vorlagenbilder wurden mit KI erzeugt. Kopfform nach MakeHuman (CC0), Lippenerkennung mit HeadAudio von Mika Suominen (MIT).",
+   "tone": "blue",
+   "more": [
+    {
+     "h": {
+      "de": "So läuft es auf dem zweiten Monitor",
+      "pl": "Jak używać na drugim monitorze",
+      "en": "How to use it on a second monitor"
+     },
+     "p": {
+      "de": "Sprachgespräch mit dem Agenten in einem Tab von Chrome oder Edge öffnen|Lena in einem eigenen Fenster starten und auf den zweiten Monitor ziehen|„Computerton“ klicken, den Tab wählen und den Ton freigeben|Mikrofon erlauben und mit F ins Vollbild",
+      "pl": "Otwórz rozmowę głosową z agentem w karcie Chrome lub Edge|Uruchom Lenę w osobnym oknie i przeciągnij je na drugi monitor|Kliknij „Dźwięk komputera”, wskaż kartę i zaznacz udostępnianie dźwięku|Zezwól na mikrofon i naciśnij F, żeby włączyć pełny ekran",
+      "en": "Open the voice chat with your agent in a Chrome or Edge tab|Start Lena in her own window and drag it to the second monitor|Click “Computer audio”, pick the tab and share its audio|Allow the microphone and press F for full screen"
+     }
+    },
+    {
+     "h": {
+      "de": "So läuft es auf dem Tablet",
+      "pl": "Jak używać na tablecie",
+      "en": "How to use it on a tablet"
+     },
+     "p": {
+      "de": "Lena im Browser des Tablets öffnen|In den Einstellungen „Lippen vom Mikrofon“ wählen und verbinden|Das Tablet nah an den Lautsprecher stellen, aus dem die Stimme kommt",
+      "pl": "Otwórz Lenę w przeglądarce tabletu|W Ustawieniach wybierz „Usta z mikrofonu” i połącz|Postaw tablet blisko głośnika, z którego słychać głos",
+      "en": "Open Lena in the tablet’s browser|Choose “Lips from microphone” in Settings and connect|Place the tablet close to the speaker the voice comes from"
+     }
+    },
+    {
+     "h": {
+      "de": "Für wen Lena nützlich ist",
+      "pl": "Komu się przyda",
+      "en": "Who it is for"
+     },
+     "p": {
+      "de": "Alle, die am Schreibtisch mit einem KI-Agenten sprechen|Entwickler von Sprachagenten|Video- und Podcastmacher mit Sprecheraufnahmen|Lehrende und Lernende im Sprachunterricht|Messestand, Werkstatt und Empfang, gewerblich mit Zustimmung",
+      "pl": "Każdy, kto rozmawia z agentem AI przy biurku|Twórcy agentów głosowych|Autorzy filmów i podcastów z lektorem|Nauczyciele i uczniowie na lekcjach języka|Stoisko, warsztat i recepcja, w firmie za zgodą",
+      "en": "Anyone who talks to an AI agent at a desk|Developers of voice agents|Video and podcast makers with narration|Language teachers and learners|Trade fair stand, workshop and reception, business use with permission"
+     }
+    },
+    {
+     "h": {
+      "de": "Lizenz und Download",
+      "pl": "Licencja i pobieranie",
+      "en": "Licence and download"
+     },
+     "p": {
+      "de": "Im Browser kostenlos: privat, zum Lernen und Testen|Gewerbliche Nutzung nur mit schriftlicher Zustimmung|Code, Kopf und Bilder dürfen nicht kopiert oder verkauft werden|Paket für den eigenen Computer mit Passwort, nach einem Kaffee auf Ko-fi",
+      "pl": "W przeglądarce bezpłatnie: prywatnie, do nauki i testów|Użycie komercyjne tylko za pisemną zgodą|Kodu, głowy i zdjęć nie wolno kopiować ani sprzedawać|Pakiet na własny komputer na hasło, po kawie na Ko-fi",
+      "en": "Free in the browser: private use, learning and testing|Commercial use only with written permission|The code, head and pictures may not be copied or sold|Package for your own computer with a password, after a coffee on Ko-fi"
+     }
+    }
+   ],
+   "siteText": {
+    "de": "Ausführlich ansehen",
+    "pl": "Zobacz pełny opis",
+    "en": "See the full description"
+   },
+   "dl": "lena-pakiet"
   },
   {
    "id": "voicedock",
@@ -4150,6 +4222,31 @@
   }
  ],
  "downloads": [
+  {
+   "id": "lena-pakiet",
+   "name": "Lena · iX Face",
+   "os": [
+    "macos",
+    "windows",
+    "linux"
+   ],
+   "kind": "lock",
+   "version": "4.3",
+   "size": "1,8 MB",
+   "url": "files/lena-pakiet-8022e5cf.ixlock",
+   "file": "IX-Lena-4.3.zip",
+   "coffee": true,
+   "text": {
+    "de": "Lena lokal auf dem eigenen Computer. Braucht Python 3. Passwort nach einem Kaffee auf Ko-fi.",
+    "pl": "Lena lokalnie na własnym komputerze. Wymaga Pythona 3. Hasło po kawie na Ko-fi.",
+    "en": "Lena running locally on your own computer. Needs Python 3. Password after a coffee on Ko-fi."
+   },
+   "hint": {
+    "de": "Spendiere uns einen Kaffee auf Ko-fi und schreibe „Lena“ in die Nachricht. Wir schicken dir das Passwort.",
+    "pl": "Postaw nam kawę na Ko-fi i wpisz w wiadomości „Lena”. Odeślemy Ci hasło.",
+    "en": "Buy us a coffee on Ko-fi and write “Lena” in the message. We send you the password."
+   }
+  },
   {
    "id": "viewer3d-apk",
    "name": "iX 3D Viewer",

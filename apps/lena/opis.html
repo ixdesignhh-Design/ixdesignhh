@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lena · iX Face</title><meta name="description" content="Lena gives any voice agent or narrator a 3D face, in the browser, on a second monitor or a tablet.">
+<meta name="theme-color" content="#06172a"><meta property="og:title" content="Lena · iX Face"><meta property="og:type" content="website"><meta property="og:image" content="https://ix-studio.de/media/app-lena.jpg">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="opis.css?v=3">
+<script>{const q=new URLSearchParams(location.search).get('lang');let l=q;try{l=l||localStorage.getItem('ix-lang')}catch{}l=l||(navigator.language||'').slice(0,2);document.documentElement.lang=['pl','de','en'].includes(l)?l:'en'}</script>
+</head><body>
+<header class="bar"><a class="home" href="../../index.html"><img src="../../ix-logo.png" alt="" width="40" height="40"><span>IX Design</span></a>
+<div class="seg" role="group" aria-label="DE / PL / EN"><button data-l="de">DE</button><button data-l="pl">PL</button><button data-l="en">EN</button></div></header>
+<main>
+<section class="hero wrap">
+ <div class="say"><h1 data-t="h1"></h1><p class="lead" data-t="lead"></p>
+ <div class="acts"><a class="btn" data-run target="_blank" rel="noopener" data-t="run"></a><button class="btn alt" id="hear" data-t="hear"></button></div>
+ <p class="small" data-t="hearnote"></p></div>
+ <div class="scene"><div class="screen"><img id="poster" src="../../media/app-lena.jpg" alt=""><iframe id="live" title="Lena" allow="autoplay; microphone"></iframe></div><div class="foot"></div>
+ <div class="lanes" aria-hidden="true"><div><span data-t="you"></span><canvas id="la"></canvas></div><div><span>Lena</span><canvas id="lb"></canvas></div></div></div>
+</section>
+<section class="wrap"><div class="two"><h2 data-t="m_h"></h2><p data-t="m_p"></p></div><figure id="d0"></figure><ol class="steps" data-l3="m_s"></ol><p class="small" data-t="m_n"></p></section>
+<section class="tone"><div class="wrap"><div class="two"><h2 data-t="t_h"></h2><p data-t="t_p"></p></div><figure id="d1"></figure><ol class="steps" data-l3="t_s"></ol><p class="small" data-t="t_n"></p></div></section>
+<section class="wrap"><div class="two"><h2 data-t="v_h"></h2><p data-t="v_p"></p></div><div class="scroll"><table id="voices"></table></div></section>
+<section class="tone"><div class="wrap"><div class="two"><h2 data-t="w_h"></h2><p data-t="w_p"></p></div><dl class="who" id="who"></dl></div></section>
+<section class="wrap"><div class="two"><h2 data-t="l_h"></h2><p data-t="l_p"></p></div><figure id="d2"></figure></section>
+<section class="wrap"><div class="two"><h2 data-t="s_h"></h2><p data-t="s_p"></p></div><figure id="d3"></figure></section>
+<section class="tone"><div class="wrap headrow"><div><h2 data-t="h_h"></h2><p data-t="h_p"></p><div class="layers" id="layers" role="group"></div></div>
+ <div class="build" id="build"><img src="opis/mesh.jpg" alt=""><img src="opis/skin.jpg" alt=""><img src="opis/hair.jpg" alt=""><img src="opis/full.jpg" alt="Lena" class="on"></div></div></section>
+<section class="wrap"><div class="two"><h2 data-t="p_h"></h2><p data-t="p_p"></p></div><div class="scroll"><table id="req"></table></div><p class="small" data-t="p_n"></p></section>
+<section class="tone" id="pobierz"><div class="wrap two"><div><h2 data-t="d_h"></h2><p data-t="d_p"></p></div><div><ol class="plain" data-l3="d_s"></ol><div class="acts"><a class="btn" href="https://ko-fi.com/ixstudio" target="_blank" rel="noopener" data-t="d_k"></a><button class="btn alt" id="unlock" data-t="d_u"></button></div><p class="small" data-t="d_n"></p></div></div></section>
+<section class="wrap" id="licencja"><div class="two"><h2 data-t="c_h"></h2><p data-t="c_p"></p></div><dl class="lic" id="lic"></dl><p class="small" data-t="c_n"></p></section>
+</main>
+<footer class="wrap end"><a class="btn" data-run target="_blank" rel="noopener" data-t="run"></a><p>© 2026 IX DESIGN Hamburg</p></footer>
+<dialog id="pw" aria-labelledby="pw_t"><form><h2 id="pw_t" data-t="d_h"></h2><p data-t="pw_p"></p><label for="pw_in" data-t="pw_l"></label><input id="pw_in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="pw_err"><p id="pw_err" role="alert"></p>
+<div class="acts"><button class="btn" type="submit" data-t="pw_go"></button><a class="btn alt" href="https://ko-fi.com/ixstudio" target="_blank" rel="noopener" data-t="d_k"></a></div><div class="acts"><a class="link" id="ask" target="_blank" rel="noopener" data-t="pw_ask"></a><button class="link" type="button" id="pw_x" data-t="pw_x"></button></div></form></dialog>
+<script src="schemat.js?v=3"></script><script src="opis.js?v=3"></script></body></html>

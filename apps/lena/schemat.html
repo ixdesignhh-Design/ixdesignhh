@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lena · iX Face</title><meta name="description" content="Animated diagrams: how Lena works on a second monitor and a tablet, how she listens and how sound becomes a face.">
+<link rel="icon" href="icon.svg">
+<!-- Schematy Leny na stronę projektu. ?lang=de|pl|en, ?s=1…4 -->
+<style>
+@font-face{font-family:Manrope;src:url(../../fonts/manrope-latin-ext-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Manrope;src:url(../../fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:#06172a;color:#eef6ff;font:500 16px/1.4 Manrope,system-ui,sans-serif;overflow:hidden}
+#tabs{flex:none;display:flex;gap:6px;padding:12px 14px 6px;overflow-x:auto;scrollbar-width:none}#tabs::-webkit-scrollbar{display:none}
+#tabs button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:11px;background:#0f2f54;color:#eef6ff;font:650 14px Manrope,sans-serif;cursor:pointer}#tabs button[aria-pressed=true]{background:#1f78f0;color:#fff}
+:focus-visible{outline:3px solid #cfe8ff;outline-offset:2px}
+figure{flex:1;min-height:0;margin:0;display:flex;flex-direction:column;padding:8px 16px 12px}figure>svg{flex:1;min-height:0;width:100%}text{font-family:Manrope,system-ui,sans-serif}
+figcaption{flex:none;display:flex;gap:14px;align-items:center;min-height:84px}figcaption p{margin:0;text-wrap:pretty}figcaption button{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:#1f78f0;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}figcaption svg{width:23px;height:23px;fill:currentColor}
+@media (max-width:640px){body{font-size:14px}figcaption{min-height:96px}}
+</style></head><body><div id="tabs" role="group"></div><figure id="f"></figure>
+<script>{const q=new URLSearchParams(location.search),l=q.get('lang')||(navigator.language||'').slice(0,2);document.documentElement.lang=['pl','de','en'].includes(l)?l:'en'}</script>
+<script src="schemat.js?v=3"></script>
+<script>{const n=Math.min(4,Math.max(1,+new URLSearchParams(location.search).get('s')||1))-1,s=SCH(document.getElementById('f'),n),t=document.getElementById('tabs');
+s.names().forEach((x,i)=>{const b=document.createElement('button');b.textContent=x;b.setAttribute('aria-pressed',i===n);b.onclick=()=>{[...t.children].forEach((c,k)=>c.setAttribute('aria-pressed',k===i));s.set(i)};t.append(b)})}</script></body></html>

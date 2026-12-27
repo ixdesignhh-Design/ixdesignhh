@@ -26,3 +26,5 @@ select,textarea,.wide{width:100%;margin-top:9px;border:1px solid var(--line);bor
 #portrait{opacity:0}
 #mic span,#talk span,#system span{white-space:nowrap}@media(max-width:600px){#demo{display:none!important}}
 @media(max-width:600px){#system{display:none!important}}
+
+.show .hud,.show #answer{display:none}
