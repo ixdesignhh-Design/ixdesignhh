@@ -471,3 +471,10 @@ footer p{margin:0 auto 0 0}
 
 /* projekt z własnym kolorem: pole „tone” w content.json (blue) */
 [data-tone=blue]{--acc:light-dark(#1767d2,#62a8ff);--acc2:#5ba2ff;--accg:linear-gradient(135deg,#3f8ff5,#1767d2);--accglow:0 6px 18px rgb(31 120 240 / .35);--onacc:#fff}
+
+#pw{max-height:90dvh;overflow-y:auto}
+#pw .compat{font-size:14px;color:var(--mut);font-weight:650}
+#pw .fl{display:block;margin:16px 0 6px}
+#pw .err:empty{min-height:0;margin:6px 0}
+#pw .btn:disabled{opacity:.7;cursor:progress}
+@media(max-width:480px){#pw{padding:18px}#pw p{font-size:15px}}

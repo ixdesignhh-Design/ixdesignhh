@@ -2,7 +2,7 @@
 <html lang="pl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#06131c"><title>Lena · iX Face</title><meta name="description" content="Lena, 3D avatar by IX DESIGN: listens, nods and answers. Runs entirely in the browser.">
-<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=5">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=552">
 </head><body>
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 10v1m3-3v5m4-6v7m3-4v1"/></symbol>
@@ -15,8 +15,8 @@
 <symbol id="i-file" viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></symbol></defs></svg>
 <main id="stage"><canvas id="face" aria-label="Lena · awatar 3D"></canvas></main>
 <div id="waiting" role="status"><div class="emblem">iX</div><div id="waitText">Przygotowuję postać 3D…</div><progress id="progress" max="10" value="1"></progress><button id="lite" hidden>Włącz Lenę iX</button></div>
-<header class="hud"><div class="brand"><svg viewBox="0 0 72 46" class="mark"><defs><linearGradient id="steel" x2="0.22" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#a1b5c3"/><stop offset=".6" stop-color="#f8fcff"/><stop offset="1" stop-color="#96b9c9"/></linearGradient></defs><path fill="url(#steel)" stroke="none" d="M6 6l9-4v40l-9 3z M19 4h11l35 37H54z M51 4h12L47 20l-5-6z M33 26l5 6-9 10H17z"/></svg><span>FACE</span><small>5.4</small></div>
-<div class="tools"><button id="showcase" title="Pokaz mimiki (M)" aria-label="Pokaz mimiki"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14q4 5 8 0M9 9v1m6-1v1"/></svg><span>Mimika</span></button><button id="options" aria-label="Ustawienia" title="Ustawienia"><svg><use href="#i-tune"/></svg></button><button id="full" aria-label="Pełny ekran" title="Pełny ekran (F)"><svg><use href="#i-fs"/></svg></button></div></header>
+<header class="hud"><div class="brand"><svg viewBox="0 0 72 46" class="mark"><defs><linearGradient id="steel" x2="0.22" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#a1b5c3"/><stop offset=".6" stop-color="#f8fcff"/><stop offset="1" stop-color="#96b9c9"/></linearGradient></defs><path fill="url(#steel)" stroke="none" d="M6 6l9-4v40l-9 3z M19 4h11l35 37H54z M51 4h12L47 20l-5-6z M33 26l5 6-9 10H17z"/></svg><span>FACE</span><small>5.5.2 β</small></div>
+<div class="tools"><button id="showcase" title="Pokaz mimiki (M)" aria-label="Pokaz mimiki"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14q4 5 8 0M9 9v1m6-1v1"/></svg><span>Mimika</span></button><button id="camera" aria-pressed="false" aria-label="Kamera" title="Kamera (K)"><svg viewBox="0 0 24 24"><rect x="2.500" y="6" width="13" height="12" rx="2.500"/><path d="M15.500 10.500l6-3.500v10l-6-3.500"/></svg><span>Kamera</span></button><button id="options" aria-label="Ustawienia" title="Ustawienia"><svg><use href="#i-tune"/></svg></button><button id="full" aria-label="Pełny ekran" title="Pełny ekran (F)"><svg><use href="#i-fs"/></svg></button></div></header>
 <footer class="hud">
  <div class="identity"><div><strong>Lena</strong><span id="meter" aria-hidden="true"></span></div><span id="status" role="status">Gotowa</span></div>
  <div class="dock">
@@ -44,6 +44,11 @@
 <select id="quality"><option value="auto">Automatyczna</option><option value="low">Oszczędna</option><option value="high">Wysoka</option></select>
 <label for="angle">Obrót kamery <output id="deg"></output></label><input id="angle" type="range" min="-45" max="45" value="0">
 </div>
+<fieldset id="sight"><legend>Kamera</legend><p id="sightInfo">Lena patrzy na osobę przed ekranem. Obraz zostaje na tym urządzeniu i nie jest zapisywany.</p>
+<div id="sightOn" hidden><canvas id="sightView" width="304" aria-label="Podgląd kamery"></canvas><p id="sightRate"></p><button id="sightZero" class="wide">Patrzę teraz na Lenę</button></div>
+<label for="follow">Siła śledzenia <output id="followVal"></output></label><input id="follow" type="range" min="20" max="150" step="5" value="60">
+<select id="cams" aria-label="Wybór kamery"><option value="">Domyślna kamera</option></select></fieldset>
+<label for="music">Muzyka i śpiew</label><select id="music"><option value="0">Ignoruj, reaguj tylko na słowa</option><option value="1">Poruszaj też ustami</option></select>
 <label for="patience">Znudzenie po ciszy</label><select id="patience"><option value="0">Wyłączone</option><option value="12500">Po 13 sekundach</option><option value="30000">Po 30 sekundach</option><option value="90000">Po 90 sekundach</option></select>
 <hr><label for="source">Źródło dźwięku</label>
 <select id="source"><option value="system">Dźwięk komputera</option><option value="ear">Słuchaj mnie (mikrofon)</option><option value="mic">Usta z mikrofonu (AI na telefonie)</option><option value="file">Plik audio</option></select>
@@ -64,4 +69,4 @@
 <p id="engine">Analiza dźwięku działa na urządzeniu.</p>
 <p>M · pokaz mimiki &nbsp; F · pełny ekran &nbsp; H · ukryj panel &nbsp; S · stop<br>Dotknij twarzy, aby przywrócić panel.</p>
 </dialog>
-<script src="lang.js?v=5"></script><script src="rig3d.js?v=5"></script><script src="mind.js?v=5"></script><script src="performance.js?v=5"></script><script src="main.js?v=5"></script><script src="talk.js?v=5"></script></body></html>
+<script src="lang.js?v=552"></script><script src="rig3d.js?v=552"></script><script src="mind.js?v=552"></script><script src="performance.js?v=552"></script><script src="camera.js?v=552"></script><script src="words.js?v=552"></script><script src="main.js?v=552"></script><script src="talk.js?v=552"></script></body></html>

@@ -119,6 +119,11 @@ class Mind {
  this.blink(now,275);this.sighAt=now+400;
  }
  if(B<.015)this.nextBored=0;
+ // --- somebody in front of the camera: eyes follow at once, the head comes later and turns less
+ const T=this.target,F=this.follow||(this.follow={x:0,y:0,move:false}),gx=T?Math.max(-16,Math.min(16,T[0])):0,gy=T?Math.max(-6,Math.min(6,T[1])):0,off=Math.hypot(gx-F.x,gy-F.y);
+ if(off>1.1)F.move=true;else if(off<.25)F.move=false;
+ if(F.move){if(off>8&&T)this.blink(now,190);const k=1-Math.exp(-dt/(T?75:420));F.x+=(gx-F.x)*k;F.y+=(gy-F.y)*k}
+ const near=T?.45:1; // looks away less far and for a shorter time while someone is there
  // --- gaze: mostly on the person, short looks away while thinking and speaking
  const S=this.state;
  if(now>this.gaze.until){
@@ -126,7 +131,8 @@ class Mind {
  if(S==='listening'||S==='interrupted')r<.82?this.look(now,(Math.random()-.5)*2.4,(Math.random()-.5)*1.6,700+Math.random()*1300):this.look(now,(Math.random()-.5)*8,1.5,350);
  else if(S==='thinking')this.look(now,(Math.random()<.5?-1:1)*(5+Math.random()*5),-3-Math.random()*2,700+Math.random()*900);
  else if(S==='speaking')r<.62?this.look(now,(Math.random()-.5)*2,(Math.random()-.5)*1.5,900+Math.random()*1500):this.look(now,(Math.random()-.5)*15,(Math.random()-.6)*5,350+Math.random()*500);
- else r<.6-.3*B?this.look(now,0,0,1300+Math.random()*2300):this.look(now,(Math.random()-.5)*15,(Math.random()-.5)*6,600+Math.random()*1300);
+ else r<(T?.84:.6-.3*B)?this.look(now,0,0,1300+Math.random()*2300):this.look(now,(Math.random()-.5)*15,(Math.random()-.5)*6,(600+Math.random()*1300)*near);
+ if(T){this.gaze.x*=near;this.gaze.y*=near}
  }
  if(now>this.blinkAt+this.blinkLen){
   const pair=!this.shortBlink&&Math.random()<.17;
@@ -151,7 +157,7 @@ class Mind {
  let yaw=noise(.41,.93,1.7)*.062*live+this.gaze.x*.0067,pitch=noise(.53,1.07,2.1)*.03*live+this.gaze.y*.0055,roll=noise(.31,.71,1.3)*.032*live;
  let lean=0,brow=1+noise(.7,1.3,2.3)*1.4,inner=0,smile=.1,squint=.02,frown=0,skew=0,part=0,press=0,shift=noise(.23,.61,1.1)*7;
  const drift=this.pose;
- yaw+=drift[0];pitch+=drift[1];roll+=drift[2];shift+=drift[3];
+ yaw+=drift[0]+F.x*.0075;pitch+=drift[1]+F.y*.006;roll+=drift[2];shift+=drift[3];
  brow+=1.2*drift[1]/.052;skew+=drift[0]*.85;
  if(S==='listening'||S==='interrupted'){
  lean=.03;roll+=this.tilt*1.5;pitch+=.012;smile+=.045;brow+=.7+Math.max(0,e.rel)*1.6+e.emphasis*2.7;squint+=.02;
@@ -176,9 +182,9 @@ class Mind {
  if(g.type==='lift'){brow+=a*7*env;pitch-=a*.02*env}
  if(g.type==='tip'){pitch+=a*.03*env;roll+=a*.02*env;brow+=a*3*env}}
  const f=this.feel&&now<this.feel.until?this.feel.k:null;
- if(f==='worry'){inner+=9;smile-=.6;frown+=.35;brow-=1}if(f==='warm'){smile+=.75;squint+=.06;brow+=2}if(f==='wonder'){brow+=6;squint-=.1;roll+=.02}
+ if(f==='worry'){inner+=9;smile-=.6;frown+=.35;brow-=1}if(f==='warm'){smile+=.75;squint+=.06;brow+=2}if(f==='hello'){smile+=.42;brow+=1.8}if(f==='wonder'){brow+=6;squint-=.1;roll+=.02}
  const o=this.s;lean+=drift[4];
  return {yaw:spring(o,'yaw',yaw,1.65,.86,dt),pitch:spring(o,'pitch',pitch,2.3,.68,dt),roll:spring(o,'roll',roll,1.25,.84,dt),lean:spring(o,'lean',lean,.8,.95,dt),shift:spring(o,'shift',shift,.84,.89,dt),
- breath,sigh,bored:B,look:this.gaze.x+this.fixX,glance:this.gaze.y+this.fixY,brow,inner,smile,squint,frown,skew,part,press,blinkAt:this.blinkAt,blinkLen:this.blinkLen}
+ breath,sigh,bored:B,look:this.gaze.x+this.fixX+F.x,glance:this.gaze.y+this.fixY+F.y,brow,inner,smile,squint,frown,skew,part,press,blinkAt:this.blinkAt,blinkLen:this.blinkLen}
  }
 }

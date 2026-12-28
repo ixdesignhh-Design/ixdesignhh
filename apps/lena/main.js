@@ -6,13 +6,13 @@ const localApp=['127.0.0.1','localhost'].includes(location.hostname);
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let localSpeech=false,recognition=null,aborter=null,chatHistory=[],modelName='';
 if(localApp&&SR)$('source').add(new Option('Rozmowa z AI · Ollama','chat'));
-const prefs=['pace','eyeSize','patience','quality','angle','zoom','mood','strength','sensitivity','source','testline','voices'];
+const prefs=['music','follow','pace','eyeSize','patience','quality','angle','zoom','mood','strength','sensitivity','source','testline','voices'];
 function pref(k){try{return localStorage.getItem('ixlena.'+(k==='avatar'?'model51':k))}catch{return null}}
 function save(k){try{localStorage.setItem('ixlena.'+(k==='avatar'?'model51':k),$(k).value)}catch{}}
 for(const k of prefs){let el=$(k);if(k!=='voices'&&pref(k)!==null)el.value=pref(k);el.onchange=()=>save(k)}
 function showMessage(s,delay=6000){clearTimeout(noticeTimer);$('toast').hidden=!s;$('toast').textContent=s;noticeTimer=setTimeout(()=>$('toast').hidden=true,delay)}
-function labels(){for(let [k,d] of [['eyeSize','eyeVal'],['strength','exp'],['sensitivity','sens'],['zoom','zoomVal']])$(d).textContent=$(k).value+'%'}
-for(const k of ['strength','sensitivity','zoom','eyeSize'])$(k).oninput=labels;
+function labels(){for(let [k,d] of [['follow','followVal'],['eyeSize','eyeVal'],['strength','exp'],['sensitivity','sens'],['zoom','zoomVal']])$(d).textContent=$(k).value+'%'}
+for(const k of ['strength','sensitivity','zoom','eyeSize','follow'])$(k).oninput=labels;
 labels();
 function updateUI(s){
  statusText.textContent=s;
@@ -32,15 +32,37 @@ function release(){if(!mode&&!document.fullscreenElement&&lock){lock.release();l
 document.onvisibilitychange=()=>{wake();if(earCtx?.state==='suspended')earCtx.resume().catch(()=>{});if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{})};
 document.onfullscreenchange=()=>{controls(true);wake();release()};
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else document.documentElement.webkitRequestFullscreen()}catch{controls(false);showMessage('Przeglądarka zablokowała pełny ekran. Otwórz aplikację w osobnym oknie. Na Macu możesz użyć ⌃⌘F.')}};
-$('options').onclick=()=>{E.showModal();clearTimeout(hideTimer);listMics();sourceInfo()};
+$('options').onclick=()=>{E.showModal();clearTimeout(hideTimer);listMics();listCams();sourceInfo()};
 E.onclose=()=>controls(true);$('close').onclick=()=>E.close();E.onclick=ev=>{if(ev.target===E&&ev.clientX<E.getBoundingClientRect().left)E.close()};
-document.onkeydown=e=>{if(E.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;let k=e.key.toLowerCase();if(k==='m')$('showcase').click();if(k==='f')$('full').click();if(k==='s')stop();if(k===' '&&!$('ask').hidden){e.preventDefault();ask()}if(k==='h')$('stage').click();if(k==='escape')controls(true)};
+document.onkeydown=e=>{if(E.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;let k=e.key.toLowerCase();if(k==='m')$('showcase').click();if(k==='k')$('camera').click();if(k==='f')$('full').click();if(k==='s')stop();if(k===' '&&!$('ask').hidden){e.preventDefault();ask()}if(k==='h')$('stage').click();if(k==='escape')controls(true)};
 async function listMics(){
  try{const a=await navigator.mediaDevices.enumerateDevices(),el=$('devices'),old=el.value;
  el.replaceChildren(new Option('Domyślny mikrofon',''));
  for(let d of a)if(d.kind==='audioinput'&&d.deviceId&&d.deviceId!=='default')el.add(new Option(d.label||'Mikrofon '+el.length,d.deviceId));
  if([...el.options].some(o=>o.value===old))el.value=old;
  }catch{}
+}
+// --- camera: Lena looks at the person in front of the screen (camera.js)
+const sight=new Sight();
+async function listCams(){try{const el=$('cams'),old=el.value,a=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput'&&d.deviceId);
+ el.replaceChildren(new Option('Domyślna kamera',''));a.forEach((d,i)=>el.add(new Option(d.label||'Kamera '+(i+1),d.deviceId)));if([...el.options].some(o=>o.value===old))el.value=old}catch{}}
+function sightUI(){const on=sight.on;$('camera').classList.toggle('on',on);$('camera').setAttribute('aria-pressed',on);$('sightOn').hidden=!on}
+async function camera(on){
+ if(!on){sight.stop();showMessage('');mind.target=null;sightUI();return}
+ showMessage('Uruchamiam kamerę…',20000);
+ const run=sight.start($('cams').value,e=>{
+  if(e==='found'||e==='back'){const now=performance.now();if(!showAt&&mind.state!=='speaking'){mind.act('lift',now,.9,700);mind.feel={k:'hello',until:now+2100}}mind.alone=now}
+  if(e==='ended'||e==='failed'){camera(false);showMessage('Kamera została odłączona.')}});
+ sightUI();
+ try{await run;if(sight.on){showMessage('Kamera działa. Spójrz przez chwilę na Lenę.');listCams()}}
+ catch(e){sightUI();showMessage({NotAllowedError:'Zezwól na dostęp do kamery w ustawieniach witryny i systemu.',NotFoundError:'Nie znaleziono kamery.',NotReadableError:'Kamera jest zajęta przez inny program.',OverconstrainedError:'Ta kamera jest niedostępna. Wybierz inną.'}[e.name]||'Nie udało się uruchomić kamery.',9000)}
+}
+$('camera').onclick=()=>camera(!sight.on);$('sightZero').onclick=()=>{sight.centre();showMessage('Ustawiono środek.')};
+$('cams').onchange=async()=>{if(sight.on){await camera(false);camera(true)}};
+let sightNext=0;
+function sightFrame(now){
+ const a=!showAt&&sight.target(now),k=Number($('follow').value)/100;mind.target=a?[a[0]*k,a[1]*k]:null;
+ if(E.open&&sight.on&&now>sightNext){sightNext=now+90;sight.draw($('sightView'));const L={pl:['Osoby: ','Widzę Cię','Nikogo nie widzę'],de:['Personen: ','Ich sehe dich','Ich sehe niemanden'],en:['People: ','I can see you','I cannot see anyone']}[LANG],n=mind.target?(sight.people>1?L[0]+sight.people:L[1]):L[2];$('sightRate').textContent=n+' · '+sight.rate.toFixed(0)+'×/s · '+sight.ms.toFixed(0)+' ms'}
 }
 function sourceInfo(){
  const s=$('source').value;$('models').hidden=s!=='chat';if(s==='chat'&&E.open)loadModels();$('devices').hidden=s!=='mic'&&s!=='ear';
@@ -60,11 +82,11 @@ function stop(keepChat=false){
  if(player){player.pause();player.removeAttribute('src');player.load();player=null}
  if(fileURL){URL.revokeObjectURL(fileURL);fileURL=null}
  if(worklet){worklet.stop();worklet.disconnect();worklet.port.onmessage=null;worklet=null}
- if(audioNode){audioNode.disconnect();audioNode=null}an=null;
+ if(audioNode){audioNode.disconnect();audioNode=null}an=sideAn=null;voiceWords.reset();
  if(ctx){ctx.close().catch(()=>{});ctx=null}
  updateUI('Gotowa');release();controls(true);showMessage('');
 }
-window.onpagehide=stop;
+window.onpagehide=()=>{stop();camera(false)};
 document.addEventListener('webkitfullscreenchange',()=>{if(document.webkitFullscreenElement)controls(false);else controls(true)});
 function fail(msg){stop();showMessage(msg,9000)}
 async function connect(type,file){
@@ -91,6 +113,9 @@ async function connect(type,file){
  const delay=ac.createDelay(1);delay.delayTime.value=.075;audioNode.connect(delay).connect(ac.destination);
  }
  an=ac.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.32;audioNode.connect(an);
+ // left minus right: a voice stands in the middle, music is wide
+ const split=ac.createChannelSplitter(2),half=ac.createGain(),minus=ac.createGain();split.channelCount=2;split.channelCountMode='explicit';half.gain.value=.5;minus.gain.value=-.5;
+ sideAn=ac.createAnalyser();sideAn.fftSize=2048;audioNode.connect(split);split.connect(half,0);split.connect(minus,1);half.connect(sideAn);minus.connect(sideAn);voiceWords.reset();
  try{
  const [module]=await Promise.all([import('./headaudio.min.mjs'),ac.audioWorklet.addModule('./headworklet.min.mjs')]);
  if(id!==generation)return;
@@ -164,6 +189,7 @@ let barge=0,bargeFrom=0;
 const mix=(a,b,u)=>a.map((v,i)=>lerp(v,b[i],u));
 let peakDb=-40;
 // The ear: a second audio path that only listens to the person and never moves the lips.
+const voiceWords=new Words(),earWords=new Words(),sideWave=new Float32Array(2048),wordsOnly=()=>$('music').value!=='1';let sideAn=null;
 const mind=new Mind(),earWave=new Float32Array(2048);
 let earStream,earCtx,earAn,earNode,phase='';
 function closeEar(){if(earStream)for(const t of earStream.getTracks()){t.onended=null;t.stop()};earStream=null;if(earCtx)earCtx.close().catch(()=>{});earCtx=earAn=earNode=null}
@@ -172,7 +198,7 @@ async function openEar(id){
  const s=await navigator.mediaDevices.getUserMedia({video:false,audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false,...(device?{deviceId:{exact:device}}:{})}});
  if(id!==generation){s.getTracks().forEach(t=>t.stop());return false}
  earStream=s;for(const t of s.getAudioTracks())t.onended=()=>{if(id===generation){closeEar();mind.ear.reset();if(mode==='ear')stop();showMessage('Mikrofon odłączony.')}};earCtx=new AudioContext({latencyHint:'interactive'});earCtx.resume().catch(()=>{});
- earAn=earCtx.createAnalyser();earAn.fftSize=2048;earNode=earCtx.createMediaStreamSource(s);earNode.connect(earAn);mind.ear.reset();listMics();return true
+ earAn=earCtx.createAnalyser();earAn.fftSize=2048;earNode=earCtx.createMediaStreamSource(s);earNode.connect(earAn);mind.ear.reset();earWords.reset();listMics();return true
 }
 function speechTimeline(text){ // approximate Polish letter durations, digraphs count as one sound
  const s=text.toLowerCase(),out=[];let time=0;
@@ -219,6 +245,7 @@ function audioSample(now,dt){
  peakDb=Math.max(db,gate+14,peakDb-dt*.0035);
  level=clamp((db-gate)/9)*(.12+.88*clamp((db-peakDb+16)/14)**1.25);
  if(db<=gate)level=0;
+ if(sideAn&&mode!=='dialog'){sideAn.getFloatTimeDomainData(sideWave);const g=voiceWords.hear(wave,sideWave,ctx.sampleRate,dt);if(wordsOnly())level*=g}
  if(worklet)worklet.update(dt);
  if(level>0){
  pose=spectralPose(wave,ctx.sampleRate);
@@ -293,12 +320,12 @@ function frame(now){
  mind.forceBored=mood==='bored';
  energy=lerp(energy,level,1-Math.exp(-dt/47));avg=lerp(avg,level,1-Math.exp(-dt/490));voice=lerp(voice,level,1-Math.exp(-dt/60));
  let heard=null;
- if(earAn&&now-earTime>=14){const earDt=Math.min(75,now-earTime);earTime=now;earAn.getFloatTimeDomainData(earWave);heard=mind.ear.hear(earWave,earCtx.sampleRate,earDt,voice>.05||now-mind.voiceOn<350?9:0)}
+ if(earAn&&now-earTime>=14){const earDt=Math.min(75,now-earTime);earTime=now;earAn.getFloatTimeDomainData(earWave);const song=mode!=='dialog'&&wordsOnly()&&(earWords.hear(earWave,null,earCtx.sampleRate,earDt),earWords.music);heard=mind.ear.hear(earWave,earCtx.sampleRate,earDt,song?99:voice>.05||now-mind.voiceOn<350||voiceWords.music&&voiceWords.quiet<350?9:0)}
  if(showAt&&(level>.08||heard?.start))endShow();
  if(earAn&&!heard)heard={};
- const m=mind.update(now,dt,heard,voice,phase);
+ sightFrame(now);const m=mind.update(now,dt,heard,voice,phase);
  if(mode==='chat'&&test&&mind.ear.on&&heard&&now-bargeFrom>900){barge+=dt;if(barge>320){barge=0;ask();return}}else barge=Math.max(0,barge-dt);
- if(!showAt&&now>nextLabel&&(earAn||mode==='system'||(!mode&&rig))){nextLabel=now+160;const S=mind.state,t={listening:mind.anticipated?'Czuję, że kończysz':'Słucham',interrupted:'Przerywam, słucham',thinking:'Myślę…',speaking:'Mówię',waiting:'Czekam',idle:m.bored>.4?'Znudzenie':'Gotowa'}[S];if(statusText.textContent!==t)statusText.textContent=t}
+ if(!showAt&&now>nextLabel&&(earAn||mode==='system'||(!mode&&rig))){nextLabel=now+160;const S=mind.state,t={listening:mind.anticipated?'Czuję, że kończysz':'Słucham',interrupted:'Przerywam, słucham',thinking:'Myślę…',speaking:'Mówię',waiting:'Czekam',idle:m.bored>.4?'Znudzenie':'Gotowa'}[wordsOnly()&&S!=='speaking'&&(voiceWords.music&&voiceWords.quiet<350||earWords.music&&earWords.quiet<350)?'song':S]||'Słyszę muzykę';if(statusText.textContent!==t)statusText.textContent=t}
  const shown=Math.max(energy,mind.ear.loud*(heard?.8:0));
  if(now>nextMeter){levels.forEach((v,i)=>v.style.height=(3+(shown*25)*(.5+.5*Math.sin(i*1.56+now*.001*(shown>.015?17:2.5))))+'px');nextMeter=now+85}
  const hd=!!rig.drive;
@@ -401,4 +428,4 @@ function ask(){
 // opis.html shows her without controls (?show=1) and draws both channels from this state
 if(/[?&]show=1\b/.test(location.search))document.body.classList.add('show');
 document.querySelector('.identity strong').textContent=current==='classic'?'Lena':current[0].toUpperCase()+current.slice(1);
-window.lenaState=()=>({ready:started,mode,you:mind.ear.loud,lena:voice,state:mind.state});
+window.lenaState=()=>({ready:started,mode,you:mind.ear.loud,lena:voice,state:mind.state,sight:sight.on?{people:sight.people,rate:sight.rate,ms:sight.ms,ang:sight.ang,dist:sight.dist,target:mind.target}:null,p});

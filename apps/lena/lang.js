@@ -3,6 +3,23 @@
 window.LANG=(/[?&]lang=(pl|de|en)\b/.exec(location.search)||[])[1]||((navigator.language||'').slice(0,2).match(/^(pl|de)$/)||['en'])[0];
 {
 const D={
+'Kamera':['Kamera','Camera'],
+'Kamera (K)':['Kamera (K)','Camera (K)'],
+'Lena patrzy na osobę przed ekranem. Obraz zostaje na tym urządzeniu i nie jest zapisywany.':['Lena schaut die Person vor dem Bildschirm an. Das Bild bleibt auf diesem Gerät und wird nicht gespeichert.','Lena looks at the person in front of the screen. The picture stays on this device and is not saved.'],
+'Patrzę teraz na Lenę':['Ich schaue Lena jetzt an','I am looking at Lena now'],
+'Siła śledzenia':['Stärke der Blickfolge','Follow strength'],
+'Domyślna kamera':['Standardkamera','Default camera'],
+'Wybór kamery':['Kamera wählen','Choose camera'],
+'Podgląd kamery':['Kameravorschau','Camera preview'],
+'Uruchamiam kamerę…':['Kamera startet…','Starting the camera…'],
+'Kamera działa. Spójrz przez chwilę na Lenę.':['Die Kamera läuft. Schau Lena kurz an.','The camera is on. Look at Lena for a moment.'],
+'Kamera została odłączona.':['Die Kamera wurde getrennt.','The camera was disconnected.'],
+'Zezwól na dostęp do kamery w ustawieniach witryny i systemu.':['Erlaube den Kamerazugriff in den Website- und Systemeinstellungen.','Allow camera access in your site and system settings.'],
+'Nie znaleziono kamery.':['Keine Kamera gefunden.','No camera found.'],
+'Kamera jest zajęta przez inny program.':['Die Kamera wird von einem anderen Programm benutzt.','The camera is in use by another program.'],
+'Ta kamera jest niedostępna. Wybierz inną.':['Diese Kamera ist nicht verfügbar. Wähle eine andere.','This camera is not available. Choose another one.'],
+'Nie udało się uruchomić kamery.':['Die Kamera konnte nicht gestartet werden.','The camera could not be started.'],
+'Ustawiono środek.':['Mitte gespeichert.','Centre saved.'],
 'Lena · awatar 3D':['Lena · 3D-Avatar','Lena · 3D avatar'],
 'Przygotowuję postać 3D…':['3D-Figur wird vorbereitet…','Preparing the 3D character…'],
 'Włącz Lenę iX':['Lena iX einschalten','Switch to Lena iX'],
@@ -65,7 +82,7 @@ const D={
 'Działa uproszczona analiza dźwięku. Pełny model wymaga HTTPS lub localhost.':['Die einfache Tonauswertung läuft.','Simple sound analysis is running.'],'Lena mówi głosem AI, ale nie słyszy Ciebie. Zezwól na mikrofon, aby reagowała także na Twoje słowa.':['Lena spricht mit der KI-Stimme, hört dich aber nicht. Erlaube das Mikrofon, damit sie auch auf dich reagiert.','Lena speaks with the AI voice but cannot hear you. Allow the microphone so she reacts to you as well.'],
 'Mikrofon jest niedostępny. Wybierz wejście domyślne.':['Das Mikrofon ist nicht verfügbar. Wähle das Standardmikrofon.','The microphone is not available. Choose the default input.'],'Nie można odczytać źródła. Sprawdź uprawnienia w ustawieniach systemu.':['Die Quelle lässt sich nicht lesen. Prüfe die Rechte in den Systemeinstellungen.','The source cannot be read. Check the permissions in the system settings.'],'Nie można odtworzyć tego pliku.':['Diese Datei lässt sich nicht abspielen.','This file cannot be played.'],
 'Nie udało się uruchomić głowy 3D. Włącz akcelerację graficzną w przeglądarce.':['Der 3D-Kopf ließ sich nicht starten. Aktiviere die Grafikbeschleunigung im Browser.','The 3D head could not start. Turn on graphics acceleration in the browser.'],'Nie udostępniono dźwięku. Sprawdź uprawnienia przeglądarki i systemu.':['Kein Ton freigegeben. Prüfe die Rechte im Browser und im System.','No audio was shared. Check the browser and system permissions.'],'Anulowano połączenie.':['Verbindung abgebrochen.','Connection cancelled.'],'Otwórz aplikację przez HTTPS lub localhost.':['Öffne die App über HTTPS.','Open the app over HTTPS.'],
-'Przeglądarka zablokowała pełny ekran. Otwórz aplikację w osobnym oknie. Na Macu możesz użyć ⌃⌘F.':['Der Browser blockiert das Vollbild. Öffne die App in einem eigenen Fenster.','The browser blocked full screen. Open the app in its own window.'],'Nie udało się odtworzyć pokazu.':['Das Gespräch ließ sich nicht abspielen.','The talk could not be played.'],
+'Przeglądarka zablokowała pełny ekran. Otwórz aplikację w osobnym oknie. Na Macu możesz użyć ⌃⌘F.':['Der Browser blockiert das Vollbild. Öffne die App in einem eigenen Fenster.','The browser blocked full screen. Open the app in its own window.'],'Muzyka i śpiew':['Musik und Gesang','Music and singing'],'Ignoruj, reaguj tylko na słowa':['Ignorieren, nur auf Worte reagieren','Ignore, react to words only'],'Poruszaj też ustami':['Lippen mitbewegen','Move the lips too'],'Słyszę muzykę':['Ich höre Musik','I hear music'],'Nie udało się odtworzyć pokazu.':['Das Gespräch ließ sich nicht abspielen.','The talk could not be played.'],
 'Cześć, tu Lena. Słyszysz mnie? Możemy już zacząć rozmowę.':['Hallo, hier ist Lena. Hörst du mich? Wir können gleich anfangen.','Hello, this is Lena. Can you hear me? We can start talking.']};
 document.documentElement.lang=LANG;
 if(LANG!=='pl'){

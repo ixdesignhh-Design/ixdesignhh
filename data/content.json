@@ -16,19 +16,19 @@
    "status": "wip",
    "title": "Lena · iX Face",
    "kind": {
-    "de": "3D-Avatar für Gespräche mit KI",
-    "pl": "Awatar 3D do rozmów z AI",
-    "en": "3D avatar for talking with AI"
+    "de": "3D-Avatar für KI-Gespräche · 5.5.2 β",
+    "pl": "Awatar 3D do rozmów z AI · 5.5.2 β",
+    "en": "3D avatar for AI conversations · 5.5.2 β"
    },
    "text": {
-    "de": "Lena gibt jeder Stimme ein Gesicht. Öffne sie im Browser auf dem zweiten Monitor oder auf einem Tablet, und sie bewegt die Lippen zur Stimme deines KI-Agenten, eines Sprechers oder einer Aufnahme. Sprichst du, hört sie zu, nickt und merkt, wann du fertig bist. Alles läuft auf deinem Gerät.",
-    "pl": "Lena daje twarz każdemu głosowi. Otwórz ją w przeglądarce na drugim monitorze albo na tablecie, a poruszy ustami do głosu Twojego agenta AI, lektora lub nagrania. Gdy mówisz Ty, słucha, kiwa głową i wyczuwa, kiedy kończysz. Wszystko działa na Twoim urządzeniu.",
-    "en": "Lena gives any voice a face. Open her in the browser on a second monitor or a tablet, and she moves her lips to the voice of your AI agent, a narrator or a recording. When you speak, she listens, nods and senses when you are done. Everything runs on your device."
+    "de": "Starte Lena kostenlos im Browser oder hol sie auf den Desktop deines Intel-Macs. Ihre Lippen folgen der Stimme deines KI-Assistenten. Wenn du sprichst, hört sie zu und nickt. Schaltest du die Kamera ein, folgt sie dir mit dem Blick.",
+    "pl": "Uruchom Lenę bezpłatnie w przeglądarce lub umieść ją na pulpicie Maca z Intelem. Gdy mówi Twój asystent AI, Lena porusza ustami do jego głosu. Kiedy mówisz Ty, słucha i kiwa głową. Włącz kamerę, a Lena podąży za Tobą wzrokiem.",
+    "en": "Try Lena free in your browser or put her on your Intel Mac desktop. Her lips follow the voice of your AI assistant. When you speak, she listens and nods. Turn on the camera and her gaze follows you."
    },
    "points": {
-    "de": "Hört mitten im Satz zu und reagiert auf Lautstärke, Tonhöhe und Pausen|Lässt sich unterbrechen|3D-Kopf mit eigenen Augen, Zähnen und beweglichem Kiefer|Lippen folgen einer Audiodatei, dem Mikrofon oder dem Ton eines Browser-Tabs|Eigener Verhaltens-Algorithmus, der Ton bleibt auf dem Gerät|Deutsch, Polnisch und Englisch|Vier Figuren und zehn Einstellungen für den Gesichtsausdruck",
-    "pl": "Słucha w trakcie zdania i reaguje na głośność, wysokość głosu i pauzy|Daje sobie przerwać|Głowa 3D z osobnymi oczami, zębami i ruchomą żuchwą|Usta podążają za plikiem audio, mikrofonem albo dźwiękiem karty przeglądarki|Własny algorytm zachowania, dźwięk zostaje na urządzeniu|Po polsku, niemiecku i angielsku|Cztery postacie i dziesięć ustawień mimiki",
-    "en": "Listens in mid-sentence and reacts to loudness, pitch and pauses|Can be interrupted|3D head with separate eyes, teeth and a moving jaw|Lips follow an audio file, the microphone or the sound of a browser tab|Our own behaviour algorithm, sound stays on the device|German, Polish and English|Four characters and ten expression settings"
+    "de": "Optionale Kamera mit einstellbarer Blickfolge. Das Bild bleibt auf dem Gerät.|Ein Filter für Musik und Gesang hilft Lena, auf Sprache zu reagieren.|Hört mitten im Satz zu und reagiert auf Lautstärke, Tonhöhe und Pausen|Lässt sich unterbrechen|3D-Kopf mit eigenen Augen, Zähnen und beweglichem Kiefer|Lippen folgen einer Audiodatei, dem Mikrofon oder dem Ton eines Browser-Tabs|Eigener Verhaltens-Algorithmus, der Ton bleibt auf dem Gerät|Deutsch, Polnisch und Englisch|Vier Figuren und zehn Einstellungen für den Gesichtsausdruck",
+    "pl": "Opcjonalna kamera i regulacja siły śledzenia. Obraz pozostaje na urządzeniu.|Filtr muzyki i śpiewu pomaga Lenie reagować na mowę.|Słucha w trakcie zdania i reaguje na głośność, wysokość głosu i pauzy|Daje sobie przerwać|Głowa 3D z osobnymi oczami, zębami i ruchomą żuchwą|Usta podążają za plikiem audio, mikrofonem albo dźwiękiem karty przeglądarki|Własny algorytm zachowania, dźwięk zostaje na urządzeniu|Po polsku, niemiecku i angielsku|Cztery postacie i dziesięć ustawień mimiki",
+    "en": "Optional camera with adjustable tracking. Video stays on your device.|Music and singing detection helps Lena react to speech.|Listens in mid-sentence and reacts to loudness, pitch and pauses|Can be interrupted|3D head with separate eyes, teeth and a moving jaw|Lips follow an audio file, the microphone or the sound of a browser tab|Our own behaviour algorithm, sound stays on the device|German, Polish and English|Four characters and ten expression settings"
    },
    "media": [
     {
@@ -62,6 +62,18 @@
    "credit": "© 2026 IX DESIGN. Lena ist eine fiktive Person, die Vorlagenbilder wurden mit KI erzeugt. Kopfform nach MakeHuman (CC0), Lippenerkennung mit HeadAudio von Mika Suominen (MIT), weitere Figuren mit Photohuman von Shawn Wilkinson (MIT) und Google GNM (Apache 2.0). Claude: Anthropic.",
    "tone": "blue",
    "more": [
+    {
+     "h": {
+      "de": "Lena auf dem Mac-Desktop",
+      "pl": "Lena na pulpicie Maca",
+      "en": "Lena on your Mac desktop"
+     },
+     "p": {
+      "de": "Testversion 5.5.2 für Intel-Macs ab macOS 13. Python ist nicht erforderlich.|Entpacke die ZIP-Datei und ziehe Lena.app in den Ordner Programme. Die Testversion hat keine Apple Developer ID-Signatur.|Ziehe Lena an die gewünschte Stelle. Mit zwei Fingern auf dem Trackpad änderst du die Größe.|Ctrl + Option + L blendet Lena ein oder aus. Beim Ausblenden werden Kamera und Mikrofon ausgeschaltet.",
+      "pl": "Wersja testowa 5.5.2 na Maca z Intelem, macOS 13 lub nowszy. Python nie jest potrzebny.|Rozpakuj ZIP i przeciągnij Lena.app do folderu Aplikacje. Wersja testowa nie ma podpisu Apple Developer ID.|Przeciągnij Lenę w wybrane miejsce. Zmień rozmiar dwoma palcami na gładziku.|Ctrl + Option + L ukrywa lub pokazuje Lenę. Ukrycie wyłącza kamerę i mikrofon.",
+      "en": "Test build 5.5.2 for Intel Macs running macOS 13 or later. No Python required.|Unzip the file and drag Lena.app into Applications. This test build has no Apple Developer ID signature.|Drag Lena into position. Pinch with two fingers on the trackpad to resize her.|Ctrl + Option + L shows or hides Lena. Hiding her turns off the camera and microphone."
+     }
+    },
     {
      "h": {
       "de": "So läuft es auf dem zweiten Monitor",
@@ -117,9 +129,9 @@
       "en": "Licence and download"
      },
      "p": {
-      "de": "Im Browser kostenlos: privat, zum Lernen und Testen|Gewerbliche Nutzung nur mit schriftlicher Zustimmung|Code, Kopf und Bilder dürfen nicht kopiert oder verkauft werden|Paket für den eigenen Computer mit Passwort, nach einem Kaffee auf Ko-fi",
-      "pl": "W przeglądarce bezpłatnie: prywatnie, do nauki i testów|Użycie komercyjne tylko za pisemną zgodą|Kodu, głowy i zdjęć nie wolno kopiować ani sprzedawać|Pakiet na własny komputer na hasło, po kawie na Ko-fi",
-      "en": "Free in the browser: private use, learning and testing|Commercial use only with written permission|The code, head and pictures may not be copied or sold|Package for your own computer with a password, after a coffee on Ko-fi"
+      "de": "Im Browser kostenlos: privat, zum Lernen und Testen|Gewerbliche Nutzung nur mit schriftlicher Zustimmung|Code, Kopf und Bilder dürfen nicht kopiert oder verkauft werden|Intel-Mac 5.5.2 – gib deinen iX-Code ein oder spendiere einen Kaffee auf Ko-fi mit dem Hinweis „Lena Mac“. Wir senden dir den Code persönlich.|Das separate Python-3-Paket 5.4 für Windows, Linux und macOS findest du unter Downloads.",
+      "pl": "W przeglądarce bezpłatnie: prywatnie, do nauki i testów|Użycie komercyjne tylko za pisemną zgodą|Kodu, głowy i zdjęć nie wolno kopiować ani sprzedawać|Mac Intel 5.5.2 – wpisz kod od iX lub postaw kawę na Ko-fi z dopiskiem „Lena Mac”. Kod wyślemy ręcznie.|Osobny pakiet Python 3 w wersji 5.4 dla Windows, Linux i macOS znajdziesz w sekcji Do pobrania.",
+      "en": "Free in the browser: private use, learning and testing|Commercial use only with written permission|The code, head and pictures may not be copied or sold|Intel Mac 5.5.2 – enter your iX code or buy a coffee on Ko-fi with the message “Lena Mac”. We’ll send the code personally.|Find the separate Python 3 package 5.4 for Windows, Linux and macOS under Downloads."
      }
     }
    ],
@@ -128,7 +140,7 @@
     "pl": "Zobacz pełny opis",
     "en": "See the full description"
    },
-   "dl": "lena-pakiet"
+   "dl": "lena-mac"
   },
   {
    "id": "voicedock",
@@ -3946,9 +3958,9 @@
    "url": "apps/lena/index.html",
    "img": "media/app-lena.jpg",
    "text": {
-    "de": "3D-Avatar, der zuhört, nickt und antwortet. Tippe auf „Gespräch zeigen“ oder sprich selbst mit Mikrofon.",
-    "pl": "Awatar 3D, który słucha, kiwa głową i odpowiada. Włącz „Pokaz rozmowy” albo mów do mikrofonu.",
-    "en": "A 3D avatar that listens, nods and answers. Tap “Show a talk” or speak into the microphone yourself."
+    "de": "Probiere Lena 5.5.2 im Browser aus. Starte das Beispielgespräch oder aktiviere die Kamera, damit Lena dir mit dem Blick folgt.",
+    "pl": "Wypróbuj Lenę 5.5.2 w przeglądarce. Włącz pokaz rozmowy lub kamerę, by Lena podążała za Tobą wzrokiem.",
+    "en": "Try Lena 5.5.2 in your browser. Play the sample conversation or switch on the camera so her gaze follows you."
    },
    "i18n": true
   },
@@ -4235,8 +4247,54 @@
  ],
  "downloads": [
   {
+   "id": "lena-mac",
+   "name": "Lena · Mac Intel",
+   "os": [
+    "macos"
+   ],
+   "kind": "lock",
+   "version": "5.5.2 β",
+   "size": "132 MB",
+   "url": "files/lena-mac-552-01-ee0a9b6c86.ixlock",
+   "parts": [
+    "files/lena-mac-552-02-152824fc43.ixlock",
+    "files/lena-mac-552-03-49c21aa98e.ixlock",
+    "files/lena-mac-552-04-e1e7165702.ixlock",
+    "files/lena-mac-552-05-cef3438cdf.ixlock",
+    "files/lena-mac-552-06-8e96f2bba3.ixlock",
+    "files/lena-mac-552-07-5e4d3947c5.ixlock",
+    "files/lena-mac-552-08-f6ac617c5b.ixlock",
+    "files/lena-mac-552-09-e99603dbea.ixlock",
+    "files/lena-mac-552-10-db29caf9ab.ixlock",
+    "files/lena-mac-552-11-63189d0159.ixlock",
+    "files/lena-mac-552-12-fcbfafc134.ixlock",
+    "files/lena-mac-552-13-b6e3ad145d.ixlock",
+    "files/lena-mac-552-14-3f2215a931.ixlock",
+    "files/lena-mac-552-15-7a4325b53d.ixlock",
+    "files/lena-mac-552-16-33ceabb0f1.ixlock",
+    "files/lena-mac-552-17-5bb4fb8214.ixlock",
+    "files/lena-mac-552-18-b12f661a54.ixlock",
+    "files/lena-mac-552-19-83d491900e.ixlock",
+    "files/lena-mac-552-20-0541ad1511.ixlock",
+    "files/lena-mac-552-21-43d1bcc1b1.ixlock"
+   ],
+   "file": "IX-Lena-Mac.zip",
+   "coffee": true,
+   "sha256": "6f2f35468bc5a626165957b5505f8cb38bb1fc8e9761dcdf33df3ce26f4d65c5",
+   "text": {
+    "de": "macOS 13+ · Code von iX oder nach einem Kaffee auf Ko-fi.",
+    "pl": "macOS 13+ · Kod od iX lub po kawie na Ko-fi.",
+    "en": "macOS 13+ · Code from iX or after a coffee on Ko-fi."
+   },
+   "hint": {
+    "de": "Du hast einen Code von iX? Gib ihn unten ein. Sonst spendiere uns auf Ko-fi einen Kaffee mit der Nachricht „Lena Mac“. Nach der Bestätigung schicken wir dir den Code persönlich.",
+    "pl": "Masz kod od iX? Wpisz go poniżej. Jeśli potrzebujesz kodu, postaw kawę na Ko-fi i dopisz „Lena Mac”. Po potwierdzeniu wsparcia wyślemy Ci kod ręcznie.",
+    "en": "Already have an iX code? Enter it below. Otherwise, buy us a coffee on Ko-fi and include “Lena Mac” in your message. Once we confirm your support, we’ll send you the code personally."
+   }
+  },
+  {
    "id": "lena-pakiet",
-   "name": "Lena · iX Face",
+   "name": "Lena · iX Face · Python 3",
    "os": [
     "macos",
     "windows",

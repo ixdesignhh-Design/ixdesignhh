@@ -21,7 +21,7 @@ const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r
 const utf=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 async function head(){const ref=await api(`/git/ref/heads/${BRANCH}`),commit=await api(`/git/commits/${ref.object.sha}`),f=await api(`/contents/${JSON_PATH}?ref=${ref.object.sha}`);
  const d=JSON.parse(utf(f.content));for(const k of ['projects','gallery','apps','downloads'])if(!Array.isArray(d[k]))d[k]=[];d.contact=d.contact||{};return{sha:ref.object.sha,tree:commit.tree.sha,d}}
-const paths=d=>new Set([...d.gallery.flatMap(g=>[g.src,g.thumb]),...d.projects.flatMap(p=>(p.media||[]).flatMap(m=>[m.src,m.thumb])),...d.apps.map(a=>a.img),...d.downloads.map(x=>x.url)].filter(p=>/^(media|files)\//.test(p||'')));
+const paths=d=>new Set([...d.gallery.flatMap(g=>[g.src,g.thumb]),...d.projects.flatMap(p=>(p.media||[]).flatMap(m=>[m.src,m.thumb])),...d.apps.map(a=>a.img),...d.downloads.flatMap(x=>[x.url,...(x.parts||[])])].filter(p=>/^(media|files)\//.test(p||'')));
 /* uploads: [{path,blob}]; change(d) zmienia świeżo pobrane dane. Przy równoległej zmianie próbuje jeszcze raz. */
 async function commit(msg,uploads,change){
  const tree=[];progress(3);
@@ -136,7 +136,7 @@ async function build(){
  if(pass){need(files[0],'Hasło działa tylko z plikiem. Wybierz plik jeszcze raz.');need(passNorm(pass).length>=10,'Hasło musi mieć co najmniej 10 znaków. Najlepiej je wylosuj.');need(kind!=='install','Aplikacji z przeglądarki nie można zamknąć na hasło.')}
  else if(edit&&edit.kind==='lock'&&(files[0]||url!==edit.url))need(0,'Ten wpis jest na hasło. Wpisz hasło dla nowego pliku.');
  if(edit&&edit.kind==='lock'){x.file=edit.file;x.size=edit.size;if(edit.hint)x.hint=edit.hint}
- if(files[0]&&pass){const f=files[0];big(f);url=`files/${slug(name+' '+x.version)}-${uid()}.ixlock`;up.push({path:url,blob:await lockFile(await f.arrayBuffer(),pass)});x.size=mb(f.size);x.kind='lock';x.file=f.name}
+ if(files[0]&&pass){if(edit?.parts){x.parts=[];x.sha256=null}const f=files[0];big(f);url=`files/${slug(name+' '+x.version)}-${uid()}.ixlock`;up.push({path:url,blob:await lockFile(await f.arrayBuffer(),pass)});x.size=mb(f.size);x.kind='lock';x.file=f.name}
  else if(files[0]){const f=files[0];big(f);const e=(f.name.match(/\.[a-z0-9]{1,8}$/i)||[''])[0].toLowerCase();url=`files/${slug(name+' '+x.version)}-${uid()}${e}`;up.push({path:url,blob:f});x.size=mb(f.size)}
  else{need(url,'Wybierz plik albo wklej link.');if(!/^files\//.test(url))web(url,'Link musi zaczynać się od https://');if(edit&&url!==edit.url)x.size=''}
  x.url=url;return{msg:'Panel: plik '+name,uploads:up,change:put('downloads',[x])}}
