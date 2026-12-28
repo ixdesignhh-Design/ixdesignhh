@@ -494,9 +494,9 @@
     "en": "Call your Mac and talk to Claude or ChatGPT. On the Mac, Claude can summarise your email, prepare quotes and work with your files."
    },
    "points": {
-    "de": "Mac-App mit eigenem Fenster, Einstellungen und Diagnose|Nutzt die installierten Apps Claude und ChatGPT|Neue Claude-Code-Sitzung bei jedem Anruf, mit Zugriff auf deinen Arbeitsordner|E-Mails vorlesen, zusammenfassen und beantworten, wenn dein Postfach in Claude verbunden ist|Assistent per Tastendruck wechseln|Einmalcode, Prüfung der Anrufernummer, TLS und SRTP|Für Macs mit Intel-Prozessor und Android ab 8, SIP-Anschluss nötig|Kostenpflichtig, Dateien mit Passwort",
-    "pl": "Aplikacja na Maca z własnym oknem, ustawieniami i diagnostyką|Korzysta z zainstalowanych aplikacji Claude i ChatGPT|Nowa sesja Claude Code przy każdym telefonie, z dostępem do folderu roboczego|Czytanie, streszczanie i pisanie maili, gdy poczta jest podłączona w Claude|Zmiana asystenta klawiszem|Jednorazowy kod, sprawdzanie numeru dzwoniącego, TLS i SRTP|Mac z procesorem Intel i Android 8+, potrzebna linia SIP|Aplikacje płatne, pliki na hasło",
-    "en": "Mac app with its own window, settings and diagnostics|Uses the installed Claude and ChatGPT apps|A new Claude Code session for every call, with access to your working folder|Read, summarise and write email when your mailbox is connected in Claude|Switch the assistant by key|One-time code, caller number check, TLS and SRTP|For Intel Macs and Android 8+, SIP line required|Paid apps, files with a password"
+    "de": "Mac-App mit eigenem Fenster, Einstellungen und Diagnose|Nutzt die installierten Apps Claude und ChatGPT|Neue Claude-Code-Sitzung bei jedem Anruf, mit Zugriff auf deinen Arbeitsordner|E-Mails vorlesen, zusammenfassen und beantworten, wenn dein Postfach in Claude verbunden ist|Assistent per Tastendruck wechseln|Einmalcode, Prüfung der Anrufernummer, TLS und SRTP|Für Macs mit Intel-Prozessor und Android ab 8, SIP-Anschluss nötig|Kostenlos zum Testen, Passwort auf Anfrage, Unterstützung freiwillig",
+    "pl": "Aplikacja na Maca z własnym oknem, ustawieniami i diagnostyką|Korzysta z zainstalowanych aplikacji Claude i ChatGPT|Nowa sesja Claude Code przy każdym telefonie, z dostępem do folderu roboczego|Czytanie, streszczanie i pisanie maili, gdy poczta jest podłączona w Claude|Zmiana asystenta klawiszem|Jednorazowy kod, sprawdzanie numeru dzwoniącego, TLS i SRTP|Mac z procesorem Intel i Android 8+, potrzebna linia SIP|Do testów za darmo, hasło na prośbę, wsparcie dobrowolne",
+    "en": "Mac app with its own window, settings and diagnostics|Uses the installed Claude and ChatGPT apps|A new Claude Code session for every call, with access to your working folder|Read, summarise and write email when your mailbox is connected in Claude|Switch the assistant by key|One-time code, caller number check, TLS and SRTP|For Intel Macs and Android 8+, SIP line required|Free to test, password on request, support voluntary"
    },
    "media": [
     {
@@ -4356,19 +4356,20 @@
     "android"
    ],
    "kind": "lock",
+   "coffee": true,
    "version": "0.6",
    "size": "101 KB",
    "url": "files/ix-call-apk-b998a821.ixlock",
    "file": "IX-Call-Android-0.6.apk",
    "text": {
-    "de": "APK ab Android 8, Beta. Kostenpflichtig.",
-    "pl": "Plik APK, Android 8+, beta. Płatny.",
-    "en": "APK for Android 8+, beta. Paid."
+    "de": "APK ab Android 8, Beta. Kostenlos zum Testen.",
+    "pl": "Plik APK, Android 8+, beta. Do testów za darmo.",
+    "en": "APK for Android 8+, beta. Free to test."
    },
    "hint": {
-    "de": "Diese Datei ist kostenpflichtig. Nach dem Kauf bekommst du das Passwort von IX Design.",
-    "pl": "Ten plik jest płatny. Hasło dostaniesz od IX Design po zakupie.",
-    "en": "This file is paid. You get the password from IX Design after purchase."
+    "de": "Kostenlos zum Testen. Schreib uns, dann schicken wir dir das Passwort. Ein Kaffee auf Ko-fi ist freiwillig.",
+    "pl": "Do testów za darmo. Napisz do nas, a wyślemy hasło. Kawa na Ko-fi jest dobrowolna.",
+    "en": "Free to test. Write to us and we will send you the password. A coffee on Ko-fi is voluntary."
    }
   },
   {
@@ -4378,19 +4379,20 @@
     "macos"
    ],
    "kind": "lock",
+   "coffee": true,
    "version": "0.7.5",
    "size": "478 KB",
    "url": "files/ix-call-mac-8b77344e.ixlock",
    "file": "IX-Call-Mac-0.7.5.zip",
    "text": {
-    "de": "App für Macs mit Intel-Prozessor, verbindet das Telefon mit Claude und ChatGPT. Beta, kostenpflichtig.",
-    "pl": "Aplikacja na Maca z procesorem Intel, łączy telefon z Claude i ChatGPT. Beta, płatna.",
-    "en": "App for Intel Macs that connects your phone with Claude and ChatGPT. Beta, paid."
+    "de": "App für Macs mit Intel-Prozessor, verbindet das Telefon mit Claude und ChatGPT. Beta, kostenlos zum Testen.",
+    "pl": "Aplikacja na Maca z procesorem Intel, łączy telefon z Claude i ChatGPT. Beta, do testów za darmo.",
+    "en": "App for Intel Macs that connects your phone with Claude and ChatGPT. Beta, free to test."
    },
    "hint": {
-    "de": "Diese Datei ist kostenpflichtig. Nach dem Kauf bekommst du das Passwort von IX Design.",
-    "pl": "Ten plik jest płatny. Hasło dostaniesz od IX Design po zakupie.",
-    "en": "This file is paid. You get the password from IX Design after purchase."
+    "de": "Kostenlos zum Testen. Schreib uns, dann schicken wir dir das Passwort. Ein Kaffee auf Ko-fi ist freiwillig.",
+    "pl": "Do testów za darmo. Napisz do nas, a wyślemy hasło. Kawa na Ko-fi jest dobrowolna.",
+    "en": "Free to test. Write to us and we will send you the password. A coffee on Ko-fi is voluntary."
    }
   },
   {
@@ -4401,19 +4403,20 @@
     "macos"
    ],
    "kind": "lock",
+   "coffee": true,
    "version": "0.7.5",
    "size": "570 KB",
    "url": "files/ix-call-set-bec925a8.ixlock",
    "file": "IX-Call-0.7.5-Mac-Android.zip",
    "text": {
-    "de": "Mac-App, Android-App und Anleitungen in einer ZIP. Kostenpflichtig.",
-    "pl": "Aplikacja na Maca, aplikacja na Androida i instrukcje w jednym ZIP. Płatny.",
-    "en": "Mac app, Android app and guides in one ZIP. Paid."
+    "de": "Mac-App, Android-App und Anleitungen in einer ZIP. Kostenlos zum Testen.",
+    "pl": "Aplikacja na Maca, aplikacja na Androida i instrukcje w jednym ZIP. Do testów za darmo.",
+    "en": "Mac app, Android app and guides in one ZIP. Free to test."
    },
    "hint": {
-    "de": "Diese Datei ist kostenpflichtig. Nach dem Kauf bekommst du das Passwort von IX Design.",
-    "pl": "Ten plik jest płatny. Hasło dostaniesz od IX Design po zakupie.",
-    "en": "This file is paid. You get the password from IX Design after purchase."
+    "de": "Kostenlos zum Testen. Schreib uns, dann schicken wir dir das Passwort. Ein Kaffee auf Ko-fi ist freiwillig.",
+    "pl": "Do testów za darmo. Napisz do nas, a wyślemy hasło. Kawa na Ko-fi jest dobrowolna.",
+    "en": "Free to test. Write to us and we will send you the password. A coffee on Ko-fi is voluntary."
    }
   },
   {
@@ -4559,14 +4562,20 @@
     "esp"
    ],
    "kind": "lock",
+   "coffee": true,
    "version": "0.13",
    "size": "4,2 MB",
    "url": "files/voicedock-fw-992dcbf8.ixlock",
    "file": "ix-voice-dock-0.13.bin",
    "text": {
-    "de": "Vollversion für ESP32-S3-RLCD-4.2, mit ChatGPT und Claude. Passwort nach Zahlung oder Spende.",
-    "pl": "Pełna wersja na ESP32-S3-RLCD-4.2, z ChatGPT i Claude. Hasło po wpłacie albo donacie.",
-    "en": "Full version for ESP32-S3-RLCD-4.2, with ChatGPT and Claude. Password after payment or donation."
+    "de": "Vollversion für ESP32-S3-RLCD-4.2, mit ChatGPT und Claude. Kostenlos, Passwort auf Anfrage.",
+    "pl": "Pełna wersja na ESP32-S3-RLCD-4.2, z ChatGPT i Claude. Bezpłatna, hasło na prośbę.",
+    "en": "Full version for ESP32-S3-RLCD-4.2, with ChatGPT and Claude. Free, password on request."
+   },
+   "hint": {
+    "de": "Kostenlos zum Testen. Schreib uns, dann schicken wir dir das Passwort. Ein Kaffee auf Ko-fi ist freiwillig.",
+    "pl": "Do testów za darmo. Napisz do nas, a wyślemy hasło. Kawa na Ko-fi jest dobrowolna.",
+    "en": "Free to test. Write to us and we will send you the password. A coffee on Ko-fi is voluntary."
    }
   },
   {
@@ -4576,14 +4585,20 @@
     "android"
    ],
    "kind": "lock",
+   "coffee": true,
    "version": "0.8",
    "size": "0,1 MB",
    "url": "files/ai-talk-apk-47341c52.ixlock",
    "file": "ix-ai-talk-0.8.apk",
    "text": {
-    "de": "APK ab Android 10, Oberfläche auf Polnisch. Kostenpflichtig.",
-    "pl": "Plik APK, Android 10+, po polsku. Płatny.",
-    "en": "APK for Android 10+, interface in Polish. Paid."
+    "de": "APK ab Android 10, Oberfläche auf Polnisch. Kostenlos zum Testen.",
+    "pl": "Plik APK, Android 10+, po polsku. Do testów za darmo.",
+    "en": "APK for Android 10+, interface in Polish. Free to test."
+   },
+   "hint": {
+    "de": "Kostenlos zum Testen. Schreib uns, dann schicken wir dir das Passwort. Ein Kaffee auf Ko-fi ist freiwillig.",
+    "pl": "Do testów za darmo. Napisz do nas, a wyślemy hasło. Kawa na Ko-fi jest dobrowolna.",
+    "en": "Free to test. Write to us and we will send you the password. A coffee on Ko-fi is voluntary."
    }
   },
   {
@@ -4601,6 +4616,11 @@
     "de": "Quellcode (HTML, JavaScript). Kostenpflichtig.",
     "pl": "Kod źródłowy (HTML, JavaScript). Płatny.",
     "en": "Source code (HTML, JavaScript). Paid."
+   },
+   "hint": {
+    "de": "Der Quellcode ist kostenpflichtig. Schreib uns, dann nennen wir dir den Preis. Die App selbst ist kostenlos.",
+    "pl": "Kod źródłowy jest płatny. Napisz do nas, a podamy cenę. Sama aplikacja jest bezpłatna.",
+    "en": "The source code is paid. Write to us and we will tell you the price. The app itself is free."
    }
   },
   {
@@ -4618,6 +4638,11 @@
     "de": "Quellcode (HTML, JavaScript). Kostenpflichtig.",
     "pl": "Kod źródłowy (HTML, JavaScript). Płatny.",
     "en": "Source code (HTML, JavaScript). Paid."
+   },
+   "hint": {
+    "de": "Der Quellcode ist kostenpflichtig. Schreib uns, dann nennen wir dir den Preis. Die App selbst ist kostenlos.",
+    "pl": "Kod źródłowy jest płatny. Napisz do nas, a podamy cenę. Sama aplikacja jest bezpłatna.",
+    "en": "The source code is paid. Write to us and we will tell you the price. The app itself is free."
    }
   },
   {
@@ -4635,6 +4660,11 @@
     "de": "Quellcode (C#), Testversion. Kostenpflichtig.",
     "pl": "Kod źródłowy (C#), wersja testowa. Płatny.",
     "en": "Source code (C#), test version. Paid."
+   },
+   "hint": {
+    "de": "Der Quellcode ist kostenpflichtig. Schreib uns, dann nennen wir dir den Preis. Die App selbst ist kostenlos.",
+    "pl": "Kod źródłowy jest płatny. Napisz do nas, a podamy cenę. Sama aplikacja jest bezpłatna.",
+    "en": "The source code is paid. Write to us and we will tell you the price. The app itself is free."
    }
   }
  ]

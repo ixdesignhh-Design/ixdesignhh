@@ -50,7 +50,7 @@ Lista jest w `apps/esp-flasher/firmware/index.json`, własne pliki `.bin` w tym 
 ]}
 ```
 - `cat`: `core`, `rlcd`, `cam`, `lcd`, `led`, `home`, `radio`, `test`. Pierwsza decyduje o ikonie, inną ustawia `icon` (`clock`, `media`, `games`, `lock`).
-- `img`: podgląd ekranu z folderu `firmware/`, może być w językach. `link` zamiast `builds`: program płatny, przycisk prowadzi do strony (IX Voice Dock).
+- `img`: podgląd ekranu z folderu `firmware/`, może być w językach. `link` zamiast `builds`: program na hasło (bezpłatne, na prośbę), przycisk prowadzi do strony (IX Voice Dock).
 - Adresy: `index.html?cat=rlcd` pokazuje jeden rodzaj, `index.html?fw=ix-clock` od razu wybiera program.
 - IX Clock, IX Media i IX Games to pakiety z programu stacji: `ix-smartdesk`, gałąź `firmware`, `firmware/tools/pakiety.sh`. Podglądy `ix/ix-*-{de,pl,en}.png` rysuje test `tools/host/pakiety.c`.
 - `path`: plik z folderu `firmware/` albo pełny adres `https://…`. `offset` to liczba dziesiętna (0x10000 = 65536).

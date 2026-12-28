@@ -404,5 +404,5 @@ const SKETCH=`<svg viewBox="60 215 940 880"><path class="g" d="M600 285 985 315 
 $('yr').textContent=new Date().getFullYear();
 detents($('svc'));detents($('applist'));
 let loaded=false;all();route();
-fetch('data/content.json?v=553',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{for(const k of ['projects','gallery','apps','downloads'])data[k]=Array.isArray(d[k])?d[k]:[];data.contact=d.contact||{}}).catch(()=>{failed=true}).finally(()=>{loaded=true;all();route()});
+fetch('data/content.json?v=554',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{for(const k of ['projects','gallery','apps','downloads'])data[k]=Array.isArray(d[k])?d[k]:[];data.contact=d.contact||{}}).catch(()=>{failed=true}).finally(()=>{loaded=true;all();route()});
 }

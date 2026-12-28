@@ -40,9 +40,9 @@ const copy={
   "Get APK"
  ],
  "mac": [
-  "Kaufen & laden",
-  "Kup i pobierz",
-  "Buy & download"
+  "Kostenlos laden",
+  "Pobierz za darmo",
+  "Free download"
  ],
  "scene0": [
   "Anruf",
@@ -265,14 +265,14 @@ const copy={
   "Install bundle"
  ],
  "locked": [
-  "kostenpflichtig, mit Passwort",
-  "płatne, na hasło",
-  "paid, with password"
+  "kostenlos, Passwort auf Anfrage",
+  "bezpłatne, hasło na prośbę",
+  "free, password on request"
  ],
  "pw_p": [
-  "Diese Datei ist kostenpflichtig. Nach dem Kauf bekommst du das Passwort von IX Design.",
-  "Ten plik jest płatny. Hasło dostaniesz od IX Design po zakupie.",
-  "This file is paid. You get the password from IX Design after purchase."
+  "Kostenlos zum Testen. Schreib uns, dann schicken wir dir das Passwort. Ein Kaffee auf Ko-fi ist freiwillig.",
+  "Do testów za darmo. Napisz do nas, a wyślemy hasło. Kawa na Ko-fi jest dobrowolna.",
+  "Free to test. Write to us and we will send you the password. A coffee on Ko-fi is voluntary."
  ],
  "pw_l": [
   "Passwort",
@@ -300,14 +300,14 @@ const copy={
   "The file could not be loaded."
  ],
  "pw_ask": [
-  "Kaufen und Passwort anfragen",
-  "Kup i poproś o hasło",
-  "Buy and ask for the password"
+  "Passwort anfragen",
+  "Poproś o hasło",
+  "Ask for the password"
  ],
  "pw_msg": [
-  "Hallo IX Design, ich möchte kaufen: ",
-  "Dzień dobry, chcę kupić: ",
-  "Hello IX Design, I would like to buy: "
+  "Hallo IX Design, ich hätte gern das Passwort für: ",
+  "Dzień dobry, proszę o hasło do: ",
+  "Hello IX Design, please send me the password for: "
  ],
  "pw_x": [
   "Schließen",
