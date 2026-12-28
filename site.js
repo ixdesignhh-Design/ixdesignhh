@@ -11,6 +11,7 @@ const nav=(navigator.language||'de').slice(0,2);
 const dlLang=location.hash.startsWith('#download-')&&new URLSearchParams(location.search).get('lang');
 let lang=(['de','pl','en'].includes(dlLang)&&dlLang)||store.get('ix-lang')||(T[nav]?nav:'de');if(!T[lang])lang='de';
 let data={contact:{},projects:[],gallery:[],apps:[],downloads:[]},failed=false;
+const LEGAL={de:{impressum:'Impressum',datenschutz:'Datenschutz',agb:'AGB'},pl:{impressum:'Impressum',datenschutz:'Prywatność',agb:'Regulamin'},en:{impressum:'Impressum',datenschutz:'Privacy',agb:'Terms'}};
 let svc=0,app=0,running=false,os='all',cat='all',pcat='all',proj=null;
 const t=()=>T[lang],still=matchMedia('(prefers-reduced-motion:reduce)');
 const wa=m=>'https://wa.me/'+TEL().replace(/\D/g,'')+'?text='+encodeURIComponent(m);
@@ -44,7 +45,7 @@ if(navigator.maxTouchPoints){
 
 /* ---------- język ---------- */
 function texts(){
- document.documentElement.lang=lang;
+ document.documentElement.lang=lang;document.querySelectorAll('[data-legal]').forEach(a=>{a.textContent=LEGAL[lang][a.dataset.legal];a.href='recht.html?lang='+lang+'#'+a.dataset.legal});
  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t()[e.dataset.t]});
  document.querySelectorAll('[data-tl]').forEach(e=>{e.setAttribute('aria-label',t()[e.dataset.tl]);if(e.matches('.ib'))e.title=t()[e.dataset.tl]});
  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang))}
@@ -130,7 +131,7 @@ function apps(){
 function go(i,run){const n=data.apps.length;if(!n)return;app=(i+n)%n;running=!!run;press('applist',app);const c=$('applist').children[app];if(small.matches&&!full())$('applist').scrollTo({left:c.offsetLeft-20,behavior:'smooth'});stage()}
 /* aplikacja na telefon lub komputer: zamiast uruchamiania w ramce jest pobieranie */
 const dlOf=a=>a&&a.dl?data.downloads.find(d=>d.id===a.dl):null;
-const unlockLabel=d=>d.id==='lena-mac'?({pl:'Kawa lub kod',de:'Kaffee oder Code',en:'Coffee or code'})[lang]:t().unlock;
+const unlockLabel=d=>d.id==='lena-mac'?({pl:'Bezpłatny kod',de:'Kostenloser Code',en:'Free code'})[lang]:t().unlock;
 const dlBtn=(d,c='')=>d.kind==='lock'?el('button',{class:'btn gh '+c,onclick(){askPass(d)}},unlockLabel(d),el('span',{},d.id==='lena-mac'?'Mac Intel · '+d.version:[(d.os||[]).map(k=>OS[k]).join(', '),d.size].filter(Boolean).join(' · '))):el('a',{class:'btn '+c,href:safeUrl(d.url)||'#',download:!/^https?:/.test(d.url),rel:'noopener','data-ix-click':true},t().get,el('span',{},[(d.os||[]).map(k=>OS[k]).join(', '),d.size].filter(Boolean).join(' · ')));
 /* AR działa tylko poza ramką: na telefonie i tablecie główny przycisk otwiera aplikację osobno */
 const arBtn=(a,c='')=>a.ar&&navigator.maxTouchPoints>0?el('a',{class:'btn '+c,href:appUrl(a)||'#',target:'_blank',rel:'noopener','data-ix-click':true},t().run_ar,el('span',{},'→')):null;
@@ -214,9 +215,9 @@ async function unlockedBlob(d,pass,signal,progress){
 function askPass(d){
  const x=t(),dlg=$('pw'),coffee=d.coffee&&KOFI(),mac=d.id==='lena-mac';
  const copy={
-  pl:['Kawa lub kod','Kod dostępu','Postaw kawę na Ko-fi','Dzień dobry, proszę o kod dostępu do ','Pobieram','Nie udało się pobrać pliku. Spróbuj ponownie.','Mac Intel · macOS 13+ · wersja testowa bez podpisu Apple Developer ID'],
-  de:['Kaffee oder Code','Zugangscode','Kaffee auf Ko-fi spendieren','Hallo, ich hätte gern den Zugangscode für ','Download','Download fehlgeschlagen. Bitte erneut versuchen.','Intel-Mac · macOS 13+ · Testversion ohne Apple Developer ID-Signatur'],
-  en:['Coffee or code','Access code','Buy a coffee on Ko-fi','Hello, please send me the access code for ','Downloading','Download failed. Please try again.','Intel Mac · macOS 13+ · test build without an Apple Developer ID signature']
+  pl:['Bezpłatny kod','Kod dostępu','Postaw kawę na Ko-fi','Dzień dobry, proszę o kod dostępu do ','Pobieram','Nie udało się pobrać pliku. Spróbuj ponownie.','Mac Intel · macOS 13+ · wersja testowa bez podpisu Apple Developer ID'],
+  de:['Kostenloser Code','Zugangscode','Kaffee auf Ko-fi spendieren','Hallo, ich hätte gern den Zugangscode für ','Download','Download fehlgeschlagen. Bitte erneut versuchen.','Intel-Mac · macOS 13+ · Testversion ohne Apple Developer ID-Signatur'],
+  en:['Free code','Access code','Buy a coffee on Ko-fi','Hello, please send me the access code for ','Downloading','Download failed. Please try again.','Intel Mac · macOS 13+ · test build without an Apple Developer ID signature']
  }[lang];
  const inp=el('input',{class:'in',id:'pw_in',type:'password',autocomplete:'off',spellcheck:'false','aria-describedby':'pw_err',required:true}),
  err=el('p',{class:'err',id:'pw_err',role:'alert'}),
@@ -403,5 +404,5 @@ const SKETCH=`<svg viewBox="60 215 940 880"><path class="g" d="M600 285 985 315 
 $('yr').textContent=new Date().getFullYear();
 detents($('svc'));detents($('applist'));
 let loaded=false;all();route();
-fetch('data/content.json?v=552',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{for(const k of ['projects','gallery','apps','downloads'])data[k]=Array.isArray(d[k])?d[k]:[];data.contact=d.contact||{}}).catch(()=>{failed=true}).finally(()=>{loaded=true;all();route()});
+fetch('data/content.json?v=553',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{for(const k of ['projects','gallery','apps','downloads'])data[k]=Array.isArray(d[k])?d[k]:[];data.contact=d.contact||{}}).catch(()=>{failed=true}).finally(()=>{loaded=true;all();route()});
 }

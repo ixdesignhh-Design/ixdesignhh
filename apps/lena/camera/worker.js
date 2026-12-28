@@ -1,5 +1,10 @@
 // Finds faces in its own thread, so the avatar keeps its frame rate. Everything is local: no picture leaves the device.
 import {FaceDetector} from './vision_bundle.mjs';
+// MediaPipe carries its own usage statistics (odml.pa.googleapis.com). Requests to other hosts are refused here.
+const own=u=>{const x=new URL(u,location.href);return x.origin===location.origin||x.protocol==='blob:'||x.protocol==='data:'};
+const load=self.fetch.bind(self);self.fetch=(r,o)=>own(r?.url||r)?load(r,o):Promise.reject(new TypeError('blocked'));
+const open0=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u,...a){if(!own(u))throw new TypeError('blocked');return open0.call(this,m,u,...a)};
+if(self.navigator?.sendBeacon)self.navigator.sendBeacon=()=>false;
 const at=n=>new URL(n,import.meta.url).href;let det;
 onmessage=async({data})=>{
  try{

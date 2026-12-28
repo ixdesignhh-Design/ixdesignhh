@@ -129,9 +129,9 @@
       "en": "Licence and download"
      },
      "p": {
-      "de": "Im Browser kostenlos: privat, zum Lernen und Testen|Gewerbliche Nutzung nur mit schriftlicher Zustimmung|Code, Kopf und Bilder dürfen nicht kopiert oder verkauft werden|Intel-Mac 5.5.2 – gib deinen iX-Code ein oder spendiere einen Kaffee auf Ko-fi mit dem Hinweis „Lena Mac“. Wir senden dir den Code persönlich.|Das separate Python-3-Paket 5.4 für Windows, Linux und macOS findest du unter Downloads.",
-      "pl": "W przeglądarce bezpłatnie: prywatnie, do nauki i testów|Użycie komercyjne tylko za pisemną zgodą|Kodu, głowy i zdjęć nie wolno kopiować ani sprzedawać|Mac Intel 5.5.2 – wpisz kod od iX lub postaw kawę na Ko-fi z dopiskiem „Lena Mac”. Kod wyślemy ręcznie.|Osobny pakiet Python 3 w wersji 5.4 dla Windows, Linux i macOS znajdziesz w sekcji Do pobrania.",
-      "en": "Free in the browser: private use, learning and testing|Commercial use only with written permission|The code, head and pictures may not be copied or sold|Intel Mac 5.5.2 – enter your iX code or buy a coffee on Ko-fi with the message “Lena Mac”. We’ll send the code personally.|Find the separate Python 3 package 5.4 for Windows, Linux and macOS under Downloads."
+      "de": "Im Browser kostenlos: privat, zum Lernen und Testen|Gewerbliche Nutzung nur mit schriftlicher Zustimmung|Code, Kopf und Bilder dürfen nicht kopiert oder verkauft werden|Intel-Mac 5.5.2: Der Code ist kostenlos, schreib uns. Eine Unterstützung auf Ko-fi ist freiwillig|Das separate Python-3-Paket 5.4 für Windows, Linux und macOS findest du unter Downloads.",
+      "pl": "W przeglądarce bezpłatnie: prywatnie, do nauki i testów|Użycie komercyjne tylko za pisemną zgodą|Kodu, głowy i zdjęć nie wolno kopiować ani sprzedawać|Mac Intel 5.5.2: kod jest bezpłatny, napisz do nas. Wsparcie na Ko-fi jest dobrowolne|Osobny pakiet Python 3 w wersji 5.4 dla Windows, Linux i macOS znajdziesz w sekcji Do pobrania.",
+      "en": "Free in the browser: private use, learning and testing|Commercial use only with written permission|The code, head and pictures may not be copied or sold|Intel Mac 5.5.2: the code is free, just write to us. Support on Ko-fi is voluntary|Find the separate Python 3 package 5.4 for Windows, Linux and macOS under Downloads."
      }
     }
    ],
@@ -4282,14 +4282,14 @@
    "coffee": true,
    "sha256": "6f2f35468bc5a626165957b5505f8cb38bb1fc8e9761dcdf33df3ce26f4d65c5",
    "text": {
-    "de": "macOS 13+ · Code von iX oder nach einem Kaffee auf Ko-fi.",
-    "pl": "macOS 13+ · Kod od iX lub po kawie na Ko-fi.",
-    "en": "macOS 13+ · Code from iX or after a coffee on Ko-fi."
+    "de": "macOS 13+ · Der Code ist kostenlos, schreib uns.",
+    "pl": "macOS 13+ · Kod jest bezpłatny, napisz do nas.",
+    "en": "macOS 13+ · The code is free, just write to us."
    },
    "hint": {
-    "de": "Du hast einen Code von iX? Gib ihn unten ein. Sonst spendiere uns auf Ko-fi einen Kaffee mit der Nachricht „Lena Mac“. Nach der Bestätigung schicken wir dir den Code persönlich.",
-    "pl": "Masz kod od iX? Wpisz go poniżej. Jeśli potrzebujesz kodu, postaw kawę na Ko-fi i dopisz „Lena Mac”. Po potwierdzeniu wsparcia wyślemy Ci kod ręcznie.",
-    "en": "Already have an iX code? Enter it below. Otherwise, buy us a coffee on Ko-fi and include “Lena Mac” in your message. Once we confirm your support, we’ll send you the code personally."
+    "de": "Der Code ist kostenlos. Schreib uns per WhatsApp oder E-Mail, dann schicken wir ihn dir. Eine Unterstützung auf Ko-fi ist freiwillig.",
+    "pl": "Kod jest bezpłatny. Napisz do nas na WhatsAppie lub e-mailem, a go wyślemy. Wsparcie na Ko-fi jest dobrowolne.",
+    "en": "The code is free. Write to us on WhatsApp or by email and we will send it. Support on Ko-fi is voluntary."
    }
   },
   {
@@ -4307,14 +4307,14 @@
    "file": "IX-Lena-5.4.zip",
    "coffee": true,
    "text": {
-    "de": "Lena lokal auf dem eigenen Computer. Braucht Python 3. Passwort nach einem Kaffee auf Ko-fi.",
-    "pl": "Lena lokalnie na własnym komputerze. Wymaga Pythona 3. Hasło po kawie na Ko-fi.",
-    "en": "Lena running locally on your own computer. Needs Python 3. Password after a coffee on Ko-fi."
+    "de": "Lena lokal auf dem eigenen Computer. Braucht Python 3. Das Passwort ist kostenlos, schreib uns.",
+    "pl": "Lena lokalnie na własnym komputerze. Wymaga Pythona 3. Hasło jest bezpłatne, napisz do nas.",
+    "en": "Lena running locally on your own computer. Needs Python 3. The password is free, just write to us."
    },
    "hint": {
-    "de": "Spendiere uns einen Kaffee auf Ko-fi und schreibe „Lena“ in die Nachricht. Wir schicken dir das Passwort.",
-    "pl": "Postaw nam kawę na Ko-fi i wpisz w wiadomości „Lena”. Odeślemy Ci hasło.",
-    "en": "Buy us a coffee on Ko-fi and write “Lena” in the message. We send you the password."
+    "de": "Das Passwort ist kostenlos. Schreib uns per WhatsApp oder E-Mail, dann schicken wir es dir. Eine Unterstützung auf Ko-fi ist freiwillig.",
+    "pl": "Hasło jest bezpłatne. Napisz do nas na WhatsAppie lub e-mailem, a je wyślemy. Wsparcie na Ko-fi jest dobrowolne.",
+    "en": "The password is free. Write to us on WhatsApp or by email and we will send it. Support on Ko-fi is voluntary."
    }
   },
   {

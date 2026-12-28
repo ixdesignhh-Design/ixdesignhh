@@ -478,3 +478,9 @@ footer p{margin:0 auto 0 0}
 #pw .err:empty{min-height:0;margin:6px 0}
 #pw .btn:disabled{opacity:.7;cursor:progress}
 @media(max-width:480px){#pw{padding:18px}#pw p{font-size:15px}}
+
+/* Impressum, Datenschutz, AGB: na komputerze w nagłówku, na telefonie pod treścią */
+.legal{display:flex;gap:0 22px;justify-content:center;font-size:14px;font-weight:600}
+.legal a{color:var(--mut);padding:12px 0;text-underline-offset:4px}
+@media (min-width:981px){.site-body{position:relative}.legal{position:absolute;top:14px;left:50%;transform:translateX(-50%)}}
+.legal2{display:flex;gap:0 22px;flex-basis:100%}@media (min-width:981px){.legal2{display:none}}

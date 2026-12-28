@@ -13,7 +13,7 @@ class Sight{
    this.stream=s;s.getVideoTracks()[0].onended=()=>{if(run===this.run){this.stop();onEvent('ended')}};
    const v=this.video=document.createElement('video');v.muted=v.playsInline=true;v.srcObject=s;await v.play();
    if(run!==this.run)return;
-   const w=this.worker=new Worker(new URL('camera/worker.js',document.baseURI),{type:'module'});
+   const w=this.worker=new Worker(new URL('camera/worker.js?v=553',document.baseURI),{type:'module'});
    await new Promise((ok,no)=>{const late=setTimeout(()=>no(Error('camera-model')),40000);w.onerror=()=>{clearTimeout(late);no(Error('camera-model'))};w.onmessage=({data})=>{clearTimeout(late);data.ready?ok():no(Error('camera-model'))};w.postMessage({init:true})});
    if(run!==this.run)return;
    this.busy=false;w.onmessage=({data})=>{this.busy=false;if(data.error){if(++this.bad>20){this.stop();onEvent('failed')}return}this.bad=0;this.take(data)};this.bad=0;
