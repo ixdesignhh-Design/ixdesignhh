@@ -3958,9 +3958,9 @@
    "url": "apps/lena/index.html",
    "img": "media/app-lena.jpg",
    "text": {
-    "de": "Probiere Lena 5.5.2 im Browser aus. Starte das Beispielgespräch oder aktiviere die Kamera, damit Lena dir mit dem Blick folgt.",
-    "pl": "Wypróbuj Lenę 5.5.2 w przeglądarce. Włącz pokaz rozmowy lub kamerę, by Lena podążała za Tobą wzrokiem.",
-    "en": "Try Lena 5.5.2 in your browser. Play the sample conversation or switch on the camera so her gaze follows you."
+    "de": "Probiere Lena 5.6 im Browser aus. Starte das Beispielgespräch oder aktiviere die Kamera, damit Lena dir mit dem Blick folgt.",
+    "pl": "Wypróbuj Lenę 5.6 w przeglądarce. Włącz pokaz rozmowy lub kamerę, by Lena podążała za Tobą wzrokiem.",
+    "en": "Try Lena 5.6 in your browser. Play the sample conversation or switch on the camera so her gaze follows you."
    },
    "i18n": true
   },

@@ -334,9 +334,9 @@ function frame(now){
  if(hd)rig.orbit=Number($('angle').value);else p.eyeSize=Number($('eyeSize').value)/100;try{rig.draw(p);if(!started){started=true;$('waiting').hidden=true}}catch(err){failed(err)}
 }
 async function loadHead(){
- const image=async n=>{const i=new Image();i.src='./head/'+(n==='portrait'?'portrait.webp':n)+'?v=5';await i.decode();return i};
- const names=['skin','bg','hair','bun','body','side','smile','open','lids','closed'],[bin,eyes,ears,teeth,mouth,portrait,...pics]=await Promise.all([fetch('./head/lena3d.bin?v=5').then(r=>{if(!r.ok)throw Error('head');return r.arrayBuffer()}),image('eyes.png'),image('ears.png'),image('teeth.png'),image('mouth.png'),image('portrait'),...names.map(n=>image(n+'.webp'))]);
- rig=new Portrait($('face'),bin,{eyes,ears,teeth,mouth,portrait,...Object.fromEntries(names.map((n,i)=>[n,pics[i]]))});
+ const image=async n=>{const i=new Image();i.src='./head/'+(n==='portrait'?'portrait.webp':n)+'?v=561';await i.decode();return i};
+ const names=['skin','bg','hair','bun','bust','side','smile','open','lids','closed'],[bin,mouth3d,eyes,ears,portrait,...pics]=await Promise.all([fetch('./head/lena3d.bin?v=5').then(r=>{if(!r.ok)throw Error('head');return r.arrayBuffer()}),...['mouth3d'].map(n=>fetch('./head/'+n+'.bin?v=560').then(r=>{if(!r.ok)throw Error('head');return r.arrayBuffer()})),image('eyes.png'),image('ears.png'),image('portrait'),...names.map(n=>image(n+'.webp'))]);
+ rig=new Portrait($('face'),bin,{eyes,ears,mouth3d,portrait,...Object.fromEntries(names.map((n,i)=>[n,pics[i]]))});
  $('renderer').textContent='Lena iX · model z 4.3 · mimika 5.4';
 }
 const choice=$('avatar'),override=/^#model=(ingrid|clara|freya|classic)$/.exec(location.hash||'');choice.value=override?.[1]||pref('avatar')||'classic';if(!choice.value)choice.value='classic';
