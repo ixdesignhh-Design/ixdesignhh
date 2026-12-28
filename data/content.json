@@ -26,9 +26,9 @@
     "en": "Lena gives any voice a face. Open her in the browser on a second monitor or a tablet, and she moves her lips to the voice of your AI agent, a narrator or a recording. When you speak, she listens, nods and senses when you are done. Everything runs on your device."
    },
    "points": {
-    "de": "Hört mitten im Satz zu und reagiert auf Lautstärke, Tonhöhe und Pausen|Lässt sich unterbrechen|3D-Kopf mit eigenen Augen, Zähnen und beweglichem Kiefer|Lippen folgen einer Audiodatei, dem Mikrofon oder dem Ton eines Browser-Tabs|Eigener Verhaltens-Algorithmus, der Ton bleibt auf dem Gerät|Deutsch, Polnisch und Englisch",
-    "pl": "Słucha w trakcie zdania i reaguje na głośność, wysokość głosu i pauzy|Daje sobie przerwać|Głowa 3D z osobnymi oczami, zębami i ruchomą żuchwą|Usta podążają za plikiem audio, mikrofonem albo dźwiękiem karty przeglądarki|Własny algorytm zachowania, dźwięk zostaje na urządzeniu|Po polsku, niemiecku i angielsku",
-    "en": "Listens in mid-sentence and reacts to loudness, pitch and pauses|Can be interrupted|3D head with separate eyes, teeth and a moving jaw|Lips follow an audio file, the microphone or the sound of a browser tab|Our own behaviour algorithm, sound stays on the device|German, Polish and English"
+    "de": "Hört mitten im Satz zu und reagiert auf Lautstärke, Tonhöhe und Pausen|Lässt sich unterbrechen|3D-Kopf mit eigenen Augen, Zähnen und beweglichem Kiefer|Lippen folgen einer Audiodatei, dem Mikrofon oder dem Ton eines Browser-Tabs|Eigener Verhaltens-Algorithmus, der Ton bleibt auf dem Gerät|Deutsch, Polnisch und Englisch|Vier Figuren und zehn Einstellungen für den Gesichtsausdruck",
+    "pl": "Słucha w trakcie zdania i reaguje na głośność, wysokość głosu i pauzy|Daje sobie przerwać|Głowa 3D z osobnymi oczami, zębami i ruchomą żuchwą|Usta podążają za plikiem audio, mikrofonem albo dźwiękiem karty przeglądarki|Własny algorytm zachowania, dźwięk zostaje na urządzeniu|Po polsku, niemiecku i angielsku|Cztery postacie i dziesięć ustawień mimiki",
+    "en": "Listens in mid-sentence and reacts to loudness, pitch and pauses|Can be interrupted|3D head with separate eyes, teeth and a moving jaw|Lips follow an audio file, the microphone or the sound of a browser tab|Our own behaviour algorithm, sound stays on the device|German, Polish and English|Four characters and ten expression settings"
    },
    "media": [
     {
@@ -59,7 +59,7 @@
    ],
    "app": "lena",
    "site": "apps/lena/opis.html",
-   "credit": "© 2026 IX DESIGN. Lena ist eine fiktive Person, die Vorlagenbilder wurden mit KI erzeugt. Kopfform nach MakeHuman (CC0), Lippenerkennung mit HeadAudio von Mika Suominen (MIT).",
+   "credit": "© 2026 IX DESIGN. Lena ist eine fiktive Person, die Vorlagenbilder wurden mit KI erzeugt. Kopfform nach MakeHuman (CC0), Lippenerkennung mit HeadAudio von Mika Suominen (MIT), weitere Figuren mit Photohuman von Shawn Wilkinson (MIT) und Google GNM (Apache 2.0). Claude: Anthropic.",
    "tone": "blue",
    "more": [
     {
@@ -72,6 +72,18 @@
       "de": "Sprachgespräch mit dem Agenten in einem Tab von Chrome oder Edge öffnen|Lena in einem eigenen Fenster starten und auf den zweiten Monitor ziehen|„Computerton“ klicken, den Tab wählen und den Ton freigeben|Mikrofon erlauben und mit F ins Vollbild",
       "pl": "Otwórz rozmowę głosową z agentem w karcie Chrome lub Edge|Uruchom Lenę w osobnym oknie i przeciągnij je na drugi monitor|Kliknij „Dźwięk komputera”, wskaż kartę i zaznacz udostępnianie dźwięku|Zezwól na mikrofon i naciśnij F, żeby włączyć pełny ekran",
       "en": "Open the voice chat with your agent in a Chrome or Edge tab|Start Lena in her own window and drag it to the second monitor|Click “Computer audio”, pick the tab and share its audio|Allow the microphone and press F for full screen"
+     }
+    },
+    {
+     "h": {
+      "de": "So läuft es mit Claude auf dem Computer",
+      "pl": "Jak używać z zainstalowanym Claude",
+      "en": "How to use it with Claude installed"
+     },
+     "p": {
+      "de": "Lena in Chrome starten und „Computerton“ klicken|Den ganzen Bildschirm wählen und den Systemton freigeben|In der Claude-App den Sprachmodus einschalten und sprechen|Auf dem Mac: macOS 14.2 und Chrome 141 oder neuer",
+      "pl": "Uruchom Lenę w Chrome i kliknij „Dźwięk komputera”|Wybierz cały ekran i włącz udostępnianie dźwięku systemu|W aplikacji Claude włącz tryb głosowy i mów|Na Macu: macOS 14.2 i Chrome 141 lub nowsze",
+      "en": "Start Lena in Chrome and click “Computer audio”|Choose the entire screen and share system audio|Turn on voice mode in the Claude app and speak|On a Mac: macOS 14.2 and Chrome 141 or later"
      }
     },
     {
@@ -4231,10 +4243,10 @@
     "linux"
    ],
    "kind": "lock",
-   "version": "4.3",
-   "size": "1,8 MB",
-   "url": "files/lena-pakiet-8022e5cf.ixlock",
-   "file": "IX-Lena-4.3.zip",
+   "version": "5.4",
+   "size": "24 MB",
+   "url": "files/lena-pakiet-e08f62dc.ixlock",
+   "file": "IX-Lena-5.4.zip",
    "coffee": true,
    "text": {
     "de": "Lena lokal auf dem eigenen Computer. Braucht Python 3. Passwort nach einem Kaffee auf Ko-fi.",

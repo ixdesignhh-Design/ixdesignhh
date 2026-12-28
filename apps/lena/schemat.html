@@ -15,6 +15,6 @@ figcaption{flex:none;display:flex;gap:14px;align-items:center;min-height:84px}fi
 @media (max-width:640px){body{font-size:14px}figcaption{min-height:96px}}
 </style></head><body><div id="tabs" role="group"></div><figure id="f"></figure>
 <script>{const q=new URLSearchParams(location.search),l=q.get('lang')||(navigator.language||'').slice(0,2);document.documentElement.lang=['pl','de','en'].includes(l)?l:'en'}</script>
-<script src="schemat.js?v=3"></script>
+<script src="schemat.js?v=5"></script>
 <script>{const n=Math.min(4,Math.max(1,+new URLSearchParams(location.search).get('s')||1))-1,s=SCH(document.getElementById('f'),n),t=document.getElementById('tabs');
 s.names().forEach((x,i)=>{const b=document.createElement('button');b.textContent=x;b.setAttribute('aria-pressed',i===n);b.onclick=()=>{[...t.children].forEach((c,k)=>c.setAttribute('aria-pressed',k===i));s.set(i)};t.append(b)})}</script></body></html>

@@ -6,13 +6,13 @@ const localApp=['127.0.0.1','localhost'].includes(location.hostname);
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let localSpeech=false,recognition=null,aborter=null,chatHistory=[],modelName='';
 if(localApp&&SR)$('source').add(new Option('Rozmowa z AI · Ollama','chat'));
-const prefs=['zoom','mood','strength','sensitivity','source','testline','voices'];
-function pref(k){try{return localStorage.getItem('ixlena.'+k)}catch{}}
-function save(k){try{localStorage.setItem('ixlena.'+k,$(k).value)}catch{}}
+const prefs=['pace','eyeSize','patience','quality','angle','zoom','mood','strength','sensitivity','source','testline','voices'];
+function pref(k){try{return localStorage.getItem('ixlena.'+(k==='avatar'?'model51':k))}catch{return null}}
+function save(k){try{localStorage.setItem('ixlena.'+(k==='avatar'?'model51':k),$(k).value)}catch{}}
 for(const k of prefs){let el=$(k);if(k!=='voices'&&pref(k)!==null)el.value=pref(k);el.onchange=()=>save(k)}
 function showMessage(s,delay=6000){clearTimeout(noticeTimer);$('toast').hidden=!s;$('toast').textContent=s;noticeTimer=setTimeout(()=>$('toast').hidden=true,delay)}
-function labels(){for(let [k,d] of [['strength','exp'],['sensitivity','sens'],['zoom','zoomVal']])$(d).textContent=$(k).value+'%'}
-for(const k of ['strength','sensitivity','zoom'])$(k).oninput=labels;
+function labels(){for(let [k,d] of [['eyeSize','eyeVal'],['strength','exp'],['sensitivity','sens'],['zoom','zoomVal']])$(d).textContent=$(k).value+'%'}
+for(const k of ['strength','sensitivity','zoom','eyeSize'])$(k).oninput=labels;
 labels();
 function updateUI(s){
  statusText.textContent=s;
@@ -29,12 +29,12 @@ $('stage').onclick=()=>controls(document.body.classList.contains('quiet'));
 document.onmousemove=ev=>{if(document.fullscreenElement&&ev.movementX**2+ev.movementY**2>6)controls(true)};
 async function wake(){if(!lock&&document.visibilityState==='visible'&&(mode||document.fullscreenElement)){try{lock=await navigator.wakeLock.request('screen');lock.onrelease=()=>lock=null}catch{}}}
 function release(){if(!mode&&!document.fullscreenElement&&lock){lock.release();lock=null}}
-document.onvisibilitychange=()=>{wake();if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{})};
+document.onvisibilitychange=()=>{wake();if(earCtx?.state==='suspended')earCtx.resume().catch(()=>{});if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{})};
 document.onfullscreenchange=()=>{controls(true);wake();release()};
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else document.documentElement.webkitRequestFullscreen()}catch{controls(false);showMessage('Przeglądarka zablokowała pełny ekran. Otwórz aplikację w osobnym oknie. Na Macu możesz użyć ⌃⌘F.')}};
 $('options').onclick=()=>{E.showModal();clearTimeout(hideTimer);listMics();sourceInfo()};
 E.onclose=()=>controls(true);$('close').onclick=()=>E.close();E.onclick=ev=>{if(ev.target===E&&ev.clientX<E.getBoundingClientRect().left)E.close()};
-document.onkeydown=e=>{if(E.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;let k=e.key.toLowerCase();if(k==='f')$('full').click();if(k==='s')stop();if(k===' '&&!$('ask').hidden){e.preventDefault();ask()}if(k==='h')$('stage').click();if(k==='escape')controls(true)};
+document.onkeydown=e=>{if(E.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;let k=e.key.toLowerCase();if(k==='m')$('showcase').click();if(k==='f')$('full').click();if(k==='s')stop();if(k===' '&&!$('ask').hidden){e.preventDefault();ask()}if(k==='h')$('stage').click();if(k==='escape')controls(true)};
 async function listMics(){
  try{const a=await navigator.mediaDevices.enumerateDevices(),el=$('devices'),old=el.value;
  el.replaceChildren(new Option('Domyślny mikrofon',''));
@@ -44,7 +44,7 @@ async function listMics(){
 }
 function sourceInfo(){
  const s=$('source').value;$('models').hidden=s!=='chat';if(s==='chat'&&E.open)loadModels();$('devices').hidden=s!=='mic'&&s!=='ear';
- $('hint').textContent={chat:'Wymaga uruchomionej Ollamy z pobranym modelem. Po kliknięciu zadaj jedno pytanie po polsku do domyślnego mikrofonu. Rozpoznawanie mowy i synteza mogą używać usług online przeglądarki. Pytanie trafi do wybranego modelu.',ear:'Lena słucha Ciebie i reaguje w trakcie zdania. Ustami nie rusza, bo to Ty mówisz.',mic:'Lena porusza ustami do głosu z mikrofonu. Użyj, gdy AI mówi z innego urządzenia.',system:'Wybierz kartę z rozmową AI i zaznacz udostępnianie dźwięku. Dla innych aplikacji wybierz cały ekran z dźwiękiem, jeśli ta opcja jest dostępna.',file:'Wybierz nagranie głosu z urządzenia. Lena odtworzy je i poruszy ustami.'}[s];
+ $('hint').textContent={chat:'Wymaga uruchomionej Ollamy z pobranym modelem. Po kliknięciu zadaj jedno pytanie po polsku do domyślnego mikrofonu. Rozpoznawanie mowy i synteza mogą używać usług online przeglądarki. Pytanie trafi do wybranego modelu.',ear:'Lena słucha Ciebie i reaguje w trakcie zdania. Ustami nie rusza, bo to Ty mówisz.',mic:'Lena porusza ustami do głosu z mikrofonu. Użyj, gdy AI mówi z innego urządzenia.',system:'Udostępnij dźwięk karty AI. Lena używa też mikrofonu do słuchania Ciebie. Dla innych aplikacji wybierz cały ekran z dźwiękiem, jeśli ta opcja jest dostępna.',file:'Wybierz nagranie głosu z urządzenia. Lena odtworzy je i poruszy ustami.'}[s];
  $('start').textContent=s==='file'?'Wybierz plik':s==='chat'?'Zadaj pytanie':'Połącz';
 }
 $('source').onchange=()=>{save('source');sourceInfo();if(!mode)updateUI('Gotowa')};
@@ -54,7 +54,7 @@ sourceInfo();updateUI('Gotowa');
 function stop(keepChat=false){
  if(recognition){recognition.onend=recognition.onerror=recognition.onresult=null;recognition.abort();recognition=null}if(aborter)aborter.abort();aborter=null;
  if(keepChat!==true){chatHistory=[];modelName='';$('answer').hidden=true;$('ask').hidden=true;document.body.classList.remove('chat')}
- generation++;mode='';test=null;phase='';closeEar();
+ generation++;mode='';test=null;phase='';closeEar();mind.ear.reset();voice=energy=0;peakDb=-40;barge=0;if(keepChat!==true){mind.reset(performance.now());endShow()}else if(mind.state==='thinking')mind.go('waiting',performance.now());
  if(window.speechSynthesis?.speaking||window.speechSynthesis?.pending)window.speechSynthesis.cancel();
  if(stream){for(let t of stream.getTracks())t.stop();stream=null}
  if(player){player.pause();player.removeAttribute('src');player.load();player=null}
@@ -166,12 +166,12 @@ let peakDb=-40;
 // The ear: a second audio path that only listens to the person and never moves the lips.
 const mind=new Mind(),earWave=new Float32Array(2048);
 let earStream,earCtx,earAn,earNode,phase='';
-function closeEar(){if(earStream)for(const t of earStream.getTracks())t.stop();earStream=null;if(earCtx)earCtx.close().catch(()=>{});earCtx=earAn=earNode=null}
+function closeEar(){if(earStream)for(const t of earStream.getTracks()){t.onended=null;t.stop()};earStream=null;if(earCtx)earCtx.close().catch(()=>{});earCtx=earAn=earNode=null}
 async function openEar(id){
  const device=$('devices').value;
  const s=await navigator.mediaDevices.getUserMedia({video:false,audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false,...(device?{deviceId:{exact:device}}:{})}});
  if(id!==generation){s.getTracks().forEach(t=>t.stop());return false}
- earStream=s;earCtx=new AudioContext({latencyHint:'interactive'});earCtx.resume().catch(()=>{});
+ earStream=s;for(const t of s.getAudioTracks())t.onended=()=>{if(id===generation){closeEar();mind.ear.reset();if(mode==='ear')stop();showMessage('Mikrofon odłączony.')}};earCtx=new AudioContext({latencyHint:'interactive'});earCtx.resume().catch(()=>{});
  earAn=earCtx.createAnalyser();earAn.fftSize=2048;earNode=earCtx.createMediaStreamSource(s);earNode.connect(earAn);mind.ear.reset();listMics();return true
 }
 function speechTimeline(text){ // approximate Polish letter durations, digraphs count as one sound
@@ -205,11 +205,13 @@ function speechTimeline(text){ // approximate Polish letter durations, digraphs 
  out.push({at:time,pose:14});return out
 }
 function audioSample(now,dt){
- let level=0,pose=poses[14];
+ let level=0,pose=poses[14],poseId=14;
  if(test){
  const L=test.line,at=L[Math.min(test.index,L.length-1)].at+now-test.time;
  let i=test.cursor;while(i>0&&L[i].at>at)i--;while(i<L.length-1&&L[i+1].at<=at)i++;test.cursor=i;
- pose=poses[L[i].pose];level=L[i].pose===14?0:.8+.14*Math.cos(L[i].at*.0061);
+ poseId=L[i].pose;pose=poses[poseId];
+ const next=L[i+1];if(next&&next.pose!==14&&poseId!==14){const anticipation=clamp(1-(next.at-at)/42);pose=mix(pose,poses[next.pose],anticipation*.46)}
+ level=L[i].pose===14?0:.8+.14*Math.cos(L[i].at*.0061);
  }else if(an){
  an.getFloatTimeDomainData(wave);let e=0;for(let i=1024;i<2048;i++)e+=wave[i]*wave[i];
  const db=10*Math.log10(e/1024+1e-10),gate=-22-Number($('sensitivity').value)*.52;
@@ -221,47 +223,138 @@ function audioSample(now,dt){
  if(level>0){
  pose=spectralPose(wave,ctx.sampleRate);
  const v=worklet?worklet.visemeActive:-1;
- if(v>=0&&v!==14)pose=mix(pose,poses[v],v===5||v===9?.7:.2);
+ if(v>=0&&v!==14){poseId=v;pose=mix(pose,poses[v],v===5||v===9?.85:v<5?.31:.58)}
  }}
- return [level,pose]
+ return [level,pose,poseId]
 }
+let windowStart=0,windowCount=0,slowWindows=0,lastSound=0,heldSound=null,earTime=0;
 let nextLabel=0,last=0,avg=0,nextMeter=0,energy=0,voice=0;
 const p={open:0,round:0,wide:0,teeth:0,tuck:0,inner:0,smile:0,brow:0,frown:0,squint:0,skew:0,blink:0,yaw:0,pitch:0,roll:0,shift:0,nod:0,breathe:0,look:0,glance:0,zoom:1};
-// Chosen expression is a tint over the behaviour: smile, brow, squint, frown, inner brow, tilt
-const tints={auto:[0,0,0,0,0,0],calm:[-.04,0,0,0,0,0],warm:[.8,2,.06,0,1,.012],focus:[-.3,-5,.08,.8,-2,0],wonder:[.2,11,-.14,0,3,-.03],worry:[-.85,0,.05,.45,11,.02]};
+let showAt=0,lastCue='',started=false,fatal=false;
+const cues=[[0,'wonder','Zaciekawienie'],[.7,'articulation','Artykulacja · bez dźwięku'],[4.25,'warm','Uśmiech'],[5.95,'bored','Znudzenie'],[8.3,'surprise','Zaskoczenie'],[9.9,'doubt','Sceptycyzm'],[11.5,'laugh','Rozbawienie'],[13.3,'calm','Spokój']];
+const diction=speechTimeline('Halo, tu Lena. Ładna pogoda!');
+// Silent articulation test. The live audio path always takes priority.
+function previewSpeech(t){
+ let i=0;
+ while(i+1<diction.length&&diction[i+1].at<=t)i++;
+ const key=diction[i],next=diction[i+1],id=key.pose;
+ if(id===14)return [0,poses[14],14];
+ const q=next&&next.pose!==14?mix(poses[id],poses[next.pose],.44*smooth(1-(next.at-t)/45)):poses[id];
+ return [.85+.13*Math.cos(key.at*.007),q,id]
+}
+function endShow(){
+ if(!showAt)return;
+ showAt=0;lastCue='';mind.forceBored=false;mind.alone=performance.now();mind.look(mind.alone,0,0,1600);
+ $('showcase').classList.remove('active');$('showcase').querySelector('span').textContent='Mimika';
+ if(!mode)statusText.textContent='Gotowa';
+}
+$('showcase').onclick=()=>{
+ if(!started)return;
+ if(showAt){endShow();return}
+ if(mode){showMessage('Zatrzymaj dźwięk przyciskiem Stop, aby włączyć pokaz.');return}
+ const now=performance.now();mind.reset(now);showAt=now;controls(true);
+ $('showcase').classList.add('active');$('showcase').querySelector('span').textContent='Zakończ'
+};
+function showPose(now){
+ if(!showAt)return $('mood').value;
+ const t=(now-showAt)/1000;if(t>15){endShow();return $('mood').value}
+ let cue=cues[0];for(const k of cues)if(k[0]<=t)cue=k;
+ const [,name,label]=cue;
+ if(name!==lastCue){
+ lastCue=name;statusText.textContent=label;
+ mind.nextPose=now+90;if(name==='bored'){mind.nextBored=0;mind.look(now,11,4,2200)}
+ else {mind.look(now,0,0,1850);if(name==='surprise')mind.act('lift',now,.42);if(name==='warm')mind.nod(now,false);if(name==='doubt')mind.look(now,-6,1,730)}
+ }
+ return name==='articulation'?'calm':name
+}
+
 function frame(now){
+ if(!rig||fatal)return;
  requestAnimationFrame(frame);
- if(now-last<(rig.gl?(mode?14:24):49))return;
- const dt=Math.min(80,now-last);last=now;
- const approach=(k,v,tau)=>p[k]=lerp(p[k],v,1-Math.exp(-dt/tau));
- const [level,shape]=audioSample(now,dt);
+ const elapsed=now-last;if(elapsed<=0)return;
+ const dt=Math.min(90,elapsed);last=now;
+ if(!windowStart||elapsed>200){windowStart=now;windowCount=slowWindows=0}
+ else if((windowCount+=1)>0 && now-windowStart>=1100){
+  const hz=windowCount*1000/(now-windowStart);
+  $('rate').textContent=Math.round(hz)+' kl./s';
+  if(!rig.drive&&$('pace').value==='auto'){
+   slowWindows=hz<48?slowWindows+1:0;
+   if(slowWindows>=2&&rig.canvas.width*rig.canvas.height>610000){
+    rig.pixelBudget=Math.max(560000,rig.canvas.width*rig.canvas.height*.72);rig.resize();slowWindows=0;
+   }
+  }
+  windowStart=now;windowCount=0
+ }
+ // Audio analysis needs no more than one sample every 14 ms, even on 120 Hz panels.
+ if(!heldSound||now-lastSound>=14||!an){heldSound=audioSample(now,Math.min(90,now-lastSound));lastSound=now}
+ const [level,shape,poseId]=heldSound;
+ const mood=showPose(now);
+ mind.patience=mood==='auto'?Number($('patience').value):0;
+ mind.forceBored=mood==='bored';
  energy=lerp(energy,level,1-Math.exp(-dt/47));avg=lerp(avg,level,1-Math.exp(-dt/490));voice=lerp(voice,level,1-Math.exp(-dt/60));
  let heard=null;
- if(earAn){earAn.getFloatTimeDomainData(earWave);heard=mind.ear.hear(earWave,earCtx.sampleRate,dt,voice>.05||now-mind.voiceOn<350?9:0)}
+ if(earAn&&now-earTime>=14){const earDt=Math.min(75,now-earTime);earTime=now;earAn.getFloatTimeDomainData(earWave);heard=mind.ear.hear(earWave,earCtx.sampleRate,earDt,voice>.05||now-mind.voiceOn<350?9:0)}
+ if(showAt&&(level>.08||heard?.start))endShow();
+ if(earAn&&!heard)heard={};
  const m=mind.update(now,dt,heard,voice,phase);
  if(mode==='chat'&&test&&mind.ear.on&&heard&&now-bargeFrom>900){barge+=dt;if(barge>320){barge=0;ask();return}}else barge=Math.max(0,barge-dt);
- if(now>nextLabel&&(earAn||mode==='system')){nextLabel=now+160;const S=mind.state,t={listening:mind.anticipated?'Czuję, że kończysz':'Słucham',interrupted:'Przerywam, słucham',thinking:'Myślę…',speaking:'Mówię',waiting:'Czekam',idle:'Jestem tu'}[S];if(statusText.textContent!==t)statusText.textContent=t}
+ if(!showAt&&now>nextLabel&&(earAn||mode==='system'||(!mode&&rig))){nextLabel=now+160;const S=mind.state,t={listening:mind.anticipated?'Czuję, że kończysz':'Słucham',interrupted:'Przerywam, słucham',thinking:'Myślę…',speaking:'Mówię',waiting:'Czekam',idle:m.bored>.4?'Znudzenie':'Gotowa'}[S];if(statusText.textContent!==t)statusText.textContent=t}
  const shown=Math.max(energy,mind.ear.loud*(heard?.8:0));
  if(now>nextMeter){levels.forEach((v,i)=>v.style.height=(3+(shown*25)*(.5+.5*Math.sin(i*1.56+now*.001*(shown>.015?17:2.5))))+'px');nextMeter=now+85}
- const gain=clamp(level*2.7),v=clamp(.2+level*.62)*gain;
- approach('open',Math.max(shape[0]*v,m.part),level>0?54:66);approach('round',shape[1]*gain*.9,52);
- approach('wide',shape[2]*gain*.8,50);approach('teeth',shape[3]*gain*.7,48);approach('tuck',Math.max(shape[4]*gain,level>.03?0:m.press),level>0?32:180);
- const a=Number($('strength').value)/83,c=tints[$('mood').value]||tints.auto;
- approach('smile',(m.smile+c[0])*a,240);approach('brow',(m.brow+c[1])*a,95);approach('squint',Math.min(.1,(m.squint+c[2])*a),130);
- approach('frown',(m.frown+c[3])*a,230);approach('inner',(m.inner+c[4])*a,170);approach('skew',m.skew*a,420);
- approach('look',m.look,38);approach('glance',m.glance,40);
- const q=(now-m.blinkAt)/m.blinkLen;p.blink=q<0||q>1?0:q<.36?smooth(q/.36):q<.46?1:1-smooth((q-.46)/.54);
- p.yaw=.11*Math.tanh(m.yaw*a*1.25/.11);p.free=1;p.pitch=clamp(m.pitch*a,-.055,.16);p.roll=clamp((m.roll+c[5])*a,-.1,.1);
- p.shift=m.shift*a*.8;p.nod=0;p.breathe=-3.4*m.breath*a;
- p.zoom=Number($('zoom').value)/100*(1+m.lean*a);rig.draw(p)
+ const hd=!!rig.drive;
+ const demo=showAt&&lastCue==='articulation'&&!mode&&!earAn?previewSpeech((now-showAt-700)*.79):null;
+ performancePose(p,m,now,dt,demo?demo[0]:level,demo?demo[0]:voice,demo?demo[1]:shape,demo?demo[2]:poseId,mood,Number($('strength').value)/83,Number($('zoom').value)/100,hd,elapsed);
+ if(hd)rig.orbit=Number($('angle').value);else p.eyeSize=Number($('eyeSize').value)/100;try{rig.draw(p);if(!started){started=true;$('waiting').hidden=true}}catch(err){failed(err)}
 }
 async function loadHead(){
- const image=async n=>{const i=new Image();i.src='./head/'+n+'?v=3';await i.decode();return i};
- const names=['skin','bg','hair','bun','body','side','smile','open','lids'],[bin,eyes,ears,teeth,mouth,...pics]=await Promise.all([fetch('./head/lena3d.bin?v=3').then(r=>{if(!r.ok)throw Error('head');return r.arrayBuffer()}),image('eyes.png'),image('ears.png'),image('teeth.png'),image('mouth.png'),...names.map(n=>image(n+'.webp'))]);
- rig=new Portrait($('face'),bin,{eyes,ears,teeth,mouth,...Object.fromEntries(names.map((n,i)=>[n,pics[i]]))});
- window.addEventListener('resize',()=>rig.resize());requestAnimationFrame(frame)
+ const image=async n=>{const i=new Image();i.src='./head/'+(n==='portrait'?'portrait.webp':n)+'?v=5';await i.decode();return i};
+ const names=['skin','bg','hair','bun','body','side','smile','open','lids','closed'],[bin,eyes,ears,teeth,mouth,portrait,...pics]=await Promise.all([fetch('./head/lena3d.bin?v=5').then(r=>{if(!r.ok)throw Error('head');return r.arrayBuffer()}),image('eyes.png'),image('ears.png'),image('teeth.png'),image('mouth.png'),image('portrait'),...names.map(n=>image(n+'.webp'))]);
+ rig=new Portrait($('face'),bin,{eyes,ears,teeth,mouth,portrait,...Object.fromEntries(names.map((n,i)=>[n,pics[i]]))});
+ $('renderer').textContent='Lena iX · model z 4.3 · mimika 5.4';
 }
-loadHead().catch(e=>{$('face').hidden=true;showMessage('Nie udało się uruchomić głowy 3D. Włącz akcelerację graficzną w przeglądarce.',9000);console.error(e)});
+const choice=$('avatar'),override=/^#model=(ingrid|clara|freya|classic)$/.exec(location.hash||'');choice.value=override?.[1]||pref('avatar')||'classic';if(!choice.value)choice.value='classic';
+let current=choice.value;
+choice.onchange=()=>$('reloadModel').hidden=choice.value===current;
+function switchModel(id){
+ choice.value=id;save('avatar');stop();
+ if(override||pref('avatar')!==id)location.hash='model='+id;
+ location.reload()
+}
+$('reloadModel').onclick=()=>switchModel(choice.value);
+$('lite').onclick=()=>switchModel('classic');
+$('quality').onchange=()=>{save('quality');rig?.quality?.($('quality').value)};
+$('angle').oninput=()=>$('deg').textContent=$('angle').value+'°';$('angle').oninput();
+function failed(e){
+ if(fatal)return;
+ fatal=true;console.error(e);$('waiting').hidden=false;
+ $('waitText').textContent='Błąd grafiki 3D. '+(current!=='classic'?'Wybierz lżejszy model lub sprawdź akcelerację sprzętową.':'Włącz WebGL i uruchom ponownie przeglądarkę.');
+ $('progress').hidden=true;$('lite').hidden=current==='classic';
+}
+function pace(){
+ if(!rig||rig.drive)return;
+ rig.pixelBudget=({light:760000,full:2950000,auto:1650000})[$('pace').value]||1650000;
+ slowWindows=0;rig.resize()
+}
+$('pace').onchange=()=>{save('pace');pace()};
+async function boot(){
+ $('eyeOptions').hidden=current!=='classic';
+ $('proOptions').hidden=current==='classic';
+ if(current==='classic'){await loadHead();pace()}
+ else {
+  const {build,Performer}=await import('./avatar.js?v=5');
+  const step={people:'Geometria głowy',skin:'Skóra i światło',eyes:'Oczy i powieki',hair:'Włosy',clothes:'Ubiór',acting:'Mięśnie twarzy',earrings:'Detale',person:'Układanie włosów i pierwszy kadr'};
+  const stage=k=>{$('progress').value++;$('waitText').textContent=step[k]||'Model 3D'};
+  const e=await build($('face'),current,stage);
+  rig=new Performer(e);rig.quality($('quality').value);
+  $('renderer').textContent='Model 5.0 · WebGL 2 · 68 ruchów twarzy'
+ }
+ $('face').addEventListener('webglcontextlost',event=>{event.preventDefault();failed(Error('WebGL context lost'))});
+ $('face').addEventListener('webglcontextrestored',()=>location.reload());
+ window.addEventListener('resize',()=>rig.resize());rig.resize();mind.reset(performance.now());
+ $('progress').value=10;requestAnimationFrame(frame)
+}
+boot().catch(failed);
+
 
 async function loadModels(){
  const el=$('models'),previous=el.value;
@@ -307,4 +400,5 @@ function ask(){
 
 // opis.html shows her without controls (?show=1) and draws both channels from this state
 if(/[?&]show=1\b/.test(location.search))document.body.classList.add('show');
-window.lenaState=()=>({ready:!!rig&&!!rig.gl,mode,you:mind.ear.loud,lena:voice,state:mind.state});
+document.querySelector('.identity strong').textContent=current==='classic'?'Lena':current[0].toUpperCase()+current.slice(1);
+window.lenaState=()=>({ready:started,mode,you:mind.ear.loud,lena:voice,state:mind.state});

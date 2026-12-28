@@ -1,0 +1,89 @@
+# Credits and licences
+
+The people who come with Photohuman are invented. No real person was scanned or photographed for them. Photos that visitors add stay on their device.
+
+The code written for this project is under the MIT License (`LICENSE`). What comes from others keeps its own licence, listed here. The text of the Apache License 2.0 is in `docs/licenses/GNM.txt`, `assets/voice/LICENSE`, `vendor/phonon/LICENSE` and `vendor/mediapipe/LICENSE`.
+
+| What | Source | Licence | How it is used |
+|---|---|---|---|
+| Head and body mesh, expressions, identity space | [Google GNM v4](https://github.com/google/GNM) (tongue: Salvador Medina, MIT, text below) | Apache 2.0 | `assets/human.*`, made by `tools/bake_geometry.py`; `tools/head_to_body.npy`; `assets/from2.bin` (differences to an earlier neutral body) |
+| Photo-to-mesh fitting | [Google GNM Prediction](https://github.com/google/GNM) (GLR v4, GMR v4) | Apache 2.0 | Offline only, `tools/people/fit.py` |
+| Head points in visitors' photos | GNM Landmark Regressor (GLR small) from [Google GNM Prediction](https://github.com/google/GNM) | Apache 2.0 | `assets/photo/glr.*`: the published network rebuilt as ONNX with 12-bit weights by `tools/photo/convert_glr.py`; runs on the device |
+| Finding faces in photos | BlazeFace (short range) by Google, taken from the MediaPipe Face Landmarker model in `vendor/mediapipe/` | Apache 2.0 | `assets/photo/faces.onnx`, converted by `tools/photo/convert_glr.py`; runs on the device |
+| Test photo in the pictures and videos under `docs/media/` | Made with FLUX.2 [klein] 4B, not a real person | Apache 2.0 | Documentation only |
+| Head shapes and expressions for photo fitting | [Google GNM v4](https://github.com/google/GNM) (tongue: Salvador Medina, MIT) | Apache 2.0 | `assets/photo/gnm.*`, `points.json`: the leading directions in 8 and 16 bits, made by `tools/photo/bake_gnm.py`. `src/photo/fit.js` is our own solver, with loss terms modelled on GNM Prediction's landmark fitter |
+| Comparing a person with their photo, for "Show likeness" in the app: two face matching networks and a finder of the five points they need | [SFace](https://huggingface.co/opencv/face_recognition_sface) by Yaoyao Zhong and [YuNet](https://huggingface.co/opencv/face_detection_yunet) by Shiqi Yu, both from OpenCV Zoo · dlib's [face recognition ResNet](https://github.com/davisking/dlib-models) by Davis King, as the 8-bit copy in [@vladmandic/face-api](https://github.com/vladmandic/face-api) | Apache 2.0 · MIT · public domain (CC0), copy MIT | `assets/likeness/*.onnx`, loaded only when a visitor switches the likeness on; run on the device by `src/photo/likeness.worker.js`. YuNet is unchanged; SFace and dlib are rewritten to 16-bit weights by `tools/evaluate/models.mjs`, which also says where every file comes from. Licence texts: `docs/licenses/SFace.txt`, `YuNet.txt`, `dlib-models.txt`, `face-api.txt`. Code and trained weights are both free for any use, checked at the source. What they were trained on: dlib's author names FaceScrub and VGG Face for about half of his 3 million pictures, the rest he collected from the web; SFace's page does not name its sets; YuNet only finds faces and compares nobody. We found no condition on the use of the weights that comes from these pictures, but nobody has cleared them one by one. The five places of a dlib face are averages from dlib's own mean face (Boost Software License, `docs/licenses/dlib.txt`) |
+| A third face matching network for the likeness score, only for tests: fetched by `tools/evaluate/models.mjs`, not in this repository and not in the app | [AuraFace v1](https://huggingface.co/fal/AuraFace-v1) by fal, as the [8-bit copy](https://huggingface.co/dapplesecurity/auraface-v1-int8-weights) by dapplesecurity | Apache 2.0 | `models/face/`. A sample of the 8-bit weights was compared with fal's original: every value is the original rounded to 8 bits. fal speaks of a commercial training set from various sources; what is said above about such sets holds here too |
+| The marks for 100 % in `src/photo/likeness.js` | Average values of the networks above on pairs of photos of the public test set [Labeled Faces in the Wild](https://huggingface.co/datasets/logasja/lfw) (Huang, Ramesh, Berg and Learned-Miller, 2007) | Only averages, no pictures and no values of a single person | [`LIKENESS.md`](LIKENESS.md) says how they were measured |
+| Numbers of invented faces in `tools/evaluate/cohort.json` and `assets/likeness/strangers.json` | Made by the networks above from the 3D persons made from our FLUX.2 portraits | MIT (this project) | Tells the likeness score what a stranger scores; no pictures |
+| Portraits of invented people | Made with [FLUX.2 [klein] 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) | Apache 2.0 | Source of `assets/people/*`; the portraits of the five and the heads fitted to them are in `tools/people/source/`. Their shapes (`mesh.bin`, `*.npz`) are GNM heads, Apache 2.0 |
+| Room panoramas | [Poly Haven](https://polyhaven.com): poly_haven_studio, studio_small_08, brown_photostudio_02, photo_studio_loft_hall, cayley_interior, neon_photostudio, venice_sunset, kloppenheim_06, hochsal_forest, shanghai_bund | CC0 | `assets/env/*`: the light by `tools/bake_env.py`, the rooms `*_room.*` and floors `*_floor.webp` from the 8K versions by `tools/bake_rooms.py` |
+| Cutting out furniture and painting what stood behind it | [SAM 2.1](https://github.com/facebookresearch/sam2) small by Meta, [LaMa](https://github.com/advimman/lama) by Samsung as [ONNX](https://huggingface.co/Carve/LaMa-ONNX) | Apache 2.0 | Offline only, `tools/bake_rooms.py` |
+| Turning furniture in the panoramas into solid models | [TripoSR](https://github.com/VAST-AI-Research/TripoSR) by Tripo AI and Stability AI, [weights](https://huggingface.co/stabilityai/TripoSR) | MIT | Offline only, `tools/solids.py`; the chairs, bags and stones in `assets/env/*_room.*` started as its answers |
+| Voice model | [Phonon 31M](https://huggingface.co/gradium/phonon-31m-en) and eight voices of [Phonon Voices](https://huggingface.co/gradium/phonon-voices) (Harper, Zoey, Delia, Maeve, Easton, Preston, Hugh, Spencer) by Gradium, which build on Pocket TTS and Mimi by Kyutai; weights as packed by Blixt in [phonon-31m-en-webgpu](https://huggingface.co/blixt/phonon-31m-en-webgpu) | Apache 2.0 | `assets/voice/phonon_*.bin` (split, otherwise unchanged), `tokenizer.json`, `*.safetensors` (renamed), recordings `assets/voice/speech_*.mp3` made by `tools/bake_voice.mjs`; `assets/voice/sounds.bin` (where speech sounds begin and end) was trained on speech of these voices with the help of the phoneme recogniser [wav2vec2-lv-60-espeak-cv-ft](https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft) by Facebook AI (Apache 2.0, offline only) |
+| Voice runtime | [Phonon in the browser](https://github.com/blixt/phonon), folder `phonon-31m`, commit 592d1985b760, by Blixt | Apache 2.0 | `vendor/phonon/`: bundled from the sources with only the parts used here, without downloading; the two WebAssembly files are unchanged. Licence and notice are beside it |
+| Word pronunciations and rules | Dictionaries and parts of `en.py` of [misaki](https://github.com/hexgrad/misaki) by hexgrad | Apache 2.0 | Repacked as `assets/voice/words_*.txt` by `tools/bake_voice.py`; the small unknown-word networks `guess_*.bin` were trained on them. In `src/acting/g2p.js` the stress rule, the sounds of the endings -s, -ed and -ing, the spelling of abbreviations and the special readings of short words (a, an, am, I, in, the, to, used) are ported from misaki's `en.py` to JavaScript and changed; the rest of that file was written for this project. No espeak or phonemizer code is used |
+| Model runner | [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 1.31.1 by Microsoft | MIT | `vendor/onnxruntime/` (WebAssembly build, unchanged). It contains Eigen (MPL 2.0, source at https://gitlab.com/libeigen/eigen), Protocol Buffers, RE2, Abseil, FlatBuffers and nlohmann/json; their notices are in `vendor/onnxruntime/ThirdPartyNotices.txt` |
+| Face follower for videos | [MediaPipe Tasks Vision](https://github.com/google-ai-edge/mediapipe) 0.10.21 and its Face Landmarker model, by Google | Apache 2.0 | `vendor/mediapipe/` (unchanged except that the source-map comment was removed), the runtime also finds hair and skin in photos, the face follower is loaded only when a video is chosen; works on the device, sends nothing. The WebAssembly file as published by Google contains TensorFlow Lite, OpenCV, Abseil, ruy, gemmlowp (Apache 2.0), XNNPACK, Protocol Buffers (BSD 3-Clause) and Eigen (MPL 2.0, source at https://gitlab.com/libeigen/eigen) |
+| Skin maps (pores, masks, wrinkles) | Procedural, placed with the mesh, regions and skinning weights of [Google GNM v4](https://github.com/google/GNM) | Apache 2.0 | `assets/tex/skin_*`, made by `tools/bake_skin.py` |
+| Eye and mouth maps | Procedural, placed with the mesh of [Google GNM v4](https://github.com/google/GNM) | Apache 2.0 (mesh) | `assets/tex/eye_*`, `assets/tex/mouth_*`, made by `tools/bake_eyes.py` |
+| Two noise functions for the shaders | [Hash without Sine](https://www.shadertoy.com/view/4djSRW) by David Hoskins | MIT, text below | `hash2` and `hash33` in `src/shaders/common.glsl.js`, renamed and shortened |
+| Clothes, shoes and fabric tiles | Sewing patterns, cloth simulation and procedural yarn made for this project on the body of [Google GNM v4](https://github.com/google/GNM) | Apache 2.0 (body) | `assets/garments/*`, `assets/tex/cloth_*.png`, made by `tools/bake_garments.py` (needs numpy, scipy, Pillow and numba) |
+| Moving cloth: solver | [three-drape](https://github.com/serdarozturk/three-drape) by Serdar Öztürk, after [NeDO](https://github.com/zhojyu/nedo), the Neural Deformable Optimizer by Jingyu Zhou, Chenyang Zhou, Junjie Cao, Miles Macklin and Anka He Chen ([paper](https://zhoujingyu.com/nedo/)) | Apache 2.0, notice below | `src/cloth/nedo.js`: energies, network and step control rewritten as WebGL2 fragment passes. Changed: folds rest at the angle they were draped with and get harder the sharper they are, vertices can be held partly, contact planes move within a step, the first guess can go along with the body, a sheet torn far apart is taken back, no contact of cloth with itself. `tools/cloth_ref.py` is the same in Python, for tests |
+| Moving cloth: network | `public/nedo-48.bin` of three-drape, a network half as wide as NeDO's (29,142 weights instead of 113,574), trained by its author with NeDO's code and data (clothes of HOOD and ContourCraft, movements of VTO-Dataset, bodies of SMPL) | Apache 2.0, notice below | `assets/cloth/nedo.bin`, made by `tools/convert_nedo.py`: 16-bit instead of 32-bit numbers in another order, layer norms multiplied into the matrices behind them, otherwise unchanged |
+| Hair and skin finder for photos | [Selfie Multiclass Segmentation](https://ai.google.dev/edge/mediapipe/solutions/vision/image_segmenter) (256 x 256) by Google, model card of 10 May 2023 | Apache 2.0 | `assets/photo/seg.tflite`, weights stored as 16-bit instead of 32-bit numbers, otherwise unchanged; run by `src/photo/segment.js` with the MediaPipe runtime above, on the device, sends nothing |
+
+## 3D models people save
+
+A file from "Save as 3D model" contains the head, the hands and other skin that shows, the expressions and the skeleton of Google GNM v4 (Apache 2.0) and its tongue (MIT) in changed form. Both notices and the full text of the Apache licence are written into every file (`asset.copyright` and `asset.extras.licences`) and must stay when the model is passed on. The face shapes carry the names Apple's ARKit uses for them, so that other programs recognise them; nothing else in the file comes from Apple.
+
+## Tongue of the GNM head
+
+The tongue meshes in GNM were adapted from work by Salvador Medina under the MIT License:
+
+Copyright (c) 2022 Salvador Medina
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## TripoSR
+
+Copyright (c) 2024 Tripo AI & Stability AI. The MIT License, with the same permission text as above.
+
+## NeDO and three-drape
+
+The notice that comes with three-drape:
+
+three-drape, Copyright 2026 Serdar Öztürk
+
+This product includes software derived from NeDO, the reference implementation of the
+Neural Deformable Optimizer (https://github.com/zhojyu/nedo), licensed under the Apache
+License, Version 2.0. Copyright Jingyu Zhou, Chenyang Zhou, Junjie Cao, Miles Macklin and
+Anka He Chen.
+
+Changes from NeDO: the inference path (energies, network, contact) was ported from
+PyTorch / Warp / Triton to TypeScript and WGSL compute shaders for Three.js on WebGPU.
+Added on top of it: triangle-mesh and skinned-mesh colliders with a bounding-volume
+hierarchy, a divergence guard, collision margins, contact rules for cloth between two
+parts of a collider, and the demos.
+
+(What Photohuman changed is in the table above. The collider, the self-contact and the demos of three-drape are not used.)
+
+## Hash without Sine
+
+Copyright (c) 2014 David Hoskins. The MIT License, with the same permission text as above.

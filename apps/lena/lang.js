@@ -3,6 +3,51 @@
 window.LANG=(/[?&]lang=(pl|de|en)\b/.exec(location.search)||[])[1]||((navigator.language||'').slice(0,2).match(/^(pl|de)$/)||['en'])[0];
 {
 const D={
+'Lena · awatar 3D':['Lena · 3D-Avatar','Lena · 3D avatar'],
+'Przygotowuję postać 3D…':['3D-Figur wird vorbereitet…','Preparing the 3D character…'],
+'Włącz Lenę iX':['Lena iX einschalten','Switch to Lena iX'],
+'Pokaz mimiki (M)':['Mimik zeigen (M)','Show expressions (M)'],
+'Pokaz mimiki':['Mimik zeigen','Show expressions'],
+'Zakończ':['Beenden','Finish'],
+'Model postaci':['Figur','Character'],
+'Zmień model i rozłącz dźwięk':['Figur wechseln und Ton trennen','Change character and disconnect sound'],
+'Ładowanie silnika 3D…':['3D-Engine wird geladen…','Loading the 3D engine…'],
+'Płynność':['Bewegung','Smoothness'],
+'Płynny ruch · niższa rozdzielczość':['Flüssige Bewegung · geringere Auflösung','Smooth motion · lower resolution'],
+'Wysoka rozdzielczość':['Hohe Auflösung','High resolution'],
+'Wielkość oczu':['Augengröße','Eye size'],
+'Jakość obrazu':['Bildqualität','Picture quality'],
+'Oszczędna':['Sparsam','Economy'],
+'Wysoka':['Hoch','High'],
+'Obrót kamery':['Kameradrehung','Camera angle'],
+'Znudzenie po ciszy':['Langeweile bei Stille','Boredom in silence'],
+'Po 13 sekundach':['Nach 13 Sekunden','After 13 seconds'],
+'Po 30 sekundach':['Nach 30 Sekunden','After 30 seconds'],
+'Po 90 sekundach':['Nach 90 Sekunden','After 90 seconds'],
+'Wyłączone':['Aus','Off'],
+'Znudzenie':['Gelangweilt','Bored'],
+'Sceptycyzm':['Skeptisch','Sceptical'],
+'Zaskoczenie':['Überrascht','Surprised'],
+'Rozbawienie':['Belustigt','Amused'],
+'Artykulacja · bez dźwięku':['Lippenbewegung · ohne Ton','Lip movement · no sound'],
+'M · pokaz mimiki \u00a0 F · pełny ekran \u00a0 H · ukryj panel \u00a0 S · stop':['M · Mimik zeigen \u00a0 F · Vollbild \u00a0 H · Leiste ausblenden \u00a0 S · Stopp','M · show expressions \u00a0 F · full screen \u00a0 H · hide panel \u00a0 S · stop'],
+'Udostępnij dźwięk karty AI. Lena używa też mikrofonu do słuchania Ciebie. Dla innych aplikacji wybierz cały ekran z dźwiękiem, jeśli ta opcja jest dostępna.':['Teile den Ton des KI-Tabs. Lena nutzt auch das Mikrofon, um dir zuzuhören. Für andere Programme wähle den ganzen Bildschirm mit Ton, falls verfügbar.','Share the sound of the AI tab. Lena also uses the microphone to listen to you. For other programs choose the entire screen with audio, if available.'],
+'Rozmowa z AI · Ollama':['Gespräch mit KI · Ollama (Polnisch)','Talk with AI · Ollama (Polish)'],
+'Mikrofon odłączony.':['Mikrofon getrennt.','Microphone disconnected.'],
+'Zatrzymaj dźwięk przyciskiem Stop, aby włączyć pokaz.':['Stoppe zuerst den Ton, um die Mimik zu zeigen.','Stop the sound first to show the expressions.'],
+'Lena iX · model z 4.3 · mimika 5.4':['Lena iX · Mimik 5.4','Lena iX · expressions 5.4'],
+'Model 5.0 · WebGL 2 · 68 ruchów twarzy':['Modell 5.0 · WebGL 2 · 68 Gesichtsbewegungen','Model 5.0 · WebGL 2 · 68 face movements'],
+'Geometria głowy':['Kopfform','Head shape'],
+'Skóra i światło':['Haut und Licht','Skin and light'],
+'Oczy i powieki':['Augen und Lider','Eyes and eyelids'],
+'Włosy':['Haare','Hair'],
+'Ubiór':['Kleidung','Clothing'],
+'Mięśnie twarzy':['Gesichtsmuskeln','Face muscles'],
+'Detale':['Details','Details'],
+'Układanie włosów i pierwszy kadr':['Haare werden gelegt','Styling the hair'],
+'Model 3D':['3D-Modell','3D model'],
+'Błąd grafiki 3D. Wybierz lżejszy model lub sprawdź akcelerację sprzętową.':['Fehler in der 3D-Grafik. Wähle eine leichtere Figur oder prüfe die Hardwarebeschleunigung.','3D graphics error. Choose a lighter character or check hardware acceleration.'],
+'Błąd grafiki 3D. Włącz WebGL i uruchom ponownie przeglądarkę.':['Fehler in der 3D-Grafik. Schalte WebGL ein und starte den Browser neu.','3D graphics error. Turn on WebGL and restart the browser.'],
 'Dźwięk komputera':['Computerton','Computer audio'],'Słuchaj mnie':['Hör mir zu','Listen to me'],'Pokaz rozmowy':['Gespräch zeigen','Show a talk'],'Test głosu':['Stimmtest','Voice test'],'Zapytaj':['Fragen','Ask'],
 'Ukryj panel':['Leiste ausblenden','Hide panel'],'Ukryj panel (H)':['Leiste ausblenden (H)','Hide panel (H)'],'Ustawienia':['Einstellungen','Settings'],'Pełny ekran':['Vollbild','Full screen'],'Pełny ekran (F)':['Vollbild (F)','Full screen (F)'],'Zamknij':['Schließen','Close'],
 'Źródło dźwięku':['Tonquelle','Sound source'],'Słuchaj mnie (mikrofon)':['Hör mir zu (Mikrofon)','Listen to me (microphone)'],'Usta z mikrofonu (AI na telefonie)':['Lippen vom Mikrofon (KI am Handy)','Lips from microphone (AI on a phone)'],'Plik audio':['Audiodatei','Audio file'],'Domyślny mikrofon':['Standardmikrofon','Default microphone'],'Wybór mikrofonu':['Mikrofon wählen','Choose microphone'],
@@ -24,7 +69,7 @@ const D={
 'Cześć, tu Lena. Słyszysz mnie? Możemy już zacząć rozmowę.':['Hallo, hier ist Lena. Hörst du mich? Wir können gleich anfangen.','Hello, this is Lena. Can you hear me? We can start talking.']};
 document.documentElement.lang=LANG;
 if(LANG!=='pl'){
- const k=LANG==='de'?0:1,tr=s=>{const e=D[s.trim()];return e&&e[k]!==s.trim()?s.replace(s.trim(),e[k]):null};
+ const k=LANG==='de'?0:1,tr=s=>{if(/kl\.\/s$/.test(s))return s.replace('kl./s',LANG==='de'?'Bilder/s':'fps');const e=D[s.trim()];return e&&e[k]!==s.trim()?s.replace(s.trim(),e[k]):null};
  const node=n=>{if(n.nodeType===3){const v=tr(n.data);if(v!==null)n.data=v}else if(n.nodeType===1&&!/^(SCRIPT|STYLE)$/.test(n.tagName)){for(const a of ['title','aria-label','alt']){const v=n.getAttribute(a),x=v&&tr(v);if(x)n.setAttribute(a,x)}n.childNodes.forEach(node)}};
  node(document.body);
  new MutationObserver(l=>{for(const m of l){m.type==='characterData'?node(m.target):m.addedNodes.forEach(node)}}).observe(document.body,{childList:true,subtree:true,characterData:true});

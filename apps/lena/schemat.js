@@ -19,7 +19,7 @@ const POSE=['calm','listen','nod','lift','think','a','e','o'],SAY=['a','e','calm
 /* zdjęcie Leny w ramce: wszystkie ujęcia leżą na sobie, widać jedno */
 const face=(g,x,y,w,h,r=8)=>{const id='c'+ ++uid,s=Math.max(h*1.06,Math.min(w,h*1.35)),px=x+(w-s)/2,py=y+Math.min(0,(h-s)*.3),im={};
  g.append(el('clipPath',{id},el('rect',{x,y,width:w,height:h,rx:r})));const q=el('g',{'clip-path':`url(#${id})`},el('rect',{x,y,width:w,height:h,fill:SCR}));
- for(const k of POSE){im[k]=el('image',{href:`opis/${k}.jpg`,x:px,y:py,width:s,height:s,opacity:k==='calm'?1:0});q.append(im[k])}
+ for(const k of POSE){im[k]=el('image',{href:`opis/${k}.jpg?v=5`,x:px,y:py,width:s,height:s,opacity:k==='calm'?1:0});q.append(im[k])}
  if(s<w-1){const e='e'+id;g.append(el('linearGradient',{id:e},...[[0,1],[.12,0],[.88,0],[1,1]].map(([o,a])=>el('stop',{offset:o,'stop-color':SCR,'stop-opacity':a}))));q.append(el('rect',{x:px-1,y,width:s+2,height:h,fill:`url(#${e})`}))}
  g.append(q);let now='calm';return k=>{if(k===now)return;im[k].setAttribute('opacity',1);if(now!=='calm')im[now].setAttribute('opacity',0);now=k}};
 const say=t=>SAY[Math.floor(t*7.5)%SAY.length];

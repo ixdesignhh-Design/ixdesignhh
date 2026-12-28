@@ -1,0 +1,14 @@
+iX Face Lena 5.0 • Embedded renderer credits
+
+The human/ and assets/ directories include a subset of Photohuman,
+Copyright (c) 2026 Shawn Wilkinson, https://github.com/super3/photohuman
+MIT license in LICENSE. The upstream CREDITS.md includes the notices
+for the whole project, including components not shipped in this package.
+Google GNM v4 geometry, expressions, and derived data are distributed
+under Apache-2.0 (GNM.txt). https://github.com/google/GNM
+
+iX modifications include the live performance bridge in human/acting/acting.js,
+curated assets and index files, hair, wardrobe, camera and lighting presets.
+The original legacy head and audio assets are retained from iX Face 4.3.
+See ../HeadAudio-LICENSE.txt for HeadAudio.
+Core GL and cloth/nedo uniform binding also guard against missing blocks.

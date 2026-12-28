@@ -23,8 +23,19 @@ select,textarea,.wide{width:100%;margin-top:9px;border:1px solid var(--line);bor
 @media(min-width:1001px) and (max-width:1160px){.dock button{padding:0 10px}}
 @media(max-width:650px){body.chat #system,body.chat #demo{display:none}.identity{transform:scale(.88);transform-origin:left bottom}.dock button{font-size:.8rem}#answer{bottom:185px}}
 @media(max-width:480px) and (min-height:700px){.brand{background:#04142099;border-radius:20px;padding:0 8px}.identity{bottom:calc(4vh + 84px)}}
-#portrait{opacity:0}
-#mic span,#talk span,#system span{white-space:nowrap}@media(max-width:600px){#demo{display:none!important}}
-@media(max-width:600px){#system{display:none!important}}
+.brand small{color:#c6d9e8;font-size:.73rem;letter-spacing:.07em}
+#showcase{width:auto;padding:0 16px;border-radius:26px}
+#showcase.active,#lite,#reloadModel{background:var(--a);color:#08222a}
+#renderer{font-size:.8rem;margin:9px 0;color:var(--a)}
+#waiting{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:21px;padding:24px;text-align:center;z-index:6;background:radial-gradient(ellipse at 50% 42%,#183648,#09151e 59%,#060c13)}
+#waitText{max-width:31ch;line-height:1.55;color:#d9e9f4}
+.emblem{font-size:78px;font-weight:850;letter-spacing:-.08em;line-height:1;padding-right:.09em;background:linear-gradient(165deg,#fff 22%,#90a8bb 51%,#e0f6ff 56%,#7d9aae 92%);color:transparent;background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 6px 6px #0006)}
+#progress{appearance:none;accent-color:var(--a);background:#d7eaff23;width:min(210px,60vw);height:4px;border:none;border-radius:3px;overflow:hidden}
+#progress::-webkit-progress-bar{background:transparent}
+#progress::-webkit-progress-value{background:var(--a);transition:width .25s}
+#progress::-moz-progress-bar{background:var(--a)}
+@media(max-width:600px){#showcase{width:42px;padding:0}#showcase span,.brand small{display:none}.tools{gap:7px}}
+@media(max-width:380px){header{padding-inline:8px}.dock button{font-size:.74rem;white-space:normal}}
 
-.show .hud,.show #answer{display:none}
+.show .hud,.show #answer,.show #waiting{display:none}
+#mic span,#talk span,#system span{white-space:nowrap}@media(max-width:600px){#demo,#system{display:none!important}}
