@@ -11,6 +11,18 @@ const nav=(navigator.language||'de').slice(0,2);
 const dlLang=location.hash.startsWith('#download-')&&new URLSearchParams(location.search).get('lang');
 let lang=(['de','pl','en'].includes(dlLang)&&dlLang)||store.get('ix-lang')||(T[nav]?nav:'de');if(!T[lang])lang='de';
 let data={contact:{},projects:[],gallery:[],apps:[],downloads:[]},failed=false;
+/* licznik odwiedzin i pobrań: count.js */
+const CNT={de:['Besuche','Downloads'],pl:['Odwiedziny','Pobrania'],en:['Visits','Downloads']};
+const num=n=>n.toLocaleString({de:'de-DE',pl:'pl-PL',en:'en-GB'}[lang]);
+let visits;
+async function counts(){
+ const[v,d]=await Promise.all([visits||(visits=IXCOUNT.visit()),IXCOUNT.get('downloads')]);
+ const s=[v!=null&&CNT[lang][0]+': '+num(v),d!=null&&CNT[lang][1]+': '+num(d)].filter(Boolean).join(' · ');
+ document.querySelectorAll('[data-count]').forEach(e=>{e.textContent=s;e.hidden=!s});
+}
+const dlCount=d=>{const e=el('span',{class:'dlc','data-dlc':d.id});dlFill(e);return e};
+const dlFill=e=>IXCOUNT.get('dl-'+e.dataset.dlc).then(n=>{e.textContent=n==null?'':CNT[lang][1]+': '+num(n)});
+addEventListener('ix-count',()=>{counts();document.querySelectorAll('[data-dlc]').forEach(dlFill)});
 const LEGAL={de:{impressum:'Impressum',datenschutz:'Datenschutz',agb:'AGB'},pl:{impressum:'Impressum',datenschutz:'Prywatność',agb:'Regulamin'},en:{impressum:'Impressum',datenschutz:'Privacy',agb:'Terms'}};
 let svc=0,app=0,running=false,os='all',cat='all',pcat='all',proj=null;
 const t=()=>T[lang],still=matchMedia('(prefers-reduced-motion:reduce)');
@@ -45,7 +57,7 @@ if(navigator.maxTouchPoints){
 
 /* ---------- język ---------- */
 function texts(){
- document.documentElement.lang=lang;document.querySelectorAll('[data-legal]').forEach(a=>{a.textContent=LEGAL[lang][a.dataset.legal];a.href='recht.html?lang='+lang+'#'+a.dataset.legal});
+ document.documentElement.lang=lang;counts();document.querySelectorAll('[data-legal]').forEach(a=>{a.textContent=LEGAL[lang][a.dataset.legal];a.href='recht.html?lang='+lang+'#'+a.dataset.legal});
  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t()[e.dataset.t]});
  document.querySelectorAll('[data-tl]').forEach(e=>{e.setAttribute('aria-label',t()[e.dataset.tl]);if(e.matches('.ib'))e.title=t()[e.dataset.tl]});
  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang))}
@@ -132,7 +144,7 @@ function go(i,run){const n=data.apps.length;if(!n)return;app=(i+n)%n;running=!!r
 /* aplikacja na telefon lub komputer: zamiast uruchamiania w ramce jest pobieranie */
 const dlOf=a=>a&&a.dl?data.downloads.find(d=>d.id===a.dl):null;
 const unlockLabel=d=>d.id==='lena-mac'?({pl:'Bezpłatny kod',de:'Kostenloser Code',en:'Free code'})[lang]:t().unlock;
-const dlBtn=(d,c='')=>d.kind==='lock'?el('button',{class:'btn gh '+c,onclick(){askPass(d)}},unlockLabel(d),el('span',{},d.id==='lena-mac'?'Mac Intel · '+d.version:[(d.os||[]).map(k=>OS[k]).join(', '),d.size].filter(Boolean).join(' · '))):el('a',{class:'btn '+c,href:safeUrl(d.url)||'#',download:!/^https?:/.test(d.url),rel:'noopener','data-ix-click':true},t().get,el('span',{},[(d.os||[]).map(k=>OS[k]).join(', '),d.size].filter(Boolean).join(' · ')));
+const dlBtn=(d,c='')=>d.kind==='lock'?el('button',{class:'btn gh '+c,onclick(){askPass(d)}},unlockLabel(d),el('span',{},d.id==='lena-mac'?'Mac Intel · '+d.version:[(d.os||[]).map(k=>OS[k]).join(', '),d.size].filter(Boolean).join(' · '))):el('a',{class:'btn '+c,href:safeUrl(d.url)||'#',download:!/^https?:/.test(d.url),rel:'noopener','data-ix-click':true,onclick(){IXCOUNT.download(d.id)}},t().get,el('span',{},[(d.os||[]).map(k=>OS[k]).join(', '),d.size].filter(Boolean).join(' · ')));
 /* AR działa tylko poza ramką: na telefonie i tablecie główny przycisk otwiera aplikację osobno */
 const arBtn=(a,c='')=>a.ar&&navigator.maxTouchPoints>0?el('a',{class:'btn '+c,href:appUrl(a)||'#',target:'_blank',rel:'noopener','data-ix-click':true},t().run_ar,el('span',{},'→')):null;
 let shown='';
@@ -186,8 +198,8 @@ function osTabs(){const n=k=>data.downloads.filter(d=>(d.os||[]).includes(k)).le
  seg('osseg',[['all',t().all,data.downloads.length],...keys.map(k=>[k,osName(k),n(k)])],os,k=>{os=k;downloads()})}
 const dp=pager('dpager',{minW:small.matches?300:430,minH:small.matches?118:112,maxH:150,card:d=>{const ask=d.kind==='ask',inst=d.kind==='install',local=!/^https?:/.test(d.url),k=os==='all'?(d.os||[])[0]:os;
   const meta=[d.version&&t().ver+' '+d.version,d.size,os==='all'&&(d.os||[]).map(osName).join(', ')].filter(Boolean).join(' · ');
-  return el('article',{},el('div',{class:'os'},svg(OSI[k]||OSI.files)),el('div',{class:'dt'},el('b',{},d.name),el('span',{},meta),el('p',{},pickText(d.text,lang))),
-   d.kind==='lock'?el('button',{class:'btn gh',onclick(){askPass(d)}},unlockLabel(d)):ask?el('div',{class:'ask2'},el('a',{class:'btn gh',href:wa(t().srcmsg),target:'_blank',rel:'noopener','data-ix-click':true},'WhatsApp'),MAIL()?el('a',{class:'btn gh',href:mailto(d.name,t().srcmsg),'data-ix-click':true},'E-Mail'):null):el('a',{class:'btn'+(inst?' gh':''),href:safeUrl(d.url)||'#',download:local&&!inst,target:inst?'_blank':null,rel:'noopener','data-ix-click':true},inst?t().install:t().get))},
+  return el('article',{},el('div',{class:'os'},svg(OSI[k]||OSI.files)),el('div',{class:'dt'},el('b',{},d.name),el('span',{},meta),el('p',{},pickText(d.text,lang)),ask||inst?null:dlCount(d)),
+   d.kind==='lock'?el('button',{class:'btn gh',onclick(){askPass(d)}},unlockLabel(d)):ask?el('div',{class:'ask2'},el('a',{class:'btn gh',href:wa(t().srcmsg),target:'_blank',rel:'noopener','data-ix-click':true},'WhatsApp'),MAIL()?el('a',{class:'btn gh',href:mailto(d.name,t().srcmsg),'data-ix-click':true},'E-Mail'):null):el('a',{class:'btn'+(inst?' gh':''),href:safeUrl(d.url)||'#',download:local&&!inst,target:inst?'_blank':null,rel:'noopener','data-ix-click':true,onclick(){inst||IXCOUNT.download(d.id)}},inst?t().install:t().get))},
  empty:()=>failed?el('div',{class:'empty'},t().err):el('div',{class:'empty'},el('p',{},t().dl_none(os==='all'?'':osName(os))),el('a',{class:'btn gh c',href:wa(t().askmsg('App '+(os==='all'?'':osName(os)))),target:'_blank',rel:'noopener','data-ix-click':true},t().dl_ask))});
 /* plik na hasło */
 /* Each part is a complete .ixlock. Authenticate the first before fetching the rest.
@@ -240,7 +252,7 @@ function askPass(d){
    const blob=await unlockedBlob(d,inp.value,ctl.signal,p=>{go.firstChild.textContent=copy[4]+' '+p+'%'});
    if(ctl.signal.aborted||!dlg.open||!f.isConnected)return;
    const u=URL.createObjectURL(blob),a=el('a',{href:u,download:d.file||'download.zip'});
-   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);FX.feel('done');dlg.close()
+   document.body.append(a);a.click();a.remove();IXCOUNT.download(d.id);setTimeout(()=>URL.revokeObjectURL(u),60000);FX.feel('done');dlg.close()
   }catch(e){
    if(ctl.signal.aborted)return;
    err.textContent=e.message==='password'?x.pw_bad:copy[5];

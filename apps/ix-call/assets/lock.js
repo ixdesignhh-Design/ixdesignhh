@@ -32,7 +32,7 @@ function askPass(id){
   try{const r=await fetch('../../'+url);if(!r.ok)throw 0;buf=await r.arrayBuffer()}catch{return fail('pw_net')}
   try{out=await openLocked(buf,inp.value)}catch{return fail('pw_bad')}
   const u=URL.createObjectURL(new Blob([out])),a=document.createElement('a');
-  a.href=u;a.download=file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);dlg.close()
+  a.href=u;a.download=file;document.body.append(a);a.click();a.remove();IXCOUNT.download('ixcall-'+id);setTimeout(()=>URL.revokeObjectURL(u),60000);dlg.close()
  };
  dlg.showModal();inp.focus()
 }

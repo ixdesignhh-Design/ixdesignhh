@@ -125,6 +125,6 @@ dlg.querySelector('form').onsubmit=async e=>{e.preventDefault();if(go.disabled)r
  const end=k=>{err.textContent=k?t()[k]:'';go.disabled=false;go.textContent=t().pw_go;if(k)inp.select()};let b,out;
  try{const r=await fetch(LOCK.url);if(!r.ok)throw 0;b=new Uint8Array(await r.arrayBuffer())}catch{return end('pw_net')}
  try{const c=crypto.subtle,p=inp.value.normalize('NFC').toUpperCase().replace(/[\s\-–—]/g,''),k=await c.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']),key=await c.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:600000},k,{name:'AES-GCM',length:256},false,['decrypt']);out=await c.decrypt({name:'AES-GCM',iv:b.slice(16,28)},key,b.slice(28))}catch{return end('pw_bad')}
- const u=URL.createObjectURL(new Blob([out])),a=document.createElement('a');a.href=u;a.download=LOCK.file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);end();dlg.close()};
+ const u=URL.createObjectURL(new Blob([out])),a=document.createElement('a');a.href=u;a.download=LOCK.file;document.body.append(a);a.click();a.remove();IXCOUNT.download('lena-pakiet');setTimeout(()=>URL.revokeObjectURL(u),60000);end();dlg.close()};
 lang(L);
 }

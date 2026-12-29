@@ -29,6 +29,7 @@ Każdy zapis to commit na `main`. Zmiana jest widoczna po około minucie.
 | `hero.js` | Robot X na stronie głównej: oczy, dymek, lista pokazywanych projektów (`FEAT`) |
 | `frame.js` | ramka telefonu dla zrzutów ekranu; kilka naraz z okładką: `node tools/app-shots.js NAZWA zrzut1.png zrzut2.png` |
 | `shared.js` | wspólne funkcje strony i panelu |
+| `count.js` | licznik odwiedzin i pobrań przez usługę Abacus (`abacus.jasoncameron.dev`, przestrzeń `ix-studio.de`, klucze `visits`, `downloads`, `dl-<id pliku>`). Bez konta. Licznik nieużywany przez 6 miesięcy wygasa. Lokalnie tylko odczyt |
 | `recht.html`, `recht.css`, `recht.js` | Impressum, polityka prywatności, regulamin (AGB) i odstąpienie po niemiecku, polsku i angielsku; wiążąca jest wersja niemiecka. Dane kontaktowe są tu wpisane na stałe: po zmianie telefonu, e-maila lub adresu w panelu popraw też ten plik. Nowa usługa zewnętrzna na stronie wymaga dopisania w polityce prywatności |
 | `admin.html`, `admin.js`, `admin.css` | panel |
 | `apps/` | zbudowane aplikacje: Klipper HMI, IX Analyzer, Mercury, ESP Flasher, RLCD Soft |

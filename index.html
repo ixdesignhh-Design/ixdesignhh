@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="ix-ui.css?v=8">
-<link rel="stylesheet" href="site.css?v=16">
+<link rel="stylesheet" href="site.css?v=17">
 <script>try{const t=JSON.parse(localStorage.getItem('ix-theme'));if(t&&t!=='auto')document.documentElement.dataset.theme=t}catch(e){}</script>
 <script src="accent.js?v=9"></script>
 </head>
@@ -169,14 +169,14 @@
     <button class="btn"><b data-t="rt_go">Route starten</b><span id="rt_via">OpenStreetMap →</span></button>
     <div class="rtm"><a class="pill" id="rt_google" target="_blank" rel="noopener" data-ix-click>Google Maps</a><a class="pill" id="rt_apple" target="_blank" rel="noopener" data-ix-click hidden>Apple Maps</a><button type="button" class="pill" id="rt_copy" data-ix-click></button></div>
    </form>
-   <footer><p>© <span id="yr"></span> IX Design Hamburg</p><a href="admin.html" data-t="admin">Verwaltung</a><div class="legal2"><a data-legal="impressum" href="recht.html#impressum">Impressum</a><a data-legal="datenschutz" href="recht.html#datenschutz">Datenschutz</a><a data-legal="agb" href="recht.html#agb">AGB</a></div></footer>
+   <footer><p>© <span id="yr"></span> IX Design Hamburg</p><a href="admin.html" data-t="admin">Verwaltung</a><p class="cnt" data-count hidden></p><div class="legal2"><a data-legal="impressum" href="recht.html#impressum">Impressum</a><a data-legal="datenschutz" href="recht.html#datenschutz">Datenschutz</a><a data-legal="agb" href="recht.html#agb">AGB</a></div></footer>
   </div>
   <div class="stage" id="map"></div>
  </div>
 </section>
 </main>
 </div>
-<nav class="legal" aria-label="Rechtliches"><a data-legal="impressum" href="recht.html#impressum">Impressum</a><a data-legal="datenschutz" href="recht.html#datenschutz">Datenschutz</a><a data-legal="agb" href="recht.html#agb">AGB</a></nav>
+<nav class="legal" aria-label="Rechtliches"><span class="cnt" data-count hidden></span><a data-legal="impressum" href="recht.html#impressum">Impressum</a><a data-legal="datenschutz" href="recht.html#datenschutz">Datenschutz</a><a data-legal="agb" href="recht.html#agb">AGB</a></nav>
 
 <dialog id="pw"></dialog>
 <dialog id="accdlg"></dialog>
@@ -193,8 +193,9 @@
 <script src="fx.js?v=8"></script>
 <script src="texts.js?v=15"></script>
 <script src="shared.js?v=10"></script>
+<script src="count.js?v=1"></script>
 <script src="hero.js?v=11"></script>
 <script src="robot.js?v=8"></script>
-<script src="site.js?v=19"></script>
+<script src="site.js?v=20"></script>
 </body>
 </html>
