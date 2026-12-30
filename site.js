@@ -384,7 +384,7 @@ const hasLocation=()=>{const c=data.contact,[la,ln]=LL();return Boolean((c.addre
 let mode='driving',mapOn=false;
 function contact(){const x=t(),c=data.contact,L=(h,a,b,o)=>el('a',{href:h,'data-ix-click':true,...(o?{target:'_blank',rel:'noopener'}:{})},el('span',{},a),el('b',{},b)),[la,ln]=LL();
  $('contact').replaceChildren(L('https://wa.me/'+TEL().replace(/\D/g,''),'WhatsApp',TEL(),1),L('tel:'+TEL().replace(/[^\d+]/g,''),x.ct_call,TEL()),MAIL()?L('mailto:'+MAIL(),'E-Mail',MAIL()):'',KOFI()?L(KOFI(),x.kofi,'Ko-fi',1):'',hasLocation()?L(omap(),x.ct_adr,c.address,1):'');
- const show=hasLocation();$('route').hidden=!show;$('route').style.display=show?'':'none';$('route_title').hidden=!show;$('route_title').style.display=show?'':'none';$('map').hidden=!show;$('map').style.display=show?'':'none';$('cpanel').parentElement.style.gridTemplateColumns=show?'':'minmax(0,1fr)';if(!show){$('map').replaceChildren();mapOn=false;return;}
+ const show=hasLocation();$('route').hidden=!show;$('route').style.display=show?'':'none';const routeTitle=$('route_title')||$('route').previousElementSibling;if(routeTitle){routeTitle.hidden=!show;routeTitle.style.display=show?'':'none';}$('map').hidden=!show;$('map').style.display=show?'':'none';$('cpanel').parentElement.style.gridTemplateColumns=show?'':'minmax(0,1fr)';if(!show){$('map').replaceChildren();mapOn=false;return;}
  if(!street()&&c.plus)$('contact').lastChild.append(el('span',{},c.plus));$('rt_copy').textContent=x.rt_cp;
  $('rt_from').placeholder=x.rt_from;
  $('rt_mode').replaceChildren(...Object.entries(x.rt_m).map(([k,n])=>el('button',{type:'button','aria-pressed':String(k===mode),onclick(){mode=k;[...$('rt_mode').children].forEach(b=>b.setAttribute('aria-pressed',String(b===this)));mapLinks()}},n)));
