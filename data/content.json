@@ -11,6 +11,132 @@
  },
  "projects": [
   {
+   "id": "bikemount",
+   "cat": "print3d",
+   "status": "wip",
+   "title": "IX BikeMount Pro",
+   "kind": {
+    "de": "Smartphone-Halter fürs Fahrrad mit Bruchberechnung",
+    "pl": "Uchwyt rowerowy na telefon z obliczaniem pękania",
+    "en": "Bicycle phone mount with breaking-force calculation"
+   },
+   "text": {
+    "de": "Ein Halter aus dem 3D-Drucker, der sich im Browser an Smartphone und Lenker anpassen lässt. Die App rechnet, bei welcher Kraft er bricht und welches Teil zuerst nachgibt. Danach lädt man die fertig angeordneten Druckplatten herunter. Konstruktion und App sind fertig, der erste Druck dieser Fassung steht noch aus.",
+    "pl": "Uchwyt z drukarki 3D, który w przeglądarce dopasujesz do telefonu i kierownicy. Aplikacja liczy, przy jakiej sile pęknie i która część podda się pierwsza. Potem pobierasz gotowe, ułożone płyty do druku. Projekt i aplikacja są gotowe, przed nami pierwszy wydruk tej wersji.",
+    "en": "A 3D-printed mount that you fit to your phone and handlebar in the browser. The app works out the force at which it breaks and which part gives way first. Then you download the print plates, already laid out. The design and the app are finished; the first print of this version is still to come."
+   },
+   "points": {
+    "de": "Bruchkraft in Newton für Stoß von oben, auf die Ecke, von der Seite und auf das Display|Gelenk nach oben, unten, vorn und bis über die Vorbauschraube verschiebbar|Klemmrahmen mit Konter oder Hülle zum Drehen und Klicken|Durchgehende Schrauben M5 und M4, keine Einschmelzgewinde|Einlagen und Dichtung aus TPU|3MF und STL für Drucker ab 180 × 180 mm",
+    "pl": "Siła pęknięcia w niutonach: cios z góry, w róg, z boku i w ekran|Przegub przesuwany w górę, w dół, do przodu i aż nad śrubę mostka|Ramka z kontrą albo pokrowiec na przekręcenie i klik|Śruby przelotowe M5 i M4, bez wtapianych gwintów|Wkładki i uszczelka z TPU|3MF i STL dla drukarek od 180 × 180 mm",
+    "en": "Breaking force in newtons for blows from above, on a corner, from the side and on the screen|Pivot moves up, down, forward and back to above the stem bolt|Clamping frame with a lock nut, or a twist-and-click case|M5 and M4 through bolts, no heat-set inserts|TPU liners and gasket|3MF and STL for printers from 180 × 180 mm"
+   },
+   "more": [
+    {
+     "h": {
+      "de": "Bei welcher Kraft bricht er?",
+      "pl": "Przy jakiej sile pęknie?",
+      "en": "At what force does it break?"
+     },
+     "p": {
+      "de": "PETG, 3 Wände: von oben 1122 N, auf die Ecke 1116 N, von der Seite 572 N, auf das Display 320 N|100 N entsprechen etwa dem Gewicht von 10 kg|Mit Zwei-Schrauben-Schelle: Schraube tief 189 N, Schraube in der Linie des Arms 320 N auf das Display|Berechnet mit typischen Werten für gedruckten Kunststoff, nicht im Labor gemessen|Ein Sturz des Rads auf das Smartphone kann den Halter brechen",
+      "pl": "PETG, 3 ścianki: z góry 1122 N, w róg 1116 N, z boku 572 N, w ekran 320 N|100 N to mniej więcej ciężar 10 kg|Z obejmą na dwie śruby: śruba nisko 189 N, śruba w linii ramienia 320 N w ekran|Obliczone z typowych wartości dla wydruków, nie zmierzone w laboratorium|Upadek roweru na telefon może złamać uchwyt",
+      "en": "PETG, 3 walls: from above 1122 N, on a corner 1116 N, from the side 572 N, on the screen 320 N|100 N is roughly the weight of 10 kg|With the two-bolt clamp: low bolt 189 N, bolt in line with the arm 320 N on the screen|Calculated from typical values for printed plastic, not measured in a lab|If the bike falls onto the phone, the mount can break"
+     }
+    },
+    {
+     "h": {
+      "de": "Kurzanleitung",
+      "pl": "Krótka instrukcja",
+      "en": "Quick guide"
+     },
+     "p": {
+      "de": "Smartphone wählen, Lenkerdurchmesser unter den Schellen messen und eintragen|Im Bereich Test die Bruchkraft prüfen|3MF laden, PETG und TPU drucken, Stützen einschalten|Einlagen und Körper auf den Lenker, Schrauben M5 mit 1,8 Nm anziehen|Neigung in 15°-Schritten wählen, Smartphone einlegen, klemmen und kontern",
+      "pl": "Wybierz telefon, zmierz średnicę kierownicy pod obejmami i wpisz ją|W zakładce Test sprawdź siłę pęknięcia|Pobierz 3MF, wydrukuj PETG i TPU, włącz podpory|Załóż wkładki i korpus na kierownicę, śruby M5 dokręć do 1,8 Nm|Wybierz nachylenie co 15°, włóż telefon, dociśnij i skontruj",
+      "en": "Choose your phone, measure the handlebar diameter under the clamps and enter it|Check the breaking force in the Test tab|Download the 3MF, print PETG and TPU, turn supports on|Fit the liners and body to the bar, tighten the M5 bolts to 1.8 Nm|Choose the tilt in 15° steps, insert the phone, clamp it and lock it"
+     }
+    }
+   ],
+   "media": [
+    {
+     "type": "video",
+     "src": "media/bikemount-film.mp4",
+     "thumb": "media/p/bikemount-film-t.jpg"
+    },
+    {
+     "type": "anim",
+     "src": "apps/bikemount/schemat.html",
+     "thumb": "media/p/bikemount-anim-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/bikemount-1.jpg",
+     "thumb": "media/p/bikemount-1-t.jpg",
+     "cap": {
+      "de": "Alle Teile, auseinandergezogen",
+      "pl": "Wszystkie części, rozsunięte",
+      "en": "All the parts, pulled apart"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/bikemount-2.jpg",
+     "thumb": "media/p/bikemount-2-t.jpg",
+     "cap": {
+      "de": "Stoß auf das Display: Die Farben zeigen die Belastung",
+      "pl": "Cios w ekran: kolory pokazują obciążenie",
+      "en": "Blow on the screen: the colours show the load"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/bikemount-3.jpg",
+     "thumb": "media/p/bikemount-3-t.jpg",
+     "cap": {
+      "de": "Mit tief liegender Schraube bricht der Arm",
+      "pl": "Z nisko położoną śrubą pęka ramię",
+      "en": "With a low bolt the arm breaks"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/bikemount-4.jpg",
+     "thumb": "media/p/bikemount-4-t.jpg",
+     "cap": {
+      "de": "Display über dem Lenker",
+      "pl": "Ekran nad kierownicą",
+      "en": "Screen above the handlebar"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/bikemount-5.jpg",
+     "thumb": "media/p/bikemount-5-t.jpg",
+     "cap": {
+      "de": "Display über der Vorbauschraube",
+      "pl": "Ekran nad śrubą mostka",
+      "en": "Screen above the stem bolt"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/bikemount-6.jpg",
+     "thumb": "media/p/bikemount-6-t.jpg",
+     "cap": {
+      "de": "Zweite Variante mit Drehverschluss",
+      "pl": "Drugi wariant z zamkiem na przekręcenie",
+      "en": "Second version with the twist lock"
+     }
+    }
+   ],
+   "app": "bikemount",
+   "site": "apps/bikemount/opis.html",
+   "siteText": {
+    "de": "Zeichnungen und Anleitung",
+    "pl": "Rysunki i instrukcja",
+    "en": "Drawings and guide"
+   }
+  },
+  {
    "id": "lena",
    "cat": "software",
    "status": "wip",
