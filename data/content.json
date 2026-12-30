@@ -3989,6 +3989,18 @@
    "i18n": true
   },
   {
+   "id": "bikemount",
+   "name": "IX BikeMount Pro",
+   "url": "apps/bikemount/index.html",
+   "img": "media/app-bikemount.jpg",
+   "text": {
+    "de": "Telefonhalter fürs Fahrrad selbst einstellen: Handy wählen, Form anpassen, Stöße simulieren und als STL oder 3MF für den 3D-Druck laden.",
+    "pl": "Ustaw własny uchwyt na telefon do roweru: wybierz model, dopasuj kształt, zasymuluj uderzenia i pobierz STL lub 3MF do druku 3D.",
+    "en": "Set up your own bike phone holder: pick your phone, adjust the shape, simulate impacts and download STL or 3MF for 3D printing."
+   },
+   "i18n": true
+  },
+  {
    "id": "touchbar",
    "name": "IX Touchbar Studio",
    "url": "apps/touchbar/index.html",
