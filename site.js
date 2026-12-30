@@ -379,16 +379,18 @@ function socials(){const all3=SOCIAL.every(s=>ok[s.k]),x=t(),b=$('socall');$('so
  FX.arm($('socs'))}
 
 /* ---------- kontakt, dojazd ---------- */
-const LL=()=>[+data.contact.lat||53.52091,+data.contact.lng||10.258532];
+const LL=()=>[Number(data.contact.lat),Number(data.contact.lng)];
+const hasLocation=()=>{const c=data.contact,[la,ln]=LL();return Boolean((c.address||'').trim()&&c.lat!=null&&c.lng!=null&&String(c.lat).trim()&&String(c.lng).trim()&&Number.isFinite(la)&&Number.isFinite(ln)&&Math.abs(la)<=90&&Math.abs(ln)<=180)};
 let mode='driving',mapOn=false;
 function contact(){const x=t(),c=data.contact,L=(h,a,b,o)=>el('a',{href:h,'data-ix-click':true,...(o?{target:'_blank',rel:'noopener'}:{})},el('span',{},a),el('b',{},b)),[la,ln]=LL();
- $('contact').replaceChildren(L('https://wa.me/'+TEL().replace(/\D/g,''),'WhatsApp',TEL(),1),L('tel:'+TEL().replace(/[^\d+]/g,''),x.ct_call,TEL()),MAIL()?L('mailto:'+MAIL(),'E-Mail',MAIL()):'',KOFI()?L(KOFI(),x.kofi,'Ko-fi',1):'',L(omap(),x.ct_adr,c.address||'Reinbek bei Hamburg',1));
+ $('contact').replaceChildren(L('https://wa.me/'+TEL().replace(/\D/g,''),'WhatsApp',TEL(),1),L('tel:'+TEL().replace(/[^\d+]/g,''),x.ct_call,TEL()),MAIL()?L('mailto:'+MAIL(),'E-Mail',MAIL()):'',KOFI()?L(KOFI(),x.kofi,'Ko-fi',1):'',hasLocation()?L(omap(),x.ct_adr,c.address,1):'');
+ const show=hasLocation();$('route').hidden=!show;$('route').style.display=show?'':'none';$('route_title').hidden=!show;$('route_title').style.display=show?'':'none';$('map').hidden=!show;$('map').style.display=show?'':'none';$('cpanel').parentElement.style.gridTemplateColumns=show?'':'minmax(0,1fr)';if(!show){$('map').replaceChildren();mapOn=false;return;}
  if(!street()&&c.plus)$('contact').lastChild.append(el('span',{},c.plus));$('rt_copy').textContent=x.rt_cp;
  $('rt_from').placeholder=x.rt_from;
  $('rt_mode').replaceChildren(...Object.entries(x.rt_m).map(([k,n])=>el('button',{type:'button','aria-pressed':String(k===mode),onclick(){mode=k;[...$('rt_mode').children].forEach(b=>b.setAttribute('aria-pressed',String(b===this)));mapLinks()}},n)));
  $('rt_apple').hidden=!/iPhone|iPad|Macintosh/.test(navigator.userAgent);mapLinks();
  if(mapOn&&$('map').querySelector('iframe'))return;
- $('map').replaceChildren(el('div',{class:'sketch',role:'img','aria-label':`${x.map_l}: ${c.address||''}, Goetheallee, Schönningstedter Straße`,html:SKETCH}),
+ $('map').replaceChildren(el('div',{class:'sketch',role:'img','aria-label':`${x.map_l}: ${c.address||''}`}),
   el('div',{class:'over b'},el('div',{class:'mapbar'},el('span',{},x.consent('OpenStreetMap')),el('button',{class:'btn gh c',onclick(){mapOn=true;const f=el('iframe',{title:x.map_l,src:`https://www.openstreetmap.org/export/embed.html?bbox=${ln-.008}%2C${la-.0035}%2C${ln+.008}%2C${la+.0035}&layer=mapnik&marker=${la}%2C${ln}`,referrerpolicy:'strict-origin-when-cross-origin'});$('map').replaceChildren(f)}},x.map_go))))}
 /* mapa bez konta: OpenStreetMap. Google i Apple tylko jako dodatkowe linki. Ulica z numerem w adresie zastępuje współrzędne. */
 const ADR=()=>(data.contact.address||'').trim(),street=()=>/\d/.test(ADR()),dest=()=>street()?ADR():LL().join(',');
@@ -405,16 +407,8 @@ $('route').addEventListener('submit',e=>{e.preventDefault();if(mode==='transit')
  /* puste pole: karta otwiera się od razu (inaczej blokuje ją przeglądarka), start wpisuje się po zgodzie na lokalizację */
  const w=open('','_blank');if(w)w.opener=null;const go=f=>{const u=oroute(f);w?w.location.replace(u):location.assign(u)};
  navigator.geolocation.getCurrentPosition(p=>go(p.coords.latitude.toFixed(5)+', '+p.coords.longitude.toFixed(5)),()=>go(''),{timeout:9000,maximumAge:300000})});
-/* własny szkic okolicy, działa bez wysyłania danych */
-const SKETCH=`<svg viewBox="60 215 940 880"><path class="g" d="M600 285 985 315 900 510 850 700 805 975 360 895 395 780 545 800 520 640 560 460z"/>
-<g class="r"><path d="M570-700 395 0 330 260 185 600 110 850 60 1040-60 1500"/><path d="M-900 0 320 250 620 280 1090 320 1900 390"/><path d="M-900 620 130 850 450 920 830 995 1900 1200"/><path d="M1400-500 985 320 900 510 850 700 740 1500"/><path d="M845 872 1900 960"/><path d="M-900 240 190 600"/></g>
-<g class="d"><path d="M345 890 380 780 394 768 412 690 416 640 434 593 446 545 526 549 526 580"/><path d="M400 768 540 800"/></g>
-<path class="h" d="M450 565 500 575 490 700 540 725 530 765 425 745z"/>
-<path class="w" d="M345 893 380 780 394 768 412 690 416 640 434 593 446 543 526 549 526 580 510 582"/>
-<g class="t"><text transform="translate(162 775) rotate(-68)">Schönningstedter Str.</text><text transform="translate(690 292) rotate(4)">Reuterweg</text><text transform="translate(560 950) rotate(11)">Goetheallee</text><text transform="translate(868 690) rotate(-76)">Schillerstraße</text></g>
-<g class="p" transform="translate(498 584) scale(.85)"><path d="M0 0C-9-30-40-46-40-82a40 40 0 1 1 80 0C40-46 9-30 0 0z"/><circle cy="-82" r="15"/></g><text class="n" x="546" y="526">iX Studio</text></svg>`;
 $('yr').textContent=new Date().getFullYear();
 detents($('svc'));detents($('applist'));
 let loaded=false;all();route();
-fetch('data/content.json?v=554',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{for(const k of ['projects','gallery','apps','downloads'])data[k]=Array.isArray(d[k])?d[k]:[];data.contact=d.contact||{}}).catch(()=>{failed=true}).finally(()=>{loaded=true;all();route()});
+fetch('data/content.json?v=555',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{for(const k of ['projects','gallery','apps','downloads'])data[k]=Array.isArray(d[k])?d[k]:[];data.contact=d.contact||{}}).catch(()=>{failed=true}).finally(()=>{loaded=true;all();route()});
 }

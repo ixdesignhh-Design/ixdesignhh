@@ -162,8 +162,8 @@
   <div class="panel" id="cpanel">
    <h2 data-t="ct_h">Schreiben Sie uns</h2>
    <div class="contact" id="contact"></div>
-   <h3 class="sub" data-t="rt_h">Anfahrt</h3>
-   <form id="route">
+   <h3 class="sub" id="route_title" data-t="rt_h" hidden style="display:none">Anfahrt</h3>
+   <form id="route" hidden style="display:none">
     <input class="in" id="rt_from" autocomplete="street-address" data-tl="rt_from">
     <div class="seg" id="rt_mode"></div>
     <button class="btn"><b data-t="rt_go">Route starten</b><span id="rt_via">OpenStreetMap →</span></button>
@@ -171,7 +171,7 @@
    </form>
    <footer><p>© <span id="yr"></span> IX Design Hamburg</p><a href="admin.html" data-t="admin">Verwaltung</a><p class="cnt" data-count hidden></p><div class="legal2"><a data-legal="impressum" href="recht.html#impressum">Impressum</a><a data-legal="datenschutz" href="recht.html#datenschutz">Datenschutz</a><a data-legal="agb" href="recht.html#agb">AGB</a></div></footer>
   </div>
-  <div class="stage" id="map"></div>
+  <div class="stage" id="map" hidden style="display:none"></div>
  </div>
 </section>
 </main>
@@ -196,6 +196,6 @@
 <script src="count.js?v=1"></script>
 <script src="hero.js?v=11"></script>
 <script src="robot.js?v=8"></script>
-<script src="site.js?v=20"></script>
+<script src="site.js?v=21"></script>
 </body>
 </html>
