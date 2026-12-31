@@ -71,11 +71,13 @@ function route(){let h=location.hash.slice(1)||'start',id=h;proj=null;
  if(direct){id='downloads';os=direct.os?.[0]||'all';osTabs();downloads()}
  if($('pw').open)$('pw').close();
  if(h.startsWith('projekt-')){proj=data.projects.find(p=>'projekt-'+p.id===h)||null;id=proj||!loaded?'projekt':'projekte'}
+ const g=h==='spiele';if(g)id='apps';
+ if(id==='apps'&&g!==games){games=g;app=0;running=false;apps()}
  if(!views.some(v=>v.id==='v-'+id))id='start';
  if(full())setFull(false);
  const first=!cur,moved=cur!==h;cur=h;
  for(const v of views)v.hidden=v.id!=='v-'+id;
- const tab=id==='projekt'||id==='robot'?'projekte':id;
+ const tab=id==='projekt'||id==='robot'?'projekte':g?'spiele':id;
  document.querySelectorAll('#rail button').forEach(b=>{const on=b.dataset.go===tab;b.setAttribute('aria-pressed',on);if(on&&small.matches)$('rail').scrollTo({left:b.offsetLeft-$('rail').clientWidth/2+40,behavior:first?'instant':'smooth'})});
  if(id!=='apps'&&running){running=false;stage()}
  document.querySelectorAll('main video').forEach(v=>v.pause());
@@ -137,10 +139,14 @@ const press=(id,i)=>[...$(id).children].forEach((c,j)=>c.setAttribute('aria-pres
 /* nazwa w języku strony, a aplikacje wielojęzyczne dostają język w adresie */
 const appName=a=>a.names?pickText(a.names,lang):a.name;
 const appUrl=a=>{const u=safeUrl(a.url);return u&&a.i18n?u+(u.includes('?')?'&':'?')+'lang='+lang:u};
+/* zakładki Aplikacje i Gry to ten sam widok; grę oznacza pole „game” w content.json */
+let games=false;const alist=()=>data.apps.filter(a=>!!a.game===games);
+const runText=a=>a.game?t().play:t().run;
+function openApp(a){const g=!!a.game;games=g;app=alist().indexOf(a);running=!small.matches;apps();location.hash=g?'spiele':'apps'}
 function apps(){
- $('applist').replaceChildren(...data.apps.map((a,i)=>el('button',{class:'card','aria-pressed':String(i===app),onclick(){go(i)}},safeUrl(a.img||'')?el('img',{src:a.img,alt:'',loading:'lazy'}):null,el('b',{},appName(a)))));
+ $('applist').replaceChildren(...alist().map((a,i)=>el('button',{class:'card','aria-pressed':String(i===app),onclick(){go(i)}},safeUrl(a.img||'')?el('img',{src:a.img,alt:'',loading:'lazy'}):null,el('b',{},appName(a)))));
  stage()}
-function go(i,run){const n=data.apps.length;if(!n)return;app=(i+n)%n;running=!!run;press('applist',app);const c=$('applist').children[app];if(small.matches&&!full())$('applist').scrollTo({left:c.offsetLeft-20,behavior:'smooth'});stage()}
+function go(i,run){const n=alist().length;if(!n)return;app=(i+n)%n;running=!!run;press('applist',app);const c=$('applist').children[app];if(small.matches&&!full())$('applist').scrollTo({left:c.offsetLeft-20,behavior:'smooth'});stage()}
 /* aplikacja na telefon lub komputer: zamiast uruchamiania w ramce jest pobieranie */
 const dlOf=a=>a&&a.dl?data.downloads.find(d=>d.id===a.dl):null;
 const unlockLabel=d=>d.id==='lena-mac'?({pl:'Bezpłatny kod',de:'Kostenloser Code',en:'Free code'})[lang]:t().unlock;
@@ -148,12 +154,12 @@ const dlBtn=(d,c='')=>d.kind==='lock'?el('button',{class:'btn gh '+c,onclick(){a
 /* AR działa tylko poza ramką: na telefonie i tablecie główny przycisk otwiera aplikację osobno */
 const arBtn=(a,c='')=>a.ar&&navigator.maxTouchPoints>0?el('a',{class:'btn '+c,href:appUrl(a)||'#',target:'_blank',rel:'noopener','data-ix-click':true},t().run_ar,el('span',{},'→')):null;
 let shown='';
-function stage(){const a=data.apps[app];$('appstage').hidden=!a;if(!a)return;
+function stage(){const a=alist()[app];$('appstage').hidden=!a;if(!a)return;
  $('app_n').textContent=appName(a);$('app_tab').href=appUrl(a)||'#';
  const d=dlOf(a);for(const i of['app_tab','app_full'])$(i).hidden=!!d;if(d)running=false;
  const b=$('app_body'),key=a.id+running;if(running&&shown===key&&b.querySelector('iframe'))return;shown=key; /* zmiana języka nie restartuje aplikacji */
- if(running)b.replaceChildren(el('iframe',{src:appUrl(a),title:appName(a),allow:'camera; microphone; fullscreen; accelerometer; gyroscope; magnetometer; geolocation; clipboard-write; autoplay; web-share'}));
- else b.replaceChildren(safeUrl(a.img||'')?el('img',{src:a.img,alt:appName(a),loading:'lazy'}):'',el('div',{class:'alaunch'},el('p',{},pickText(a.text,lang)),arBtn(a,'c'),d?dlBtn(d,'c'):el('button',{class:'btn c'+(arBtn(a)?' gh':''),onclick(){running=true;if(small.matches)setFull(true);stage()}},a.ar?t().pre3d:t().run)));
+ if(running)b.replaceChildren(el('iframe',{src:appUrl(a),title:appName(a),allow:'camera; microphone; fullscreen; accelerometer; gyroscope; magnetometer; geolocation; clipboard-write; autoplay; web-share',onload(e){if(a.game)e.target.focus()}}));
+ else b.replaceChildren(safeUrl(a.img||'')?el('img',{src:a.img,alt:appName(a),loading:'lazy'}):'',el('div',{class:'alaunch'},el('p',{},pickText(a.text,lang)),arBtn(a,'c'),d?dlBtn(d,'c'):el('button',{class:'btn c'+(arBtn(a)?' gh':''),onclick(){running=true;if(small.matches)setFull(true);stage()}},a.ar?t().pre3d:runText(a))));
  FX.arm(b)}
 const full=()=>$('appstage').classList.contains('full');
 function setFull(v){$('appstage').classList.toggle('full',v);document.body.classList.toggle('lock',v);$('app_full').setAttribute('aria-pressed',String(v));if(!v&&small.matches&&running){running=false;stage()}}
@@ -177,7 +183,7 @@ function project(){const p=proj;$('v-projekt').dataset.tone=p.tone||'';let l=pli
  const a=data.apps.findIndex(x=>x.id===p.app);
  $('pinfo').replaceChildren(el('div',{class:'ptop'},el('button',{class:'pill','data-go':'projekte'},svg('<path d="m15 5-7 7 7 7"/>'),t().list),ar(-1,'prev'),ar(1,'next')),
   el('div',{class:'pbody'},el('h2',{},el('small',{},pickText(p.kind,lang)),name),chip(p.status),el('p',{},pickText(p.text,lang)),buildSteps(p),el('ul',{class:'dots'},(pickText(p.points,lang)||'').split('|').filter(Boolean).map(x=>el('li',{},x))),(p.more||[]).map(s=>el('details',{class:'more'},el('summary',{},pickText(s.h,lang)),el('ul',{class:'dots'},pickText(s.p,lang).split('|').map(x=>el('li',{},x))))),p.credit?el('p',{class:'credit'},p.credit):null),
-  el('div',{class:'pact'},p.live?el('button',{class:'btn','data-go':p.live},t().see3d,el('span',{},'3D →')):null,a>=0&&!p.live?dlOf(data.apps[a])?dlBtn(dlOf(data.apps[a])):[arBtn(data.apps[a]),el('button',{class:'btn'+(arBtn(data.apps[a])?' gh':''),onclick(){app=a;running=!small.matches;press('applist',a);location.hash='apps';stage()}},data.apps[a].ar?t().pre3d:t().run,el('span',{},'→'))]:null,
+  el('div',{class:'pact'},p.live?el('button',{class:'btn','data-go':p.live},t().see3d,el('span',{},'3D →')):null,a>=0&&!p.live?dlOf(data.apps[a])?dlBtn(dlOf(data.apps[a])):[arBtn(data.apps[a]),el('button',{class:'btn'+(arBtn(data.apps[a])?' gh':''),onclick(){openApp(data.apps[a])}},data.apps[a].ar?t().pre3d:runText(data.apps[a]),el('span',{},'→'))]:null,
    p.dl&&data.downloads.some(d=>d.id===p.dl)?dlBtn(data.downloads.find(d=>d.id===p.dl)):null, /* pole „dl”: plik z „Do pobrania” wprost na stronie projektu */
    safeUrl(p.site||'')&&p.site?el('a',{class:'btn',href:p.site,target:'_blank',rel:'noopener','data-ix-click':true},/^https:\/\/github\.com\//.test(p.site)?'GitHub':pickText(p.siteText,lang)||t().site,el('span',{},'→')):null,
    askRow(t().ask2,name,t().askmsg(name),' gh')));

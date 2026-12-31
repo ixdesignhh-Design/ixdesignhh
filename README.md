@@ -10,6 +10,7 @@ Otwórz `admin.html` na stronie (link „Panel” na dole). Przy każdym otwarci
 - **Projekty**: nazwa, opis, cechy, status, zdjęcia, filmy i linki. Każdy projekt ma własną stronę, a jego zdjęcia trafiają też do galerii.
 - **Galeria**: pojedyncze zdjęcia i filmy bez projektu, z telefonu albo link z YouTube, Instagrama lub TikToka. Zdjęcia są zmniejszane, a dane o miejscu zrobienia usuwane.
 - **Aplikacje**: nazwa i adres aplikacji działającej w przeglądarce, albo plik z „Do pobrania” (np. APK na Androida).
+  Pole „To gra” przenosi aplikację do zakładki **Gry** (`#spiele`, w `content.json` pole `game`).
 - **Zrzuty ekranu**: przy projekcie i aplikacji zaznacz „dodaj ramkę telefonu”, a zrzut dostanie obudowę telefonu i tło IX.
 - **Do pobrania**: plik do 50 MB albo link, z wyborem systemu.
   Plik na hasło: wpisz lub wylosuj hasło przy wybieraniu pliku. Plik jest szyfrowany w przeglądarce, a hasła nie ma nigdzie w repozytorium.
@@ -37,6 +38,7 @@ Każdy zapis to commit na `main`. Zmiana jest widoczna po około minucie.
 | `apps/voice-dock/` | animacja „jak działa IX Voice Dock” na stronie projektu (w `content.json` wpis `"type":"anim"`); ekrany to klatki z programu stacji i breloka |
 | `apps/voice-dock-3d/` | obudowa IX Voice Dock w 3D: rozstrzel (`E`), przekrój, telefon, światła, dźwięk, testy. `model.bin` to uproszczone siatki do podglądu, nie do druku. Pliki STL bierze z wpisu „Do pobrania” na hasło, gdy wgrany plik nazywa się jak `IX-Voice-Dock-STL.zip`: po wpisaniu hasła każdą część (`STL` w `app.js`, po numerze na początku nazwy) można pobrać osobno |
 | `apps/rlcd-soft/` | cztery gry z IX RLCD Soft w jednym pliku (`?gra=1` platformówka, `2` IX HYPERDRIVE, `3` IX OFFROAD EXTREME, `4` rekordy, IX CITY SHIFT 3D z listy, bez parametru wybór gry); powstaje z `firmware/gry/web/buduj.sh` w repozytorium stacji, nie edytować ręcznie |
+| `apps/mma-grochow/` | bijatyka MMA Grochów (`?lang=`). Kopia folderu `dist/` z repozytorium gry, nie edytować ręcznie; przy nowej wersji podnieś `?v=` w jej `index.html` |
 | `apps/bikemount/` | IX BikeMount Pro: konfigurator uchwytu na telefon do roweru w jednym pliku (`?lang=`). Geometria, symulacja obciążeń i eksport STL/3MF działają w przeglądarce, bez serwera. Plik jest budowany, nie edytować ręcznie |
 | `apps/bikemount/opis.html`, `schemat.html`, `zeichnungen/`, PDF | Dokumentacja IX BikeMount Pro w trzech językach: opis, animowane przekroje (`?lang=`, `?s=1…4`) i sześć arkuszy rysunków. Pliki są generowane, nie edytować ręcznie |
 | `apps/cyberdeck-x07/` | obudowa CyberDeck X07 w 3D z pliku Blendera R06: `model.bin` (siatki, gzip), `drop.json` (klatki symulacji upadku), zakresy ruchów w tabeli `C`, kolejność ruchów w `target()`; `#explode` otwiera model rozsunięty. Bryły STL są w `files/cyberdeck-x07/` |

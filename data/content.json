@@ -11,6 +11,80 @@
  },
  "projects": [
   {
+   "id": "mma-grochow",
+   "cat": "software",
+   "status": "wip",
+   "title": "MMA Grochów",
+   "kind": {
+    "de": "3D-Kampfspiel für den Browser",
+    "pl": "Bijatyka 3D w przeglądarce",
+    "en": "3D fighting game for the browser"
+   },
+   "text": {
+    "de": "Ein Cartoon-Kampfspiel mit schrägen Typen aus der Siedlung: Klempner, Kontrolleur, Oma, Koch und sogar unser Robot X. Gekämpft wird im Käfig zwischen Wohnblocks oder in der Kneipe. Läuft ohne Installation am Computer und auf dem Handy.",
+    "pl": "Kreskówkowa bijatyka z osiedlowymi typami: hydraulik, kanar, babcia, kucharz, a nawet nasz Robot X. Walczy się w klatce między blokami albo w barze. Działa bez instalacji, na komputerze i w telefonie.",
+    "en": "A cartoon fighting game with neighbourhood oddballs: a plumber, a ticket inspector, a granny, a chef and even our Robot X. Fights take place in a cage between tower blocks or in a bar. Runs without installation on computers and phones."
+   },
+   "points": {
+    "de": "12 Figuren mit eigener Spezialserie und eigener Fatality|Schläge, Kicks, Würfe, Ausweichen, Konter und Kombos|8 Gegenstände zum Werfen, Fangen und Zurückwerfen|Schnellkampf, Kneipe, Turnier, Karriere, Überleben und Training|12 Aufgaben, Ränge und Outfits|Deutsch, Polnisch und Englisch",
+    "pl": "12 postaci z serią specjalną i własnym Fatality|Ciosy, kopnięcia, rzuty, uniki, kontry i combo|8 przedmiotów do rzucania, łapania i odrzucania|Szybka walka, bar, turniej, kariera, Przetrwanie i trening|12 wyzwań, rangi i stroje|Polski, niemiecki i angielski",
+    "en": "12 fighters with their own special string and Fatality|Punches, kicks, grapples, dodges, parries and combos|8 items to throw, catch and return|Quick fight, bar, tournament, career, Survival and training|12 challenges, ranks and outfits|English, German and Polish"
+   },
+   "media": [
+    {
+     "type": "image",
+     "src": "media/app-mma-grochow.jpg",
+     "thumb": "media/app-mma-grochow.jpg",
+     "cap": {
+      "de": "Titelbild",
+      "pl": "Okładka gry",
+      "en": "Cover art"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/mma-grochow-1.jpg",
+     "thumb": "media/p/mma-grochow-1-t.jpg",
+     "cap": {
+      "de": "Hoher Kick im Käfig zwischen den Wohnblocks",
+      "pl": "Wysokie kopnięcie w klatce między blokami",
+      "en": "High kick in the cage between the tower blocks"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/mma-grochow-2.jpg",
+     "thumb": "media/p/mma-grochow-2-t.jpg",
+     "cap": {
+      "de": "Die Pfanne fliegt: F kurz vor dem Treffer fängt sie",
+      "pl": "Leci patelnia: F tuż przed trafieniem ją łapie",
+      "en": "Incoming frying pan: F just before impact catches it"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/mma-grochow-3.jpg",
+     "thumb": "media/p/mma-grochow-3-t.jpg",
+     "cap": {
+      "de": "Pfanne gegen Dezibel in der Kneipe",
+      "pl": "Patelnia kontra Decybel w barze",
+      "en": "Skillet vs Decibel in the bar"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/mma-grochow-4.jpg",
+     "thumb": "media/p/mma-grochow-4-t.jpg",
+     "cap": {
+      "de": "Robot X holt den Greifarm",
+      "pl": "Robot X wzywa chwytak",
+      "en": "Robot X calls in the claw"
+     }
+    }
+   ],
+   "app": "mmagrochow"
+  },
+  {
    "id": "bikemount",
    "cat": "print3d",
    "status": "wip",
@@ -4113,6 +4187,19 @@
  "gallery": [],
  "apps": [
   {
+   "id": "mmagrochow",
+   "name": "MMA Grochów",
+   "url": "apps/mma-grochow/index.html",
+   "img": "media/app-mma-grochow.jpg",
+   "text": {
+    "de": "Cartoon-Prügelei in 3D: 12 Figuren, Käfig und Kneipe, Gegenstände werfen und fangen. Mit Tastatur oder Touch.",
+    "pl": "Kreskówkowa bijatyka 3D: 12 postaci, klatka i bar, rzucanie i łapanie przedmiotów. Klawiatura albo dotyk.",
+    "en": "Cartoon 3D brawler: 12 fighters, a cage and a bar, items to throw and catch. Keyboard or touch."
+   },
+   "i18n": true,
+   "game": true
+  },
+  {
    "id": "lena",
    "name": "Lena · iX Face",
    "url": "apps/lena/index.html",
@@ -4194,7 +4281,8 @@
     "pl": "Trzy czarno-białe gry zrobione na ekran bez podświetlenia: platformówka i dwa wyścigi.",
     "en": "Three black-and-white games made for a display without a backlight: a platformer and two racing games."
    },
-   "i18n": true
+   "i18n": true,
+   "game": true
   },
   {
    "id": "hyperdrive",
@@ -4206,7 +4294,8 @@
     "pl": "Wyścig statków z pięcioma rywalami: cztery tory, turbo i broń ze skrzynek.",
     "en": "Spaceship race against five rivals: four tracks, turbo and weapons from crates."
    },
-   "i18n": true
+   "i18n": true,
+   "game": true
   },
   {
    "id": "offroad",
@@ -4218,7 +4307,8 @@
     "pl": "Wyścigi terenowe z kampanią: 13 pojazdów do zdobycia, siedem tras, cztery poziomy trudności.",
     "en": "Off-road racing with a campaign: 13 vehicles to win, seven tracks, four difficulty levels."
    },
-   "i18n": true
+   "i18n": true,
+   "game": true
   },
   {
    "id": "cyberdeck",
