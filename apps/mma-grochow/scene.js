@@ -9,13 +9,21 @@ function initGL(){
 }
 function size(){if(!R3)return;let w=stageEl.clientWidth||1280,h=stageEl.clientHeight||720;R3.setPixelRatio(quality);R3.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 // Automatyczna jakość: gdy klatki są za długie, spada rozdzielczość, a sterowanie zostaje płynne.
-let fAcc=0,fN=0,fBad=0;
+// Gdy mniejsza rozdzielczość nic nie daje (np. telefon w trybie oszczędzania ma stałe 30 kl./s), wraca ostry obraz, a znikają cienie i kontury widowni.
+let fAcc=0,fN=0,noShadow=false,lite=false;const gov={base:0,q:1,steps:0,hold:0};
+function lighten(){
+ if(!noShadow){noShadow=true;for(let w of Object.values(worlds))w.key.castShadow=false;return true}
+ if(!lite){lite=true;for(let o of crowdLines)o.visible=false;return true}return false
+}
 function governor(ms){
  if(ms>200)return;fAcc+=ms;if(++fN<45)return;let a=fAcc/fN;fAcc=fN=0;
- if(a>20.5&&quality>.6){quality=Math.max(.6,quality*.84);size();fBad++;if(fBad===4)R3.shadowMap.enabled=false}
+ if(gov.hold>0){gov.hold--;return}if(a<=20.5){gov.steps=0;return}
+ if(!gov.steps){gov.base=a;gov.q=quality}
+ if(gov.steps>1&&a>gov.base*.93){quality=gov.q;size();gov.steps=0;gov.hold=lighten()?1:1e9;return}
+ if(quality>.6){quality=Math.max(.6,quality*.84);size();gov.steps++;if(quality<.9)lighten()}else if(!lighten())gov.hold=1e9
 }
 function useWorld(k){
- if(!worlds[k]){let w=worlds[k]=k==='bar'?buildBar():buildCage();w.key.castShadow=true;w.key.shadow.mapSize.set(1024,1024);let c=w.key.shadow.camera;c.left=c.bottom=-3.4;c.right=c.top=3.4;c.near=1;c.far=16;w.key.shadow.bias=-.002;w.fx=new Effects(w.scene);w.props=new THREE.Group();w.scene.add(w.props)}
+ if(!worlds[k]){let w=worlds[k]=k==='bar'?buildBar():buildCage();w.key.castShadow=!noShadow;w.key.shadow.mapSize.set(1024,1024);let c=w.key.shadow.camera;c.left=c.bottom=-3.4;c.right=c.top=3.4;c.near=1;c.far=16;w.key.shadow.bias=-.002;w.fx=new Effects(w.scene);w.props=new THREE.Group();w.scene.add(w.props)}
  world=worlds[k];return world
 }
 class Effects{
@@ -24,17 +32,29 @@ class Effects{
   let st=canvasTex(256,256,g=>{g.translate(128,128);for(let [k,c] of [[124,ink],[108,'#ffcf00'],[68,'#fff8dd']]){g.beginPath();for(let i=0;i<22;i++){let a=i*Math.PI/11,r=i%2?k*.5:k*(.82+.18*Math.sin(i*5));g[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.fillStyle=c;g.fill()}});
   this.stars=[...Array(5)].map(()=>{let s=new THREE.Sprite(new THREE.SpriteMaterial({map:st,transparent:true,depthTest:false,fog:false}));s.visible=false;s.renderOrder=8;S.add(s);s.t=0;return s});this.si=0;
   this.rings=[...Array(5)].map(()=>{let m=new THREE.Mesh(new THREE.RingGeometry(.82,1,36),basic({color:'#fff',transparent:true,depthWrite:false,side:THREE.DoubleSide,fog:false}));m.visible=false;S.add(m);m.t=0;return m});this.ri=0;
+  // komiksowe obłoki dymu z konturem
+  let ct=canvasTex(128,128,g=>{let L=[[64,70,34],[36,78,22],[92,78,23],[48,50,24],[80,48,22]];g.fillStyle=ink;for(let [x,y,r] of L){g.beginPath();g.arc(x,y,r+7,0,7);g.fill()}g.fillStyle='#b9cbd6';for(let [x,y,r] of L){g.beginPath();g.arc(x,y,r,0,7);g.fill()}g.fillStyle='#fffdf2';for(let [x,y,r] of L){g.beginPath();g.arc(x-4,y-6,r*.8,0,7);g.fill()}});
+  this.clouds=[...Array(16)].map(()=>{let s=new THREE.Sprite(new THREE.SpriteMaterial({map:ct,transparent:true,depthWrite:false,fog:false}));s.visible=false;s.renderOrder=6;S.add(s);s.t=0;s.v=V3();return s});this.ci=0;
+  // gwiazdki krążące nad ogłuszonym
+  let dt=canvasTex(64,64,g=>{g.translate(32,33);for(let [k,c] of [[30,ink],[21,'#ffcf00']]){g.beginPath();for(let i=0;i<10;i++){let a=i*Math.PI/5-Math.PI/2,r=i%2?k*.5:k;g[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.fillStyle=c;g.fill()}});
+  this.diz=[0,1].map(()=>({on:0,s:[0,1,2].map(()=>{let s=new THREE.Sprite(new THREE.SpriteMaterial({map:dt,transparent:true,depthTest:false,fog:false}));s.visible=false;s.renderOrder=7;S.add(s);return s})}));
+  // cień zastępczy, gdy prawdziwe cienie są wyłączone
+  this.blobs=[0,1].map(()=>{let g=new THREE.CircleGeometry(.42,20);g.rotateX(-Math.PI/2);let m=new THREE.Mesh(g,basic({color:'#0b1826',transparent:true,opacity:.38,depthWrite:false,fog:false}));m.position.y=.012;m.visible=false;S.add(m);return m});
   // smugi za pięścią i stopą
   this.trails=[0,1].map(()=>{let N=14,g=new THREE.BufferGeometry(),p=new Float32Array(N*6),c=new Float32Array(N*8);g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('color',new THREE.BufferAttribute(c,4));let ix=[];for(let i=0;i<N-1;i++){let a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}g.setIndex(ix);let m=new THREE.Mesh(g,basic({vertexColors:true,transparent:true,depthWrite:false,side:THREE.DoubleSide,fog:false}));m.frustumCulled=false;S.add(m);return {m,N,pts:[],on:0}});
  }
  puff(pos,n,color,sp=2.4,up=1.4,size=.03,life=.5){for(let i=0;i<n;i++){let q=this.ps[this.i];q.t=q.T=life*(.6+Math.random()*.7);q.p.copy(pos);q.s=size*(.6+Math.random()*.9);q.g=9;let a=Math.random()*6.283,u=Math.random();q.v.set(Math.cos(a)*sp*u,up*(.3+Math.random()),Math.sin(a)*sp*u);this.mesh.setColorAt(this.i,new THREE.Color(Array.isArray(color)?color[i%color.length]:color));this.i=(this.i+1)%this.n}this.mesh.instanceColor.needsUpdate=true}
  dust(x,z,n=7){this.puff(V3(x,.05,z),n,['#cfe0e6','#9fbccb'],1.5,.5,.05,.42)}
  star(pos,s,c='#ffffff'){let q=this.stars[this.si++%5];q.position.copy(pos);q.t=.17;q.s=s;q.material.color.set(c);q.material.rotation=Math.random()*6;q.visible=true}
+ cloud(pos,size=.5,life=.5,vx=0,vz=0){let q=this.clouds[this.ci++%this.clouds.length];q.position.copy(pos);q.v.set(vx,.55,vz);q.s=size*(.85+Math.random()*.3);q.t=q.T=life;q.material.rotation=Math.random()*6.28;q.visible=true}
+ dizzy(k,head,on){let d=this.diz[k];d.on=on?Math.min(1,d.on+.12):Math.max(0,d.on-.1);d.s.forEach((s,i)=>{s.visible=d.on>0;if(d.on){let a=uTime.value*6.5+i*2.094+k;s.position.set(head.x+Math.cos(a)*.3,head.y+.27+Math.sin(a*2)*.03,head.z+Math.sin(a)*.3);s.scale.setScalar(.17*d.on*(1+.25*Math.sin(a)));s.material.rotation=a*.6}})}
  ring(pos,s,flat=false,c='#fff'){let q=this.rings[this.ri++%5];q.position.copy(pos);if(flat)q.rotation.set(-Math.PI/2,0,0);else q.quaternion.copy(cam.quaternion);q.t=.3;q.s=s;q.material.color.set(c);q.visible=true}
  trail(k,pos,on,color,w=.09){let T=this.trails[k];if(on)T.pts.unshift([pos.x,pos.y,pos.z,color,w]);else T.pts.pop();if(T.pts.length>T.N)T.pts.length=T.N;if(!on)T.pts.pop()}
  update(dt){
   let M=new THREE.Matrix4(),f=this.floor||0;this.ps.forEach((q,i)=>{if(q.t>0){q.t-=dt;q.v.y-=q.g*dt;q.p.addScaledVector(q.v,dt);if(q.p.y<.03){q.p.y=.03;q.v.y*=-.4;q.v.x*=.7;q.v.z*=.7}}let s=q.t>0?q.s*Math.min(1,q.t/q.T*2):0;M.makeScale(s,s,s);M.setPosition(q.p);this.mesh.setMatrixAt(i,M)});this.mesh.instanceMatrix.needsUpdate=true;
   for(let s of this.stars)if(s.visible){s.t-=dt;let u=1-s.t/.17;s.scale.setScalar(s.s*(.55+.6*Math.sqrt(sat(u))));s.material.opacity=1-u*u*u;if(s.t<=0)s.visible=false}
+  for(let s of this.clouds)if(s.visible){s.t-=dt;let u=1-s.t/s.T;s.position.addScaledVector(s.v,dt);s.v.multiplyScalar(Math.exp(-dt*4));s.scale.setScalar(s.s*(.45+.9*Math.sqrt(sat(u)))*(u>.7?1-(u-.7)*2.6:1));if(s.t<=0)s.visible=false}
+  this.blobs.forEach((m,i)=>{let f=P&&(i?Q:P);m.visible=noShadow&&!!f;if(m.visible){m.position.x=f.x;m.position.z=f.z;m.scale.setScalar(1/(1+(f.y||0)+(f.ly||0)))}});
   for(let s of this.rings)if(s.visible){s.t-=dt;let u=1-s.t/.3;s.scale.setScalar(s.s*(.2+u));s.material.opacity=.8*(1-u);if(s.t<=0)s.visible=false}
   for(let T of this.trails){let p=T.m.geometry.attributes.position,c=T.m.geometry.attributes.color,n=T.pts.length;T.m.visible=n>2;if(n>2){let col=new THREE.Color();for(let i=0;i<T.N;i++){let q=T.pts[Math.min(i,n-1)],a=T.pts[Math.min(i+1,n-1)],b=T.pts[Math.max(0,Math.min(i-1,n-1))],dx=a[0]-b[0],dy=a[1]-b[1],l=Math.hypot(dx,dy)||1,w=q[4]*(1-i/T.N);p.setXYZ(i*2,q[0]-dy/l*w,q[1]+dx/l*w,q[2]);p.setXYZ(i*2+1,q[0]+dy/l*w,q[1]-dx/l*w,q[2]);col.set(q[3]);let al=i<n?.62*(1-i/T.N):0;c.setXYZW(i*2,col.r,col.g,col.b,al);c.setXYZW(i*2+1,col.r,col.g,col.b,al)}p.needsUpdate=c.needsUpdate=true}}
  }
@@ -55,8 +75,8 @@ function itemMesh(id){
  let G=new THREE.Group();G.add(new THREE.Mesh(itemGeo[id],toon()),new THREE.Mesh(itemGeo[id],outline(.012)));G.children[0].castShadow=true;return G
 }
 // --- kamera ---
-const camS={p:V3(0,1.2,5),l:V3(0,1.1,0),ang:0,zoom:0,shake:0,mode:'fight',t:0};
-function camReset(ang=0){camS.ang=ang;camS.t=0;camS.first=true}
+const camS={push:V3(),p:V3(0,1.2,5),l:V3(0,1.1,0),ang:0,zoom:0,shake:0,mode:'fight',t:0};
+function camReset(ang=0){camS.push.set(0,0,0);camS.ang=ang;camS.t=0;camS.first=true}
 function camera(dt,P,Q,o){
  camS.t+=dt;let mx=(P.x+Q.x)/2,mz=(P.z+Q.z)/2,gap=Math.hypot(Q.x-P.x,Q.z-P.z),dx=(Q.x-P.x)/(gap||1),dz=(Q.z-P.z)/(gap||1);
  // oś walki → kąt kamery; gracz zawsze po lewej
@@ -70,7 +90,7 @@ function camera(dt,P,Q,o){
  let k=1-Math.exp(-dt*(camS.first?999:o.fast||9));
  let sx=Math.sin(ang),cz=Math.cos(ang);_a.set(mx,ly,mz);camS.l.lerp(_a,k);
  _b.set(mx+sx*dist,h,mz+cz*dist);camS.p.lerp(_b,k);camS.first=false;
- cam.position.copy(camS.p);let s=o.shake||0,t=camS.t;cam.position.x+=Math.sin(t*131)*s;cam.position.y=Math.max(.35,cam.position.y+Math.cos(t*117)*s);cam.fov=fov;cam.updateProjectionMatrix();cam.lookAt(camS.l);cam.rotation.z+=Math.sin(t*97)*s*.12;
+ cam.position.copy(camS.p);let s=o.shake||0,t=camS.t;cam.position.x+=Math.sin(t*131)*s;cam.position.y=Math.max(.35,cam.position.y+Math.cos(t*117)*s);let U=camS.push;if(U.length()>.3)U.setLength(.3);cam.position.add(U);cam.position.y=Math.max(.35,cam.position.y);_a.copy(camS.l).addScaledVector(U,.55);U.multiplyScalar(Math.exp(-dt*10));cam.fov=fov;cam.updateProjectionMatrix();cam.lookAt(_a);cam.rotation.z+=Math.sin(t*97)*s*.12;
  let L=world.key;L.position.set(mx-2.2+sx*3.4,6.4,mz+cz*3.4+1);L.target.position.set(mx,0,mz)
 }
 function toScreen(v){_c.copy(v).project(cam);return [(_c.x*.5+.5)*1280,(-_c.y*.5+.5)*720]}

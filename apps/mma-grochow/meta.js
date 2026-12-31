@@ -26,7 +26,7 @@ const GOALS=[
 let toasts=[],toastT=0,payday=0;
 function earn(v){v=Math.round(v);meta.cash+=v;meta.earned+=v;payday+=v}
 // zdarzenie w walce: zwiększa licznik i sprawdza wyzwania
-function count(k,v=1,max=false){if(max)meta.n[k]=Math.max(meta.n[k],v);else meta.n[k]+=v;checkGoals()}
+function count(k,v=1,max=false){if(duo())return;if(max)meta.n[k]=Math.max(meta.n[k],v);else meta.n[k]+=v;checkGoals()}
 function checkGoals(){
  for(let [id,g,r,v,s] of GOALS)if(!meta.done.includes(id)&&v()>=g){meta.done.push(id);earn(r);toasts.push('★ '+T(s)+' · +'+r+' zł')}
  keep()

@@ -131,7 +131,7 @@ class Animator{
   // sprężyny ciała
   let sp=this.sp,sv=this.sv,n=Math.ceil(dt/.009),h=dt/Math.max(1,n);for(let q=0;q<n;q++)for(let i=0;i<9;i++){let k=i<3?260:210;sv[i]+=(-k*sp[i]-(i<3?15:14)*sv[i])*h;sp[i]+=sv[i]*h}
   let G=i=>F[CI[i]],lim=(x,a)=>Math.max(-a,Math.min(a,x));
-  m.root.position.set(f.x+(f.jx||0),(f.y||0)+(f.ly||0),f.z);m.root.rotation.y=f.yaw;m.root.scale.setScalar(hs*(f.scale===undefined?1:f.scale));
+  m.root.position.set(f.x+(f.jx||0),(f.y||0)+(f.ly||0),f.z);m.root.rotation.y=f.yaw;{let k=hs*(f.scale===undefined?1:f.scale),q=f.sq||0;m.root.scale.set(k*(1+q*.55),k*(1-q),k*(1+q*.55))}
   let pv=.92;_e.set(G('rp')+(f.rx||0),G('ry')+(f.ryy||0),f.rz||0,'YXZ');m.tumble.quaternion.setFromEuler(_e);m.tumble.position.set(0,-pv,0).applyQuaternion(m.tumble.quaternion);m.tumble.position.y+=pv+G('gy');
   m.root.updateMatrixWorld(true);let inv=this.inv||(this.inv=new THREE.Matrix4());inv.copy(m.tumble.matrixWorld).invert();
   let loc=(o,F,u,s)=>o.set(-s*mir,u,F);

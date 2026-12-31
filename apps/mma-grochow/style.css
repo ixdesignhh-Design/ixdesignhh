@@ -229,3 +229,21 @@ main:not([data-view=match]):not([data-view=pause]):not([data-view=offer]):not([d
  .info div{min-height:9cqw}
 }
 @media(min-aspect-ratio:2/3) and (max-aspect-ratio:1/1){.cells{grid-template-columns:repeat(6,14cqw)}.cell canvas{height:10.5cqw}.cell span,.mine{font-size:2.6cqw}.goals{grid-template-columns:1fr 1fr}.goals div{font-size:2.5cqw;grid-template-columns:7cqw 1fr}.goals i{display:none}.menu .row .btn{width:22cqw!important;font-size:2.7cqw!important;min-height:7cqw!important}}
+
+/* 0.6: we dwoje, pady, pomiar płynności */
+.menu{width:84%;left:8%}
+[data-a].pf{outline:.32cqw solid #7ff5e6;outline-offset:.3cqw;filter:brightness(1.15)}
+main[data-pad="1"] #pad{display:none}
+@media(pointer:fine){main[data-duo="1"] #pad{display:none}}
+.pair.duo{gap:1.6cqw;align-items:center}.side{display:flex;gap:1cqw;align-items:stretch}.side:last-child{flex-direction:row-reverse}
+.duo .bio{width:19cqw}.duo .bio canvas{height:13.6cqw}.duo .bio h2{font-size:2.6cqw}.duo .bio p{display:none}.duo .bio strong{font-size:1.5cqw}
+.legend{display:grid;gap:.12cqw;text-align:left;font-size:1.5cqw;background:#08121dd9;padding:.7cqw 1.1cqw;border-left:.4cqw solid #fa4835;min-width:18.5cqw}
+.side:last-child .legend{border-color:#3aa6ff}.legend b{font-size:1.7cqw;color:#ffcf00;transform:none}
+.legend span{display:grid;grid-template-columns:6.6cqw 1fr;line-height:1.3}.legend i{font-style:normal;color:#7ff5e6}
+.vs{font-size:4.4cqw!important}.hint{font-size:1.7cqw;color:#a5c2ce}.perf{font-size:1.6cqw;color:#7ff5e6}
+.info.p6 div{min-height:2.75cqw;font-size:1.75cqw}
+@media(max-aspect-ratio:1/1){
+ .menu{width:100%;left:0}.pair.duo{flex-direction:column;gap:2cqw}.side{width:92cqw}.duo .bio{width:36cqw}.duo .bio canvas{height:26cqw}.duo .bio h2{font-size:4.4cqw}.duo .bio strong{font-size:2.8cqw}
+ .legend{flex:1;font-size:3.1cqw}.legend b{font-size:3.6cqw}.legend span{grid-template-columns:15cqw 1fr}.hint,.perf{font-size:3.2cqw}.info.p6 div{min-height:6.4cqw;font-size:3.3cqw}
+}
+@media(max-aspect-ratio:1/1){main[data-view=help] .row{flex-wrap:wrap;justify-content:center;width:94%}}

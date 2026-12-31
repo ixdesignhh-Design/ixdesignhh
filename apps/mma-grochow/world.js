@@ -22,7 +22,7 @@ function facade(kind){
    g.fillStyle=ink;g.fillRect(wx+ww/2-2,wy,4,wh);g.fillStyle='#9fb4bd';g.fillRect(wx-7,wy+wh+3,ww+14,5)}
  })}
 // Kibice: jedna siatka powielona wiele razy, ruch liczony na karcie graficznej
-const crowdU={value:.3};
+const crowdU={value:.3},crowdLines=[];
 function crowd(parent,spots,mug=false,look=[0,0]){
  let G=new Mold();G.blob(0,.62,0,.24,.5,.16,{e:.8,nu:9,nv:6});G.blob(0,1.27,.01,.135,.165,.14,{nu:10,nv:7,c:'#ffd9bb'});G.blob(0,1.36,-.025,.145,.11,.145,{nu:9,nv:5,c:'#4a3a3a'});
  for(let s of [-1,1]){G.blob(s*.29,1.12,.05,.06,.26,.06,{nu:7,nv:5,r:[.1,0,s*-.2]});G.blob(s*.34,1.42,.08,.065,.075,.065,{nu:7,nv:5,c:'#ffd9bb'})}
@@ -36,7 +36,7 @@ function crowd(parent,spots,mug=false,look=[0,0]){
  let cols=['#4a6b8c','#7a3b4c','#3d5a50','#6b5a3a','#4f4a7a','#2f4f6f','#8a5030'];
  let A=new THREE.InstancedMesh(geo,move(toon({},'#8fd0ff',.55)),n),O=new THREE.InstancedMesh(geo,move(outline(.017)),n);
  spots.forEach(([x,y,z,s=1,dim=1],i)=>{let m=mat(x,y,z,0,Math.atan2(look[0]-x,look[1]-z),0,s*(.94+r()*.14));A.setMatrixAt(i,m);O.setMatrixAt(i,m);A.setColorAt(i,new THREE.Color(cols[Math.floor(r()*7)]).multiplyScalar(dim*1.25))});
- O.count=n>40?Math.ceil(n*.42):n;A.frustumCulled=O.frustumCulled=false;parent.add(A,O)
+ crowdLines.push(O);if(typeof lite!=='undefined'&&lite)O.visible=false;O.count=n>40?Math.ceil(n*.42):n;A.frustumCulled=O.frustumCulled=false;parent.add(A,O)
 }
 function cone(h,r,c,o){let g=new THREE.ConeGeometry(r,h,20,1,true);g.translate(0,-h/2,0);
  return new THREE.Mesh(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,uniforms:{c:{value:new THREE.Color(c)},o:{value:o}},
