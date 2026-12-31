@@ -45,6 +45,8 @@ Każdy zapis to commit na `main`. Zmiana jest widoczna po około minucie.
 | `apps/cyberdeck/` | klikane menu IX CyberDeck (`?lang=`, `?folder=games`, `?shot=1` sam ekran); kafelki, teksty i kolory są z kodu programu (`ix_menu_language.cc`), przy nowej wersji trzeba je odświeżyć |
 | `apps/touchbar/` | IX Touchbar Studio: `index.html` to okno programu (`window.js`, tłumaczenia `lang.js`) i Touch Bar (`bar.js`) przeniesione z `main.m` 0.9.3, dane przykładowe (`?view=fire`, `?tab=2`, `?style=0` CyberDeck, `1`/`2` Liquid Glass), `schemat.html` to cztery animowane schematy (`?s=1`…`4`). Program jest w `files/ix-touchbar-studio-WERSJA.zip`, kodu źródłowego tu nie ma |
 | `apps/ix-call/` | strona iX Call 0.7.5: animacja, ekrany aplikacji na Maca, schematy, symulator klawiszy, instrukcja. Trzy paczki są tylko jako `files/ix-call-*.ixlock` na hasło, ich adresy są w `assets/lock.js` i w `content.json` (pole `hint` to własny tekst w oknie hasła). Nie dodawać tu niezaszyfrowanych plików APK i ZIP ani kodu źródłowego |
+| `projekt/`, `pl/`, `en/`, `media/og/`, `sitemap.xml` | osobne strony projektów dla Google i podglądów linków. Tworzy je `tools/seiten.py` z `content.json`, po każdym zapisie w panelu robi to sam GitHub (`.github/workflows/seiten.yml`). Nie edytować ręcznie. Skrypt dopisuje też podgląd linku w `apps/*/index.html` między znacznikami `ix-share`. Które pliki do pobrania należą do projektu, mówi tabela `FILES` w skrypcie |
+| `seiten.css`, `seiten.js`, `404.html`, `robots.txt` | wygląd i licznik stron projektów, strona błędu, wskazówka dla wyszukiwarek. Po zmianie CSS lub JS podnieś `CSSV` w `tools/seiten.py` |
 | `media/`, `files/` | zdjęcia i filmy, pliki do pobrania |
 
 ## ESP Flasher: katalog gotowych programów

@@ -1,0 +1,31 @@
+name: Strony projektów
+# Po zapisie w panelu odświeża strony dla wyszukiwarek (tools/seiten.py)
+on:
+  push:
+    branches: [main]
+    paths: ['data/content.json', 'media/**', 'apps/*/index.html', 'tools/seiten.py', '.github/workflows/seiten.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: seiten
+jobs:
+  strony:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow==11.3.0
+      - name: Zbuduj i zapisz
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for n in 1 2 3; do
+            python3 tools/seiten.py
+            git add -A
+            git diff --cached --quiet && exit 0
+            git commit -qm "Strony projektów odświeżone"
+            git push && exit 0
+            git fetch -q origin main && git reset -q --hard origin/main
+          done
+          exit 1

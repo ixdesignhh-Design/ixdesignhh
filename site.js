@@ -58,6 +58,7 @@ if(navigator.maxTouchPoints){
 /* ---------- język ---------- */
 function texts(){
  document.documentElement.lang=lang;counts();document.querySelectorAll('[data-legal]').forEach(a=>{a.textContent=LEGAL[lang][a.dataset.legal];a.href='recht.html?lang='+lang+'#'+a.dataset.legal});
+ document.querySelectorAll('[data-plist]').forEach(a=>{a.href=(lang==='de'?'':lang+'/')+'projekt/'});
  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t()[e.dataset.t]});
  document.querySelectorAll('[data-tl]').forEach(e=>{e.setAttribute('aria-label',t()[e.dataset.tl]);if(e.matches('.ib'))e.title=t()[e.dataset.tl]});
  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang))}
