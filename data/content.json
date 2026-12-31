@@ -21,9 +21,9 @@
     "en": "Bicycle phone mount with breaking-force calculation"
    },
    "text": {
-    "de": "Ein Halter aus dem 3D-Drucker, der sich im Browser an Smartphone und Lenker anpassen lässt. Die App rechnet, bei welcher Kraft er bricht und welches Teil zuerst nachgibt. Danach lädt man die fertig angeordneten Druckplatten herunter. Konstruktion und App sind fertig, der erste Druck dieser Fassung steht noch aus.",
-    "pl": "Uchwyt z drukarki 3D, który w przeglądarce dopasujesz do telefonu i kierownicy. Aplikacja liczy, przy jakiej sile pęknie i która część podda się pierwsza. Potem pobierasz gotowe, ułożone płyty do druku. Projekt i aplikacja są gotowe, przed nami pierwszy wydruk tej wersji.",
-    "en": "A 3D-printed mount that you fit to your phone and handlebar in the browser. The app works out the force at which it breaks and which part gives way first. Then you download the print plates, already laid out. The design and the app are finished; the first print of this version is still to come."
+    "de": "Ein Halter aus dem 3D-Drucker, der sich im Browser an Smartphone und Lenker anpassen lässt. Die App rechnet, bei welcher Kraft er bricht und welches Teil zuerst nachgibt. Danach lädt man die fertig angeordneten Druckplatten herunter. Der erste Prototyp ist gedruckt und am Rad montiert. Die neue Fassung aus der App ist fertig konstruiert, ihr erster Druck steht noch aus.",
+    "pl": "Uchwyt z drukarki 3D, który w przeglądarce dopasujesz do telefonu i kierownicy. Aplikacja liczy, przy jakiej sile pęknie i która część podda się pierwsza. Potem pobierasz gotowe, ułożone płyty do druku. Pierwszy prototyp jest wydrukowany i założony na rower. Nowa wersja z aplikacji jest zaprojektowana, przed nami jej pierwszy wydruk.",
+    "en": "A 3D-printed mount that you fit to your phone and handlebar in the browser. The app works out the force at which it breaks and which part gives way first. Then you download the print plates, already laid out. The first prototype is printed and fitted to a bike. The new version from the app is designed, and its first print is still to come."
    },
    "points": {
     "de": "Bruchkraft in Newton für Stoß von oben, auf die Ecke, von der Seite und auf das Display|Gelenk nach oben, unten, vorn und bis über die Vorbauschraube verschiebbar|Klemmrahmen mit Konter oder Hülle zum Drehen und Klicken|Durchgehende Schrauben M5 und M4, keine Einschmelzgewinde|Einlagen und Dichtung aus TPU|3MF und STL für Drucker ab 180 × 180 mm",
@@ -57,6 +57,40 @@
     }
    ],
    "media": [
+    {
+     "type": "video",
+     "src": "media/bikemount-reel-de.mp4",
+     "srcs": {
+      "pl": "media/bikemount-reel-pl.mp4",
+      "en": "media/bikemount-reel-en.mp4"
+     },
+     "thumb": "media/p/bikemount-reel-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/bikemount-7.jpg",
+     "thumb": "media/p/bikemount-7-t.jpg",
+     "cap": {
+      "de": "Der erste Prototyp am Rad",
+      "pl": "Pierwszy prototyp na rowerze",
+      "en": "The first prototype on the bike"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/bikemount-8.jpg",
+     "thumb": "media/p/bikemount-8-t.jpg",
+     "cap": {
+      "de": "Der erste Prototyp in der Hand",
+      "pl": "Pierwszy prototyp w ręce",
+      "en": "The first prototype in the hand"
+     }
+    },
+    {
+     "type": "video",
+     "src": "media/bikemount-clip.mp4",
+     "thumb": "media/p/bikemount-clip-t.jpg"
+    },
     {
      "type": "video",
      "src": "media/bikemount-film.mp4",
