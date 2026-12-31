@@ -54,7 +54,7 @@ function padMenuKey(k){
  if(performance.now()-viewAt<450)return; // żeby przycisk z walki nie wybrał czegoś na nowym ekranie
  if(k==='v'){let e=focused();if(e)e.click()}
  else if(k==='+')(view==='pause'?ui.querySelector('[data-a=resume]'):ui.querySelector('.hot'))?.click();
- else if(k==='l'){if(view==='offer'||view==='finale')act('skip');else if(['pause','help','pick','rival','goals','locker','duo','career'].includes(view))act('back')}
+ else if(k==='l'){if(view==='offer'||view==='finale')act('skip');else if(['pause','help','pick','rival','goals','locker','duo','career','grow','boxes','loot','own','face'].includes(view))act('back')}
 }
 const focused=()=>ui.querySelector('[data-a].pf');
 function setFocus(e){ui.querySelectorAll('.pf').forEach(x=>x.classList.remove('pf'));if(e){e.classList.add('pf');lastFocus=e.dataset.a}}

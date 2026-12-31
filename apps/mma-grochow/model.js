@@ -140,6 +140,7 @@ function skinTexture(i){
   if(i===9){for(let s of [-1,1])for(let y=-20;y<130;y+=44){g.fillStyle='#2d3444';g.beginPath();g.arc(s*30,y,8,0,7);g.fill()}line('M0 -70V180',4);fill('M-70 -150Q0 -90 70 -150L78 -112Q0 -52 -78 -112Z',k.trim);fill('M-10 -92L-34 -30L-4 -50L26 -26L12 -92Z',k.trim)}
   if(i===10){for(let n=0;n<9;n++){let h=[34,62,96,54,110,74,92,46,28][n];for(let y=0;y<h;y+=15){g.fillStyle=y>70?'#ff3fa4':y>38?'#ffcf00':'#21d4e8';g.fillRect(-90+n*20,46-y,15,11)}}}
   if(i===11){fill('M-512 -34H512V6H-512Z','#f1efe8',6);g.fillStyle=ink;g.font='bold 44px Impact,sans-serif';g.textAlign='center';g.fillText('ROBOT X',0,3);fill('M-38 34L-12 34L0 52L12 34L38 34L14 68L38 102L12 102L0 84L-12 102L-38 102L-14 68Z',k.trim);line('M-150 -120V170M150 -120V170M-150 -60H-512M150 -60H512',5,'#0008')}
+  if(i===OWN){let p='M0 -58';for(let n=1;n<10;n++){let r=n%2?25:58,a=n*Math.PI/5;p+='L'+Math.sin(a)*r+' '+-Math.cos(a)*r}fill(p+'Z',k.trim)}
   g.restore();
   // fałdy materiału
   for(let j=0;j<16;j++){let x=rnd()*1000,y=Y(1.12-rnd()*.17);line(`M${x} ${y}q${20+rnd()*20} ${rnd()*16-8} ${40+rnd()*26} ${rnd()*10}`,3,'#0006')}
@@ -149,15 +150,15 @@ function skinTexture(i){
   // głowa: x 0–640, y 448–1024; przód w środku
   let hx=320,hy=448;g.save();g.beginPath();g.rect(0,hy,640,576);g.clip();
   g.fillStyle=k.skin;g.fillRect(0,hy,640,576);
-  let face=(d,w=4,c='#5b1d1caa')=>{g.save();g.translate(hx,hy);line(d,w,c);g.restore()};
+  let photo=i===OWN&&!!own?.face,face=(d,w=4,c='#5b1d1caa')=>{if(photo)return;g.save();g.translate(hx,hy);line(d,w,c);g.restore()};
   if(k.bot){g.fillStyle=k.skin;g.fillRect(0,hy,640,576);line(`M0 ${hy+150}H640M0 ${hy+420}H640M150 ${hy}V${hy+576}M490 ${hy}V${hy+576}`,5,'#2229')}
   g.fillStyle=k.bot?'#0000':'#f2543322';for(let s of [-1,1]){g.beginPath();g.ellipse(hx+s*84,hy+330,46,34,0,0,7);g.fill()}
   if([0,2,7].includes(i))hairs(hx-120,hy+375,240,110,170,10,'#2a171499');
   if(i===4){g.fillStyle='#231917';g.beginPath();g.moveTo(hx-150,hy+300);g.quadraticCurveTo(hx-120,hy+390,hx-70,hy+366);g.quadraticCurveTo(hx,hy+345,hx+70,hy+366);g.quadraticCurveTo(hx+120,hy+390,hx+150,hy+300);g.lineTo(hx+160,hy+480);g.lineTo(hx-160,hy+480);g.fill();face('M56 170l26 34M78 164l14 24',4)}
   if(i===0){hairs(80,hy+170,150,140,120,8,'#c8500e99');hairs(410,hy+170,150,140,120,8,'#c8500e99')}
   if(!k.bot)face('M-52 196q52 -16 104 0M-40 176q40 -12 80 0',4);if(!k.bot)face('M-116 300q-14 20 -4 44M116 300q14 20 4 44M-74 346q-16 20 -12 44M74 346q16 20 12 44',4);
-  if(k.girl){g.fillStyle='#e2456a55';for(let s of [-1,1]){g.beginPath();g.ellipse(hx+s*82,hy+322,38,22,0,0,7);g.fill()}}
-  g.restore();
+  if(k.girl&&!photo){g.fillStyle='#e2456a55';for(let s of [-1,1]){g.beginPath();g.ellipse(hx+s*82,hy+322,38,22,0,0,7);g.fill()}}
+  g.restore();if(photo)ownPaint(g,hx,hy,k);
   // ręce i nogi: białe tło mnożone przez kolor, tylko kreski
   if(k.bot)for(let y=660;y<1010;y+=62)line(`M640 ${y}H1024`,5,'#2228');
   if(!k.girl&&!k.bot&&i!==9){hairs(650,740,170,190,i===7?0:130,12);hairs(840,760,150,200,120,12)}
@@ -216,19 +217,19 @@ function buildBody(i){
 }
 const HC=[0,1.70,.03]; // środek głowy w pozycji spoczynkowej
 function buildHead(M,i,k,RH){
- let [W,H,Z,J]=k.head,hb=BI.head,[X0,Y0,Z0]=HC;
+ let [W,H,Z,J]=k.head,hb=BI.head,[X0,Y0,Z0]=HC,ph=i===OWN&&!!own?.face;
  let surf=(u,v)=>{ // u: 0.5 przód, v: 0 czubek
   let t=(u-.5)*Math.PI*2,p=v*Math.PI,s=Math.pow(Math.max(0,Math.sin(p)),.86),y=Math.cos(p),low=sat(-y),x=Math.sin(t)*s*W,z=Math.cos(t)*s*Z,c=Math.max(0,Math.cos(t));
   x*=lerp(1,J,smooth(.1,.75,low));z*=lerp(1,.9,low);z+=c*low*.03*(k.girl?.6:1.3);
   if(v===0||v===1){x=0;z=v?.03:0}
-  return V3(X0+x,Y0+y*H*(y<0?1.02:1),Z0+z)};
- M.grid(28,20,surf,{b:hb,rect:RH});
+  let q=V3(X0+x,Y0+y*H*(y<0?1.02:1),Z0+z);if(ph&&v>0&&v<1)ownBump(q,H);return q};
+ M.grid(ph?56:28,ph?40:20,surf,{b:hb,rect:RH});
  let o=(c,e={})=>Object.assign({b:hb,c},e),S=1,front=(y)=>Z0+Z*Math.sqrt(Math.max(.2,1-y*y/(H*H)));
  // uszy
  for(let s of [-1,1]){M.blob(s*(W+.012),Y0-.02,Z0-.03,.03,.055,.042,o(k.skin,{r:[0,s*.5,s*-.2]}));M.blob(s*(W+.03),Y0-.02,Z0-.018,.012,.032,.022,o('#c4563f',{ow:0}));if(k.girl||i===2||i===4)M.blob(s*(W+.02),Y0-.085,Z0-.02,.013,.016,.013,o(yellow))}
  // oczy, źrenice, powieki, brwi
  let ey=Y0+.03,ex=k.girl?.066:.07,ez=Z0+Z*.80,er=i===7?.05:k.girl?.058:.062;
- for(let s=0;s<2;s++){
+ if(!ph)for(let s=0;s<2;s++){
   let g=s?-1:1,big=s?1:1.08;
   if(i!==7&&!k.bot){
   M.blob(g*ex,ey,ez,er*big,er*1.08*big,er*.8,o('#fffaf0',{ow:.8,nu:14,nv:10}));
@@ -247,15 +248,16 @@ function buildHead(M,i,k,RH){
  if(i===8)for(let g of [-1,1])for(let n=0;n<20;n++){let a=n/20*Math.PI*2;M.blob(g*.074+Math.cos(a)*.07,ey-.004+Math.sin(a)*.066,ez+.052-Math.abs(Math.cos(a))*.004,.0125,.0125,.008,o('#c8285a',{ow:.35,nu:6,nv:4}))}
  // nos
  let [nw,nh,nl,nc,nt]=k.nose,nz=front(-.045)-.012;
- M.blob(0,Y0-.045,nz+nl*.5,nw,nh,nl*.72,o(nc,{r:[-nt,0,0],nu:14,nv:10,bend:i===0?q=>{let t=sat((q.z+nl*.6)/(nl*1.3));q.x*=1.15-.75*t;q.y*=1.15-.75*t}:q=>{let t=sat((q.z+nl*.5)/nl);q.x*=.75+.35*t}}));
+ if(!ph)M.blob(0,Y0-.045,nz+nl*.5,nw,nh,nl*.72,o(nc,{r:[-nt,0,0],nu:14,nv:10,bend:i===0?q=>{let t=sat((q.z+nl*.6)/(nl*1.3));q.x*=1.15-.75*t;q.y*=1.15-.75*t}:q=>{let t=sat((q.z+nl*.5)/nl);q.x*=.75+.35*t}}));
  if(i===0)M.blob(0,Y0-.005,nz+nl*.4,.05,.014,.05,o('#f3d488',{r:[.5,0,0],ow:.7}));
  if(i===1||i===5)M.blob(-.02,Y0-.02,nz+nl*.85,.012,.009,.01,o('#ffd9cc',{ow:0}));
  // usta z zębami
  let my=Y0-H*.60,mz=front(-H*.60)+.012*J+(k.girl?-.012:.0),mw=k.girl?.045:.07;
- if(!k.bot){M.blob(0,my,mz,mw,.03,.026,o(k.girl?'#a72145':'#5c1622',{b:BI.mouth,nu:14,ow:.8,e:.8}));
+ if(!k.bot&&!ph){M.blob(0,my,mz,mw,.03,.026,o(k.girl?'#a72145':'#5c1622',{b:BI.mouth,nu:14,ow:.8,e:.8}));
  for(let n=0;n<4;n++)if(!(i===0&&n===2)&&!(i===8&&n===1))M.blob((n-1.5)*mw*.42,my+.006,mz+.019,mw*.2,.013,.012,o(n===1&&i===4?yellow:'#fff3cf',{b:BI.mouth,ow:.35,e:.5,nu:7,nv:5}))}
  // włosy i nakrycia głowy
  let h=k.hair,ball=(x,y,z,r,c=h,b=hb,e={})=>M.blob(X0+x,Y0+y,Z0+z,r*(e.sx||1),r*(e.sy||1),r*(e.sz||1),o(c,Object.assign({b},e)));
+ if(i===OWN)ownHair(M,k,o,ball,hb);
  if(i===0){ // rude loki
   for(let n=0;n<54;n++){let t=n/53,a=t*3.0-.5,row=(n%3-1),r=.058+.02*Math.sin(n*2.7);ball(row*.072+Math.sin(n*5)*.014,Math.cos(a)*(H+.045)+.012,.05-Math.sin(a)*(Z+.05)+.06*(1-t),r,n%4===1?'#ff8b2b':h,t>.62?BI.hair1:hb,{nu:9,nv:7})}
   for(let n=0;n<10;n++)ball((n%2?-1:1)*(.075+n*.004),-.13-n*.012,-Z*.8-.02,.05,n%3?h:'#ff8b2b',BI.hair1,{nu:9,nv:7})
@@ -323,7 +325,7 @@ class Model{
   b.hair1.position.copy(this.hair0);b.hair2.position.copy(this.hair0).y-=.2;
   set('mouth',0,HC[1]-H[1]*.6-1.5,HC[2]+H[2]*.75);set('lid0',ex,ey,ez);set('lid1',-ex,ey,ez);set('brow0',ex,ey+.07,ez);set('brow1',-ex,ey+.07,ez);set('pup',0,ey,ez);
   this.root.updateMatrixWorld(true);let sk=new THREE.Skeleton(this.bones);
-  this.mat=toon({map:skinTexture(i)},'#a9dcff',.5);
+  this.mat=toon({map:skinTexture(i)},'#a9dcff',i===OWN?.16:.5);
   this.mesh=new THREE.SkinnedMesh(g,this.mat);this.inkMesh=new THREE.SkinnedMesh(g,outline(.0125));
   for(let m of [this.mesh,this.inkMesh]){m.frustumCulled=false;this.root.add(m);m.bind(sk,new THREE.Matrix4())}
   this.mesh.castShadow=true;this.anim=new Animator(this)
