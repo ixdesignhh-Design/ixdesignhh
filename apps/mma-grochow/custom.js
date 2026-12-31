@@ -24,21 +24,24 @@ function ownClean(o){
 }
 try{own=ownClean(JSON.parse(localStorage.getItem(OWNKEY)))}catch{}
 ownSaved=own&&JSON.stringify(own);
-const ownStyle=()=>OFIGHT[own.fight].s;
+const ownStyle=(i=OWN)=>OFIGHT[(i===OWN?own:net.rv.o).fight].s;
 
 // wpisuje własną postać do wspólnych tablic gry albo ją z nich usuwa
 function ownApply(){
  let all=[looks,baseLooks,names,profiles,jokes,roster,STYLE,SEQ];
- if(!own){let m=modelCache[OWN];if(m)dress(OWN,0);all.forEach(a=>a.length=OWN);if(hero===OWN)hero=0;if(enemy===OWN)enemy=hero===1?0:1;if(run&&(run.id===OWN||run.opponents?.includes(OWN))){run=null;persist()}return}
- let B=OBODY[own.body],F=OFIGHT[own.fight],[cloth,trim,glove,pants]=OGEAR[own.gear],skin=own.face&&own.tone||OSKIN[own.skin],hair=OHAIR[own.hc],k={skin,cloth,trim,glove,pants,...B.k,head:own.face?[.16,.225,.175,.88]:[.176,.21,.183,.88],nose:[.046,.046,.085,shade(skin,.9),0],brow:hair,hair};
- if(own.fem)Object.assign(k,{girl:1,cw:k.cw*.92,bw:k.bw*.92,a:k.a*.88,sw:k.sw*.92,hs:k.hs*.98});
- baseLooks[OWN]=k;looks[OWN]={...k};
- names[OWN]=ownLabel();profiles[OWN]=ownText.split('|').map((s,i)=>s+' • '+F.d.split('|')[i]).join('|');
- jokes[OWN]='„Znasz mnie. Zaraz poznasz lepiej.”|„Du kennst mich. Gleich noch besser.“|“You know me. You’re about to know me better.”';
- let R=roster[F.s];roster[OWN]={...R,kg:Math.round(B.kg*(own.fem?.86:1)),speed:B.speed,color:'#2f6f8f'};STYLE[OWN]=STYLE[F.s];SEQ[OWN]=SEQ[F.s];
- dress(OWN,meta.worn[OWN]||0)
+ if(!own){let m=modelCache[OWN];if(m)dress(OWN,0);all.forEach(a=>a.length=OWN);if(hero===OWN)hero=0;if(enemy===OWN)enemy=hero===1?0:1;if(run&&(run.id===OWN||run.opponents?.includes(OWN))){run=null;persist()}if(net)netRival();return}
+ ownPut(OWN,own);dress(OWN,meta.worn[OWN]||0)
 }
-const ownLabel=()=>{let n=own.name.trim();return n?n+'|'+n+'|'+n:ownText};
+// wygląd i cechy postaci z ustawień kreatora; numer 13 to własna postać rywala z internetu
+function ownPut(i,own){
+ let B=OBODY[own.body],F=OFIGHT[own.fight],[cloth,trim,glove,pants]=OGEAR[own.gear],skin=own.face&&own.tone||OSKIN[own.skin],hair=OHAIR[own.hc],k={skin,cloth,trim,glove,pants,...B.k,head:own.face?[.16,.225,.175,.88]:[.176,.21,.183,.88],nose:[.046,.046,.085,shade(skin,.9),0],brow:hair,hair,ht:own.hair,ph:own.face?1:0};
+ if(own.fem)Object.assign(k,{girl:1,cw:k.cw*.92,bw:k.bw*.92,a:k.a*.88,sw:k.sw*.92,hs:k.hs*.98});
+ baseLooks[i]=k;looks[i]={...k};
+ names[i]=ownLabel(own);profiles[i]=ownText.split('|').map((s,n)=>s+' • '+F.d.split('|')[n]).join('|');
+ jokes[i]='„Znasz mnie. Zaraz poznasz lepiej.”|„Du kennst mich. Gleich noch besser.“|“You know me. You’re about to know me better.”';
+ let R=roster[F.s];roster[i]={...R,kg:Math.round(B.kg*(own.fem?.86:1)),speed:B.speed,color:'#2f6f8f'};STYLE[i]=STYLE[F.s];SEQ[i]=SEQ[F.s]
+}
+const ownLabel=(o=own)=>{let n=o.name.trim();return n?n+'|'+n+'|'+n:ownText};
 function shade(c,f){return '#'+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(c.slice(i,i+2),16)*f))).toString(16).padStart(2,'0')).join('')}
 // odczyt zapisanej twarzy do pikseli
 function ownLoad(done){
@@ -61,7 +64,7 @@ function ownPaint(g,hx,hy,k){
  g.putImageData(out,0,hy)
 }
 function ownHair(M,k,o,ball,hb){
- let [W,H,Z]=k.head,[X0,Y0,Z0]=HC,h=k.hair,d=shade(h,.78),t=own.hair,low=own.face?1.06:.95;
+ let [W,H,Z]=k.head,[X0,Y0,Z0]=HC,h=k.hair,d=shade(h,.78),t=k.ht,low=k.ph?1.06:.95;
  let cap=(back,front,b,c)=>M.grid(24,10,(u,v)=>{let a=u*Math.PI*2,fr=Math.max(0,Math.sin(a)),p=v*lerp(back,front,smooth(.3,.72,fr)),s=Math.pow(Math.sin(Math.min(p,1.7)),.84);return V3(X0-Math.cos(a)*s*W*b,Y0+.016+Math.cos(p)*H*(b+.02),Z0+Math.sin(a)*s*Z*b-.008)},{c,b:hb});
  let stripe=u=>Math.floor(u*24)%5===2?d:h;
  if(t===0){cap(1.8,low,1.09,stripe);for(let n=0;n<12;n++){let r=n%2,x=((n>>1)-2.5)/2.5;ball(x*W*.62,H*(1.0-.13*x*x-r*.05),Z*(.12+r*.42),.044,n%3?h:d,hb,{nu:9,nv:7,sy:.72,sz:1.3})}}

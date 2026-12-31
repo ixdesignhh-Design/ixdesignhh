@@ -307,3 +307,20 @@ main[data-view=own] .dim{padding-top:4.6cqw;gap:.5cqw;justify-content:flex-start
 @media(min-aspect-ratio:2/3) and (max-aspect-ratio:1/1){.cells{grid-template-columns:repeat(7,12cqw)}.cell canvas{height:9cqw}.cell span,.mine{font-size:2.3cqw}.cell.plus{min-height:12cqw}}
 .menu .row:nth-child(2) .btn:nth-child(4):lang(de){font-size:1.32cqw}
 @media(max-aspect-ratio:1/1){.menu .row:nth-child(2) .btn:nth-child(4):lang(de){font-size:3.7cqw}main[data-view=own] .row .btn{width:70cqw;min-height:12cqw;font-size:5.4cqw}main[data-view=own] .row{flex-direction:column;gap:2cqw}}
+
+
+/* 0.9: walka przez internet */
+.two{display:flex;gap:2.4cqw}.two .btn{width:32cqw;min-height:15cqw;display:grid;place-content:center;gap:1cqw;padding:2cqw 3cqw}.two b{font-size:2.8cqw;font-weight:400}.two small{font:600 1.5cqw/1.35 Arial,sans-serif;text-transform:none}
+#netlink{width:62cqw;height:5cqw;background:#07101b;border:.2cqw solid #ffcf00;color:#fff;font:600 1.7cqw Arial,sans-serif;padding:0 1.4cqw;text-align:center;border-radius:0}
+main[data-view=net] .dim{gap:1.5cqw}main[data-view=net] .row{align-items:center}main[data-view=net] .hint{max-width:74cqw;font-size:1.35cqw}main[data-view=net] .bio{width:23cqw}main[data-view=net] .bio canvas{height:16cqw}
+.spin{width:3.4cqw;height:3.4cqw;border:.55cqw solid #526675;border-top-color:#ffcf00;border-radius:50%;animation:turn 1s linear infinite}@keyframes turn{to{transform:rotate(1turn)}}
+.ready{font-weight:400;font-size:1.9cqw;color:#a5c2ce;text-align:center}.ready.on{color:#6ee6d7}.ping{color:#a5c2ce;font-size:1.5cqw;min-width:6cqw}.neterr{max-width:64cqw;font-size:2.3cqw;line-height:1.35}
+.btn.wait{opacity:.7;pointer-events:none}
+@media(max-aspect-ratio:1/1){
+ .two{flex-direction:column;gap:4cqw}.two .btn{width:84cqw;min-height:34cqw}.two b{font-size:7cqw}.two small{font-size:3.6cqw}
+ #netlink{width:90cqw;height:12cqw;font-size:max(13px,3.2cqw)}main[data-view=net] .dim{gap:3.4cqw}main[data-view=net] .hint{max-width:90cqw;font-size:3cqw}
+ main[data-view=net] .pair{flex-direction:row;gap:2cqw}main[data-view=net] .pair .who{width:42cqw}main[data-view=net] .pair .bio{width:42cqw;grid-template-columns:1fr}main[data-view=net] .pair .bio canvas{height:30cqw;grid-row:auto}main[data-view=net] .pair .bio h2{font-size:5cqw}main[data-view=net] .pair .bio p,main[data-view=net] .pair .bio strong{font-size:2.9cqw}
+ .spin{width:9cqw;height:9cqw;border-width:1.4cqw}.ready{font-size:4.6cqw}.ping{font-size:3.4cqw}.neterr{max-width:86cqw;font-size:4.6cqw}
+}
+.two .btn{white-space:normal}
+@media(max-aspect-ratio:1/1){main[data-view=net] .pair .who{display:grid;gap:2cqw;justify-items:center;min-width:0}main[data-view=net] .pair .bio{width:40cqw!important;grid-template-columns:1fr!important;min-width:0}main[data-view=net] .pair .bio canvas{height:28cqw!important;width:100%;grid-row:auto!important}main[data-view=net] .pair{display:grid;grid-template-columns:40cqw 8cqw 40cqw;align-items:center;justify-items:center}}

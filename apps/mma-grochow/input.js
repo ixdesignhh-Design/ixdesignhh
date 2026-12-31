@@ -2,12 +2,12 @@
 // Sterowanie: dwóch graczy, klawiatura, pady i wibracje. Dotyk i klawisze jednego gracza obsługuje game.js.
 const newCtl=i=>({i,keys:new Set(),pad:new Set(),pending:null,taps:{k:'',t:0},dev:'key',gp:null});
 const ctls=[newCtl(0),newCtl(1)],keys=ctls[0].keys,pointers=new Map();
-const duo=()=>mode===6;
-const held=(k,c=ctls[0])=>c.keys.has(k)||c.pad.has(k)||!c.i&&[...pointers.values()].includes(k);
-const vertical=(c=ctls[0])=>Math.sign((c.i?0:sy)+(held('s',c)?1:0)-(held('w',c)?1:0));
+const duo=()=>mode===6||mode===7,local2=()=>mode===6;
+const held=(k,c=ctls[0])=>c.net?k==='b'&&c.net.b:c.keys.has(k)||c.pad.has(k)||!c.i&&[...pointers.values()].includes(k);
+const vertical=(c=ctls[0])=>c.net?c.net.v:Math.sign((c.i?0:sy)+(held('s',c)?1:0)-(held('w',c)?1:0));
 // Dodatnia wartość to zawsze „do rywala”. Drugi gracz stoi po prawej, więc jego strony są odwrócone.
-const horizontal=(c=ctls[0])=>clamp((c.i?0:sx)+Number(held('d',c))-Number(held('a',c)),-1,1)*(c.i?-1:1);
-const busy=c=>c.keys.size>0||c.pad.size>0||!c.i&&(pointers.size>0||stickId!==null);
+const horizontal=(c=ctls[0])=>c.net?c.net.h:clamp((c.i?0:sx)+Number(held('d',c))-Number(held('a',c)),-1,1)*(c.i?-1:1);
+const busy=c=>c.net?c.net.y:c.keys.size>0||c.pad.size>0||!c.i&&(pointers.size>0||stickId!==null);
 const ctlOf=f=>f===P?ctls[0]:duo()?ctls[1]:null;
 
 // Dwóch graczy na jednej klawiaturze. Położenie klawisza (e.code), więc układ QWERTZ niczego nie zmienia.
@@ -17,7 +17,7 @@ const DUO={KeyW:'0w',KeyA:'0a',KeyS:'0s',KeyD:'0d',KeyF:'0j',KeyG:'0k',KeyH:'0l'
 const DUOKEYS=[['WASD','F','G','H','R','T','Q','E','SPACE'],['← ↑ ↓ →','J','K','L','I','U','O','P','M']],PADKEYS=['Stick','X','Y','B','RT','LT','LB','A','RB'],
  DUOWHAT=['Ruch|Bewegen|Move','Cios|Schlag|Punch','Kop|Kick|Kick','Chwyt|Griff|Grapple','Przedmiot|Gegenstand|Item','Specjalny|Spezial|Special','Unik|Ausweichen|Dodge','Skok|Sprung|Jump','Garda|Block|Guard'];
 // Napis na podpowiedzi „weź / złap”
-const itemKey=f=>{let c=ctlOf(f)||ctls[0];return c.dev==='pad'?'RT':duo()?(c.i?'I':'R'):'F'};
+const itemKey=f=>{let c=ctlOf(f)||ctls[0];return c.dev==='pad'?'RT':local2()?(c.i?'I':'R'):'F'};
 
 // ---------- PADY ----------
 // Układ standardowy: A skok, B chwyt, X cios, Y kop, LB unik, RB garda, LT specjalny, RT przedmiot, Back prowokacja, Start pauza, L3 faul, R3 obrót
@@ -36,11 +36,11 @@ function pollPads(){
   if(s.size&&!padOrder.includes(p.index)){padOrder.push(p.index);padChanged(true)}
   for(let k of s)if(!was.has(k))edges.push([p.index,k])}
  // jeden gracz: każdy pad steruje nim; dwóch graczy: pierwszy pad to gracz 1, a jedyny pad przejmuje gracz 2
- let own=duo()?(padOrder.length>1?[[padOrder[0]],[padOrder[1]]]:[[],padOrder.slice()]):[padOrder.slice(),[]];
+ let own=local2()?(padOrder.length>1?[[padOrder[0]],[padOrder[1]]]:[[],padOrder.slice()]):[padOrder.slice(),[]];
  ctls.forEach((c,n)=>{c.pad=new Set(own[n].flatMap(i=>[...padWas[i]||[]]));c.gp=list.find(p=>p.index===own[n][0])||null});
  edges.sort((a,b)=>'wasd'.includes(b[1])-'wasd'.includes(a[1]));
  for(let [i,k] of edges){let c=ctls[own[1].includes(i)?1:0];
-  if(view==='match'){c.dev='pad';if(!duo())box.dataset.pad='1';c.gp=list.find(p=>p.index===i);if(k==='+')act('pause');else press(k,c)}
+  if(view==='match'){c.dev='pad';if(!local2())box.dataset.pad='1';c.gp=list.find(p=>p.index===i);if(k==='+')act('pause');else press(k,c)}
   else padMenuKey(k)}
 }
 function padChanged(on){
@@ -54,7 +54,7 @@ function padMenuKey(k){
  if(performance.now()-viewAt<450)return; // żeby przycisk z walki nie wybrał czegoś na nowym ekranie
  if(k==='v'){let e=focused();if(e)e.click()}
  else if(k==='+')(view==='pause'?ui.querySelector('[data-a=resume]'):ui.querySelector('.hot'))?.click();
- else if(k==='l'){if(view==='offer'||view==='finale')act('skip');else if(['pause','help','pick','rival','goals','locker','duo','career','grow','boxes','loot','own','face'].includes(view))act('back')}
+ else if(k==='l'){if(view==='offer'||view==='finale')act('skip');else if(['pause','help','pick','rival','goals','locker','duo','career','grow','boxes','loot','own','face','net','two'].includes(view))act('back')}
 }
 const focused=()=>ui.querySelector('[data-a].pf');
 function setFocus(e){ui.querySelectorAll('.pf').forEach(x=>x.classList.remove('pf'));if(e){e.classList.add('pf');lastFocus=e.dataset.a}}
@@ -72,7 +72,7 @@ let vibe=true;try{vibe=localStorage.getItem('ix-grochow-vibe')!=='off'}catch{}
 const canVibe=()=>ctls.some(c=>c.gp?.vibrationActuator)||typeof navigator!=='undefined'&&!!navigator.vibrate&&typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;
 // t: 0 lekki, 1 średni, 2 ciężki, 3 nokaut
 function rumble(f,t,k=1){
- let c=ctlOf(f);if(!vibe||!c||view!=='match')return;
+ if(recOn()&&f===Q)rec.push(['v',t,k]);let c=ctlOf(f);if(c?.net)return;if(!vibe||!c||view!=='match')return;
  if(c.dev==='pad'){try{c.gp?.vibrationActuator?.playEffect?.('dual-rumble',{duration:[50,90,170,420][t],strongMagnitude:[.15,.4,.9,1][t]*k,weakMagnitude:[.35,.5,.7,1][t]*k})?.catch?.(()=>{})}catch{}}
  else if(c.dev==='touch'){try{navigator.vibrate?.(t===3?[70,40,120]:Math.round([10,20,45][t]*k))}catch{}}
 }

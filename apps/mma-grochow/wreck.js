@@ -30,7 +30,7 @@ function wreckReset(){
 }
 // Rozbija wszystko w zasięgu. Zwraca liczbę rozbitych rzeczy.
 function smash(x,z,R,vx=0,vz=0){
- if(!bar)return 0;let n=0;for(let w of wrecks)if(!w.broken&&Math.hypot(w.tx-x,w.tz-z)<R+w.r){shatterOne(w,vx,vz);n++}
+ if(!bar)return 0;let n=0;for(let w of wrecks)if(!w.broken&&Math.hypot(w.tx-x,w.tz-z)<R+w.r){netRec(['w',wrecks.indexOf(w),r3(vx),r3(vz)],()=>shatterOne(w,vx,vz));n++}
  if(n){camS.zoom=Math.max(camS.zoom,.6);crowdU.value=1}return n
 }
 function shatterOne(w,vx,vz){
