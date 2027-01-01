@@ -735,6 +735,11 @@
    "media": [
     {
      "type": "anim",
+     "src": "apps/voice-dock-studio/index.html",
+     "thumb": "media/p/voicedock-studio-t.jpg"
+    },
+    {
+     "type": "anim",
      "src": "apps/voice-dock-3d/index.html",
      "thumb": "media/p/voicedock-9-t.jpg"
     },
@@ -851,7 +856,12 @@
    ],
    "credit": "© 2026 IX AI Software. ChatGPT: OpenAI. Claude: Anthropic.",
    "app": "voicedock",
-   "site": ""
+   "site": "apps/voice-dock-studio/index.html",
+   "siteText": {
+    "de": "Editor, Demo und Bauen",
+    "pl": "Edytor, demo i montaż",
+    "en": "Editor, demo and build"
+   }
   },
   {
    "id": "touchbar",
@@ -4569,6 +4579,18 @@
     "de": "Bildschirm-Menü der Dockingstation und Schlüsselanhänger zum Durchklicken.",
     "pl": "Menu ekranowe stacji dokującej i brelok do przeklikania.",
     "en": "Click through the docking station’s on-screen menu and the key fob."
+   },
+   "i18n": true
+  },
+  {
+   "id": "voicedockstudio",
+   "name": "IX Voice Dock Studio",
+   "url": "apps/voice-dock-studio/index.html",
+   "img": "media/app-voicedockstudio.jpg",
+   "text": {
+    "de": "Editor, Demo und Bauanleitung in 3D: Druck und Montage Schritt für Schritt, zum Anhalten und Zurückspulen.",
+    "pl": "Edytor, demo i montaż w 3D: druk i składanie krok po kroku, z suwakiem do zatrzymywania i cofania.",
+    "en": "Editor, demo and build guide in 3D: printing and assembly step by step, with a timeline to pause and rewind."
    },
    "i18n": true
   },
