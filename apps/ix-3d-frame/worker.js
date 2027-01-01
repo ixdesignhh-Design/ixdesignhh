@@ -1,0 +1,2 @@
+/* IX 3D Frame © 2026 IX DESIGN Hamburg */
+import{compute as r}from"./compute.js";onmessage=async({data:{id:s,P:t}})=>{try{const e=await r(t);postMessage({id:s,...e},e.parts.flatMap(a=>[a.v.buffer,a.t.buffer,a.pv.buffer]))}catch(e){postMessage({id:s,error:String(e?.message||e)})}};

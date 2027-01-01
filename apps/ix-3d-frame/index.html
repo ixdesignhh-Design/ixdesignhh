@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IX 3D Frame</title>
+<!-- ix-share: tools/seiten.py -->
+<meta property="og:title" content="IX 3D Frame">
+<meta property="og:description" content="Bilderrahmen mit drei Fotos planen, in 3D ansehen und als STL, 3MF und PDF laden. Kostenlos, Oberfläche auf Polnisch.">
+<link rel="canonical" href="https://ix-studio.de/apps/ix-3d-frame/">
+<meta property="og:image" content="https://ix-studio.de/media/og/ix-3d-frame-30d5100a.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /ix-share -->
+<meta name="claude:search" content="Browser tool that turns three photos into a picture frame whose image changes with the viewing angle (lenticular, tabula scalata, agamograph). People upload and crop photos, set sizes, see the frame in 3D, and download STL and 3MF print files, a 1:1 PDF with cut strips and an assembly guide. Soft grey interface with orange controls, in Polish.">
+<meta name="description" content="Ramka z trzech zdjęć, która zmienia obraz z kątem patrzenia. Podgląd 3D, pliki do druku, arkusze do cięcia i instrukcja.">
+<link rel="icon" href="ix-logo.png">
+<link rel="stylesheet" href="ix-ui.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+ <div class="brand"><img src="ix-logo.png" alt="IX Design" width="40" height="40"><div><b>IX 3D Frame</b><span>IX Design</span></div></div>
+ <div class="acts">
+  <button class="ib" id="undo" aria-label="Cofnij" title="Cofnij" disabled><svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 0 12"  transform="translate(0 -3)"/></svg></button>
+  <button class="pill" id="openp">Otwórz projekt</button><button class="pill" id="savep">Zapisz projekt</button>
+  <input type="file" id="pfile" accept=".json,application/json" hidden>
+ </div>
+</header>
+<main class="app">
+ <nav class="rail" id="rail" aria-label="Kroki"></nav>
+ <section class="panel" id="panel" aria-live="off"></section>
+ <section class="stage" id="stage" aria-label="Podgląd 3D">
+  <div class="view" id="view"></div>
+  <p class="busy" id="busy" role="status">Wczytuję podgląd…</p>
+  <div class="tl"><div class="seg" id="vmode"><button data-m="frame" aria-pressed="true">Ramka</button><button data-m="jig" aria-pressed="false">Gilotyna</button></div></div>
+  <p class="cap" id="cap" role="status"></p>
+  <div class="dock">
+   <label class="sl"><span id="walkl">Przejdź obok ramki</span><input type="range" id="walk" min="-60" max="60" step="1" value="-24"><span class="ends" id="ends"><i>zdjęcie 1</i><i>zdjęcie 3</i><i>zdjęcie 2</i></span></label>
+   <label class="sl sm"><span>Rozłóż części</span><input type="range" id="expl" min="0" max="1" step=".01" value="0"></label>
+   <div class="tb"><button class="pill" id="anim">Montaż</button><button class="pill" id="door" aria-pressed="false">Drzwiczki</button><button class="pill" id="ledb" aria-pressed="false">Światło</button><button class="pill" id="glb" aria-pressed="true">Szybka</button><button class="pill" id="home">Na wprost</button></div>
+  </div>
+ </section>
+</main>
+<footer><span>© <span id="yr"></span> IX Design</span><span>Zdjęcia zostają na Twoim urządzeniu.</span><a href="https://ix-studio.de/apps/ix-3d-frame/opis.html#anleitung" target="_blank" rel="noopener">Instrukcja</a><a href="https://ix-studio.de/#kontakt" target="_blank" rel="noopener">Zamów gotową w IX Design</a></footer>
+<div id="toast" role="status"></div>
+<script src="vendor/pico.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

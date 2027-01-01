@@ -11,6 +11,217 @@
  },
  "projects": [
   {
+   "id": "ix-3d-frame",
+   "cat": "print3d",
+   "status": "wip",
+   "title": "IX 3D Frame",
+   "kind": {
+    "de": "Bilderrahmen mit drei Fotos, je nach Blickwinkel",
+    "pl": "Ramka z trzema zdjęciami, zależnie od kąta patrzenia",
+    "en": "Picture frame with three photos, depending on the viewing angle"
+   },
+   "text": {
+    "de": "Drei Fotos in einem Rahmen: von links siehst du das erste, von rechts das zweite, von vorn das dritte. Die App schneidet die Bilder passend zu, zeigt den Rahmen in 3D und gibt alle Dateien für den 3D-Drucker aus. Dazu gehört ein druckbares Schneidegerät für die Papierstreifen. Die Nutzung im Browser ist kostenlos, die Oberfläche ist auf Polnisch. Alle Rahmen sind fertig konstruiert, der erste Probedruck steht noch aus.",
+    "pl": "Trzy zdjęcia w jednej ramce: z lewej widzisz pierwsze, z prawej drugie, na wprost trzecie. Aplikacja dzieli zdjęcia na paski, pokazuje ramkę w 3D i daje wszystkie pliki do drukarki 3D. W zestawie jest drukowana gilotyna do cięcia pasków. W przeglądarce używasz jej za darmo. Wszystkie ramki są zaprojektowane, przed nami pierwszy wydruk próbny.",
+    "en": "Three photos in one frame: the first from the left, the second from the right, the third from the front. The app splits the pictures into strips, shows the frame in 3D and gives you all the files for your 3D printer. It includes a printable trimmer for the paper strips. Using it in the browser is free, the interface is in Polish. All frames are fully designed, the first test print is still to come."
+   },
+   "points": {
+    "de": "9 Rahmen: eckig, rund, Herz, minimalistisch, Sci-Fi und mit goldenen Blättern|Klappe oben: Rippen und Bild zusammen einschieben und tauschen|Schneidegerät IX Cut mit Anschlag, Hebelklemmung und Messerschlitten|Gesichtserkennung, damit kein Schnitt durch ein Auge geht|PDF 1:1, STL, 3MF, SVG und Fotoabzüge|Fotos bleiben auf deinem Gerät",
+    "pl": "9 ramek: prostokątne, okrągłe, serca, minimalistyczna, sci-fi i ze złotymi liśćmi|Drzwiczki u góry: żebra razem ze zdjęciem wsuwasz i wymieniasz|Gilotyna IX Cut ze zderzakiem, dociskiem i wózkiem z ostrzem|Wykrywanie twarzy, żeby cięcie nie szło przez oko|PDF 1:1, STL, 3MF, SVG i odbitki do fotostacji|Zdjęcia zostają na Twoim urządzeniu",
+    "en": "9 frames: rectangular, round, hearts, minimalist, sci-fi and with golden leaves|Door at the top: slide in and swap ribs and picture together|IX Cut trimmer with stop, lever clamp and blade carriage|Face detection so no cut goes through an eye|1:1 PDF, STL, 3MF, SVG and photo prints|Photos stay on your device"
+   },
+   "more": [
+    {
+     "h": {
+      "de": "So funktioniert es",
+      "pl": "Jak to działa",
+      "en": "How it works"
+     },
+     "p": {
+      "de": "Senkrechte Rippen teilen das Bild in Felder|Foto 3 liegt als Ganzes hinter den Rippen|Foto 1 und 2 werden in gleich breite Streifen geschnitten und kleben an den Rippenseiten|Beim Vorbeigehen verdecken die Rippen die Mitte, und die Streifen ergeben ein Seitenbild",
+      "pl": "Pionowe żebra dzielą obraz na pola|Zdjęcie 3 leży w całości za żebrami|Zdjęcia 1 i 2 tniesz na paski jednej szerokości i przyklejasz na bokach żeber|Gdy przechodzisz obok, żebra zasłaniają środek, a paski składają się w boczny obraz",
+      "en": "Vertical ribs divide the picture into fields|Photo 3 lies in one piece behind the ribs|Photos 1 and 2 are cut into strips of equal width and glued to the sides of the ribs|As you walk past, the ribs hide the middle and the strips form a side picture"
+     }
+    },
+    {
+     "h": {
+      "de": "Technische Daten",
+      "pl": "Dane techniczne",
+      "en": "Technical data"
+     },
+     "p": {
+      "de": "Bild 80–400 × 80–300 mm, rund bis Ø 300 mm|Rippenabstand 12–40 mm, Tiefe 6–40 mm|Minimalistischer Rahmen mit Bild 20 × 15 cm: 224 × 174 × 17,5 mm, rund 220 g PETG|Scheibe bis 5 mm oder ohne|Blätterrahmen mit LED: zwei Streifen, 5, 12 oder 24 V|IX Cut: Schnittlänge 22, 30 oder 42 cm, Klinge 9 oder 18 mm|Druck in PETG, 0,2 mm Schicht, ohne Stützen",
+      "pl": "Obraz 80–400 × 80–300 mm, okrągły do Ø 300 mm|Odstęp żeber 12–40 mm, głębokość 6–40 mm|Ramka minimalistyczna z obrazem 20 × 15 cm: 224 × 174 × 17,5 mm, około 220 g PETG|Szybka do 5 mm albo bez szybki|Ramka roślinna z LED: dwa paski, 5, 12 lub 24 V|IX Cut: długość cięcia 22, 30 lub 42 cm, ostrze 9 lub 18 mm|Druk z PETG, warstwa 0,2 mm, bez podpór",
+      "en": "Picture 80–400 × 80–300 mm, round up to Ø 300 mm|Rib spacing 12–40 mm, depth 6–40 mm|Minimalist frame with a 20 × 15 cm picture: 224 × 174 × 17.5 mm, about 220 g PETG|Glass up to 5 mm, or none|Leafy LED frame: two strips, 5, 12 or 24 V|IX Cut: cutting length 22, 30 or 42 cm, 9 or 18 mm blade|Printed in PETG, 0.2 mm layers, no supports"
+     }
+    },
+    {
+     "h": {
+      "de": "Speichern",
+      "pl": "Zapis",
+      "en": "Saving"
+     },
+     "p": {
+      "de": "Einstellungen und Fotos bleiben automatisch im Speicher deines Browsers|„Zapisz projekt“ sichert alles in einer Datei, „Otwórz projekt“ öffnet sie wieder|Es wird nichts hochgeladen, alles läuft auf deinem Gerät",
+      "pl": "Ustawienia i zdjęcia zapisują się same w pamięci Twojej przeglądarki|„Zapisz projekt” zapisuje wszystko w jednym pliku, „Otwórz projekt” go wczytuje|Nic nie jest wysyłane, wszystko działa na Twoim urządzeniu",
+      "en": "Settings and photos are kept automatically in your browser’s storage|“Zapisz projekt” saves everything to one file, “Otwórz projekt” opens it again|Nothing is uploaded, everything runs on your device"
+     }
+    },
+    {
+     "h": {
+      "de": "Kurzanleitung",
+      "pl": "Krótka instrukcja",
+      "en": "Quick guide"
+     },
+     "p": {
+      "de": "Drei Fotos laden und den Ausschnitt verschieben|Rahmen, Maße und Drucker wählen|Einsatz wählen: geklebt, zum Wechseln oder gefaltet|PDF und 3MF oder STL laden, zuerst die Proben drucken|PDF mit 100 % drucken und die 100-mm-Strecke messen|Streifen mit IX Cut schneiden, einkleben und den Einsatz von oben einschieben",
+      "pl": "Wczytaj trzy zdjęcia i przesuń kadr|Wybierz ramkę, wymiary i drukarkę|Wybierz wkładkę: klejoną, wymienną albo harmonijkę|Pobierz PDF oraz 3MF lub STL, najpierw wydrukuj próbki|Wydrukuj PDF w skali 100% i zmierz odcinek 100 mm|Potnij paski gilotyną IX Cut, wklej je i wsuń wkład od góry",
+      "en": "Load three photos and move the crop|Choose the frame, size and printer|Choose the insert: glued, swappable or folded|Download the PDF and 3MF or STL, print the test pieces first|Print the PDF at 100% and measure the 100 mm line|Cut the strips with IX Cut, glue them in and slide the insert in from the top"
+     }
+    }
+   ],
+   "media": [
+    {
+     "type": "image",
+     "src": "media/p/ix3dframe-1.jpg",
+     "thumb": "media/p/ix3dframe-1-t.jpg",
+     "cap": {
+      "de": "Alle neun Rahmen",
+      "pl": "Wszystkie dziewięć ramek",
+      "en": "All nine frames"
+     }
+    },
+    {
+     "type": "video",
+     "src": "media/ix3dframe-ramki.mp4",
+     "thumb": "media/p/ix3dframe-ramki-t.jpg",
+     "cap": {
+      "de": "Alle neun Rahmen im Vorbeigehen",
+      "pl": "Wszystkie ramki, gdy przechodzisz obok",
+      "en": "All the frames as you walk past"
+     }
+    },
+    {
+     "type": "video",
+     "src": "media/ix3dframe-drzwiczki.mp4",
+     "thumb": "media/p/ix3dframe-drzwiczki-t.jpg",
+     "cap": {
+      "de": "Einsatz durch die Klappe wechseln",
+      "pl": "Wymiana wkładu przez drzwiczki",
+      "en": "Swapping the insert through the door"
+     }
+    },
+    {
+     "type": "video",
+     "src": "media/ix3dframe-montaz.mp4",
+     "thumb": "media/p/ix3dframe-montaz-t.jpg",
+     "cap": {
+      "de": "Zusammenbau des Herzrahmens",
+      "pl": "Montaż ramki w kształcie serca",
+      "en": "Assembling the heart frame"
+     }
+    },
+    {
+     "type": "video",
+     "src": "media/ix3dframe-gilotyna.mp4",
+     "thumb": "media/p/ix3dframe-gilotyna-t.jpg",
+     "cap": {
+      "de": "Das Schneidegerät IX Cut",
+      "pl": "Gilotyna IX Cut",
+      "en": "The IX Cut paper trimmer"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/ix3dframe-2.jpg",
+     "thumb": "media/p/ix3dframe-2-t.jpg",
+     "cap": {
+      "de": "Dünn, mit goldenen Blättern",
+      "pl": "Cienka, ze złotymi liśćmi",
+      "en": "Slim, with golden leaves"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/ix3dframe-3.jpg",
+     "thumb": "media/p/ix3dframe-3-t.jpg",
+     "cap": {
+      "de": "Herz mit Blumen",
+      "pl": "Serce z kwiatami",
+      "en": "Heart with flowers"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/ix3dframe-8.jpg",
+     "thumb": "media/p/ix3dframe-8-t.jpg",
+     "cap": {
+      "de": "Blätterrahmen mit LED",
+      "pl": "Ramka roślinna z LED",
+      "en": "Leafy frame with LED"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/ix3dframe-7.jpg",
+     "thumb": "media/p/ix3dframe-7-t.jpg",
+     "cap": {
+      "de": "Alle Teile, auseinandergezogen",
+      "pl": "Wszystkie części, rozsunięte",
+      "en": "All the parts, pulled apart"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/ix3dframe-4.jpg",
+     "thumb": "media/p/ix3dframe-4-t.jpg",
+     "cap": {
+      "de": "In der App: Rahmen wählen",
+      "pl": "W aplikacji: wybór ramki",
+      "en": "In the app: choosing a frame"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/ix3dframe-6.jpg",
+     "thumb": "media/p/ix3dframe-6-t.jpg",
+     "cap": {
+      "de": "In der App: Ausschnitt und Schnittlinien",
+      "pl": "W aplikacji: kadr i linie cięcia",
+      "en": "In the app: crop and cut lines"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/ix3dframe-5.jpg",
+     "thumb": "media/p/ix3dframe-5-t.jpg",
+     "cap": {
+      "de": "In der App: Schneidegerät IX Cut",
+      "pl": "W aplikacji: gilotyna IX Cut",
+      "en": "In the app: the IX Cut trimmer"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/ix3dframe-9.jpg",
+     "thumb": "media/p/ix3dframe-9-t.jpg",
+     "cap": {
+      "de": "In der App: Dateien speichern",
+      "pl": "W aplikacji: zapis plików",
+      "en": "In the app: saving files"
+     }
+    }
+   ],
+   "app": "ix3dframe",
+   "site": "apps/ix-3d-frame/opis.html",
+   "siteText": {
+    "de": "Beschreibung und Anleitung",
+    "pl": "Pełny opis i instrukcja",
+    "en": "Description and guide"
+   },
+   "dl": "ix3dframe"
+  },
+  {
    "id": "mma-grochow",
    "cat": "software",
    "status": "wip",
@@ -4251,6 +4462,17 @@
  "gallery": [],
  "apps": [
   {
+   "id": "ix3dframe",
+   "name": "IX 3D Frame",
+   "url": "apps/ix-3d-frame/index.html",
+   "img": "media/app-ix3dframe.jpg",
+   "text": {
+    "de": "Bilderrahmen mit drei Fotos planen, in 3D ansehen und als STL, 3MF und PDF laden. Kostenlos, Oberfläche auf Polnisch.",
+    "pl": "Zaprojektuj ramkę z trzema zdjęciami, obejrzyj ją w 3D i pobierz STL, 3MF i PDF. Za darmo.",
+    "en": "Plan a frame with three photos, view it in 3D and download STL, 3MF and PDF. Free, interface in Polish."
+   }
+  },
+  {
    "id": "mmagrochow",
    "name": "MMA Grochów",
    "url": "apps/mma-grochow/index.html",
@@ -4585,6 +4807,32 @@
   }
  ],
  "downloads": [
+  {
+   "id": "ix3dframe",
+   "name": "IX 3D Frame",
+   "os": [
+    "windows",
+    "macos",
+    "linux"
+   ],
+   "kind": "lock",
+   "coffee": true,
+   "version": "1.0",
+   "size": "2,1 MB",
+   "url": "files/ix3dframe-29105d1b.ixlock",
+   "file": "IX-3D-Frame-1.0.zip",
+   "sha256": "eebe9c111ea3b821fbebd58873a18dabacfbacebd53754f275e0cd045e1b3f34",
+   "text": {
+    "de": "Läuft ohne Internet im Browser, mit Anleitung als PDF. Oberfläche auf Polnisch. Das Passwort ist kostenlos, schreib uns.",
+    "pl": "Działa w przeglądarce bez internetu, z instrukcją PDF. Hasło jest bezpłatne, napisz do nas.",
+    "en": "Runs in the browser without internet, PDF guide included. Interface in Polish. The password is free, just write to us."
+   },
+   "hint": {
+    "de": "Das Passwort ist kostenlos. Schreib uns per WhatsApp oder E-Mail, dann schicken wir es dir. Eine Unterstützung auf Ko-fi ist freiwillig.",
+    "pl": "Hasło jest bezpłatne. Napisz do nas na WhatsAppie lub e-mailem, a je wyślemy. Wsparcie na Ko-fi jest dobrowolne.",
+    "en": "The password is free. Write to us on WhatsApp or by email and we will send it. Support on Ko-fi is voluntary."
+   }
+  },
   {
    "id": "lena-mac",
    "name": "Lena · Mac Intel",
