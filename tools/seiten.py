@@ -161,7 +161,7 @@ def actions(p, l):
         elif k == 'install': b.append(btn(href(d['url']), d['name'], t['web'], gh, OUT))
         elif k == 'file' or not k: b.append(btn(href(d['url']), f"{t['get']}: {d['name']}", info, gh, f' data-dl="{e(d["id"])}"' + (OUT if http(d['url']) else ' download')))
     s = href(p.get('site'))
-    if s: b.append(btn(withlang(s.replace('.html', ''), l) if not http(s) else s, pick(p.get('siteText'), l) or t['site'], '', bool(b), OUT if http(s) else ''))
+    if s: b.append(btn(withlang(s.replace('.html', ''), l) if not http(s) else withlang(s, l) if '//frame.ix-studio.de/' in s else s, pick(p.get('siteText'), l) or t['site'], '', bool(b), OUT if http(s) else ''))
     tel = re.sub(r'\D', '', data['contact'].get('phone') or '')
     if tel: b.append(btn(f"https://wa.me/{tel}?text=" + quote(t['msg'] + pick(p['title'], l)), t['ask'], '', True, OUT))
     return ''.join(b)
@@ -227,9 +227,11 @@ for l in LANGS:
 M0, M1 = '<!-- ix-share: tools/seiten.py -->', '<!-- /ix-share -->'
 applinks = []
 for a in data['apps']:
-    u = a.get('url') or ''; f = ROOT / u.split('?')[0]
-    if http(u) or not u or '?' in u or not f.is_file(): continue
-    applinks.append(href(u)); s = f.read_bytes().decode('utf-8'); nl = '\r\n' if '\r\n' in s[:2000] else '\n'
+    u = a.get('url') or ''; own = http(u) and a.get('dir'); f = ROOT / (own + '/index.html' if own else u.split('?')[0])   # dir: aplikacja z tego repo pod własną subdomeną
+    if (http(u) and not own) or not u or '?' in u or not f.is_file(): continue
+    full = u if own else BASE + href(u)
+    if not own: applinks.append(href(u))
+    s = f.read_bytes().decode('utf-8'); nl = '\r\n' if '\r\n' in s[:2000] else '\n'
     clean = re.sub(r'\r?\n?' + re.escape(M0) + '.*?' + re.escape(M1), '', s, flags=re.S)
     head = clean[:clean.lower().find('</head>')]
     if clean.lower().find('</head>') < 0 or 'og:image' in head: new = clean
@@ -237,7 +239,7 @@ for a in data['apps']:
         p = next((x for x in PROJ if x.get('app') == a['id']), None); im = imgs[p['id']] if p else share({'id': 'app-' + a['id'], 'media': [{'type': 'image', 'src': a.get('img')}]})
         g = [] if 'og:title' in head else [f'<meta property="og:title" content="{e(a["name"])}">', f'<meta property="og:description" content="{e(short(pick(a.get("text"), "de")))}">']
         if 'name="description"' not in head: g.append(f'<meta name="description" content="{e(short(pick(a.get("text"), "de")))}">')
-        if 'rel="canonical"' not in head: g.append(f'<link rel="canonical" href="{BASE}{href(u)}">')
+        if 'rel="canonical"' not in head: g.append(f'<link rel="canonical" href="{full}">')
         g += [f'<meta property="og:image" content="{BASE}/{im}">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', '<meta name="twitter:card" content="summary_large_image">']
         m = re.search(r'<title>.*?</title>', head, re.S | re.I); at = m.end() if m else len(head)
         new = clean[:at] + nl + nl.join([M0, *g, M1]) + clean[at:]

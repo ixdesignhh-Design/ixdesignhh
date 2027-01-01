@@ -248,7 +248,7 @@
     }
    ],
    "app": "ix3dframe",
-   "site": "apps/ix-3d-frame/opis.html",
+   "site": "https://frame.ix-studio.de/opis.html",
    "siteText": {
     "de": "Beschreibung und Anleitung",
     "pl": "Pełny opis i instrukcja",
@@ -4513,7 +4513,8 @@
   {
    "id": "ix3dframe",
    "name": "IX 3D Frame",
-   "url": "apps/ix-3d-frame/index.html",
+   "url": "https://frame.ix-studio.de/",
+   "dir": "apps/ix-3d-frame",
    "img": "media/app-ix3dframe.jpg",
    "text": {
     "de": "Bilderrahmen mit drei Fotos planen, in 3D ansehen und als STL, 3MF und PDF laden. Kostenlos, Oberfläche auf Polnisch.",
@@ -4868,9 +4869,9 @@
    "coffee": true,
    "version": "1.3",
    "size": "3,4 MB",
-   "url": "files/ix3dframe-6d14338a.ixlock",
+   "url": "files/ix3dframe-83296f8c.ixlock",
    "file": "IX-3D-Frame-1.3.zip",
-   "sha256": "e444c9b539dd0d02d21fc493d4ec8e57d82f20e3d642198625064bb27c063611",
+   "sha256": "a3ec008cdf4dabb5e840cdbb00567c16b50d186e865350444773e1b5ba8f325d",
    "text": {
     "de": "Läuft ohne Internet im Browser, mit Anleitung als PDF. Oberfläche auf Polnisch. Das Passwort ist kostenlos, schreib uns.",
     "pl": "Działa w przeglądarce bez internetu, z instrukcją PDF. Hasło jest bezpłatne, napisz do nas.",
