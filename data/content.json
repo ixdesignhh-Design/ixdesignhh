@@ -4378,7 +4378,7 @@
   {
    "id": "heizung",
    "name": "IX Heizkörperverkleidung",
-   "url": "https://ixdesignhh-design.github.io/ix-heizung-app/",
+   "url": "apps/heizung/index.html",
    "img": "media/app-heizung.jpg",
    "text": {
     "de": "Heizkörperverkleidungen mit Muster, Wärmeberechnung und SVG für den Laser.",
@@ -4712,7 +4712,7 @@
    "kind": "install",
    "version": "",
    "size": "",
-   "url": "https://ixdesignhh-design.github.io/ix-heizung-app/",
+   "url": "apps/heizung/index.html",
    "text": {
     "de": "Öffnen, dann „Zum Home-Bildschirm“ oder „App installieren“ wählen. Läuft danach auch offline.",
     "pl": "Otwórz, potem wybierz „Do ekranu początkowego” lub „Zainstaluj aplikację”. Później działa też bez internetu.",
