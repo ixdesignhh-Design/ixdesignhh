@@ -85,6 +85,70 @@
    "app": "mmagrochow"
   },
   {
+   "id": "stair-drop",
+   "cat": "software",
+   "status": "wip",
+   "title": "IX Stair Drop",
+   "kind": {
+    "de": "3D-Physikspiel für den Browser",
+    "pl": "Gra fizyczna 3D w przeglądarce",
+    "en": "3D physics game for the browser"
+   },
+   "text": {
+    "de": "Gegenstände die Treppe hinunterstoßen, werfen oder treten und zusehen, was passiert. Glas zerbricht, der Inhalt läuft aus, Dosen verbeulen und sprühen. Im Turmmodus rollen Kugeln von oben in einen Turm aus Flaschen, Gläsern und Dosen. Läuft ohne Installation am Computer und auf dem Handy.",
+    "pl": "Pchnij, rzuć albo kopnij przedmiot ze schodów i zobacz, co się stanie. Szkło pęka, zawartość się rozlewa, puszki się gniotą i tryskają. W trybie wieży kule toczą się z góry w wieżę z butelek, słoików i puszek. Działa bez instalacji, na komputerze i w telefonie.",
+    "en": "Push, throw or kick an object down the stairs and see what happens. Glass breaks, the contents spill, cans dent and spray. In tower mode, balls roll from the top into a tower of bottles, jars and cans. Runs without installation on computers and phones."
+   },
+   "points": {
+    "de": "53 Gegenstände: Flaschen, Gläser, Dosen, Plastik und Kugeln|Stoßen, werfen oder treten, mit Richtung, Höhe und Startpunkt|Turmmodus mit 5 Kugeln und 6 Arten von Türmen|14 Aufgaben und 7 Kameras|Klänge aus echten Aufnahmen, Vibration auf Android|Farbe frei wählbar, Deutsch, Polnisch und Englisch",
+    "pl": "53 przedmioty: butelki, słoiki, puszki, szkło, plastik i kule|Pchnięcie, rzut albo kopnięcie, z kierunkiem, wysokością i miejscem startu|Tryb wieży z 5 kulami i 6 rodzajami wież|14 wyzwań i 7 kamer|Dźwięki z prawdziwych nagrań, wibracje na Androidzie|Kolor do wyboru, polski, niemiecki i angielski",
+    "en": "53 objects: bottles, jars, cans, glassware, plastic and balls|Push, throw or kick, with direction, height and start point|Tower mode with 5 balls and 6 kinds of tower|14 challenges and 7 cameras|Sounds from real recordings, vibration on Android|Choose your own colour, English, German and Polish"
+   },
+   "media": [
+    {
+     "type": "image",
+     "src": "media/p/stair-drop-1.jpg",
+     "thumb": "media/p/stair-drop-1-t.jpg",
+     "cap": {
+      "de": "Die Bowlingkugel trifft den Turm",
+      "pl": "Kula do kręgli trafia w wieżę",
+      "en": "The bowling ball hits the tower"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/stair-drop-2.jpg",
+     "thumb": "media/p/stair-drop-2-t.jpg",
+     "cap": {
+      "de": "Turm aus Flaschen",
+      "pl": "Wieża z butelek",
+      "en": "Tower of bottles"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/stair-drop-3.jpg",
+     "thumb": "media/p/stair-drop-3-t.jpg",
+     "cap": {
+      "de": "Durchstochene Dose sprüht und dreht sich",
+      "pl": "Przebita puszka tryska i się kręci",
+      "en": "A punctured can sprays and spins"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/stair-drop-4.jpg",
+     "thumb": "media/p/stair-drop-4-t.jpg",
+     "cap": {
+      "de": "Flasche zerbricht auf der Stufe",
+      "pl": "Butelka pęka na stopniu",
+      "en": "A bottle breaks on a step"
+     }
+    }
+   ],
+   "app": "stairdrop"
+  },
+  {
    "id": "bikemount",
    "cat": "print3d",
    "status": "wip",
@@ -4195,6 +4259,19 @@
     "de": "Cartoon-Prügelei in 3D: 12 Figuren, Käfig und Kneipe, Gegenstände werfen und fangen. Mit Tastatur oder Touch.",
     "pl": "Kreskówkowa bijatyka 3D: 12 postaci, klatka i bar, rzucanie i łapanie przedmiotów. Klawiatura albo dotyk.",
     "en": "Cartoon 3D brawler: 12 fighters, a cage and a bar, items to throw and catch. Keyboard or touch."
+   },
+   "i18n": true,
+   "game": true
+  },
+  {
+   "id": "stairdrop",
+   "name": "IX Stair Drop",
+   "url": "apps/stair-drop/index.html",
+   "img": "media/app-stair-drop.jpg",
+   "text": {
+    "de": "Flaschen, Gläser und Dosen die Treppe hinunterwerfen oder unten einen Turm mit Kugeln umwerfen.",
+    "pl": "Zrzucaj butelki, słoiki i puszki ze schodów albo rozbijaj kulami wieżę na dole.",
+    "en": "Send bottles, jars and cans down the stairs or smash the tower at the bottom with balls."
    },
    "i18n": true,
    "game": true
