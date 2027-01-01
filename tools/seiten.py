@@ -17,7 +17,7 @@ CSSV = 1
 # pliki z „Do pobrania" na stronach projektów (oprócz pól dl w projekcie i aplikacji)
 FILES = {'lena': ['lena-mac', 'lena-pakiet'], 'ix-call': ['ixcall-apk', 'ixcall-mac'], 'cyberdeck-soft': ['cyberdeck-web', 'cyberdeck-zip'],
          'cyberdeck': ['x07-stl'], 'rlcd-soft': ['rlcd-pakiete'], 'voicedock': ['voicedock-fw'], 'ai-talk': ['ai-talk-apk'],
-         'esp-flasher': ['ix-core'], 'wall-studio': ['wall-src'], 'heizung': ['heizung-src'], 'touchdesk': ['touchdesk-src'], 'ix-3d-frame': ['ix3dframe']}
+         'esp-flasher': ['ix-core'], 'wall-studio': ['wall-src'], 'heizung': ['heizung-src'], 'touchdesk': ['touchdesk-src'], 'touchbar': ['touchbar-mac', 'touchbar-src'], 'ix-3d-frame': ['ix3dframe']}
 RUN = {'bikemount': {'de': 'Anpassen und Druckdateien laden', 'pl': 'Dopasuj i pobierz pliki do druku', 'en': 'Customise and get print files'}}
 T = {
  'de': dict(all='Alle Projekte', run='Im Browser starten', play='Jetzt spielen', see3d='In 3D ansehen', site='Website ansehen', get='Herunterladen', web='Im Browser öffnen',

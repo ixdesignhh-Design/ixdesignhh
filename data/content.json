@@ -881,6 +881,20 @@
     },
     {
      "type": "video",
+     "src": "media/touchbar-reel-de.mp4",
+     "srcs": {
+      "pl": "media/touchbar-reel-pl.mp4",
+      "en": "media/touchbar-reel-en.mp4"
+     },
+     "thumb": "media/p/touchbar-reel-t.jpg",
+     "cap": {
+      "de": "Rundgang: System, Flugradar, Schiffe, Wetter, Roboter, Spiele, ESP32 und zwei Stile",
+      "pl": "Przegląd: system, radar lotów, statki, pogoda, robocik, gry, ESP32 i dwa style",
+      "en": "Tour: system, flight radar, ships, weather, robot, games, ESP32 and two styles"
+     }
+    },
+    {
+     "type": "video",
      "src": "media/touchbar-start.mp4",
      "thumb": "media/p/touchbar-start-t.jpg",
      "cap": {
@@ -4961,14 +4975,45 @@
    "os": [
     "macos"
    ],
-   "kind": "file",
+   "kind": "lock",
+   "coffee": true,
    "version": "0.9.3",
    "size": "0,4 MB",
-   "url": "files/ix-touchbar-studio-0.9.3.zip",
+   "url": "files/touchbar-mac-064b527a.ixlock",
+   "file": "IX_Touchbar_Studio_v0_9_3.zip",
+   "sha256": "6770aacbd332a0c0548e510289d3698b4a04ea4b5382f80649b57275aa77de57",
    "text": {
-    "de": "MacBook Pro mit Touch Bar, ab macOS 13. Anleitung liegt in der ZIP.",
-    "pl": "MacBook Pro z Touch Barem, macOS 13+. Instrukcja jest w ZIP.",
-    "en": "MacBook Pro with Touch Bar, macOS 13+. Instructions are in the ZIP."
+    "de": "MacBook Pro mit Touch Bar, ab macOS 13. Anleitung liegt in der ZIP. Das Passwort ist kostenlos, schreib uns.",
+    "pl": "MacBook Pro z Touch Barem, macOS 13+. Instrukcja jest w ZIP. Hasło jest bezpłatne, napisz do nas.",
+    "en": "MacBook Pro with Touch Bar, macOS 13+. Instructions are in the ZIP. The password is free, just write to us."
+   },
+   "hint": {
+    "de": "Das Passwort ist kostenlos. Schreib uns per WhatsApp oder E-Mail, dann schicken wir es dir. Eine Unterstützung auf Ko-fi ist freiwillig.",
+    "pl": "Hasło jest bezpłatne. Napisz do nas na WhatsAppie lub e-mailem, a je wyślemy. Wsparcie na Ko-fi jest dobrowolne.",
+    "en": "The password is free. Write to us on WhatsApp or by email and we will send it. Support on Ko-fi is voluntary."
+   }
+  },
+  {
+   "id": "touchbar-src",
+   "name": "IX Touchbar Studio · Source",
+   "os": [
+    "macos"
+   ],
+   "kind": "lock",
+   "version": "0.9.3",
+   "size": "0,2 MB",
+   "url": "files/touchbar-src-c4a6ff65.ixlock",
+   "file": "IX_Touchbar_Studio_Source_v0_9_3.zip",
+   "sha256": "c835026747003246f6f0b32b3775e4d094fad30f39039efd620b972ea7bcc12d",
+   "text": {
+    "de": "Quellcode (Objective-C) mit Übersetzungen und Build-Skript. Kostenpflichtig.",
+    "pl": "Kod źródłowy (Objective-C) z tłumaczeniami i skryptem budowania. Płatny.",
+    "en": "Source code (Objective-C) with translations and build script. Paid."
+   },
+   "hint": {
+    "de": "Der Quellcode ist kostenpflichtig. Schreib uns, dann nennen wir dir den Preis. Die App selbst ist kostenlos.",
+    "pl": "Kod źródłowy jest płatny. Napisz do nas, a podamy cenę. Sama aplikacja jest bezpłatna.",
+    "en": "The source code is paid. Write to us and we will tell you the price. The app itself is free."
    }
   },
   {
