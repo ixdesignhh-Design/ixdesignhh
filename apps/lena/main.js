@@ -37,7 +37,7 @@ E.onclose=()=>controls(true);$('close').onclick=()=>E.close();E.onclick=ev=>{if(
 document.onkeydown=e=>{if(E.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;let k=e.key.toLowerCase();if(k==='m')$('showcase').click();if(k==='k')$('camera').click();if(k==='f')$('full').click();if(k==='s')stop();if(k===' '&&!$('ask').hidden){e.preventDefault();ask()}if(k==='h')$('stage').click();if(k==='escape')controls(true)};
 async function listMics(){
  try{const a=await navigator.mediaDevices.enumerateDevices(),el=$('devices'),old=el.value;
- el.replaceChildren(new Option('Domyślny mikrofon',''),new Option('Mikrofon MacBooka (Wi-Fi)','mac'));
+ el.replaceChildren(new Option('Domyślny mikrofon',''),new Option('MacBook przez Wi-Fi','mac'));
  for(let d of a)if(d.kind==='audioinput'&&d.deviceId&&d.deviceId!=='default')el.add(new Option(d.label||'Mikrofon '+el.length,d.deviceId));
  if([...el.options].some(o=>o.value===old))el.value=old;
  }catch{}
@@ -48,14 +48,15 @@ $('devices').onchange=()=>{try{localStorage.setItem('ixlena.mic',$('devices').va
 let macLink=null;
 const macMic=()=>$('devices').value==='mac',ownMic=()=>macMic()?'':$('devices').value;
 function closeMac(){macLink?.close();macLink=null}
-async function openMac(ac,id){
+async function openMac(ac,id,lips){
  closeMac();
  let link=null;link=macLink=new MacMic(ac,(s,code)=>{
+  if(s==='system'){if(lips&&link===macLink&&!an){audioNode=link.sysNode;analyse(lips,id);mind.reset(performance.now())}return}
   if(link!==macLink||s==='off'){$('macbox').hidden=true;return}
   $('macbox').hidden=s==='on';$('maccode').textContent=(code||'').toUpperCase().replace(/^(.{4})/,'$1 ');
   $('macstate').textContent={wait:'Czekam na mikrofon MacBooka',lost:'Przerwane połączenie. Czekam na MacBooka',offline:'Brak internetu do połączenia z MacBookiem'}[s]||'';
   if(s==='lost'){mind.ear.reset();controls(true)}
- });
+ },lips);
  updateUI('Czekam na MacBooka');
  await link.first;if(id!==generation)return null;
  return link.node
@@ -107,6 +108,21 @@ function stop(keepChat=false){
 window.onpagehide=()=>{stop();camera(false)};
 document.addEventListener('webkitfullscreenchange',()=>{if(document.webkitFullscreenElement)controls(false);else controls(true)});
 function fail(msg){stop();showMessage(msg,9000)}
+// lips follow whatever is connected to audioNode
+async function analyse(ac,id){
+ an=ac.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.32;audioNode.connect(an);
+ // left minus right: a voice stands in the middle, music is wide
+ const split=ac.createChannelSplitter(2),half=ac.createGain(),minus=ac.createGain();split.channelCount=2;split.channelCountMode='explicit';half.gain.value=.5;minus.gain.value=-.5;
+ sideAn=ac.createAnalyser();sideAn.fftSize=2048;audioNode.connect(split);split.connect(half,0);split.connect(minus,1);half.connect(sideAn);minus.connect(sideAn);voiceWords.reset();
+ try{
+ const [module]=await Promise.all([import('./headaudio.min.mjs'),ac.audioWorklet.addModule('./headworklet.min.mjs')]);
+ if(id!==generation)return;
+ let node=new module.HeadAudio(ac,{visemeMinMs:38,visemeRampMs:52,parameterData:{vadGateActiveDb:-49,vadGateInactiveDb:-63}});
+ await node.loadModel('./model-en-mixed.bin');
+ if(id!==generation){node.stop();return}
+ worklet=node;audioNode.connect(node);$('engine').textContent='HeadAudio · 15 układów ust · analiza lokalna';
+ }catch(err){if(id!==generation)return;$('engine').textContent='Tryb uproszczony · analiza pasm dźwięku';showMessage('Działa uproszczona analiza dźwięku. Pełny model wymaga HTTPS lub localhost.')}
+}
 async function connect(type,file){
  stop();let id=generation;mode=type;updateUI('Łączenie…');wake();
  $('source').value=type;save('source');sourceInfo();
@@ -131,18 +147,7 @@ async function connect(type,file){
  audioNode=ac.createMediaElementSource(player);
  const delay=ac.createDelay(1);delay.delayTime.value=.075;audioNode.connect(delay).connect(ac.destination);
  }
- an=ac.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.32;audioNode.connect(an);
- // left minus right: a voice stands in the middle, music is wide
- const split=ac.createChannelSplitter(2),half=ac.createGain(),minus=ac.createGain();split.channelCount=2;split.channelCountMode='explicit';half.gain.value=.5;minus.gain.value=-.5;
- sideAn=ac.createAnalyser();sideAn.fftSize=2048;audioNode.connect(split);split.connect(half,0);split.connect(minus,1);half.connect(sideAn);minus.connect(sideAn);voiceWords.reset();
- try{
- const [module]=await Promise.all([import('./headaudio.min.mjs'),ac.audioWorklet.addModule('./headworklet.min.mjs')]);
- if(id!==generation)return;
- let node=new module.HeadAudio(ac,{visemeMinMs:38,visemeRampMs:52,parameterData:{vadGateActiveDb:-49,vadGateInactiveDb:-63}});
- await node.loadModel('./model-en-mixed.bin');
- if(id!==generation){node.stop();return}
- worklet=node;audioNode.connect(node);$('engine').textContent='HeadAudio · 15 układów ust · analiza lokalna';
- }catch(err){if(id!==generation)return;$('engine').textContent='Tryb uproszczony · analiza pasm dźwięku';showMessage('Działa uproszczona analiza dźwięku. Pełny model wymaga HTTPS lub localhost.')}
+ await analyse(ac,id);
  if(id!==generation)return;
  await ac.resume();if(id!==generation)return;
  if(player)await player.play();
@@ -215,7 +220,8 @@ function closeEar(){if(earStream)for(const t of earStream.getTracks()){t.onended
 async function openEar(id){
  if(mode==='ear'&&macMic()){
   const c=earCtx=new AudioContext({latencyHint:'interactive'});c.resume().catch(()=>{});
-  const n=await openMac(c,id);if(!n||id!==generation)return false;
+  const talk=ctx=new AudioContext({latencyHint:'interactive'});talk.resume().catch(()=>{});
+  const n=await openMac(c,id,talk);if(!n||id!==generation)return false;
   earNode=n;earAn=c.createAnalyser();earAn.fftSize=2048;n.connect(earAn);mind.ear.reset();earWords.reset();return true
  }
  const device=ownMic();

@@ -3,7 +3,7 @@
 window.LANG=(/[?&]lang=(pl|de|en)\b/.exec(location.search)||[])[1]||((navigator.language||'').slice(0,2).match(/^(pl|de)$/)||['en'])[0];
 {
 const D={
-'Mikrofon MacBooka (Wi-Fi)':['MacBook-Mikrofon (WLAN)','MacBook microphone (Wi-Fi)'],
+'MacBook przez Wi-Fi':['MacBook über WLAN','MacBook over Wi-Fi'],
 'Czekam na mikrofon MacBooka':['Ich warte auf das MacBook-Mikrofon','Waiting for the MacBook microphone'],
 'Czekam na MacBooka':['Ich warte auf das MacBook','Waiting for the MacBook'],
 'Przerwane połączenie. Czekam na MacBooka':['Verbindung unterbrochen. Ich warte auf das MacBook','Connection lost. Waiting for the MacBook'],

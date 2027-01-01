@@ -7,3 +7,4 @@ button{margin-top:22px;border:0;cursor:pointer;font-weight:600;color:#05202a;bac
 :focus-visible{outline:2px solid var(--a);outline-offset:3px}
 #bar{height:6px;border-radius:4px;background:#d7eaff1c;overflow:hidden;margin:24px 0 12px}#bar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:var(--a)}
 #state{min-height:3em;color:#f5fbff}.small{font-size:.84rem;color:#a9bfcd;margin-top:10px}
+#sys{margin-top:12px;color:#f5fbff;background:#163140;box-shadow:inset 0 0 0 1px var(--line)}#sys.on{color:#05202a;background:var(--a)}
