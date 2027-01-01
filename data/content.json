@@ -736,7 +736,7 @@
     {
      "type": "anim",
      "src": "apps/voice-dock-studio/index.html",
-     "thumb": "media/p/voicedock-studio-t.jpg"
+     "thumb": "media/p/voicedock-studio-2-t.jpg"
     },
     {
      "type": "anim",
@@ -4586,7 +4586,7 @@
    "id": "voicedockstudio",
    "name": "IX Voice Dock Studio",
    "url": "apps/voice-dock-studio/index.html",
-   "img": "media/app-voicedockstudio.jpg",
+   "img": "media/app-voicedockstudio-2.jpg",
    "text": {
     "de": "Editor, Demo und Bauanleitung in 3D: Druck und Montage Schritt für Schritt, zum Anhalten und Zurückspulen.",
     "pl": "Edytor, demo i montaż w 3D: druk i składanie krok po kroku, z suwakiem do zatrzymywania i cofania.",
