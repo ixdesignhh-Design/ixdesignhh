@@ -40,3 +40,4 @@ footer{display:flex;flex-wrap:wrap;gap:8px 26px;padding:10px 24px 26px;font-size
 
 .styles .card{display:flex;flex-direction:column;align-items:flex-start}.styles .th{width:100%;height:64px;margin-bottom:8px}
 .tb .pill:disabled{opacity:.4;cursor:default}
+a.pill{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}

@@ -26,9 +26,9 @@
     "en": "Three photos in one frame: the first from the left, the second from the right, the third from the front. The app splits the pictures into strips, shows the frame in 3D and gives you all the files for your 3D printer. It includes a printable trimmer for the paper strips. Using it in the browser is free, the interface is in Polish. All frames are fully designed, the first test print is still to come."
    },
    "points": {
-    "de": "9 Rahmen: eckig, rund, Herz, minimalistisch, Sci-Fi und mit goldenen Blättern|Klappe oben: Rippen und Bild zusammen einschieben und tauschen|Schneidegerät IX Cut mit Anschlag, Hebelklemmung und Messerschlitten|Gesichtserkennung, damit kein Schnitt durch ein Auge geht|PDF 1:1, STL, 3MF, SVG und Fotoabzüge|Fotos bleiben auf deinem Gerät",
-    "pl": "9 ramek: prostokątne, okrągłe, serca, minimalistyczna, sci-fi i ze złotymi liśćmi|Drzwiczki u góry: żebra razem ze zdjęciem wsuwasz i wymieniasz|Gilotyna IX Cut ze zderzakiem, dociskiem i wózkiem z ostrzem|Wykrywanie twarzy, żeby cięcie nie szło przez oko|PDF 1:1, STL, 3MF, SVG i odbitki do fotostacji|Zdjęcia zostają na Twoim urządzeniu",
-    "en": "9 frames: rectangular, round, hearts, minimalist, sci-fi and with golden leaves|Door at the top: slide in and swap ribs and picture together|IX Cut trimmer with stop, lever clamp and blade carriage|Face detection so no cut goes through an eye|1:1 PDF, STL, 3MF, SVG and photo prints|Photos stay on your device"
+    "de": "9 Rahmen: eckig, rund, Herz, minimalistisch, Sci-Fi und mit goldenen Blättern|Klappe oben: Rippen und Bild zusammen einschieben und tauschen|Schneidegerät IX Cut in drei Größen: Mini und Mittel für den Neptune 4 Pro, Maxi für den Neptune 4 Max|Rippeneinsatz auch aus transparentem Filament|Kleiner Rahmen für den Neptune 4 Pro: Bild 18 × 13 cm|Gesichtserkennung, damit kein Schnitt durch ein Auge geht|PDF 1:1, STL, 3MF, SVG und Fotoabzüge|Fotos bleiben auf deinem Gerät",
+    "pl": "9 ramek: prostokątne, okrągłe, serca, minimalistyczna, sci-fi i ze złotymi liśćmi|Drzwiczki u góry: żebra razem ze zdjęciem wsuwasz i wymieniasz|Gilotyna IX Cut w trzech rozmiarach: Mini i Średnia na Neptune 4 Pro, Maks na Neptune 4 Max|Wkładka z żebrami także z przezroczystego filamentu|Mała ramka na Neptune 4 Pro: obraz 18 × 13 cm|Wykrywanie twarzy, żeby cięcie nie szło przez oko|PDF 1:1, STL, 3MF, SVG i odbitki do fotostacji|Zdjęcia zostają na Twoim urządzeniu",
+    "en": "9 frames: rectangular, round, hearts, minimalist, sci-fi and with golden leaves|Door at the top: slide in and swap ribs and picture together|IX Cut trimmer in three sizes: Mini and Medium for the Neptune 4 Pro, Max for the Neptune 4 Max|Ribbed insert also in transparent filament|Small frame for the Neptune 4 Pro: 18 × 13 cm picture|Face detection so no cut goes through an eye|1:1 PDF, STL, 3MF, SVG and photo prints|Photos stay on your device"
    },
    "more": [
     {
@@ -50,9 +50,9 @@
       "en": "Technical data"
      },
      "p": {
-      "de": "Bild 80–400 × 80–300 mm, rund bis Ø 300 mm|Rippenabstand 12–40 mm, Tiefe 6–40 mm|Minimalistischer Rahmen mit Bild 20 × 15 cm: 224 × 174 × 17,5 mm, rund 220 g PETG|Scheibe bis 5 mm oder ohne|Blätterrahmen mit LED: zwei Streifen, 5, 12 oder 24 V|IX Cut: Schnittlänge 22, 30 oder 42 cm, Klinge 9 oder 18 mm|Druck in PETG, 0,2 mm Schicht, ohne Stützen",
-      "pl": "Obraz 80–400 × 80–300 mm, okrągły do Ø 300 mm|Odstęp żeber 12–40 mm, głębokość 6–40 mm|Ramka minimalistyczna z obrazem 20 × 15 cm: 224 × 174 × 17,5 mm, około 220 g PETG|Szybka do 5 mm albo bez szybki|Ramka roślinna z LED: dwa paski, 5, 12 lub 24 V|IX Cut: długość cięcia 22, 30 lub 42 cm, ostrze 9 lub 18 mm|Druk z PETG, warstwa 0,2 mm, bez podpór",
-      "en": "Picture 80–400 × 80–300 mm, round up to Ø 300 mm|Rib spacing 12–40 mm, depth 6–40 mm|Minimalist frame with a 20 × 15 cm picture: 224 × 174 × 17.5 mm, about 220 g PETG|Glass up to 5 mm, or none|Leafy LED frame: two strips, 5, 12 or 24 V|IX Cut: cutting length 22, 30 or 42 cm, 9 or 18 mm blade|Printed in PETG, 0.2 mm layers, no supports"
+      "de": "Bild 80–400 × 80–300 mm, rund bis Ø 300 mm|Rippenabstand 12–40 mm, Tiefe 6–40 mm|Minimalistischer Rahmen mit Bild 18 × 13 cm: 204 × 154 × 17,5 mm, rund 190 g PETG|Scheibe bis 5 mm oder ohne|Blätterrahmen mit LED: zwei Streifen, 5, 12 oder 24 V|IX Cut: Schnittlänge 22, 30 oder 42 cm, Klinge 9 oder 18 mm, Schiene mit M5-Stange verspannt|Druck in PETG, 0,2 mm Schicht, ohne Stützen",
+      "pl": "Obraz 80–400 × 80–300 mm, okrągły do Ø 300 mm|Odstęp żeber 12–40 mm, głębokość 6–40 mm|Ramka minimalistyczna z obrazem 18 × 13 cm: 204 × 154 × 17,5 mm, około 190 g PETG|Szybka do 5 mm albo bez szybki|Ramka roślinna z LED: dwa paski, 5, 12 lub 24 V|IX Cut: długość cięcia 22, 30 lub 42 cm, ostrze 9 lub 18 mm, szyna ściągnięta prętem M5|Druk z PETG, warstwa 0,2 mm, bez podpór",
+      "en": "Picture 80–400 × 80–300 mm, round up to Ø 300 mm|Rib spacing 12–40 mm, depth 6–40 mm|Minimalist frame with an 18 × 13 cm picture: 204 × 154 × 17.5 mm, about 190 g PETG|Glass up to 5 mm, or none|Leafy LED frame: two strips, 5, 12 or 24 V|IX Cut: cutting length 22, 30 or 42 cm, 9 or 18 mm blade, rail clamped by an M5 rod|Printed in PETG, 0.2 mm layers, no supports"
      }
     },
     {
@@ -123,12 +123,37 @@
     },
     {
      "type": "video",
+     "src": "media/ix3dframe-ixcut.mp4",
+     "thumb": "media/p/ix3dframe-ixcut-t.jpg",
+     "cap": {
+      "de": "So funktioniert IX Cut",
+      "pl": "Jak działa gilotyna IX Cut",
+      "en": "How IX Cut works"
+     }
+    },
+    {
+     "type": "anim",
+     "src": "apps/ix-3d-frame/symulacja.html",
+     "thumb": "media/p/ix3dframe-sym-t.jpg",
+     "cap": {
+      "de": "IX Cut: Simulation zum Ausprobieren",
+      "pl": "IX Cut: symulacja do wypróbowania",
+      "en": "IX Cut: simulation to try out"
+     },
+     "title": {
+      "de": "IX Cut: Animation und Simulation",
+      "pl": "IX Cut: animacja i symulacja",
+      "en": "IX Cut: animation and simulation"
+     }
+    },
+    {
+     "type": "video",
      "src": "media/ix3dframe-gilotyna.mp4",
      "thumb": "media/p/ix3dframe-gilotyna-t.jpg",
      "cap": {
-      "de": "Das Schneidegerät IX Cut",
-      "pl": "Gilotyna IX Cut",
-      "en": "The IX Cut paper trimmer"
+      "de": "IX Cut mit allen Teilen",
+      "pl": "Gilotyna IX Cut i jej części",
+      "en": "IX Cut with all its parts"
      }
     },
     {
@@ -4817,11 +4842,11 @@
    ],
    "kind": "lock",
    "coffee": true,
-   "version": "1.0",
-   "size": "2,1 MB",
-   "url": "files/ix3dframe-29105d1b.ixlock",
-   "file": "IX-3D-Frame-1.0.zip",
-   "sha256": "eebe9c111ea3b821fbebd58873a18dabacfbacebd53754f275e0cd045e1b3f34",
+   "version": "1.1",
+   "size": "3,3 MB",
+   "url": "files/ix3dframe-057cfa93.ixlock",
+   "file": "IX-3D-Frame-1.1.zip",
+   "sha256": "e1f8c5d3c2b3348e43d44aa65a49346c67cfb33f7bfa3332082313984e66a0ac",
    "text": {
     "de": "Läuft ohne Internet im Browser, mit Anleitung als PDF. Oberfläche auf Polnisch. Das Passwort ist kostenlos, schreib uns.",
     "pl": "Działa w przeglądarce bez internetu, z instrukcją PDF. Hasło jest bezpłatne, napisz do nas.",
