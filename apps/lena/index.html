@@ -11,7 +11,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /ix-share --><meta name="description" content="Lena, 3D avatar by IX DESIGN: listens, nods and answers. Runs entirely in the browser.">
-<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=561">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=562">
 </head><body>
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 10v1m3-3v5m4-6v7m3-4v1"/></symbol>
@@ -39,6 +39,7 @@
 </footer>
 <div id="toast" hidden role="status"></div>
 <div id="answer" hidden role="status"></div>
+<div id="macbox" hidden role="status"><b id="macstate"></b><p>Na Macu otwórz w Chrome stronę</p><strong>ix-studio.de/apps/lena/mikrofon</strong><p>i wpisz kod</p><output id="maccode"></output></div>
 <dialog id="settings">
 <div class="line"><h2>Ustawienia</h2><button id="close" aria-label="Zamknij"><svg><use href="#i-close"/></svg></button></div>
 <label for="avatar">Model postaci</label>
@@ -61,7 +62,7 @@
 <label for="patience">Znudzenie po ciszy</label><select id="patience"><option value="0">Wyłączone</option><option value="12500">Po 13 sekundach</option><option value="30000">Po 30 sekundach</option><option value="90000">Po 90 sekundach</option></select>
 <hr><label for="source">Źródło dźwięku</label>
 <select id="source"><option value="system">Dźwięk komputera</option><option value="ear">Słuchaj mnie (mikrofon)</option><option value="mic">Usta z mikrofonu (AI na telefonie)</option><option value="file">Plik audio</option></select>
-<select id="devices" aria-label="Wybór mikrofonu" hidden><option value="">Domyślny mikrofon</option></select>
+<select id="devices" aria-label="Wybór mikrofonu" hidden><option value="">Domyślny mikrofon</option><option value="mac">Mikrofon MacBooka (Wi-Fi)</option></select>
 <select hidden id="models" aria-label="Model Ollama"></select>
 <p id="hint"></p>
 <button id="start" class="primary wide">Połącz</button><input id="file" type="file" accept="audio/*" hidden>
@@ -78,4 +79,4 @@
 <p id="engine">Analiza dźwięku działa na urządzeniu.</p>
 <p>M · pokaz mimiki &nbsp; F · pełny ekran &nbsp; H · ukryj panel &nbsp; S · stop<br>Dotknij twarzy, aby przywrócić panel.</p>
 </dialog>
-<script src="lang.js?v=561"></script><script src="rig3d.js?v=561"></script><script src="mind.js?v=561"></script><script src="performance.js?v=561"></script><script src="camera.js?v=561"></script><script src="words.js?v=561"></script><script src="main.js?v=561"></script><script src="talk.js?v=561"></script></body></html>
+<script src="lang.js?v=562"></script><script src="rig3d.js?v=561"></script><script src="mind.js?v=561"></script><script src="performance.js?v=561"></script><script src="camera.js?v=561"></script><script src="words.js?v=561"></script><script src="macmic.js?v=562"></script><script src="main.js?v=562"></script><script src="talk.js?v=561"></script></body></html>

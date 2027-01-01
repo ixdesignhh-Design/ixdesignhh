@@ -37,10 +37,28 @@ E.onclose=()=>controls(true);$('close').onclick=()=>E.close();E.onclick=ev=>{if(
 document.onkeydown=e=>{if(E.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;let k=e.key.toLowerCase();if(k==='m')$('showcase').click();if(k==='k')$('camera').click();if(k==='f')$('full').click();if(k==='s')stop();if(k===' '&&!$('ask').hidden){e.preventDefault();ask()}if(k==='h')$('stage').click();if(k==='escape')controls(true)};
 async function listMics(){
  try{const a=await navigator.mediaDevices.enumerateDevices(),el=$('devices'),old=el.value;
- el.replaceChildren(new Option('Domyślny mikrofon',''));
+ el.replaceChildren(new Option('Domyślny mikrofon',''),new Option('Mikrofon MacBooka (Wi-Fi)','mac'));
  for(let d of a)if(d.kind==='audioinput'&&d.deviceId&&d.deviceId!=='default')el.add(new Option(d.label||'Mikrofon '+el.length,d.deviceId));
  if([...el.options].some(o=>o.value===old))el.value=old;
  }catch{}
+}
+try{if(localStorage.getItem('ixlena.mic')==='mac')$('devices').value='mac'}catch{}
+$('devices').onchange=()=>{try{localStorage.setItem('ixlena.mic',$('devices').value==='mac'?'mac':'')}catch{}sourceInfo()};
+// --- microphone of a Mac on the same Wi-Fi (macmic.js, mikrofon.html)
+let macLink=null;
+const macMic=()=>$('devices').value==='mac',ownMic=()=>macMic()?'':$('devices').value;
+function closeMac(){macLink?.close();macLink=null}
+async function openMac(ac,id){
+ closeMac();
+ let link=null;link=macLink=new MacMic(ac,(s,code)=>{
+  if(link!==macLink||s==='off'){$('macbox').hidden=true;return}
+  $('macbox').hidden=s==='on';$('maccode').textContent=(code||'').toUpperCase().replace(/^(.{4})/,'$1 ');
+  $('macstate').textContent={wait:'Czekam na mikrofon MacBooka',lost:'Przerwane połączenie. Czekam na MacBooka',offline:'Brak internetu do połączenia z MacBookiem'}[s]||'';
+  if(s==='lost'){mind.ear.reset();controls(true)}
+ });
+ updateUI('Czekam na MacBooka');
+ await link.first;if(id!==generation)return null;
+ return link.node
 }
 // --- camera: Lena looks at the person in front of the screen (camera.js)
 const sight=new Sight();
@@ -76,7 +94,7 @@ sourceInfo();updateUI('Gotowa');
 function stop(keepChat=false){
  if(recognition){recognition.onend=recognition.onerror=recognition.onresult=null;recognition.abort();recognition=null}if(aborter)aborter.abort();aborter=null;
  if(keepChat!==true){chatHistory=[];modelName='';$('answer').hidden=true;$('ask').hidden=true;document.body.classList.remove('chat')}
- generation++;mode='';test=null;phase='';closeEar();mind.ear.reset();voice=energy=0;peakDb=-40;barge=0;if(keepChat!==true){mind.reset(performance.now());endShow()}else if(mind.state==='thinking')mind.go('waiting',performance.now());
+ generation++;mode='';test=null;phase='';closeMac();closeEar();mind.ear.reset();voice=energy=0;peakDb=-40;barge=0;if(keepChat!==true){mind.reset(performance.now());endShow()}else if(mind.state==='thinking')mind.go('waiting',performance.now());
  if(window.speechSynthesis?.speaking||window.speechSynthesis?.pending)window.speechSynthesis.cancel();
  if(stream){for(let t of stream.getTracks())t.stop();stream=null}
  if(player){player.pause();player.removeAttribute('src');player.load();player=null}
@@ -97,7 +115,8 @@ async function connect(type,file){
  if(type==='ear'){if(await openEar(id)){mind.reset(performance.now());updateUI('Słucham Cię')}return}
  let ac=ctx=new AudioContext({latencyHint:'interactive'});ac.resume().catch(()=>{});
  if(type!=='file'){
- const device=$('devices').value;
+ const device=ownMic();
+ if(type==='mic'&&macMic()){audioNode=await openMac(ac,id);if(!audioNode||id!==generation)return}else{
  const media=type==='system'?await navigator.mediaDevices.getDisplayMedia({video:{frameRate:1},audio:{suppressLocalAudioPlayback:false},systemAudio:'include',selfBrowserSurface:'exclude'}):
  await navigator.mediaDevices.getUserMedia({video:false,audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,...(device?{deviceId:{exact:device}}:{})}});
  if(id!==generation){media.getTracks().forEach(t=>t.stop());return}
@@ -106,7 +125,7 @@ async function connect(type,file){
  media.getTracks().forEach(t=>t.onended=()=>{if(id===generation)stop()});
  if(type==='mic')listMics();
  audioNode=ac.createMediaStreamSource(new MediaStream(media.getAudioTracks()));
- }else{
+ }}else{
  fileURL=URL.createObjectURL(file);player=new Audio(fileURL);player.onended=()=>{if(id===generation)stop()};
  player.onerror=()=>{if(id===generation)fail('Nie można odtworzyć tego pliku.')};
  audioNode=ac.createMediaElementSource(player);
@@ -194,7 +213,12 @@ const mind=new Mind(),earWave=new Float32Array(2048);
 let earStream,earCtx,earAn,earNode,phase='';
 function closeEar(){if(earStream)for(const t of earStream.getTracks()){t.onended=null;t.stop()};earStream=null;if(earCtx)earCtx.close().catch(()=>{});earCtx=earAn=earNode=null}
 async function openEar(id){
- const device=$('devices').value;
+ if(mode==='ear'&&macMic()){
+  const c=earCtx=new AudioContext({latencyHint:'interactive'});c.resume().catch(()=>{});
+  const n=await openMac(c,id);if(!n||id!==generation)return false;
+  earNode=n;earAn=c.createAnalyser();earAn.fftSize=2048;n.connect(earAn);mind.ear.reset();earWords.reset();return true
+ }
+ const device=ownMic();
  const s=await navigator.mediaDevices.getUserMedia({video:false,audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false,...(device?{deviceId:{exact:device}}:{})}});
  if(id!==generation){s.getTracks().forEach(t=>t.stop());return false}
  earStream=s;for(const t of s.getAudioTracks())t.onended=()=>{if(id===generation){closeEar();mind.ear.reset();if(mode==='ear')stop();showMessage('Mikrofon odłączony.')}};earCtx=new AudioContext({latencyHint:'interactive'});earCtx.resume().catch(()=>{});

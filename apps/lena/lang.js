@@ -3,6 +3,13 @@
 window.LANG=(/[?&]lang=(pl|de|en)\b/.exec(location.search)||[])[1]||((navigator.language||'').slice(0,2).match(/^(pl|de)$/)||['en'])[0];
 {
 const D={
+'Mikrofon MacBooka (Wi-Fi)':['MacBook-Mikrofon (WLAN)','MacBook microphone (Wi-Fi)'],
+'Czekam na mikrofon MacBooka':['Ich warte auf das MacBook-Mikrofon','Waiting for the MacBook microphone'],
+'Czekam na MacBooka':['Ich warte auf das MacBook','Waiting for the MacBook'],
+'Przerwane połączenie. Czekam na MacBooka':['Verbindung unterbrochen. Ich warte auf das MacBook','Connection lost. Waiting for the MacBook'],
+'Brak internetu do połączenia z MacBookiem':['Kein Internet für die Verbindung zum MacBook','No internet to connect to the MacBook'],
+'Na Macu otwórz w Chrome stronę':['Öffne auf dem Mac in Chrome die Seite','On the Mac, open this page in Chrome'],
+'i wpisz kod':['und gib den Code ein','and enter the code'],
 'Kamera':['Kamera','Camera'],
 'Kamera (K)':['Kamera (K)','Camera (K)'],
 'Lena patrzy na osobę przed ekranem. Obraz zostaje na tym urządzeniu i nie jest zapisywany.':['Lena schaut die Person vor dem Bildschirm an. Das Bild bleibt auf diesem Gerät und wird nicht gespeichert.','Lena looks at the person in front of the screen. The picture stays on this device and is not saved.'],
