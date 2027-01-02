@@ -11,6 +11,202 @@
  },
  "projects": [
   {
+   "id": "ix-docs",
+   "cat": "software",
+   "status": "done",
+   "title": "iX Docs",
+   "kind": {
+    "de": "Dokumente öffnen, PDF ausfüllen und bearbeiten",
+    "pl": "Dokumenty, formularze i edycja PDF",
+    "en": "Documents, PDF forms and PDF editing"
+   },
+   "text": {
+    "de": "Ein Formular als PDF, aber kein Drucker in der Nähe? iX Docs findet die Felder zum Ausfüllen selbst, auch in gewöhnlichen PDFs und Scans, und führt dich von Feld zu Feld. Danach unterschreibst du mit dem Finger und speicherst ein fertiges PDF. Die App öffnet auch Word, Excel, PowerPoint und Textdateien. Sie läuft auf Android und im Browser, und deine Dateien bleiben auf deinem Gerät.",
+    "pl": "Masz formularz w PDF, a pod ręką nie ma drukarki? iX Docs sam znajduje miejsca do wypełnienia, także w zwykłych PDF-ach i skanach, i prowadzi od pola do pola. Na koniec podpisujesz się palcem i zapisujesz gotowy PDF. Aplikacja otwiera też pliki Word, Excel, PowerPoint i tekstowe. Działa na Androidzie i w przeglądarce, a pliki zostają na Twoim urządzeniu.",
+    "en": "Got a PDF form but no printer nearby? iX Docs finds the places to fill in by itself, even in ordinary PDFs and scans, and guides you from field to field. Then you sign with your finger and save the finished PDF. The app also opens Word, Excel, PowerPoint and text files. It runs on Android and in the browser, and your files stay on your device."
+   },
+   "points": {
+    "de": "Erkennt Linien, Kästchen, Ankreuzfelder und die Stelle für die Unterschrift|Öffnet PDF, Word, Excel, PowerPoint, OpenDocument, RTF, CSV, Text und Code|Text, Markierung, Zeichnung, Bild und Unterschrift im PDF|Seiten drehen, verschieben, löschen und aus einem anderen PDF hinzufügen|Dateimanager mit Vorschau, Suche, Sortierung und Favoriten|Kein Konto und kein Hochladen: Alles passiert auf deinem Gerät|Deutsch, Polnisch und Englisch",
+    "pl": "Wykrywa linie, kratki, pola wyboru i miejsce na podpis|Otwiera PDF, Word, Excel, PowerPoint, OpenDocument, RTF, CSV, tekst i kod|Tekst, zaznaczenia, rysunki, obrazy i podpis w PDF|Obracanie, przestawianie, usuwanie i dołączanie stron z innego PDF|Menedżer plików z podglądem, szukaniem, sortowaniem i ulubionymi|Bez konta i bez wysyłania plików: wszystko dzieje się na Twoim urządzeniu|Po polsku, niemiecku i angielsku",
+    "en": "Detects lines, boxes, checkboxes and the place for the signature|Opens PDF, Word, Excel, PowerPoint, OpenDocument, RTF, CSV, text and code|Text, highlights, drawings, images and a signature in the PDF|Rotate, move and delete pages or add them from another PDF|File manager with previews, search, sorting and favourites|No account and no uploads: everything happens on your device|German, Polish and English"
+   },
+   "media": [
+    {
+     "type": "anim",
+     "src": "apps/ix-docs/schemat.html",
+     "thumb": "media/p/ixdocs-0-t.jpg",
+     "title": {
+      "de": "iX Docs: animierte Erklärung",
+      "pl": "iX Docs: animowane wyjaśnienie",
+      "en": "iX Docs: animated explanation"
+     }
+    },
+    {
+     "type": "video",
+     "src": "media/ixdocs-form-de.mp4",
+     "srcs": {
+      "pl": "media/ixdocs-form-pl.mp4",
+      "en": "media/ixdocs-form-en.mp4"
+     },
+     "thumb": "media/p/ixdocs-form-t.jpg",
+     "cap": {
+      "de": "Ein normales PDF ausfüllen, Feld für Feld",
+      "pl": "Wypełnianie zwykłego PDF, pole po polu",
+      "en": "Filling in an ordinary PDF, field by field"
+     }
+    },
+    {
+     "type": "video",
+     "src": "media/ixdocs-edit-de.mp4",
+     "srcs": {
+      "pl": "media/ixdocs-edit-pl.mp4",
+      "en": "media/ixdocs-edit-en.mp4"
+     },
+     "thumb": "media/p/ixdocs-edit-t.jpg",
+     "cap": {
+      "de": "Stelle markieren und mit dem Finger unterschreiben",
+      "pl": "Zaznaczanie tekstu i podpis palcem",
+      "en": "Highlighting a passage and signing with a finger"
+     }
+    },
+    {
+     "type": "video",
+     "src": "media/ixdocs-files-de.mp4",
+     "srcs": {
+      "pl": "media/ixdocs-files-pl.mp4",
+      "en": "media/ixdocs-files-en.mp4"
+     },
+     "thumb": "media/p/ixdocs-files-t.jpg",
+     "cap": {
+      "de": "Dateien finden, sortieren und öffnen",
+      "pl": "Szukanie, sortowanie i otwieranie plików",
+      "en": "Finding, sorting and opening files"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/ixdocs-0.jpg",
+     "thumb": "media/p/ixdocs-0-t.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/p/ixdocs-1.jpg",
+     "thumb": "media/p/ixdocs-1-t.jpg",
+     "cap": {
+      "de": "Erkannte Felder sind farbig hinterlegt",
+      "pl": "Wykryte pola są podświetlone",
+      "en": "Detected fields are highlighted"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/ixdocs-3.jpg",
+     "thumb": "media/p/ixdocs-3-t.jpg",
+     "cap": {
+      "de": "Liste der Felder: was fertig ist und was noch fehlt",
+      "pl": "Lista pól: co jest gotowe, a czego brakuje",
+      "en": "List of fields: what is done and what is missing"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/ixdocs-4.jpg",
+     "thumb": "media/p/ixdocs-4-t.jpg",
+     "cap": {
+      "de": "Dateimanager mit großer Vorschau",
+      "pl": "Menedżer plików z dużymi miniaturami",
+      "en": "File manager with large previews"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/ixdocs-5.jpg",
+     "thumb": "media/p/ixdocs-5-t.jpg",
+     "cap": {
+      "de": "PowerPoint-Folien",
+      "pl": "Slajdy z PowerPointa",
+      "en": "PowerPoint slides"
+     }
+    },
+    {
+     "type": "image",
+     "src": "media/p/ixdocs-6.jpg",
+     "thumb": "media/p/ixdocs-6-t.jpg",
+     "cap": {
+      "de": "Excel-Tabelle",
+      "pl": "Arkusz Excela",
+      "en": "Excel sheet"
+     }
+    }
+   ],
+   "app": "ixdocs",
+   "site": "",
+   "more": [
+    {
+     "h": {
+      "de": "Im Browser ausprobieren",
+      "pl": "Wypróbuj w przeglądarce",
+      "en": "Try it in the browser"
+     },
+     "p": {
+      "de": "App öffnen und „Mit Beispielen testen“ wählen. Dann brauchst du keine eigenen Dateien|Oder eine einzelne Datei beziehungsweise einen ganzen Ordner auswählen|Chrome und Edge am Computer merken sich den Ordner. In Safari und Firefox wählst du ihn bei jedem Besuch neu|Nach dem ersten Laden funktioniert die App auch offline",
+      "pl": "Otwórz aplikację i wybierz „Wypróbuj na przykładach”. Nie potrzebujesz własnych plików|Możesz też wybrać własny plik albo cały folder|Chrome i Edge na komputerze zapamiętują folder. W Safari i Firefoksie wybierasz go przy każdej wizycie|Po pierwszym wczytaniu aplikacja działa też bez internetu",
+      "en": "Open the app and choose “Try with samples”. You do not need your own files|Or choose a single file or a whole folder|Chrome and Edge on a computer remember the folder. In Safari and Firefox you choose it on each visit|After the first load the app also works offline"
+     }
+    },
+    {
+     "h": {
+      "de": "Formulare ausfüllen",
+      "pl": "Wypełnianie formularzy",
+      "en": "Filling in forms"
+     },
+     "p": {
+      "de": "PDFs mit fertigen Formularfeldern werden direkt ausgefüllt|In gewöhnlichen PDFs und Scans sucht die App selbst nach Linien, Tabellenzellen, Kästchen und Ankreuzfeldern|Die Feldliste ist nach Seiten geordnet. Ein Tipp führt zur richtigen Stelle|Die Erkennung kann sich irren. Ein falsches Feld entfernst du mit einer Taste",
+      "pl": "PDF-y z gotowymi polami wypełniasz od razu|W zwykłych PDF-ach i skanach aplikacja sama szuka linii, komórek tabel, kratek i pól wyboru|Lista pól jest podzielona na strony. Dotknięcie prowadzi do właściwego miejsca|Wykrywanie może się pomylić. Fałszywe pole usuniesz jednym przyciskiem",
+      "en": "PDFs with ready-made form fields can be filled in directly|In ordinary PDFs and scans the app looks for lines, table cells, boxes and checkboxes itself|The list of fields is sorted by page. One tap takes you to the right place|Detection can make mistakes. You remove a wrong field with one button"
+     }
+    },
+    {
+     "h": {
+      "de": "PDF bearbeiten",
+      "pl": "Edycja PDF",
+      "en": "Editing PDFs"
+     },
+     "p": {
+      "de": "Text einfügen, zeichnen, markieren, abhaken und Bilder einsetzen|Unterschrift mit Finger oder Maus. Sie ist ein Bild der Unterschrift, keine digitale Signatur mit Zertifikat|„Abdecken“ und „Text ändern“ überdecken den alten Inhalt nur. Er bleibt in der Datei, also nicht für vertrauliche Daten verwenden",
+      "pl": "Dopisywanie tekstu, rysowanie, zaznaczanie, haczyki i obrazy|Podpis palcem lub myszą. To obraz podpisu, a nie podpis cyfrowy z certyfikatem|„Zakryj” i „Zmień tekst” tylko przykrywają starą treść. Zostaje ona w pliku, więc nie ukrywaj tak poufnych danych",
+      "en": "Add text, draw, highlight, tick boxes and insert images|Sign with a finger or mouse. It is a picture of your signature, not a certificate-based digital signature|“Cover” and “Edit text” only cover the old content. It stays in the file, so do not use them to hide confidential data"
+     }
+    },
+    {
+     "h": {
+      "de": "Was angezeigt wird",
+      "pl": "Co można otworzyć",
+      "en": "What you can open"
+     },
+     "p": {
+      "de": "Word, Excel, PowerPoint und OpenDocument: nur ansehen, nicht bearbeiten|Alte .doc- und .ppt-Dateien: nur der Text, ohne Layout und Bilder|Textdateien kannst du auch bearbeiten und speichern|Die Darstellung von Office-Dateien kann leicht vom Original abweichen",
+      "pl": "Word, Excel, PowerPoint i OpenDocument: tylko podgląd, bez edycji|Stare pliki .doc i .ppt: sam tekst, bez układu i obrazów|Pliki tekstowe możesz też edytować i zapisywać|Wygląd plików Office może się nieco różnić od oryginału",
+      "en": "Word, Excel, PowerPoint and OpenDocument: view only, no editing|Old .doc and .ppt files: text only, without layout and images|Text files can also be edited and saved|Office files may look slightly different from the original"
+     }
+    },
+    {
+     "h": {
+      "de": "Android-App installieren",
+      "pl": "Instalacja na Androidzie",
+      "en": "Installing on Android"
+     },
+     "p": {
+      "de": "Für Android 8 oder neuer. Die APK ist mit einem Passwort geschützt, das du von uns bekommst|Beim Installieren diese Quelle erlauben|„Zugriff auf alle Dateien“ einschalten, dann findet die App die Dokumente auf dem Telefon selbst|Die App hat keine Internet-Berechtigung",
+      "pl": "Android 8 lub nowszy. Plik APK jest na hasło, które dostaniesz od nas|Przy instalacji zezwól na to źródło|Włącz „Dostęp do wszystkich plików”, a aplikacja sama znajdzie dokumenty w telefonie|Aplikacja nie ma uprawnienia do internetu",
+      "en": "For Android 8 or later. The APK is protected by a password that you get from us|Allow this source when installing|Turn on “All files access” and the app finds the documents on your phone by itself|The app has no internet permission"
+     }
+    }
+   ],
+   "credit": "© 2027 IX AI Software. Open-Source: PDF.js, pdf-lib, docx-preview, SheetJS, JSZip, marked, DOMPurify, highlight.js, Phosphor Icons. Word, Excel, PowerPoint: Marken von Microsoft; Android: Marke von Google.",
+   "dl": "ixdocs-apk"
+  },
+  {
    "id": "ix-3d-frame",
    "cat": "print3d",
    "status": "wip",
@@ -4521,6 +4717,18 @@
  "gallery": [],
  "apps": [
   {
+   "id": "ixdocs",
+   "name": "iX Docs",
+   "url": "apps/ix-docs/index.html",
+   "img": "media/app-ixdocs.jpg",
+   "text": {
+    "de": "PDF-Formulare ausfüllen, unterschreiben und bearbeiten, Word, Excel und PowerPoint ansehen. Mit Beispieldateien zum Testen.",
+    "pl": "Wypełnianie, podpisywanie i edycja PDF, podgląd Word, Excel i PowerPoint. Z przykładowymi plikami do wypróbowania.",
+    "en": "Fill in, sign and edit PDFs, view Word, Excel and PowerPoint. With sample files to try."
+   },
+   "i18n": true
+  },
+  {
    "id": "ix3dframe",
    "name": "IX 3D Frame",
    "url": "https://frame.ix-studio.de/",
@@ -4879,6 +5087,29 @@
   }
  ],
  "downloads": [
+  {
+   "id": "ixdocs-apk",
+   "name": "iX Docs",
+   "os": [
+    "android"
+   ],
+   "kind": "lock",
+   "coffee": true,
+   "version": "1.1.0",
+   "size": "5,5 MB",
+   "url": "files/ix-docs-apk-52f3bb13.ixlock",
+   "file": "iX-Docs-1.1.0.apk",
+   "text": {
+    "de": "APK ab Android 8. Im Browser ohne Passwort testen.",
+    "pl": "Plik APK, Android 8+. W przeglądarce wypróbujesz bez hasła.",
+    "en": "APK for Android 8+. Try it in the browser without a password."
+   },
+   "hint": {
+    "de": "Schreib uns, dann schicken wir dir das Passwort. Im Browser kannst du iX Docs ohne Passwort testen. Ein Kaffee auf Ko-fi ist freiwillig.",
+    "pl": "Napisz do nas, a wyślemy hasło. W przeglądarce wypróbujesz iX Docs bez hasła. Kawa na Ko-fi jest dobrowolna.",
+    "en": "Write to us and we will send you the password. You can try iX Docs in the browser without one. A coffee on Ko-fi is voluntary."
+   }
+  },
   {
    "id": "ix3dframe",
    "name": "IX 3D Frame",

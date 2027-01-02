@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iX Docs · IX AI Software</title><meta name="description" content="Animated diagrams: how iX Docs finds form fields, collects documents, edits PDFs and keeps files on your device."><meta name="robots" content="noindex"><link rel="icon" href="img/icon-192.png">
+<!-- Cztery animowane schematy. ?lang=de|pl|en, ?s=1…4 wybiera schemat, ?t=0…1 zatrzymuje na klatce. Wszystko rysowane z czasu t. -->
+<style>
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin-ext-wght-normal.woff2) format("woff2");font-weight:200 800;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;unicode-range:U+0000-00FF,U+2000-206F}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:#0b0812;color:#f4f0ff;font:500 16px/1.4 Manrope,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#tabs{flex:none;display:flex;gap:6px;padding:12px 14px 10px;overflow-x:auto;scrollbar-width:none}#tabs::-webkit-scrollbar{display:none}
+#tabs button{flex:none;min-height:44px;padding:0 15px;border:0;border-radius:22px;background:#251d38;color:#f4f0ff;font:600 14px Manrope,sans-serif;cursor:pointer}#tabs button[aria-pressed=true]{background:#b794ff;color:#160b2b}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#scene{flex:1;min-height:0;width:100%;display:block;background:radial-gradient(90% 80% at 15% 0,#2c1a57,transparent 70%),radial-gradient(70% 70% at 100% 100%,#3b1540,transparent 70%),#0f0b19}
+#scene text{font-family:Manrope,system-ui,sans-serif;font-weight:600}
+.panel{flex:none;display:flex;gap:14px;align-items:center;padding:12px 16px 14px;min-height:92px}#cap{margin:0;text-wrap:pretty}
+#play{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:#b794ff;color:#160b2b;display:grid;place-items:center;cursor:pointer;padding:0}#play svg{width:23px;height:23px;fill:currentColor}
+@media(min-width:900px){body{font-size:18px}}@media(max-width:640px){body{font-size:14.5px}.panel{min-height:104px;padding:10px 12px}}@media(max-height:400px){.panel{min-height:0;padding:8px 12px}#tabs{padding:8px 12px 6px}}
+</style></head><body>
+<div id="tabs" role="group"></div><svg id="scene" viewBox="0 0 800 520" role="img"></svg>
+<div class="panel"><button id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="pi"/></svg></button><p id="cap"></p></div>
+<script>
+(()=>{
+const $=i=>document.getElementById(i),Q=new URLSearchParams(location.search),LG=['pl','de','en'],q=Q.get('lang'),L=LG.includes(q)?q:(navigator.languages||[]).map(l=>l.slice(0,2)).find(l=>LG.includes(l))||'de',li=LG.indexOf(L),X=a=>Array.isArray(a)?a[li]:a;document.documentElement.lang=L;
+const AC='#b794ff',LT='#e6dbff',YE='#ffd65c',GR='#7be0a0',RE='#ff8a80',BL='#7db4ff',OR='#ffb07a',INK='#2a2436',PA='#211933',MU='#b3a6cf';
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>{const k=clamp((t-a)/(b-a));return k*k*(3-2*k)},mix=(a,b,k)=>a+(b-a)*k;
+const E=(n,a,c='')=>`<${n} ${Object.entries(a).map(([k,v])=>`${k}="${v}"`).join(' ')}>${c}</${n}>`;
+const R=(x,y,w,h,f,r=8,a={})=>E('rect',{x,y,width:Math.max(0,w),height:Math.max(0,h),rx:r,fill:f,...a}),TX=(s,x,y,z=18,f='#f4f0ff',a={})=>E('text',{x,y,'font-size':z,fill:f,'dominant-baseline':'central',...a},X(s)),G=(o,c,t='')=>E('g',{opacity:o,...(t&&{transform:t})},c),LN=(x1,y1,x2,y2,s,w=2,a={})=>E('line',{x1,y1,x2,y2,stroke:s,'stroke-width':w,'stroke-linecap':'round',...a});
+const file=(x,y,c,n,k=1)=>G(k,R(x,y,58,72,'#fff',9)+R(x,y+44,58,28,c,9)+R(x,y+44,58,10,c,0)+TX(n,x+29,y+59,14,'#160b2b',{'text-anchor':'middle','font-weight':800})+LN(x+12,y+15,x+44,y+15,'#cfc8dd',4)+LN(x+12,y+28,x+34,y+28,'#cfc8dd',4));
+/* 1: wykrywanie pól */
+const FL=[[300,122,210,26,['Imię','Name','Name'],'Anna'],[300,172,210,26,['Adres','Adresse','Address'],['Lipowa 12','Lindenweg 12','12 Linden Road']],[300,222,160,26,['Numer','Nummer','Number'],'20270142',1],[300,274,24,24,['Zgoda','Zusage','Consent'],'✓'],[300,330,210,34,['Podpis','Unterschrift','Signature'],'~']];
+const s1=t=>{let o=R(190,36,350,440,'#fff',12)+R(216,62,190,12,INK,4)+LN(216,90,514,90,'#cfc8dd',2);const sy=mix(36,476,seg(t,.05,.34));
+ FL.forEach(([x,y,w,h,n,v,comb],i)=>{const on=seg(t,.05+(y+h-36)/440*.29,.09+(y+h-36)/440*.29),f=seg(t,.44+i*.085,.51+i*.085),cur=t>.43+i*.085&&t<.515+i*.085&&t<.9;o+=TX(n,216,y+h/2,14,INK);if(w<30||comb)o+=comb?Array.from({length:8},(_,k)=>R(x+k*20,y,20,h,'none',0,{stroke:INK,'stroke-width':1.3})).join(''):R(x,y,w,h,'none',2,{stroke:INK,'stroke-width':1.5});else o+=LN(x,y+h,x+w,y+h,INK,1.5);
+  if(on)o+=R(x-3,y-3,w+6,h+6,cur?YE:AC,6,{'fill-opacity':.32*on,stroke:cur?'#e0a800':'#7b4de0','stroke-width':2.2,'stroke-opacity':on});
+  if(f&&v==='~')o+=E('path',{d:`M${x+12} ${y+24}c10-26 20-26 14 0c8-22 20-22 16-2c8-16 18-14 16 0c10-14 20-10 22-2c10 4 20-2 34-8`,fill:'none',stroke:'#1746c7','stroke-width':3,'stroke-linecap':'round',pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1-f});
+  else if(f){const s=X(v),c=s.slice(0,Math.ceil(s.length*f));o+=comb?[...c].map((d,k)=>TX(d,x+k*20+10,y+h/2,15,'#1746c7',{'text-anchor':'middle'})).join(''):TX(c,x+(w<30?12:8),y+h/2,16,'#1746c7',w<30?{'text-anchor':'middle'}:{})}});
+ if(t>.05&&t<.36)o+=R(190,Math.max(36,sy-60),350,Math.min(60,sy-36),'url(#sc)',0)+LN(178,sy,552,sy,AC,4);
+ const n=FL.filter(([,y,,h])=>t>.09+(y+h-36)/440*.29).length,d=FL.filter((_,i)=>t>.51+i*.085).length;
+ o+=G(seg(t,.1,.15),R(580,150,172,104,PA,20,{stroke:'#584a75','stroke-width':1.5})+TX(['Znalezione pola','Gefundene Felder','Fields found'],666,178,14,MU,{'text-anchor':'middle'})+TX(String(n),666,218,42,AC,{'text-anchor':'middle','font-weight':800}));
+ return o+G(seg(t,.42,.47),R(580,272,172,104,PA,20,{stroke:'#584a75','stroke-width':1.5})+TX(['Wypełnione','Ausgefüllt','Filled in'],666,300,14,MU,{'text-anchor':'middle'})+TX(d+' / 5',666,340,34,d===5?GR:'#f4f0ff',{'text-anchor':'middle','font-weight':800}))};
+/* 2: zbieranie dokumentów */
+const FD=[[['Pobrane','Downloads','Downloads'],60],[['Praca','Arbeit','Work'],200],[['Skany','Scans','Scans'],340]],DO=[['PDF',RE,0,['Umowa','Vertrag','Contract']],['DOC',BL,1,['Oferta','Angebot','Quote']],['XLS',GR,1,['Budżet','Budget','Budget']],['PPT',OR,0,['Projekt','Projekt','Project']],['PDF',RE,2,['Rachunek','Rechnung','Invoice']]],OD=[[0,1,2,3,4],[2,1,3,4,0]],OL=[2,1,3,4,0];
+const s2=t=>{let o='';FD.forEach(([n,y])=>{o+=E('path',{d:`M60 ${y+14}a10 10 0 0 1 10-10h34l12 14h50a10 10 0 0 1 10 10v56a10 10 0 0 1-10 10H70a10 10 0 0 1-10-10z`,fill:'#5a3bb0'})+R(60,y+32,116,62,'#8b62ea',10)+TX(n,118,y+64,15,'#fff',{'text-anchor':'middle'})});
+ o+=R(430,30,310,460,PA,30,{stroke:'#584a75','stroke-width':2})+R(450,48,270,40,'#33274f',20);const qy=seg(t,.72,.8),w=X(['Oferta','Angebot','Quote']);o+=qy?TX(w.slice(0,Math.ceil(w.length*qy)),474,69,16):TX(['Szukaj plików','Dateien suchen','Search files'],474,69,15,MU);
+ const so=seg(t,.52,.62);o+=TX(t<.54?['Data','Datum','Date']:['Nazwa A–Z','Name A–Z','Name A–Z'],718,108,13,AC,{'text-anchor':'end'});
+ const al=DO.map((d,i)=>[X(d[3]),i]).sort((a,b)=>a[0].localeCompare(b[0],L)).map(a=>a[1]);
+ DO.forEach(([n,c,f,nm],i)=>{const k=seg(t,.06+i*.07,.2+i*.07),hit=i===1,qk=seg(t,.78,.86);let y=mix(126+i*72,126+al.indexOf(i)*72,so);if(hit)y=mix(y,126,qk);const x0=FD[f][1]+30,x=mix(150,456,k),yy=mix(x0,y,k)-Math.sin(k*Math.PI)*36,op=(hit?1:1-qk)*seg(t,.04+i*.07,.07+i*.07);if(!op)return;
+  o+=G(op,G(k>.97?1:0,R(446,y-4,278,64,'#33274f',16)+TX(nm,524,y+20,17)+TX(n==='DOC'?'DOCX':n==='XLS'?'XLSX':n==='PPT'?'PPTX':n,524,y+42,12.500,MU))+file(x,yy,c,n).replace('<g opacity="1"',`<g opacity="1" transform="translate(${x*.22} ${yy*.22}) scale(.78)"`))});return o};
+/* 3: warstwy edycji */
+const s3=t=>{const a=seg(t,.06,.2),j=seg(t,.72,.86),sx=(x,y)=>`matrix(.86 .2 -.5 .8 ${x} ${y})`,sh=(x,y,f,c,op=1)=>G(op,R(0,0,230,290,f,10,{stroke:'#fff','stroke-opacity':.5,'stroke-width':1.5})+c,sx(x,y));const gap=60*(1-j),B=[300,170];
+ const lines=[0,1,2,3,4,5].map(i=>LN(24,64+i*26,i%3===2?130:200,64+i*26,'#b9b1c9',6)).join('');const lay=[[['Strona PDF','PDF-Seite','PDF page'],0,'#fff',R(24,26,120,14,INK,4)+lines],[['Zaznaczenie','Markierung','Highlight'],.14,'#b794ff22',R(18,106,Math.max(1,190*seg(t,.24,.34)),22,'#ffe14d',3,{'fill-opacity':.65})],[['Tekst','Text','Text'],.32,'#b794ff22',TX('OK · 15.03.'.slice(0,Math.ceil(11*seg(t,.4,.5))),24,232,20,'#c62828')],[['Podpis','Unterschrift','Signature'],.5,'#b794ff22',E('path',{d:'M110 264c10-34 24-34 18 0c10-28 24-28 18-2c8-18 22-18 20 0c12-14 20-10 34-14',fill:'none',stroke:'#1746c7','stroke-width':4.5,'stroke-linecap':'round',pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1-seg(t,.58,.68)})]];
+ let o='';lay.forEach(([n,s,f,c],i)=>{const k=i?seg(t,s,s+.1):a;if(!k)return;const y=B[1]-(1-k)*40+(1-j)*50-i*gap;o+=sh(B[0],y,i?(j>.98?'none':f):f,c,k).replace(j>.5&&i?'stroke-opacity="0.5"':'~~','stroke-opacity="0"');o+=G(k*(1-j),LN(B[0]+206,y+54,B[0]+262,y+54,AC,2)+TX(n,B[0]+274,y+54,18))});
+ return o+G(seg(t,.86,.93),R(560,232,176,60,AC,30)+TX(['Zapisany PDF','PDF gespeichert','PDF saved'],648,262,17,'#160b2b',{'text-anchor':'middle','font-weight':800}))};
+/* 4: prywatność */
+const s4=t=>{let o=R(90,40,250,440,'#17131f',40,{stroke:'#7a68a3','stroke-width':3})+R(104,54,222,412,PA,28);const c=(t*3)%1;
+ o+=R(169,214,92,96,AC,22)+TX('iX Docs',215,262,17,'#160b2b',{'text-anchor':'middle','font-weight':800});[['PDF',RE],['DOC',BL],['XLS',GR]].forEach(([n,k],i)=>{const p=(t*3+i/3)%1,A=p*Math.PI*2-Math.PI/2;o+=file(186+Math.cos(A)*79,226+Math.sin(A)*132,k,n)});
+ const k=(t*2)%1,x=mix(326,472,Math.min(1,k/.45)),bk=k>.45?seg(k,.45,.75):0;o+=G(1,R(560,150,176,190,'#1a1527',30,{stroke:'#4a3f63','stroke-width':2,'stroke-dasharray':'7 8'})+E('path',{d:'M606 262a28 28 0 0 1 6-55a40 40 0 0 1 76-6a31 31 0 0 1 2 61z',fill:'#40365a'})+TX(['Serwer','Server','Server'],648,304,17,MU,{'text-anchor':'middle'}));
+ o+=LN(352,246,x-bk*100,246,RE,4,{'stroke-dasharray':'2 11',opacity:1-bk});const pulse=k>.43&&k<.7?1+.12*Math.sin((k-.43)/.27*Math.PI):1;
+ return o+G(1,E('path',{d:'M0-54c16 12 32 16 46 17v36c0 30-22 48-46 58c-24-10-46-28-46-58v-36c14-1 30-5 46-17z',fill:GR})+E('path',{d:'M-20 2l14 15l27-31',fill:'none',stroke:'#0c2b18','stroke-width':9,'stroke-linecap':'round','stroke-linejoin':'round'}),`translate(482 246) scale(${pulse})`)};
+const SC=[[['Wykrywanie pól','Felderkennung','Field detection'],s1,11,[[0,['Aplikacja przegląda stronę i szuka linii, kratek i pól wyboru.','Die App durchsucht die Seite nach Linien, Kästchen und Ankreuzfeldern.','The app scans the page for lines, boxes and checkboxes.']],[.4,['Prowadzi od pola do pola. Ty tylko wpisujesz.','Sie führt von Feld zu Feld. Du tippst nur noch.','It guides you from field to field. You just type.']],[.9,['Wszystko wypełnione. Wykrywanie może się czasem pomylić, więc przejrzyj formularz przed wysłaniem.','Alles ausgefüllt. Die Erkennung kann sich irren, also vor dem Senden kurz prüfen.','All filled in. Detection can make mistakes, so check the form before sending.']]]],
+[['Menedżer plików','Dateimanager','File manager'],s2,10,[[0,['Dokumenty z różnych folderów trafiają na jedną listę.','Dokumente aus verschiedenen Ordnern landen in einer Liste.','Documents from different folders end up in one list.']],[.5,['Ustaw kolejność według daty, nazwy, rozmiaru lub rodzaju.','Sortiere nach Datum, Name, Größe oder Typ.','Sort them by date, name, size or type.']],[.7,['Albo wpisz fragment nazwy. Ogonki nie mają znaczenia.','Oder tippe einen Teil des Namens. Umlaute sind egal.','Or type part of the name. Accents do not matter.']]]],
+[['Edycja PDF','PDF bearbeiten','PDF editing'],s3,10,[[0,['Na stronę nakładasz zaznaczenie, tekst i podpis.','Auf die Seite kommen Markierung, Text und Unterschrift.','Highlight, text and signature are placed on the page.']],[.7,['Przy zapisie powstaje zwykły PDF, który otworzy każdy program.','Beim Speichern entsteht ein normales PDF, das jedes Programm öffnet.','Saving creates an ordinary PDF that any program can open.']]]],
+[['Prywatność','Datenschutz','Privacy'],s4,12,[[0,['Pliki są otwierane i zapisywane na Twoim urządzeniu. Nie trafiają na żaden serwer.','Dateien werden auf deinem Gerät geöffnet und gespeichert. Sie gehen an keinen Server.','Files are opened and saved on your device. They are not sent to any server.']],[.5,['Aplikacja na Androida nie ma nawet uprawnienia do internetu.','Die Android-App hat nicht einmal eine Internet-Berechtigung.','The Android app does not even have internet permission.']]]]];
+let s=clamp((+Q.get('s')||1)-1,0,3)|0,T=0,run=true,auto=!Q.get('s'),last=0,cp='';const still=matchMedia('(prefers-reduced-motion:reduce)').matches,DEF='<defs><linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b794ff" stop-opacity="0"/><stop offset="1" stop-color="#b794ff" stop-opacity=".45"/></linearGradient></defs>';
+const PP=['Wstrzymaj|Odtwórz','Pause|Abspielen','Pause|Play'][li].split('|');
+const draw=()=>{const c=SC[s],k=Math.min(.9999,T/c[2]);$('scene').innerHTML=DEF+c[1](k);const x=X([...c[3]].reverse().find(a=>k>=a[0])[1]);if(x!==cp)$('cap').textContent=cp=x};
+const ui=()=>{$('tabs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===s));$('pi').setAttribute('d',run?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z');$('play').setAttribute('aria-label',PP[run?0:1]);$('scene').setAttribute('aria-label',X(SC[s][0]))};
+SC.forEach((c,i)=>{const b=document.createElement('button');b.textContent=X(c[0]);b.onclick=()=>{s=i;auto=false;T=still?c[2]*.99:0;run=!still;ui();draw();if(run)kick();b.scrollIntoView({inline:'center',block:'nearest'})};$('tabs').append(b)});
+$('play').onclick=()=>{run=!run;if(run&&T>=SC[s][2]*.99)T=0;ui();kick()};
+let raf=0;const step=n=>{raf=0;if(!run)return;T+=Math.min(.1,(n-last)/1000);last=n;if(T>SC[s][2]+1.4){T=0;if(auto){s=(s+1)%4;ui()}}draw();kick()};const kick=()=>{if(run&&!raf){last=performance.now();raf=requestAnimationFrame(n=>{last=Math.min(last,n);step(n)})}};
+if(Q.has('t')||still){run=false;T=SC[s][2]*(Q.has('t')?+Q.get('t'):.99)}ui();draw();kick()
+})()
+</script></body></html>
